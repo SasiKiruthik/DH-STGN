@@ -1,0 +1,1853 @@
+{
+  "audit_date_local": "2026-12-10",
+  "decision": {
+    "independent_departure_supervision_recovered": false,
+    "reason": "The four recorded clocks encode the same arrival and departure offsets modulo one day in every matched record. Apparent signed differences are exactly one day, and event-specific calendar dates are absent.",
+    "rows_with_distinct_delay_residues": 0,
+    "rows_with_distinct_dwell_residues": 0
+  },
+  "local_flat_csv": {
+    "clock_value_summaries": {
+      "actual_dwell_residue": {
+        "most_common_minutes": [
+          [
+            2,
+            570963
+          ],
+          [
+            1,
+            279890
+          ],
+          [
+            5,
+            169336
+          ],
+          [
+            0,
+            114927
+          ],
+          [
+            10,
+            65885
+          ],
+          [
+            3,
+            43659
+          ],
+          [
+            15,
+            10099
+          ],
+          [
+            20,
+            7167
+          ],
+          [
+            8,
+            6629
+          ],
+          [
+            25,
+            4672
+          ]
+        ],
+        "range_minutes": [
+          0,
+          1112
+        ]
+      },
+      "arrival_delay_residue": {
+        "most_common_minutes": [
+          [
+            0,
+            399531
+          ],
+          [
+            1,
+            59263
+          ],
+          [
+            2,
+            38073
+          ],
+          [
+            3,
+            30285
+          ],
+          [
+            5,
+            28308
+          ],
+          [
+            4,
+            27893
+          ],
+          [
+            6,
+            25878
+          ],
+          [
+            7,
+            25028
+          ],
+          [
+            8,
+            23961
+          ],
+          [
+            10,
+            22859
+          ]
+        ],
+        "range_minutes": [
+          0,
+          1439
+        ]
+      },
+      "departure_delay_residue": {
+        "most_common_minutes": [
+          [
+            0,
+            399531
+          ],
+          [
+            1,
+            59263
+          ],
+          [
+            2,
+            38073
+          ],
+          [
+            3,
+            30285
+          ],
+          [
+            5,
+            28308
+          ],
+          [
+            4,
+            27893
+          ],
+          [
+            6,
+            25878
+          ],
+          [
+            7,
+            25028
+          ],
+          [
+            8,
+            23961
+          ],
+          [
+            10,
+            22859
+          ]
+        ],
+        "range_minutes": [
+          0,
+          1439
+        ]
+      },
+      "scheduled_dwell_residue": {
+        "most_common_minutes": [
+          [
+            2,
+            570963
+          ],
+          [
+            1,
+            279890
+          ],
+          [
+            5,
+            169336
+          ],
+          [
+            0,
+            114927
+          ],
+          [
+            10,
+            65885
+          ],
+          [
+            3,
+            43659
+          ],
+          [
+            15,
+            10099
+          ],
+          [
+            20,
+            7167
+          ],
+          [
+            8,
+            6629
+          ],
+          [
+            25,
+            4672
+          ]
+        ],
+        "range_minutes": [
+          0,
+          1112
+        ]
+      }
+    },
+    "comparisons_to_original_labels": {
+      "arrival": {
+        "direct_matches_numeric_label": 1196883,
+        "label_zero_and_residue_one": 59262,
+        "logged_full_days_if_congruent_are_unverifiable": 185,
+        "residue_differs_from_label_modulo_day": 59262,
+        "residue_matches_label_modulo_day": 1223063,
+        "residue_matches_numeric_label": 1222878
+      },
+      "departure": {
+        "direct_matches_numeric_label": 1195827,
+        "label_zero_and_residue_one": 59262,
+        "logged_full_days_if_congruent_are_unverifiable": 185,
+        "residue_differs_from_label_modulo_day": 59262,
+        "residue_matches_label_modulo_day": 1223063,
+        "residue_matches_numeric_label": 1222878
+      }
+    },
+    "counts": {
+      "absolute_event_dates_supplied": 0,
+      "arrival_label_ge_24h": 185,
+      "arrival_label_ge_24h_congruent": 185,
+      "both_arrival_and_departure_have_one_minute_residual_with_zero_labels": 59262,
+      "both_delays_congruent_with_labels_modulo_day": 1223063,
+      "both_modulo_delays_match_numeric_labels": 1222878,
+      "departure_label_ge_24h": 185,
+      "departure_label_ge_24h_congruent": 185,
+      "direct_actual_dwell_negative": 1863,
+      "direct_arrival_delay_negative": 26049,
+      "direct_delays_distinct": 1908,
+      "direct_delays_identical": 1280417,
+      "direct_departure_delay_negative": 27117,
+      "direct_dwells_distinct": 1908,
+      "direct_dwells_identical": 1280417,
+      "direct_scheduled_dwell_negative": 795,
+      "invalid_or_missing_clock_rows": 0,
+      "invalid_or_missing_label_rows": 0,
+      "modulo_actual_dwell_zero": 114927,
+      "modulo_delays_distinct": 0,
+      "modulo_delays_identical": 1282325,
+      "modulo_dwells_distinct": 0,
+      "modulo_dwells_identical": 1282325,
+      "modulo_scheduled_dwell_zero": 114927,
+      "observations": 1282325,
+      "original_label_numeric_equal": 1282325,
+      "original_label_text_equal": 1282325,
+      "testable_clock_and_label_records": 1282325
+    },
+    "filename": "stations_zones_mapping.json",
+    "reported_whole_day_component_frequencies": {
+      "arrival": {
+        "0": 1282140,
+        "1": 181,
+        "2": 1,
+        "3": 3
+      },
+      "departure": {
+        "0": 1282140,
+        "1": 181,
+        "2": 1,
+        "3": 3
+      }
+    },
+    "representative_examples": {
+      "actual_dwell_clock_wrap_only": [
+        {
+          "actual_arrival": "11:52 PM",
+          "actual_departure": "12:00 AM",
+          "actual_dwell_residue_minutes": 8,
+          "arrival_residue_minutes": 40,
+          "departure_residue_minutes": 40,
+          "direct_actual_dwell_minutes": -1432,
+          "direct_arrival_minutes": 40,
+          "direct_departure_minutes": -1400,
+          "direct_scheduled_dwell_minutes": 8,
+          "original_arrival_minutes": 40,
+          "original_departure_minutes": 40,
+          "raw_arrival_label": "40.0",
+          "raw_departure_label": "40.0",
+          "scheduled_arrival": "11:12 PM",
+          "scheduled_departure": "11:20 PM",
+          "scheduled_dwell_residue_minutes": 8,
+          "source_date_key": "2024-09-26",
+          "station_code": "MB",
+          "train_no": "14208"
+        },
+        {
+          "actual_arrival": "11:59 PM",
+          "actual_departure": "12:00 AM",
+          "actual_dwell_residue_minutes": 1,
+          "arrival_residue_minutes": 35,
+          "departure_residue_minutes": 35,
+          "direct_actual_dwell_minutes": -1439,
+          "direct_arrival_minutes": 35,
+          "direct_departure_minutes": -1405,
+          "direct_scheduled_dwell_minutes": 1,
+          "original_arrival_minutes": 35,
+          "original_departure_minutes": 35,
+          "raw_arrival_label": "35.0",
+          "raw_departure_label": "35.0",
+          "scheduled_arrival": "11:24 PM",
+          "scheduled_departure": "11:25 PM",
+          "scheduled_dwell_residue_minutes": 1,
+          "source_date_key": "2024-09-23",
+          "station_code": "KMT",
+          "train_no": "12740"
+        },
+        {
+          "actual_arrival": "11:58 PM",
+          "actual_departure": "12:00 AM",
+          "actual_dwell_residue_minutes": 2,
+          "arrival_residue_minutes": 53,
+          "departure_residue_minutes": 53,
+          "direct_actual_dwell_minutes": -1438,
+          "direct_arrival_minutes": 53,
+          "direct_departure_minutes": -1387,
+          "direct_scheduled_dwell_minutes": 2,
+          "original_arrival_minutes": 53,
+          "original_departure_minutes": 53,
+          "raw_arrival_label": "53.0",
+          "raw_departure_label": "53.0",
+          "scheduled_arrival": "11:05 PM",
+          "scheduled_departure": "11:07 PM",
+          "scheduled_dwell_residue_minutes": 2,
+          "source_date_key": "2024-09-05",
+          "station_code": "MKP",
+          "train_no": "11274"
+        }
+      ],
+      "both_raw_delay_subtractions_negative": [
+        {
+          "actual_arrival": "02:32 AM",
+          "actual_departure": "02:37 AM",
+          "actual_dwell_residue_minutes": 5,
+          "arrival_residue_minutes": 292,
+          "departure_residue_minutes": 292,
+          "direct_actual_dwell_minutes": 5,
+          "direct_arrival_minutes": -1148,
+          "direct_departure_minutes": -1148,
+          "direct_scheduled_dwell_minutes": 5,
+          "original_arrival_minutes": 292,
+          "original_departure_minutes": 292,
+          "raw_arrival_label": "292.0",
+          "raw_departure_label": "292.0",
+          "scheduled_arrival": "09:40 PM",
+          "scheduled_departure": "09:45 PM",
+          "scheduled_dwell_residue_minutes": 5,
+          "source_date_key": "2024-09-03",
+          "station_code": "PRYJ",
+          "train_no": "12303"
+        },
+        {
+          "actual_arrival": "01:08 AM",
+          "actual_departure": "01:13 AM",
+          "actual_dwell_residue_minutes": 5,
+          "arrival_residue_minutes": 208,
+          "departure_residue_minutes": 208,
+          "direct_actual_dwell_minutes": 5,
+          "direct_arrival_minutes": -1232,
+          "direct_departure_minutes": -1232,
+          "direct_scheduled_dwell_minutes": 5,
+          "original_arrival_minutes": 208,
+          "original_departure_minutes": 208,
+          "raw_arrival_label": "208.0",
+          "raw_departure_label": "208.0",
+          "scheduled_arrival": "09:40 PM",
+          "scheduled_departure": "09:45 PM",
+          "scheduled_dwell_residue_minutes": 5,
+          "source_date_key": "2024-09-09",
+          "station_code": "PRYJ",
+          "train_no": "12303"
+        },
+        {
+          "actual_arrival": "12:28 AM",
+          "actual_departure": "12:38 AM",
+          "actual_dwell_residue_minutes": 10,
+          "arrival_residue_minutes": 298,
+          "departure_residue_minutes": 298,
+          "direct_actual_dwell_minutes": 10,
+          "direct_arrival_minutes": -1142,
+          "direct_departure_minutes": -1142,
+          "direct_scheduled_dwell_minutes": 10,
+          "original_arrival_minutes": 298,
+          "original_departure_minutes": 298,
+          "raw_arrival_label": "298.0",
+          "raw_departure_label": "298.0",
+          "scheduled_arrival": "07:30 PM",
+          "scheduled_departure": "07:40 PM",
+          "scheduled_dwell_residue_minutes": 10,
+          "source_date_key": "2024-09-10",
+          "station_code": "DDU",
+          "train_no": "12303"
+        }
+      ],
+      "exact_multiple_of_day_label": [
+        {
+          "actual_arrival": "07:00 PM",
+          "actual_departure": "07:00 PM",
+          "actual_dwell_residue_minutes": 0,
+          "arrival_residue_minutes": 0,
+          "departure_residue_minutes": 0,
+          "direct_actual_dwell_minutes": 0,
+          "direct_arrival_minutes": 0,
+          "direct_departure_minutes": 0,
+          "direct_scheduled_dwell_minutes": 0,
+          "original_arrival_minutes": 1440,
+          "original_departure_minutes": 1440,
+          "raw_arrival_label": "1440.0",
+          "raw_departure_label": "1440.0",
+          "scheduled_arrival": "07:00 PM",
+          "scheduled_departure": "07:00 PM",
+          "scheduled_dwell_residue_minutes": 0,
+          "source_date_key": "2024-09-06",
+          "station_code": "MTC",
+          "train_no": "14164"
+        }
+      ],
+      "logged_24h_or_more": [
+        {
+          "actual_arrival": "03:09 PM",
+          "actual_departure": "03:14 PM",
+          "actual_dwell_residue_minutes": 5,
+          "arrival_residue_minutes": 394,
+          "departure_residue_minutes": 394,
+          "direct_actual_dwell_minutes": 5,
+          "direct_arrival_minutes": 394,
+          "direct_departure_minutes": 394,
+          "direct_scheduled_dwell_minutes": 5,
+          "original_arrival_minutes": 1834,
+          "original_departure_minutes": 1834,
+          "raw_arrival_label": "1834.0",
+          "raw_departure_label": "1834.0",
+          "scheduled_arrival": "08:35 AM",
+          "scheduled_departure": "08:40 AM",
+          "scheduled_dwell_residue_minutes": 5,
+          "source_date_key": "2024-09-05",
+          "station_code": "NGP",
+          "train_no": "12295"
+        },
+        {
+          "actual_arrival": "06:14 PM",
+          "actual_departure": "06:16 PM",
+          "actual_dwell_residue_minutes": 2,
+          "arrival_residue_minutes": 431,
+          "departure_residue_minutes": 431,
+          "direct_actual_dwell_minutes": 2,
+          "direct_arrival_minutes": 431,
+          "direct_departure_minutes": 431,
+          "direct_scheduled_dwell_minutes": 2,
+          "original_arrival_minutes": 1871,
+          "original_departure_minutes": 1871,
+          "raw_arrival_label": "1871.0",
+          "raw_departure_label": "1871.0",
+          "scheduled_arrival": "11:03 AM",
+          "scheduled_departure": "11:05 AM",
+          "scheduled_dwell_residue_minutes": 2,
+          "source_date_key": "2024-09-05",
+          "station_code": "BZU",
+          "train_no": "12295"
+        },
+        {
+          "actual_arrival": "06:58 PM",
+          "actual_departure": "06:59 PM",
+          "actual_dwell_residue_minutes": 1,
+          "arrival_residue_minutes": 437,
+          "departure_residue_minutes": 437,
+          "direct_actual_dwell_minutes": 1,
+          "direct_arrival_minutes": 437,
+          "direct_departure_minutes": 437,
+          "direct_scheduled_dwell_minutes": 1,
+          "original_arrival_minutes": 1877,
+          "original_departure_minutes": 1877,
+          "raw_arrival_label": "1877.0",
+          "raw_departure_label": "1877.0",
+          "scheduled_arrival": "11:41 AM",
+          "scheduled_departure": "11:42 AM",
+          "scheduled_dwell_residue_minutes": 1,
+          "source_date_key": "2024-09-05",
+          "station_code": "GDYA",
+          "train_no": "12295"
+        }
+      ],
+      "maximum_reported_delay": [
+        {
+          "actual_arrival": "11:11 AM",
+          "actual_departure": "11:13 AM",
+          "actual_dwell_residue_minutes": 2,
+          "arrival_residue_minutes": 16,
+          "departure_residue_minutes": 16,
+          "direct_actual_dwell_minutes": 2,
+          "direct_arrival_minutes": 16,
+          "direct_departure_minutes": 16,
+          "direct_scheduled_dwell_minutes": 2,
+          "original_arrival_minutes": 4336,
+          "original_departure_minutes": 4336,
+          "raw_arrival_label": "4336.0",
+          "raw_departure_label": "4336.0",
+          "scheduled_arrival": "10:55 AM",
+          "scheduled_departure": "10:57 AM",
+          "scheduled_dwell_residue_minutes": 2,
+          "source_date_key": "2024-09-22",
+          "station_code": "BNDP",
+          "train_no": "13484"
+        }
+      ],
+      "ordinary_same_day_interpretation": [
+        {
+          "actual_arrival": "09:20 AM",
+          "actual_departure": "09:23 AM",
+          "actual_dwell_residue_minutes": 3,
+          "arrival_residue_minutes": 15,
+          "departure_residue_minutes": 15,
+          "direct_actual_dwell_minutes": 3,
+          "direct_arrival_minutes": 15,
+          "direct_departure_minutes": 15,
+          "direct_scheduled_dwell_minutes": 3,
+          "original_arrival_minutes": 15,
+          "original_departure_minutes": 15,
+          "raw_arrival_label": "15.0",
+          "raw_departure_label": "15.0",
+          "scheduled_arrival": "09:05 AM",
+          "scheduled_departure": "09:08 AM",
+          "scheduled_dwell_residue_minutes": 3,
+          "source_date_key": "2024-09-02",
+          "station_code": "BWN",
+          "train_no": "12303"
+        },
+        {
+          "actual_arrival": "10:00 AM",
+          "actual_departure": "10:02 AM",
+          "actual_dwell_residue_minutes": 2,
+          "arrival_residue_minutes": 3,
+          "departure_residue_minutes": 3,
+          "direct_actual_dwell_minutes": 2,
+          "direct_arrival_minutes": 3,
+          "direct_departure_minutes": 3,
+          "direct_scheduled_dwell_minutes": 2,
+          "original_arrival_minutes": 3,
+          "original_departure_minutes": 3,
+          "raw_arrival_label": "3.0",
+          "raw_departure_label": "3.0",
+          "scheduled_arrival": "09:57 AM",
+          "scheduled_departure": "09:59 AM",
+          "scheduled_dwell_residue_minutes": 2,
+          "source_date_key": "2024-09-02",
+          "station_code": "DGR",
+          "train_no": "12303"
+        },
+        {
+          "actual_arrival": "10:34 AM",
+          "actual_departure": "10:39 AM",
+          "actual_dwell_residue_minutes": 5,
+          "arrival_residue_minutes": 2,
+          "departure_residue_minutes": 2,
+          "direct_actual_dwell_minutes": 5,
+          "direct_arrival_minutes": 2,
+          "direct_departure_minutes": 2,
+          "direct_scheduled_dwell_minutes": 5,
+          "original_arrival_minutes": 2,
+          "original_departure_minutes": 2,
+          "raw_arrival_label": "2.0",
+          "raw_departure_label": "2.0",
+          "scheduled_arrival": "10:32 AM",
+          "scheduled_departure": "10:37 AM",
+          "scheduled_dwell_residue_minutes": 5,
+          "source_date_key": "2024-09-02",
+          "station_code": "ASN",
+          "train_no": "12303"
+        }
+      ],
+      "raw_departure_minus_arrival_negative_day": [
+        {
+          "actual_arrival": "11:52 PM",
+          "actual_departure": "12:00 AM",
+          "actual_dwell_residue_minutes": 8,
+          "arrival_residue_minutes": 40,
+          "departure_residue_minutes": 40,
+          "direct_actual_dwell_minutes": -1432,
+          "direct_arrival_minutes": 40,
+          "direct_departure_minutes": -1400,
+          "direct_scheduled_dwell_minutes": 8,
+          "original_arrival_minutes": 40,
+          "original_departure_minutes": 40,
+          "raw_arrival_label": "40.0",
+          "raw_departure_label": "40.0",
+          "scheduled_arrival": "11:12 PM",
+          "scheduled_departure": "11:20 PM",
+          "scheduled_dwell_residue_minutes": 8,
+          "source_date_key": "2024-09-26",
+          "station_code": "MB",
+          "train_no": "14208"
+        },
+        {
+          "actual_arrival": "11:59 PM",
+          "actual_departure": "12:00 AM",
+          "actual_dwell_residue_minutes": 1,
+          "arrival_residue_minutes": 35,
+          "departure_residue_minutes": 35,
+          "direct_actual_dwell_minutes": -1439,
+          "direct_arrival_minutes": 35,
+          "direct_departure_minutes": -1405,
+          "direct_scheduled_dwell_minutes": 1,
+          "original_arrival_minutes": 35,
+          "original_departure_minutes": 35,
+          "raw_arrival_label": "35.0",
+          "raw_departure_label": "35.0",
+          "scheduled_arrival": "11:24 PM",
+          "scheduled_departure": "11:25 PM",
+          "scheduled_dwell_residue_minutes": 1,
+          "source_date_key": "2024-09-23",
+          "station_code": "KMT",
+          "train_no": "12740"
+        },
+        {
+          "actual_arrival": "11:58 PM",
+          "actual_departure": "12:00 AM",
+          "actual_dwell_residue_minutes": 2,
+          "arrival_residue_minutes": 53,
+          "departure_residue_minutes": 53,
+          "direct_actual_dwell_minutes": -1438,
+          "direct_arrival_minutes": 53,
+          "direct_departure_minutes": -1387,
+          "direct_scheduled_dwell_minutes": 2,
+          "original_arrival_minutes": 53,
+          "original_departure_minutes": 53,
+          "raw_arrival_label": "53.0",
+          "raw_departure_label": "53.0",
+          "scheduled_arrival": "11:05 PM",
+          "scheduled_departure": "11:07 PM",
+          "scheduled_dwell_residue_minutes": 2,
+          "source_date_key": "2024-09-05",
+          "station_code": "MKP",
+          "train_no": "11274"
+        }
+      ],
+      "raw_departure_minus_arrival_positive_day": [
+        {
+          "actual_arrival": "12:01 AM",
+          "actual_departure": "12:04 AM",
+          "actual_dwell_residue_minutes": 3,
+          "arrival_residue_minutes": 3,
+          "departure_residue_minutes": 3,
+          "direct_actual_dwell_minutes": 3,
+          "direct_arrival_minutes": -1437,
+          "direct_departure_minutes": 3,
+          "direct_scheduled_dwell_minutes": -1437,
+          "original_arrival_minutes": 3,
+          "original_departure_minutes": 3,
+          "raw_arrival_label": "3.0",
+          "raw_departure_label": "3.0",
+          "scheduled_arrival": "11:58 PM",
+          "scheduled_departure": "12:01 AM",
+          "scheduled_dwell_residue_minutes": 3,
+          "source_date_key": "2024-09-05",
+          "station_code": "RE",
+          "train_no": "19611"
+        },
+        {
+          "actual_arrival": "12:01 AM",
+          "actual_departure": "12:04 AM",
+          "actual_dwell_residue_minutes": 3,
+          "arrival_residue_minutes": 3,
+          "departure_residue_minutes": 3,
+          "direct_actual_dwell_minutes": 3,
+          "direct_arrival_minutes": -1437,
+          "direct_departure_minutes": 3,
+          "direct_scheduled_dwell_minutes": -1437,
+          "original_arrival_minutes": 3,
+          "original_departure_minutes": 3,
+          "raw_arrival_label": "3.0",
+          "raw_departure_label": "3.0",
+          "scheduled_arrival": "11:58 PM",
+          "scheduled_departure": "12:01 AM",
+          "scheduled_dwell_residue_minutes": 3,
+          "source_date_key": "2024-09-19",
+          "station_code": "RE",
+          "train_no": "19611"
+        },
+        {
+          "actual_arrival": "12:19 AM",
+          "actual_departure": "12:21 AM",
+          "actual_dwell_residue_minutes": 2,
+          "arrival_residue_minutes": 20,
+          "departure_residue_minutes": 20,
+          "direct_actual_dwell_minutes": 2,
+          "direct_arrival_minutes": -1420,
+          "direct_departure_minutes": 20,
+          "direct_scheduled_dwell_minutes": -1438,
+          "original_arrival_minutes": 20,
+          "original_departure_minutes": 20,
+          "raw_arrival_label": "20.0",
+          "raw_departure_label": "20.0",
+          "scheduled_arrival": "11:59 PM",
+          "scheduled_departure": "12:01 AM",
+          "scheduled_dwell_residue_minutes": 2,
+          "source_date_key": "2024-09-10",
+          "station_code": "BLS",
+          "train_no": "12881"
+        }
+      ],
+      "scheduled_dwell_clock_wrap_only": [
+        {
+          "actual_arrival": "12:01 AM",
+          "actual_departure": "12:04 AM",
+          "actual_dwell_residue_minutes": 3,
+          "arrival_residue_minutes": 3,
+          "departure_residue_minutes": 3,
+          "direct_actual_dwell_minutes": 3,
+          "direct_arrival_minutes": -1437,
+          "direct_departure_minutes": 3,
+          "direct_scheduled_dwell_minutes": -1437,
+          "original_arrival_minutes": 3,
+          "original_departure_minutes": 3,
+          "raw_arrival_label": "3.0",
+          "raw_departure_label": "3.0",
+          "scheduled_arrival": "11:58 PM",
+          "scheduled_departure": "12:01 AM",
+          "scheduled_dwell_residue_minutes": 3,
+          "source_date_key": "2024-09-05",
+          "station_code": "RE",
+          "train_no": "19611"
+        },
+        {
+          "actual_arrival": "12:01 AM",
+          "actual_departure": "12:04 AM",
+          "actual_dwell_residue_minutes": 3,
+          "arrival_residue_minutes": 3,
+          "departure_residue_minutes": 3,
+          "direct_actual_dwell_minutes": 3,
+          "direct_arrival_minutes": -1437,
+          "direct_departure_minutes": 3,
+          "direct_scheduled_dwell_minutes": -1437,
+          "original_arrival_minutes": 3,
+          "original_departure_minutes": 3,
+          "raw_arrival_label": "3.0",
+          "raw_departure_label": "3.0",
+          "scheduled_arrival": "11:58 PM",
+          "scheduled_departure": "12:01 AM",
+          "scheduled_dwell_residue_minutes": 3,
+          "source_date_key": "2024-09-19",
+          "station_code": "RE",
+          "train_no": "19611"
+        },
+        {
+          "actual_arrival": "12:19 AM",
+          "actual_departure": "12:21 AM",
+          "actual_dwell_residue_minutes": 2,
+          "arrival_residue_minutes": 20,
+          "departure_residue_minutes": 20,
+          "direct_actual_dwell_minutes": 2,
+          "direct_arrival_minutes": -1420,
+          "direct_departure_minutes": 20,
+          "direct_scheduled_dwell_minutes": -1438,
+          "original_arrival_minutes": 20,
+          "original_departure_minutes": 20,
+          "raw_arrival_label": "20.0",
+          "raw_departure_label": "20.0",
+          "scheduled_arrival": "11:59 PM",
+          "scheduled_departure": "12:01 AM",
+          "scheduled_dwell_residue_minutes": 2,
+          "source_date_key": "2024-09-10",
+          "station_code": "BLS",
+          "train_no": "12881"
+        }
+      ],
+      "zero_label_clock_one_minute_later": [
+        {
+          "actual_arrival": "08:01 AM",
+          "actual_departure": "08:01 AM",
+          "actual_dwell_residue_minutes": 0,
+          "arrival_residue_minutes": 1,
+          "departure_residue_minutes": 1,
+          "direct_actual_dwell_minutes": 0,
+          "direct_arrival_minutes": 1,
+          "direct_departure_minutes": 1,
+          "direct_scheduled_dwell_minutes": 0,
+          "original_arrival_minutes": 0,
+          "original_departure_minutes": 0,
+          "raw_arrival_label": "0.0",
+          "raw_departure_label": "0.0",
+          "scheduled_arrival": "08:00 AM",
+          "scheduled_departure": "08:00 AM",
+          "scheduled_dwell_residue_minutes": 0,
+          "source_date_key": "2024-09-02",
+          "station_code": "HWH",
+          "train_no": "12303"
+        },
+        {
+          "actual_arrival": "07:31 PM",
+          "actual_departure": "07:41 PM",
+          "actual_dwell_residue_minutes": 10,
+          "arrival_residue_minutes": 1,
+          "departure_residue_minutes": 1,
+          "direct_actual_dwell_minutes": 10,
+          "direct_arrival_minutes": 1,
+          "direct_departure_minutes": 1,
+          "direct_scheduled_dwell_minutes": 10,
+          "original_arrival_minutes": 0,
+          "original_departure_minutes": 0,
+          "raw_arrival_label": "0.0",
+          "raw_departure_label": "0.0",
+          "scheduled_arrival": "07:30 PM",
+          "scheduled_departure": "07:40 PM",
+          "scheduled_dwell_residue_minutes": 10,
+          "source_date_key": "2024-09-02",
+          "station_code": "DDU",
+          "train_no": "12303"
+        },
+        {
+          "actual_arrival": "11:16 AM",
+          "actual_departure": "11:18 AM",
+          "actual_dwell_residue_minutes": 2,
+          "arrival_residue_minutes": 1,
+          "departure_residue_minutes": 1,
+          "direct_actual_dwell_minutes": 2,
+          "direct_arrival_minutes": 1,
+          "direct_departure_minutes": 1,
+          "direct_scheduled_dwell_minutes": 2,
+          "original_arrival_minutes": 0,
+          "original_departure_minutes": 0,
+          "raw_arrival_label": "0.0",
+          "raw_departure_label": "0.0",
+          "scheduled_arrival": "11:15 AM",
+          "scheduled_departure": "11:17 AM",
+          "scheduled_dwell_residue_minutes": 2,
+          "source_date_key": "2024-09-06",
+          "station_code": "JMT",
+          "train_no": "12303"
+        }
+      ]
+    },
+    "residue_minus_reported_label_modulo_day_frequencies": {
+      "arrival": {
+        "0": 1223063,
+        "1": 59262
+      },
+      "departure": {
+        "0": 1223063,
+        "1": 59262
+      }
+    },
+    "signed_actual_minus_scheduled_dwell_minutes": {
+      "-1440": 1488,
+      "0": 1280417,
+      "1440": 420
+    },
+    "signed_departure_minus_arrival_delay_minutes": {
+      "-1440": 1488,
+      "0": 1280417,
+      "1440": 420
+    }
+  },
+  "method": {
+    "absolute_event_dates": "No calendar day, timezone, or chronological day-offset was assigned by this calculation.",
+    "direct_delay": "Subtract scheduled clock minute from actual clock minute independently for arrival and departure.",
+    "dwell": "Subtract arrival clock minute from departure clock minute independently for the scheduled and actual pairs.",
+    "outputs": "Aggregate counts and bounded examples are written separately from the dataset.",
+    "reported_label_comparison": "Test exact numeric equality separately from modulo-day congruence. Retain the reported value and its full-day component.",
+    "residue": "Reduce each direct subtraction modulo 1440. The residue specifies elapsed minutes up to integer days. A nonnegative interpretation is only the smallest nonnegative compatible value."
+  },
+  "official_nested_json": {
+    "aggregate_comparison_with_local": {
+      "clock_value_summaries": true,
+      "comparisons_to_original_labels": true,
+      "counts": true,
+      "reported_whole_day_component_frequencies": true,
+      "residue_minus_reported_label_modulo_day_frequencies": true,
+      "signed_actual_minus_scheduled_dwell_minutes": true,
+      "signed_departure_minus_arrival_delay_minutes": true
+    },
+    "archive_sha256": "f8a6fe9e70972acb8ad98bbe5b7eb594c5b6b3475e21efd6d3b9e19049bdaf91",
+    "archive_url": "https://raw.githubusercontent.com/KoyenaChowdhury/RSTGCN/160da04cd3b5dd72588b6cc72b08e84e0b7210b4/Indian-Railway-Network-and-Delays.zip",
+    "calculated_summary": {
+      "clock_value_summaries": {
+        "actual_dwell_residue": {
+          "most_common_minutes": [
+            [
+              2,
+              570963
+            ],
+            [
+              1,
+              279890
+            ],
+            [
+              5,
+              169336
+            ],
+            [
+              0,
+              114927
+            ],
+            [
+              10,
+              65885
+            ],
+            [
+              3,
+              43659
+            ],
+            [
+              15,
+              10099
+            ],
+            [
+              20,
+              7167
+            ],
+            [
+              8,
+              6629
+            ],
+            [
+              25,
+              4672
+            ]
+          ],
+          "range_minutes": [
+            0,
+            1112
+          ]
+        },
+        "arrival_delay_residue": {
+          "most_common_minutes": [
+            [
+              0,
+              399531
+            ],
+            [
+              1,
+              59263
+            ],
+            [
+              2,
+              38073
+            ],
+            [
+              3,
+              30285
+            ],
+            [
+              5,
+              28308
+            ],
+            [
+              4,
+              27893
+            ],
+            [
+              6,
+              25878
+            ],
+            [
+              7,
+              25028
+            ],
+            [
+              8,
+              23961
+            ],
+            [
+              10,
+              22859
+            ]
+          ],
+          "range_minutes": [
+            0,
+            1439
+          ]
+        },
+        "departure_delay_residue": {
+          "most_common_minutes": [
+            [
+              0,
+              399531
+            ],
+            [
+              1,
+              59263
+            ],
+            [
+              2,
+              38073
+            ],
+            [
+              3,
+              30285
+            ],
+            [
+              5,
+              28308
+            ],
+            [
+              4,
+              27893
+            ],
+            [
+              6,
+              25878
+            ],
+            [
+              7,
+              25028
+            ],
+            [
+              8,
+              23961
+            ],
+            [
+              10,
+              22859
+            ]
+          ],
+          "range_minutes": [
+            0,
+            1439
+          ]
+        },
+        "scheduled_dwell_residue": {
+          "most_common_minutes": [
+            [
+              2,
+              570963
+            ],
+            [
+              1,
+              279890
+            ],
+            [
+              5,
+              169336
+            ],
+            [
+              0,
+              114927
+            ],
+            [
+              10,
+              65885
+            ],
+            [
+              3,
+              43659
+            ],
+            [
+              15,
+              10099
+            ],
+            [
+              20,
+              7167
+            ],
+            [
+              8,
+              6629
+            ],
+            [
+              25,
+              4672
+            ]
+          ],
+          "range_minutes": [
+            0,
+            1112
+          ]
+        }
+      },
+      "comparisons_to_original_labels": {
+        "arrival": {
+          "direct_matches_numeric_label": 1196883,
+          "label_zero_and_residue_one": 59262,
+          "logged_full_days_if_congruent_are_unverifiable": 185,
+          "residue_differs_from_label_modulo_day": 59262,
+          "residue_matches_label_modulo_day": 1223063,
+          "residue_matches_numeric_label": 1222878
+        },
+        "departure": {
+          "direct_matches_numeric_label": 1195827,
+          "label_zero_and_residue_one": 59262,
+          "logged_full_days_if_congruent_are_unverifiable": 185,
+          "residue_differs_from_label_modulo_day": 59262,
+          "residue_matches_label_modulo_day": 1223063,
+          "residue_matches_numeric_label": 1222878
+        }
+      },
+      "counts": {
+        "absolute_event_dates_supplied": 0,
+        "arrival_label_ge_24h": 185,
+        "arrival_label_ge_24h_congruent": 185,
+        "both_arrival_and_departure_have_one_minute_residual_with_zero_labels": 59262,
+        "both_delays_congruent_with_labels_modulo_day": 1223063,
+        "both_modulo_delays_match_numeric_labels": 1222878,
+        "departure_label_ge_24h": 185,
+        "departure_label_ge_24h_congruent": 185,
+        "direct_actual_dwell_negative": 1863,
+        "direct_arrival_delay_negative": 26049,
+        "direct_delays_distinct": 1908,
+        "direct_delays_identical": 1280417,
+        "direct_departure_delay_negative": 27117,
+        "direct_dwells_distinct": 1908,
+        "direct_dwells_identical": 1280417,
+        "direct_scheduled_dwell_negative": 795,
+        "invalid_or_missing_clock_rows": 0,
+        "invalid_or_missing_label_rows": 0,
+        "modulo_actual_dwell_zero": 114927,
+        "modulo_delays_distinct": 0,
+        "modulo_delays_identical": 1282325,
+        "modulo_dwells_distinct": 0,
+        "modulo_dwells_identical": 1282325,
+        "modulo_scheduled_dwell_zero": 114927,
+        "observations": 1282325,
+        "original_label_numeric_equal": 1282325,
+        "original_label_text_equal": 1282325,
+        "testable_clock_and_label_records": 1282325
+      },
+      "reported_whole_day_component_frequencies": {
+        "arrival": {
+          "0": 1282140,
+          "1": 181,
+          "2": 1,
+          "3": 3
+        },
+        "departure": {
+          "0": 1282140,
+          "1": 181,
+          "2": 1,
+          "3": 3
+        }
+      },
+      "representative_examples": {
+        "actual_dwell_clock_wrap_only": [
+          {
+            "actual_arrival": "11:52 PM",
+            "actual_departure": "12:00 AM",
+            "actual_dwell_residue_minutes": 8,
+            "arrival_residue_minutes": 40,
+            "departure_residue_minutes": 40,
+            "direct_actual_dwell_minutes": -1432,
+            "direct_arrival_minutes": 40,
+            "direct_departure_minutes": -1400,
+            "direct_scheduled_dwell_minutes": 8,
+            "original_arrival_minutes": 40,
+            "original_departure_minutes": 40,
+            "raw_arrival_label": "40M",
+            "raw_departure_label": "40M",
+            "scheduled_arrival": "11:12 PM",
+            "scheduled_departure": "11:20 PM",
+            "scheduled_dwell_residue_minutes": 8,
+            "source_date_key": "2024-09-26",
+            "station_code": "MB",
+            "train_no": "14208"
+          },
+          {
+            "actual_arrival": "11:59 PM",
+            "actual_departure": "12:00 AM",
+            "actual_dwell_residue_minutes": 1,
+            "arrival_residue_minutes": 35,
+            "departure_residue_minutes": 35,
+            "direct_actual_dwell_minutes": -1439,
+            "direct_arrival_minutes": 35,
+            "direct_departure_minutes": -1405,
+            "direct_scheduled_dwell_minutes": 1,
+            "original_arrival_minutes": 35,
+            "original_departure_minutes": 35,
+            "raw_arrival_label": "35M",
+            "raw_departure_label": "35M",
+            "scheduled_arrival": "11:24 PM",
+            "scheduled_departure": "11:25 PM",
+            "scheduled_dwell_residue_minutes": 1,
+            "source_date_key": "2024-09-23",
+            "station_code": "KMT",
+            "train_no": "12740"
+          },
+          {
+            "actual_arrival": "11:58 PM",
+            "actual_departure": "12:00 AM",
+            "actual_dwell_residue_minutes": 2,
+            "arrival_residue_minutes": 53,
+            "departure_residue_minutes": 53,
+            "direct_actual_dwell_minutes": -1438,
+            "direct_arrival_minutes": 53,
+            "direct_departure_minutes": -1387,
+            "direct_scheduled_dwell_minutes": 2,
+            "original_arrival_minutes": 53,
+            "original_departure_minutes": 53,
+            "raw_arrival_label": "53M",
+            "raw_departure_label": "53M",
+            "scheduled_arrival": "11:05 PM",
+            "scheduled_departure": "11:07 PM",
+            "scheduled_dwell_residue_minutes": 2,
+            "source_date_key": "2024-09-05",
+            "station_code": "MKP",
+            "train_no": "11274"
+          }
+        ],
+        "both_raw_delay_subtractions_negative": [
+          {
+            "actual_arrival": "02:32 AM",
+            "actual_departure": "02:37 AM",
+            "actual_dwell_residue_minutes": 5,
+            "arrival_residue_minutes": 292,
+            "departure_residue_minutes": 292,
+            "direct_actual_dwell_minutes": 5,
+            "direct_arrival_minutes": -1148,
+            "direct_departure_minutes": -1148,
+            "direct_scheduled_dwell_minutes": 5,
+            "original_arrival_minutes": 292,
+            "original_departure_minutes": 292,
+            "raw_arrival_label": "4H 52M",
+            "raw_departure_label": "4H 52M",
+            "scheduled_arrival": "09:40 PM",
+            "scheduled_departure": "09:45 PM",
+            "scheduled_dwell_residue_minutes": 5,
+            "source_date_key": "2024-09-03",
+            "station_code": "PRYJ",
+            "train_no": "12303"
+          },
+          {
+            "actual_arrival": "01:08 AM",
+            "actual_departure": "01:13 AM",
+            "actual_dwell_residue_minutes": 5,
+            "arrival_residue_minutes": 208,
+            "departure_residue_minutes": 208,
+            "direct_actual_dwell_minutes": 5,
+            "direct_arrival_minutes": -1232,
+            "direct_departure_minutes": -1232,
+            "direct_scheduled_dwell_minutes": 5,
+            "original_arrival_minutes": 208,
+            "original_departure_minutes": 208,
+            "raw_arrival_label": "3H 28M",
+            "raw_departure_label": "3H 28M",
+            "scheduled_arrival": "09:40 PM",
+            "scheduled_departure": "09:45 PM",
+            "scheduled_dwell_residue_minutes": 5,
+            "source_date_key": "2024-09-09",
+            "station_code": "PRYJ",
+            "train_no": "12303"
+          },
+          {
+            "actual_arrival": "12:28 AM",
+            "actual_departure": "12:38 AM",
+            "actual_dwell_residue_minutes": 10,
+            "arrival_residue_minutes": 298,
+            "departure_residue_minutes": 298,
+            "direct_actual_dwell_minutes": 10,
+            "direct_arrival_minutes": -1142,
+            "direct_departure_minutes": -1142,
+            "direct_scheduled_dwell_minutes": 10,
+            "original_arrival_minutes": 298,
+            "original_departure_minutes": 298,
+            "raw_arrival_label": "4H 58M",
+            "raw_departure_label": "4H 58M",
+            "scheduled_arrival": "07:30 PM",
+            "scheduled_departure": "07:40 PM",
+            "scheduled_dwell_residue_minutes": 10,
+            "source_date_key": "2024-09-10",
+            "station_code": "DDU",
+            "train_no": "12303"
+          }
+        ],
+        "exact_multiple_of_day_label": [
+          {
+            "actual_arrival": "07:00 PM",
+            "actual_departure": "07:00 PM",
+            "actual_dwell_residue_minutes": 0,
+            "arrival_residue_minutes": 0,
+            "departure_residue_minutes": 0,
+            "direct_actual_dwell_minutes": 0,
+            "direct_arrival_minutes": 0,
+            "direct_departure_minutes": 0,
+            "direct_scheduled_dwell_minutes": 0,
+            "original_arrival_minutes": 1440,
+            "original_departure_minutes": 1440,
+            "raw_arrival_label": "24H",
+            "raw_departure_label": "24H",
+            "scheduled_arrival": "07:00 PM",
+            "scheduled_departure": "07:00 PM",
+            "scheduled_dwell_residue_minutes": 0,
+            "source_date_key": "2024-09-06",
+            "station_code": "MTC",
+            "train_no": "14164"
+          }
+        ],
+        "logged_24h_or_more": [
+          {
+            "actual_arrival": "03:09 PM",
+            "actual_departure": "03:14 PM",
+            "actual_dwell_residue_minutes": 5,
+            "arrival_residue_minutes": 394,
+            "departure_residue_minutes": 394,
+            "direct_actual_dwell_minutes": 5,
+            "direct_arrival_minutes": 394,
+            "direct_departure_minutes": 394,
+            "direct_scheduled_dwell_minutes": 5,
+            "original_arrival_minutes": 1834,
+            "original_departure_minutes": 1834,
+            "raw_arrival_label": "30H 34M",
+            "raw_departure_label": "30H 34M",
+            "scheduled_arrival": "08:35 AM",
+            "scheduled_departure": "08:40 AM",
+            "scheduled_dwell_residue_minutes": 5,
+            "source_date_key": "2024-09-05",
+            "station_code": "NGP",
+            "train_no": "12295"
+          },
+          {
+            "actual_arrival": "06:14 PM",
+            "actual_departure": "06:16 PM",
+            "actual_dwell_residue_minutes": 2,
+            "arrival_residue_minutes": 431,
+            "departure_residue_minutes": 431,
+            "direct_actual_dwell_minutes": 2,
+            "direct_arrival_minutes": 431,
+            "direct_departure_minutes": 431,
+            "direct_scheduled_dwell_minutes": 2,
+            "original_arrival_minutes": 1871,
+            "original_departure_minutes": 1871,
+            "raw_arrival_label": "31H 11M",
+            "raw_departure_label": "31H 11M",
+            "scheduled_arrival": "11:03 AM",
+            "scheduled_departure": "11:05 AM",
+            "scheduled_dwell_residue_minutes": 2,
+            "source_date_key": "2024-09-05",
+            "station_code": "BZU",
+            "train_no": "12295"
+          },
+          {
+            "actual_arrival": "06:58 PM",
+            "actual_departure": "06:59 PM",
+            "actual_dwell_residue_minutes": 1,
+            "arrival_residue_minutes": 437,
+            "departure_residue_minutes": 437,
+            "direct_actual_dwell_minutes": 1,
+            "direct_arrival_minutes": 437,
+            "direct_departure_minutes": 437,
+            "direct_scheduled_dwell_minutes": 1,
+            "original_arrival_minutes": 1877,
+            "original_departure_minutes": 1877,
+            "raw_arrival_label": "31H 17M",
+            "raw_departure_label": "31H 17M",
+            "scheduled_arrival": "11:41 AM",
+            "scheduled_departure": "11:42 AM",
+            "scheduled_dwell_residue_minutes": 1,
+            "source_date_key": "2024-09-05",
+            "station_code": "GDYA",
+            "train_no": "12295"
+          }
+        ],
+        "maximum_reported_delay": [
+          {
+            "actual_arrival": "11:11 AM",
+            "actual_departure": "11:13 AM",
+            "actual_dwell_residue_minutes": 2,
+            "arrival_residue_minutes": 16,
+            "departure_residue_minutes": 16,
+            "direct_actual_dwell_minutes": 2,
+            "direct_arrival_minutes": 16,
+            "direct_departure_minutes": 16,
+            "direct_scheduled_dwell_minutes": 2,
+            "original_arrival_minutes": 4336,
+            "original_departure_minutes": 4336,
+            "raw_arrival_label": "72H 16M",
+            "raw_departure_label": "72H 16M",
+            "scheduled_arrival": "10:55 AM",
+            "scheduled_departure": "10:57 AM",
+            "scheduled_dwell_residue_minutes": 2,
+            "source_date_key": "2024-09-22",
+            "station_code": "BNDP",
+            "train_no": "13484"
+          }
+        ],
+        "ordinary_same_day_interpretation": [
+          {
+            "actual_arrival": "09:20 AM",
+            "actual_departure": "09:23 AM",
+            "actual_dwell_residue_minutes": 3,
+            "arrival_residue_minutes": 15,
+            "departure_residue_minutes": 15,
+            "direct_actual_dwell_minutes": 3,
+            "direct_arrival_minutes": 15,
+            "direct_departure_minutes": 15,
+            "direct_scheduled_dwell_minutes": 3,
+            "original_arrival_minutes": 15,
+            "original_departure_minutes": 15,
+            "raw_arrival_label": "15M",
+            "raw_departure_label": "15M",
+            "scheduled_arrival": "09:05 AM",
+            "scheduled_departure": "09:08 AM",
+            "scheduled_dwell_residue_minutes": 3,
+            "source_date_key": "2024-09-02",
+            "station_code": "BWN",
+            "train_no": "12303"
+          },
+          {
+            "actual_arrival": "10:00 AM",
+            "actual_departure": "10:02 AM",
+            "actual_dwell_residue_minutes": 2,
+            "arrival_residue_minutes": 3,
+            "departure_residue_minutes": 3,
+            "direct_actual_dwell_minutes": 2,
+            "direct_arrival_minutes": 3,
+            "direct_departure_minutes": 3,
+            "direct_scheduled_dwell_minutes": 2,
+            "original_arrival_minutes": 3,
+            "original_departure_minutes": 3,
+            "raw_arrival_label": "03M",
+            "raw_departure_label": "03M",
+            "scheduled_arrival": "09:57 AM",
+            "scheduled_departure": "09:59 AM",
+            "scheduled_dwell_residue_minutes": 2,
+            "source_date_key": "2024-09-02",
+            "station_code": "DGR",
+            "train_no": "12303"
+          },
+          {
+            "actual_arrival": "10:34 AM",
+            "actual_departure": "10:39 AM",
+            "actual_dwell_residue_minutes": 5,
+            "arrival_residue_minutes": 2,
+            "departure_residue_minutes": 2,
+            "direct_actual_dwell_minutes": 5,
+            "direct_arrival_minutes": 2,
+            "direct_departure_minutes": 2,
+            "direct_scheduled_dwell_minutes": 5,
+            "original_arrival_minutes": 2,
+            "original_departure_minutes": 2,
+            "raw_arrival_label": "02M",
+            "raw_departure_label": "02M",
+            "scheduled_arrival": "10:32 AM",
+            "scheduled_departure": "10:37 AM",
+            "scheduled_dwell_residue_minutes": 5,
+            "source_date_key": "2024-09-02",
+            "station_code": "ASN",
+            "train_no": "12303"
+          }
+        ],
+        "raw_departure_minus_arrival_negative_day": [
+          {
+            "actual_arrival": "11:52 PM",
+            "actual_departure": "12:00 AM",
+            "actual_dwell_residue_minutes": 8,
+            "arrival_residue_minutes": 40,
+            "departure_residue_minutes": 40,
+            "direct_actual_dwell_minutes": -1432,
+            "direct_arrival_minutes": 40,
+            "direct_departure_minutes": -1400,
+            "direct_scheduled_dwell_minutes": 8,
+            "original_arrival_minutes": 40,
+            "original_departure_minutes": 40,
+            "raw_arrival_label": "40M",
+            "raw_departure_label": "40M",
+            "scheduled_arrival": "11:12 PM",
+            "scheduled_departure": "11:20 PM",
+            "scheduled_dwell_residue_minutes": 8,
+            "source_date_key": "2024-09-26",
+            "station_code": "MB",
+            "train_no": "14208"
+          },
+          {
+            "actual_arrival": "11:59 PM",
+            "actual_departure": "12:00 AM",
+            "actual_dwell_residue_minutes": 1,
+            "arrival_residue_minutes": 35,
+            "departure_residue_minutes": 35,
+            "direct_actual_dwell_minutes": -1439,
+            "direct_arrival_minutes": 35,
+            "direct_departure_minutes": -1405,
+            "direct_scheduled_dwell_minutes": 1,
+            "original_arrival_minutes": 35,
+            "original_departure_minutes": 35,
+            "raw_arrival_label": "35M",
+            "raw_departure_label": "35M",
+            "scheduled_arrival": "11:24 PM",
+            "scheduled_departure": "11:25 PM",
+            "scheduled_dwell_residue_minutes": 1,
+            "source_date_key": "2024-09-23",
+            "station_code": "KMT",
+            "train_no": "12740"
+          },
+          {
+            "actual_arrival": "11:58 PM",
+            "actual_departure": "12:00 AM",
+            "actual_dwell_residue_minutes": 2,
+            "arrival_residue_minutes": 53,
+            "departure_residue_minutes": 53,
+            "direct_actual_dwell_minutes": -1438,
+            "direct_arrival_minutes": 53,
+            "direct_departure_minutes": -1387,
+            "direct_scheduled_dwell_minutes": 2,
+            "original_arrival_minutes": 53,
+            "original_departure_minutes": 53,
+            "raw_arrival_label": "53M",
+            "raw_departure_label": "53M",
+            "scheduled_arrival": "11:05 PM",
+            "scheduled_departure": "11:07 PM",
+            "scheduled_dwell_residue_minutes": 2,
+            "source_date_key": "2024-09-05",
+            "station_code": "MKP",
+            "train_no": "11274"
+          }
+        ],
+        "raw_departure_minus_arrival_positive_day": [
+          {
+            "actual_arrival": "12:01 AM",
+            "actual_departure": "12:04 AM",
+            "actual_dwell_residue_minutes": 3,
+            "arrival_residue_minutes": 3,
+            "departure_residue_minutes": 3,
+            "direct_actual_dwell_minutes": 3,
+            "direct_arrival_minutes": -1437,
+            "direct_departure_minutes": 3,
+            "direct_scheduled_dwell_minutes": -1437,
+            "original_arrival_minutes": 3,
+            "original_departure_minutes": 3,
+            "raw_arrival_label": "03M",
+            "raw_departure_label": "03M",
+            "scheduled_arrival": "11:58 PM",
+            "scheduled_departure": "12:01 AM",
+            "scheduled_dwell_residue_minutes": 3,
+            "source_date_key": "2024-09-05",
+            "station_code": "RE",
+            "train_no": "19611"
+          },
+          {
+            "actual_arrival": "12:01 AM",
+            "actual_departure": "12:04 AM",
+            "actual_dwell_residue_minutes": 3,
+            "arrival_residue_minutes": 3,
+            "departure_residue_minutes": 3,
+            "direct_actual_dwell_minutes": 3,
+            "direct_arrival_minutes": -1437,
+            "direct_departure_minutes": 3,
+            "direct_scheduled_dwell_minutes": -1437,
+            "original_arrival_minutes": 3,
+            "original_departure_minutes": 3,
+            "raw_arrival_label": "03M",
+            "raw_departure_label": "03M",
+            "scheduled_arrival": "11:58 PM",
+            "scheduled_departure": "12:01 AM",
+            "scheduled_dwell_residue_minutes": 3,
+            "source_date_key": "2024-09-19",
+            "station_code": "RE",
+            "train_no": "19611"
+          },
+          {
+            "actual_arrival": "12:19 AM",
+            "actual_departure": "12:21 AM",
+            "actual_dwell_residue_minutes": 2,
+            "arrival_residue_minutes": 20,
+            "departure_residue_minutes": 20,
+            "direct_actual_dwell_minutes": 2,
+            "direct_arrival_minutes": -1420,
+            "direct_departure_minutes": 20,
+            "direct_scheduled_dwell_minutes": -1438,
+            "original_arrival_minutes": 20,
+            "original_departure_minutes": 20,
+            "raw_arrival_label": "20M",
+            "raw_departure_label": "20M",
+            "scheduled_arrival": "11:59 PM",
+            "scheduled_departure": "12:01 AM",
+            "scheduled_dwell_residue_minutes": 2,
+            "source_date_key": "2024-09-10",
+            "station_code": "BLS",
+            "train_no": "12881"
+          }
+        ],
+        "scheduled_dwell_clock_wrap_only": [
+          {
+            "actual_arrival": "12:01 AM",
+            "actual_departure": "12:04 AM",
+            "actual_dwell_residue_minutes": 3,
+            "arrival_residue_minutes": 3,
+            "departure_residue_minutes": 3,
+            "direct_actual_dwell_minutes": 3,
+            "direct_arrival_minutes": -1437,
+            "direct_departure_minutes": 3,
+            "direct_scheduled_dwell_minutes": -1437,
+            "original_arrival_minutes": 3,
+            "original_departure_minutes": 3,
+            "raw_arrival_label": "03M",
+            "raw_departure_label": "03M",
+            "scheduled_arrival": "11:58 PM",
+            "scheduled_departure": "12:01 AM",
+            "scheduled_dwell_residue_minutes": 3,
+            "source_date_key": "2024-09-05",
+            "station_code": "RE",
+            "train_no": "19611"
+          },
+          {
+            "actual_arrival": "12:01 AM",
+            "actual_departure": "12:04 AM",
+            "actual_dwell_residue_minutes": 3,
+            "arrival_residue_minutes": 3,
+            "departure_residue_minutes": 3,
+            "direct_actual_dwell_minutes": 3,
+            "direct_arrival_minutes": -1437,
+            "direct_departure_minutes": 3,
+            "direct_scheduled_dwell_minutes": -1437,
+            "original_arrival_minutes": 3,
+            "original_departure_minutes": 3,
+            "raw_arrival_label": "03M",
+            "raw_departure_label": "03M",
+            "scheduled_arrival": "11:58 PM",
+            "scheduled_departure": "12:01 AM",
+            "scheduled_dwell_residue_minutes": 3,
+            "source_date_key": "2024-09-19",
+            "station_code": "RE",
+            "train_no": "19611"
+          },
+          {
+            "actual_arrival": "12:19 AM",
+            "actual_departure": "12:21 AM",
+            "actual_dwell_residue_minutes": 2,
+            "arrival_residue_minutes": 20,
+            "departure_residue_minutes": 20,
+            "direct_actual_dwell_minutes": 2,
+            "direct_arrival_minutes": -1420,
+            "direct_departure_minutes": 20,
+            "direct_scheduled_dwell_minutes": -1438,
+            "original_arrival_minutes": 20,
+            "original_departure_minutes": 20,
+            "raw_arrival_label": "20M",
+            "raw_departure_label": "20M",
+            "scheduled_arrival": "11:59 PM",
+            "scheduled_departure": "12:01 AM",
+            "scheduled_dwell_residue_minutes": 2,
+            "source_date_key": "2024-09-10",
+            "station_code": "BLS",
+            "train_no": "12881"
+          }
+        ],
+        "zero_label_clock_one_minute_later": [
+          {
+            "actual_arrival": "08:01 AM",
+            "actual_departure": "08:01 AM",
+            "actual_dwell_residue_minutes": 0,
+            "arrival_residue_minutes": 1,
+            "departure_residue_minutes": 1,
+            "direct_actual_dwell_minutes": 0,
+            "direct_arrival_minutes": 1,
+            "direct_departure_minutes": 1,
+            "direct_scheduled_dwell_minutes": 0,
+            "original_arrival_minutes": 0,
+            "original_departure_minutes": 0,
+            "raw_arrival_label": "00M",
+            "raw_departure_label": "00M",
+            "scheduled_arrival": "08:00 AM",
+            "scheduled_departure": "08:00 AM",
+            "scheduled_dwell_residue_minutes": 0,
+            "source_date_key": "2024-09-02",
+            "station_code": "HWH",
+            "train_no": "12303"
+          },
+          {
+            "actual_arrival": "07:31 PM",
+            "actual_departure": "07:41 PM",
+            "actual_dwell_residue_minutes": 10,
+            "arrival_residue_minutes": 1,
+            "departure_residue_minutes": 1,
+            "direct_actual_dwell_minutes": 10,
+            "direct_arrival_minutes": 1,
+            "direct_departure_minutes": 1,
+            "direct_scheduled_dwell_minutes": 10,
+            "original_arrival_minutes": 0,
+            "original_departure_minutes": 0,
+            "raw_arrival_label": "00M",
+            "raw_departure_label": "00M",
+            "scheduled_arrival": "07:30 PM",
+            "scheduled_departure": "07:40 PM",
+            "scheduled_dwell_residue_minutes": 10,
+            "source_date_key": "2024-09-02",
+            "station_code": "DDU",
+            "train_no": "12303"
+          },
+          {
+            "actual_arrival": "11:16 AM",
+            "actual_departure": "11:18 AM",
+            "actual_dwell_residue_minutes": 2,
+            "arrival_residue_minutes": 1,
+            "departure_residue_minutes": 1,
+            "direct_actual_dwell_minutes": 2,
+            "direct_arrival_minutes": 1,
+            "direct_departure_minutes": 1,
+            "direct_scheduled_dwell_minutes": 2,
+            "original_arrival_minutes": 0,
+            "original_departure_minutes": 0,
+            "raw_arrival_label": "00M",
+            "raw_departure_label": "00M",
+            "scheduled_arrival": "11:15 AM",
+            "scheduled_departure": "11:17 AM",
+            "scheduled_dwell_residue_minutes": 2,
+            "source_date_key": "2024-09-06",
+            "station_code": "JMT",
+            "train_no": "12303"
+          }
+        ]
+      },
+      "residue_minus_reported_label_modulo_day_frequencies": {
+        "arrival": {
+          "0": 1223063,
+          "1": 59262
+        },
+        "departure": {
+          "0": 1223063,
+          "1": 59262
+        }
+      },
+      "signed_actual_minus_scheduled_dwell_minutes": {
+        "-1440": 1488,
+        "0": 1280417,
+        "1440": 420
+      },
+      "signed_departure_minus_arrival_delay_minutes": {
+        "-1440": 1488,
+        "0": 1280417,
+        "1440": 420
+      }
+    },
+    "exact_join_to_local": {
+      "counts": {
+        "flat_only_stops": 0,
+        "joined_clock_fields_exact": 1282325,
+        "joined_numeric_delay_fields_exact": 1282325,
+        "joined_stops": 1282325,
+        "joined_testable_delay_fields": 1282325,
+        "nested_delay_text_equal": 1282325,
+        "nested_empty_train_date_keys": 59275,
+        "nested_equal_dwell_modulo_day": 1282325,
+        "nested_invalid_record_shape": 0,
+        "nested_numeric_delays_equal": 1282325,
+        "nested_only_stops": 0,
+        "nested_stop_records": 1282325,
+        "nested_testable_dwell_records": 1282325,
+        "nested_train_date_keys": 116760,
+        "nested_train_keys": 3892,
+        "nested_unparsed_delay_records": 0,
+        "trains_with_no_nested_observations": 0
+      },
+      "examples": {},
+      "unparsed_delay_spellings": {}
+    },
+    "keys": {
+      "empty_train_date_objects": 59275,
+      "train_date_keys": 116760,
+      "train_keys": 3892
+    },
+    "member": "Indian-Railway-Network-and-Delays/train_delays_Sep2024.json",
+    "member_bytes": 94143002,
+    "member_sha256": "c2193eca62cbfea59c42a823d2617918dd68181a2296684b139decc3ec410886",
+    "repository_commit": "160da04cd3b5dd72588b6cc72b08e84e0b7210b4",
+    "status": "full scan and exact join verified"
+  },
+  "period_minutes": 1440,
+  "prior_candidate_chronology_context": {
+    "dated_candidate_cross_stop_inversions": 29462,
+    "dated_candidate_scheduled_day_offsets": {
+      "0": 741189,
+      "1": 485175,
+      "2": 53012,
+      "3": 2949
+    },
+    "source": "critical_investigation.json",
+    "static_candidate_cross_stop_inversions": 28606
+  },
+  "raw_integrity": {
+    "after_local_scan": {
+      "IRN_edges.csv": {
+        "bytes": 5353376,
+        "role": "schedule",
+        "sha256": "127b933ca1baa1c23f595f6bb71f310634199be88c67a139a88f27912f702cb2"
+      },
+      "README.md": {
+        "bytes": 9989,
+        "role": "readme",
+        "sha256": "36b3ceb0b48f9d890a39cd5eafd197eb6d4db5535d413afbc594ee7918a5005b"
+      },
+      "stations_zones_mapping.json": {
+        "bytes": 84928205,
+        "role": "observations",
+        "sha256": "732308d17b3006856536061fdbe762026ca9d84489fa6b882d68d6cd4936e492"
+      },
+      "train_delays_Sep2024.json": {
+        "bytes": 66202,
+        "role": "json_object",
+        "sha256": "b0864d086db014359f6253aaa19b010b0c33767c56e0bc56730e27a7374aa382"
+      },
+      "train_routes_delays_Sep2024.csv": {
+        "bytes": 135055,
+        "role": "topology",
+        "sha256": "8d9f04bff1b935bfb9b30aa37af630471b74dd1739a01310e3f298b68ca80482"
+      }
+    },
+    "after_official_verification": {
+      "IRN_edges.csv": {
+        "bytes": 5353376,
+        "role": "schedule",
+        "sha256": "127b933ca1baa1c23f595f6bb71f310634199be88c67a139a88f27912f702cb2"
+      },
+      "README.md": {
+        "bytes": 9989,
+        "role": "readme",
+        "sha256": "36b3ceb0b48f9d890a39cd5eafd197eb6d4db5535d413afbc594ee7918a5005b"
+      },
+      "stations_zones_mapping.json": {
+        "bytes": 84928205,
+        "role": "observations",
+        "sha256": "732308d17b3006856536061fdbe762026ca9d84489fa6b882d68d6cd4936e492"
+      },
+      "train_delays_Sep2024.json": {
+        "bytes": 66202,
+        "role": "json_object",
+        "sha256": "b0864d086db014359f6253aaa19b010b0c33767c56e0bc56730e27a7374aa382"
+      },
+      "train_routes_delays_Sep2024.csv": {
+        "bytes": 135055,
+        "role": "topology",
+        "sha256": "8d9f04bff1b935bfb9b30aa37af630471b74dd1739a01310e3f298b68ca80482"
+      }
+    },
+    "before": {
+      "IRN_edges.csv": {
+        "bytes": 5353376,
+        "role": "schedule",
+        "sha256": "127b933ca1baa1c23f595f6bb71f310634199be88c67a139a88f27912f702cb2"
+      },
+      "README.md": {
+        "bytes": 9989,
+        "role": "readme",
+        "sha256": "36b3ceb0b48f9d890a39cd5eafd197eb6d4db5535d413afbc594ee7918a5005b"
+      },
+      "stations_zones_mapping.json": {
+        "bytes": 84928205,
+        "role": "observations",
+        "sha256": "732308d17b3006856536061fdbe762026ca9d84489fa6b882d68d6cd4936e492"
+      },
+      "train_delays_Sep2024.json": {
+        "bytes": 66202,
+        "role": "json_object",
+        "sha256": "b0864d086db014359f6253aaa19b010b0c33767c56e0bc56730e27a7374aa382"
+      },
+      "train_routes_delays_Sep2024.csv": {
+        "bytes": 135055,
+        "role": "topology",
+        "sha256": "8d9f04bff1b935bfb9b30aa37af630471b74dd1739a01310e3f298b68ca80482"
+      }
+    },
+    "matches_before_after": true,
+    "matches_task_1b": true
+  }
+}

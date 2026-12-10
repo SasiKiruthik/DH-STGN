@@ -1,0 +1,79 @@
+{
+  "release_id": "rstgcn-2024-09",
+  "repository": "https://github.com/KoyenaChowdhury/RSTGCN",
+  "commit": "160da04cd3b5dd72588b6cc72b08e84e0b7210b4",
+  "archive": {
+    "filename": "Indian-Railway-Network-and-Delays.zip",
+    "bytes": 24041934,
+    "sha256": "f8a6fe9e70972acb8ad98bbe5b7eb594c5b6b3475e21efd6d3b9e19049bdaf91",
+    "verified_nested_member": "Indian-Railway-Network-and-Delays/train_delays_Sep2024.json",
+    "verified_nested_member_bytes": 94143002,
+    "verified_nested_member_sha256": "c2193eca62cbfea59c42a823d2617918dd68181a2296684b139decc3ec410886",
+    "verified_nested_join_rows": 1282325,
+    "verification_evidence": "reports/data_audit/critical_investigation.json"
+  },
+  "licensing": {
+    "official_readme_preserved": "data/raw/README.md",
+    "separate_dataset_license_file_found": false,
+    "redistribution_or_commercial_permission_established": false
+  },
+  "files": {
+    "observations": {
+      "local_filename_at_verification": "stations_zones_mapping.json",
+      "official_filename": "train_routes_delays_Sep2024.csv",
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "columns": ["train", "date", "station", "sch_arr", "act_arr", "arr_delay", "sch_dep", "act_dep", "dep_delay"],
+      "bytes": 84928205,
+      "sha256": "732308d17b3006856536061fdbe762026ca9d84489fa6b882d68d6cd4936e492"
+    },
+    "schedule": {
+      "local_filename_at_verification": "IRN_edges.csv",
+      "official_filename": "train_routes_Sep2024.csv",
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "columns": ["stnSerialNumber", "trainNumber", "trainName", "station_code", "station_name", "distance", "arrivalTime", "departureTime"],
+      "bytes": 5353376,
+      "sha256": "127b933ca1baa1c23f595f6bb71f310634199be88c67a139a88f27912f702cb2"
+    },
+    "station_zones": {
+      "local_filename_at_verification": "train_delays_Sep2024.json",
+      "official_filename": "stations_zones_mapping.json",
+      "format": "json_object_of_strings",
+      "encoding": "utf-8-sig",
+      "bytes": 66202,
+      "sha256": "b0864d086db014359f6253aaa19b010b0c33767c56e0bc56730e27a7374aa382"
+    },
+    "topology": {
+      "local_filename_at_verification": "train_routes_delays_Sep2024.csv",
+      "official_filename": "IRN_edges.csv",
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "columns": ["from", "to", "distance", "ntrains"],
+      "bytes": 135055,
+      "sha256": "8d9f04bff1b935bfb9b30aa37af630471b74dd1739a01310e3f298b68ca80482"
+    },
+    "readme": {
+      "local_filename_at_verification": "README.md",
+      "official_filename": "README.md",
+      "format": "markdown",
+      "encoding": "utf-8-sig",
+      "first_line": "# Indian Railway Network and Delays",
+      "bytes": 9989,
+      "sha256": "36b3ceb0b48f9d890a39cd5eafd197eb6d4db5535d413afbc594ee7918a5005b"
+    }
+  },
+  "expected_release_counts": {
+    "observations": 1282325,
+    "train_date_groups": 57485,
+    "schedule_rows": 85055,
+    "train_identifiers": 3892,
+    "train_identifiers_with_leading_zero": 745,
+    "mapped_stations": 4735,
+    "zones": 17,
+    "topology_rows": 9336,
+    "unmapped_observation_stations": {"TMA": 30},
+    "literal_nan_observations": 246
+  },
+  "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112"
+}

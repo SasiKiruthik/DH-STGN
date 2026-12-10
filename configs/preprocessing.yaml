@@ -1,0 +1,12 @@
+dataset_version: rstgcn_v1
+batch_rows: 16384
+compression: zstd
+candidate_time:
+  origin_date_key_is_assumed: true
+  basis: Asia/Kolkata local wall time
+  exclude_unverified_whole_delay_days: true
+  verified_event_timestamps_available: false
+  observation_availability_timestamps_available: false
+forecasting:
+  input_columns: []
+  split_status: provisional

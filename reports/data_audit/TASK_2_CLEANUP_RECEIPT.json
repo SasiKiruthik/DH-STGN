@@ -1,0 +1,102 @@
+{
+  "completed_at": "2026-12-10T14:42:48+05:30",
+  "evidence": "Successful PowerShell execution record from the first authorized Task 2 run, checked against the approved inventory and current workspace.",
+  "approved_inventory": "reports/data_audit/TASK_2_CLEANUP_AND_PLAN.md",
+  "pre_deletion_checks": [
+    "resolved workspace path and regular file",
+    "byte size",
+    "SHA-256",
+    "consolidated audit findings",
+    "retained Python references"
+  ],
+  "post_deletion_check": "Each literal path was absent immediately after removal and remains absent at resumption.",
+  "files": [
+    {
+      "path": "reports/data_audit/backup_dataset_feasibility.json",
+      "bytes": 47879,
+      "sha256": "38805e82ea51330b9b44cf583d843560bad1db83a848a7642bf64083caa77f19"
+    },
+    {
+      "path": "reports/data_audit/backup_dataset_feasibility.md",
+      "bytes": 12677,
+      "sha256": "5c35bf064ae594d7b8bf78caef61b75c5359095ef622547e3056908485e80bf9"
+    },
+    {
+      "path": "reports/data_audit/departure_method_comparison.csv",
+      "bytes": 2239,
+      "sha256": "2980328801926f3da5c31e1047444f0fb32e9faabadeca95cafe4e028633d38f"
+    },
+    {
+      "path": "reports/data_audit/departure_recovery_pilot.parquet",
+      "bytes": 125125,
+      "sha256": "8f4d0352988a7e330feddb9f5747d1cd74e892ad7658b29d2b4e77d2b31cc023"
+    },
+    {
+      "path": "reports/data_audit/departure_sensitivity_analysis.csv",
+      "bytes": 5016,
+      "sha256": "2a83f09c816e10888cce797fb95319faedda94c00143e68e3b2bb9a17b188e19"
+    },
+    {
+      "path": "reports/data_audit/experimental_departure_reconstruction.parquet",
+      "bytes": 20692612,
+      "sha256": "881666b69f046b05ebc30daa2c9a3076a8d4d9d92a461995c21d7fbc302f6871"
+    },
+    {
+      "path": "reports/data_audit/historical_departure_recovery.json",
+      "bytes": 352504,
+      "sha256": "bf719145c827b1654e3b952da1dbd13e8b1abfe5539fd8dcc9869d88f20cd303"
+    },
+    {
+      "path": "reports/data_audit/historical_departure_recovery.md",
+      "bytes": 20527,
+      "sha256": "87619d43c90a35e951801ae22fe3f3cc62a5c262fec0185113c94a845d20e63f"
+    },
+    {
+      "path": "reports/data_audit/manual_departure_validation_10.csv",
+      "bytes": 11689,
+      "sha256": "1ee15e99130b1b84caee3e2c327819b45d59d271a2e4893431d9ee58727871b3"
+    },
+    {
+      "path": "reports/data_audit/manual_departure_validation_10.md",
+      "bytes": 3244,
+      "sha256": "05ec22ee24785c576f5fc04b8e58fe9eb2b20068d1b7e71893c1e8a55653aa49"
+    },
+    {
+      "path": "reports/data_audit/physics_departure_reconstruction.json",
+      "bytes": 851070,
+      "sha256": "ea997a2c84452b81993ce6881d46d310995e812a533c8a48cf875ebb3a16c3bd"
+    },
+    {
+      "path": "reports/data_audit/physics_departure_reconstruction.md",
+      "bytes": 25946,
+      "sha256": "6deac74336b0ed0880d1115f7bf0b2459ed37301bf5a7d953b1d22e96c37f580"
+    },
+    {
+      "path": "scripts/departure_recovery_source.py",
+      "bytes": 12939,
+      "sha256": "0e392b108bcfad6c055d1d5e854dacf4b242d79064d2bd09bc8030d47f8336d9"
+    },
+    {
+      "path": "scripts/historical_departure_recovery.py",
+      "bytes": 36180,
+      "sha256": "40d9605e345d823c1705f3ee852c9178917845e5b6789d8689b764428d7cdc2a"
+    },
+    {
+      "path": "scripts/physics_constrained_departure_reconstruction.py",
+      "bytes": 62407,
+      "sha256": "3b164935cd34202ebf15c5726fc916e05a8d7e24af531ea6858a2409bcc4f006"
+    },
+    {
+      "path": "tests/test_departure_reconstruction.py",
+      "bytes": 9672,
+      "sha256": "f98fb85f29a70174d76ef8fcf61181679f73cf86768b238b9124ead397e5309e"
+    },
+    {
+      "path": "tests/test_departure_recovery_pilot.py",
+      "bytes": 7644,
+      "sha256": "b01973be4acfc5fcd3fe4671fe7894c341410538f9fb0199ca7cefe8aeaed99a"
+    }
+  ],
+  "file_count": 17,
+  "total_bytes": 22279370
+}

@@ -1,0 +1,286 @@
+{
+  "version": "rstgcn_features_v1",
+  "policy": "Only explicitly allowlisted fields are eligible. Separate primary and baseline access. Target tables are inaccessible to the model-input API.",
+  "tables": {
+    "train_features": {
+      "keys": [
+        "train_number",
+        "prediction_cutoff"
+      ],
+      "kind": "primary_input",
+      "lineage": "Cutoff-local arrival history and conditional matched static timetable context",
+      "granularity": "distinct train and candidate minute",
+      "allowlist": {
+        "continuous": [
+          "latest_arrival_delay_minutes",
+          "previous_arrival_delay_minutes",
+          "since_latest_minutes",
+          "historical_arrival_count",
+          "historical_mean_minutes",
+          "historical_std_minutes",
+          "historical_max_minutes",
+          "historical_median_minutes",
+          "historical_delayed_ratio",
+          "historical_severe_ratio",
+          "delay_change_count",
+          "previous_delay_change_minutes",
+          "positive_delay_accumulation_minutes",
+          "negative_delay_recovery_minutes",
+          "delay_change_mean_minutes",
+          "delay_change_std_minutes",
+          "route_position",
+          "scheduled_route_stops",
+          "scheduled_progress_ratio",
+          "scheduled_distance_km",
+          "remaining_scheduled_distance_km",
+          "remaining_scheduled_stops",
+          "scheduled_dwell_minutes",
+          "scheduled_running_minutes",
+          "station_occurrence",
+          "rolling_1h_mean_minutes",
+          "rolling_1h_std_minutes",
+          "rolling_1h_max_minutes",
+          "rolling_1h_count",
+          "rolling_1h_severe_ratio",
+          "rolling_3h_mean_minutes",
+          "rolling_3h_std_minutes",
+          "rolling_3h_max_minutes",
+          "rolling_3h_count",
+          "rolling_3h_severe_ratio",
+          "rolling_6h_mean_minutes",
+          "rolling_6h_std_minutes",
+          "rolling_6h_max_minutes",
+          "rolling_6h_count",
+          "rolling_6h_severe_ratio",
+          "rolling_24h_mean_minutes",
+          "rolling_24h_std_minutes",
+          "rolling_24h_max_minutes",
+          "rolling_24h_count",
+          "rolling_24h_severe_ratio",
+          "rolling_168h_mean_minutes",
+          "rolling_168h_std_minutes",
+          "rolling_168h_max_minutes",
+          "rolling_168h_count",
+          "rolling_168h_severe_ratio"
+        ],
+        "categorical": [
+          "train_number",
+          "current_station_code"
+        ],
+        "binary": [
+          "is_origin",
+          "is_destination"
+        ]
+      }
+    },
+    "station_features": {
+      "keys": [
+        "station_code",
+        "cutoff_hour"
+      ],
+      "kind": "primary_input",
+      "lineage": "Completed eligible arrival and neighbour history, released static station metadata and timetable slots",
+      "granularity": "mapped station and hour",
+      "allowlist": {
+        "continuous": [
+          "station_degree",
+          "template_departure_slots",
+          "template_headway_minutes",
+          "previous_hour_delayed_ratio",
+          "previous_hour_severe_ratio",
+          "previous_hour_train_run_count",
+          "neighbor_previous_hour_mean_minutes",
+          "neighbor_previous_hour_count",
+          "lag_1h_mean_minutes",
+          "lag_1h_count",
+          "lag_2h_mean_minutes",
+          "lag_2h_count",
+          "lag_3h_mean_minutes",
+          "lag_3h_count",
+          "lag_6h_mean_minutes",
+          "lag_6h_count",
+          "lag_12h_mean_minutes",
+          "lag_12h_count",
+          "lag_24h_mean_minutes",
+          "lag_24h_count",
+          "lag_48h_mean_minutes",
+          "lag_48h_count",
+          "lag_168h_mean_minutes",
+          "lag_168h_count",
+          "rolling_3h_mean_minutes",
+          "rolling_3h_count",
+          "rolling_3h_valid_hours",
+          "rolling_6h_mean_minutes",
+          "rolling_6h_count",
+          "rolling_6h_valid_hours",
+          "rolling_12h_mean_minutes",
+          "rolling_12h_count",
+          "rolling_12h_valid_hours",
+          "rolling_24h_mean_minutes",
+          "rolling_24h_count",
+          "rolling_24h_valid_hours",
+          "rolling_168h_mean_minutes",
+          "rolling_168h_count",
+          "rolling_168h_valid_hours"
+        ],
+        "categorical": [
+          "station_code",
+          "station_zone"
+        ],
+        "binary": [
+          "neighbor_previous_hour_has_history",
+          "lag_1h_has_history",
+          "lag_2h_has_history",
+          "lag_3h_has_history",
+          "lag_6h_has_history",
+          "lag_12h_has_history",
+          "lag_24h_has_history",
+          "lag_48h_has_history",
+          "lag_168h_has_history",
+          "rolling_3h_has_history",
+          "rolling_6h_has_history",
+          "rolling_12h_has_history",
+          "rolling_24h_has_history",
+          "rolling_168h_has_history"
+        ]
+      }
+    },
+    "temporal_features": {
+      "keys": [
+        "cutoff_hour"
+      ],
+      "kind": "primary_input",
+      "lineage": "Declared 720-hour cutoff index",
+      "granularity": "hour",
+      "allowlist": {
+        "categorical": [
+          "hour_of_day",
+          "day_of_week"
+        ],
+        "binary": [
+          "weekend"
+        ],
+        "bounded": [
+          "hour_sin",
+          "hour_cos",
+          "day_sin",
+          "day_cos"
+        ]
+      }
+    },
+    "spatial_features": {
+      "keys": [
+        "station_code"
+      ],
+      "kind": "static_metadata",
+      "lineage": "Task 2 station metadata and released unordered endpoint pairs",
+      "granularity": "mapped station",
+      "allowlist": {}
+    },
+    "topology_features": {
+      "keys": [
+        "source_row_number"
+      ],
+      "kind": "static_metadata",
+      "lineage": "Task 2 released topology",
+      "granularity": "released edge in source order",
+      "allowlist": {}
+    },
+    "route_features": {
+      "keys": [
+        "schedule_row_number"
+      ],
+      "kind": "static_metadata",
+      "lineage": "Task 2 scheduled route templates",
+      "granularity": "scheduled visit",
+      "allowlist": {}
+    },
+    "timetable_slots": {
+      "keys": [
+        "station_code",
+        "hour_of_day"
+      ],
+      "kind": "static_metadata",
+      "lineage": "Valid ordered conditional departure slots in released schedules",
+      "granularity": "station and hour on cyclic 24-hour template",
+      "allowlist": {}
+    },
+    "station_hour_observations": {
+      "keys": [
+        "station_code",
+        "history_hour"
+      ],
+      "kind": "historical_source",
+      "lineage": "Cutoff-local reconstructed candidate arrival observations",
+      "granularity": "sparse completed station hour",
+      "allowlist": {}
+    },
+    "train_prediction_targets": {
+      "keys": [
+        "source_row_number"
+      ],
+      "kind": "supervision",
+      "lineage": "All Task 2 observations, primary Task 2 timing cohort and Task 3 split screens",
+      "granularity": "original source visit",
+      "allowlist": {}
+    },
+    "station_prediction_targets": {
+      "keys": [
+        "station_code",
+        "target_hour"
+      ],
+      "kind": "supervision",
+      "lineage": "Common eligible train visit cohort by candidate actual arrival hour",
+      "granularity": "sparse target station hour, join interval index",
+      "allowlist": {}
+    },
+    "station_targets_scheduled_sensitivity": {
+      "keys": [
+        "station_code",
+        "target_hour"
+      ],
+      "kind": "supervision",
+      "lineage": "Same train visit cohort by candidate scheduled arrival hour",
+      "granularity": "sparse target station hour, join interval index",
+      "allowlist": {}
+    },
+    "station_target_intervals": {
+      "keys": [
+        "cutoff_hour",
+        "horizon_hours"
+      ],
+      "kind": "target_index",
+      "lineage": "Approved partition and hour parameters",
+      "granularity": "hour and horizon",
+      "allowlist": {}
+    },
+    "hierarchical_target_membership": {
+      "keys": [
+        "view",
+        "source_row_number"
+      ],
+      "kind": "supervision",
+      "lineage": "Exact common cohort linked to station/hour and interval index",
+      "granularity": "target view and original source visit",
+      "allowlist": {}
+    },
+    "baseline_station_features": {
+      "keys": [
+        "station_code",
+        "history_hour"
+      ],
+      "kind": "baseline_input",
+      "lineage": "Cutoff-local candidate elapsed event-hour arrival/departure labels and timetable headway",
+      "granularity": "sparse completed station hour",
+      "allowlist": {
+        "continuous": [
+          "hourly_mean_arrival_delay_minutes",
+          "hourly_total_arrival_delay_minutes",
+          "hourly_mean_departure_delay_minutes",
+          "hourly_total_departure_delay_minutes",
+          "template_headway_minutes"
+        ]
+      }
+    }
+  }
+}

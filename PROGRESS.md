@@ -1,0 +1,240 @@
+# DH-STGN progress and handoff
+Last snapshot: 2026-12-11. Task 3 feature engineering and validation are complete. The release is ready for review before Task 4.
+
+## Historical setup notes from the initial workspace screenshot
+- Research direction, primary dataset and latest architecture finalized at design level.
+- Local root C:\DH-STGN and directories artifacts/checkpoints, artifacts/results, configs, data/raw, data/interim, data/processed, data/graphs, reports/data_audit, scripts, src/data_preparation, tests visible; root README.md, requirements.txt, .gitignore present.
+- `.venv` active in PowerShell; dependency installation in progress in screenshot, not confirmed complete.
+- Raw folder shows IRN_edges.csv, README.md, train_delays_Sep2024.json and truncated names beginning stations_zones_mapping and train_routes_delays_Sep. Verify exact names locally. README screenshot describes topology, station-zone mapping, routes and observed arrival/departure delays. Actual schemas and counts not audited.
+- Codex installed in VS Code; project documentation handoff prepared.
+- Earlier Colab T4 synthetic PyG forward/backward test passed (train_node and station_node), but no project training. Colab abandoned; CLI removal and runtime termination unconfirmed.
+- HOD indicated GPU access will be provided; no credentials, allocation or server configuration confirmed.
+
+## Task 1 audit · 2026-12-10
+
+- Files changed are `scripts/audit_dataset.py`, `reports/data_audit/summary.json`, `reports/data_audit/dataset_audit.md`, and this log. The audit script reads the raw files and writes only the audit summary. The reports contain hashes, schemas, counts, decisions, and bounded examples.
+- Python 3.12.2 (64-bit) from `.venv`. All 11 listed dependencies are installed. `pip check` returned `No broken requirements found.` Git status failed because the workspace has no detectable `.git` repository.
+- Four filenames disagree with their contents. The 85 MB `stations_zones_mapping.json` is the observations CSV. The documented nested train delay JSON is unavailable. The rest of the local files provide the schedule, topology, and zone mapping. Full scans found 1,282,325 observations in 57,485 train/date groups, 3,892 train numbers, 4,735 mapped stations across 17 zone codes, and 9,336 topology edges. `TMA` accounts for 30 additional observation rows outside the mapped station set.
+- Independent scans confirmed matching raw file hashes, date totals, identical arrival/departure delays and equal clock-derived dwell on all rows, and 59,262 zero labels with clocks one minute later. The audit found 20,795 observations without a unique schedule-clock match and 28,606 cross-stop time inversions under the candidate reconstruction. No preprocessing tests or model experiments were run.
+
+Core commands executed in PowerShell from `C:\DH-STGN`:
+
+```powershell
+git status --short --branch
+git rev-parse --show-toplevel
+Get-Content -LiteralPath 'AGENTS.md','PROJECT_CONTEXT.md','ARCHITECTURE.md','DEVELOPMENT_PLAN.md','PROGRESS.md'
+& '.\.venv\Scripts\python.exe' -m pip check
+& '.\.venv\Scripts\python.exe' -m pip list --format=freeze
+& '.\.venv\Scripts\python.exe' scripts/audit_dataset.py --output reports/data_audit/summary.json
+& '.\.venv\Scripts\python.exe' -c "import ast; from pathlib import Path; ast.parse(Path('scripts/audit_dataset.py').read_text(encoding='utf-8')); print('Audit script parses')"
+Get-FileHash -LiteralPath 'data/raw/IRN_edges.csv','data/raw/README.md','data/raw/stations_zones_mapping.json','data/raw/train_delays_Sep2024.json','data/raw/train_routes_delays_Sep2024.csv' -Algorithm SHA256 | Format-List Hash,Path
+```
+
+## Scope and proposed decisions at the end of Task 1
+
+- Approved scope is the read-only Data & Preparation audit and its artifacts. The existing four-head architecture governs feasibility checks.
+- Proposed for review are identification by file content, explicit string-safe identifiers, source confirmation of service-date semantics and field provenance, and validation of repeated stops and timestamp inversions. Severe thresholds and station-hour counts in the report are audit examples. Target windows, eligibility rules, thresholds, split dates, and graph relations await approval.
+
+## Task 1B · Critical dataset investigation · 2026-12-10
+
+- Added `scripts/investigate_dataset.py`, `tests/test_dataset_audit.py`, `reports/data_audit/critical_investigation.json`, and `reports/data_audit/critical_investigation.md`. Updated this log. Kept the scope to read-only audit computations, source inspection, and synthetic tests.
+- The official ZIP at `160da04cd3b5dd72588b6cc72b08e84e0b7210b4` contains correctly named versions of all four locally mislabeled files. Their hashes match exactly, and the README also matches. The official 94,143,002-byte nested delay JSON was inspected from the ZIP in memory. All ten GitHub archive revisions since the first ZIP upload list the same five member names, sizes, and CRC-32 values. The DataHub catalogue was reachable. Its payload was outside the archive comparison. The filename permutation arose on the local copy path, with the specific step unresolved.
+- All 1,282,325 nested stops join to the flat CSV with the same four clocks and equivalent numeric delays. Both formats contain identical arrival and departure delays on every row and preserve scheduled dwell modulo a day. The nested file does not restore independent departure supervision. There are 59,275 empty train/date dictionaries. The 59,262 one-minute discrepancies and persistent candidate inversions therefore remain relevant to both formats.
+- Static schedule candidates had 1,109,834 testable pairs, 115,006 exclusions, and 28,606 inversions. Dated observation schedules had 1,128,330 testable pairs, 96,510 exclusions, and 29,462 inversions. The static inversion patterns are 20 duplicate-serial/order conflicts, 28,062 positive-delay-to-zero transitions, and 524 positive-delay drops exceeding scheduled travel. The date key is a proposed run anchor. Its exact calendar semantics remain unresolved.
+- Station comparisons used the same 1,203,076 rows over 4,602 stations for all five window widths and both candidate time bases. No width was selected. The released topology exactly matches consecutive unordered schedule pairs in file order, and all 9,336 `ntrains` values match file-order passage counts. The three apparent omissions result from sorting the anomalous serial on `16545`. `TMA` is corroborated as Tamuria on `13212`, with no station mapping or topology endpoint in the official release. As-of topology availability is unverified.
+- Synthetic audit suite returned `13 passed`. It covers all requested conditions, nested JSON streaming, and paired station aggregation. All five raw SHA-256 hashes match before and after Task 1B and match the Task 1 inventory. No processed tables or models were generated.
+
+Core commands executed in PowerShell from `C:\DH-STGN`:
+
+```powershell
+git status --short --branch
+Get-ChildItem -LiteralPath 'data/raw' -File | Get-FileHash -Algorithm SHA256 | Format-List Hash,Path
+& '.\.venv\Scripts\python.exe' -B scripts/investigate_dataset.py --official
+& '.\.venv\Scripts\python.exe' -B -m pytest -q -p no:cacheprovider tests/test_dataset_audit.py
+```
+
+## Task 1C · Backup feasibility and protocols · 2026-12-10
+
+- Added `reports/data_audit/backup_dataset_feasibility.md`, `reports/data_audit/backup_dataset_feasibility.json`, `reports/data_audit/preprocessing_protocol.md`, and `reports/data_audit/experimental_protocol.md`. Updated this log. The user accepted Tasks 1 and 1B and kept RSTGCN primary.
+- Verified public access to `yadavsaurabh/indian-railways-runs` at `d131017ee61b65681a1908025b93813169e8fb8f`. The publisher declares GPL-3.0 and describes a third-party collection from Where is My Train. Rights to relicense upstream records are unverified. The audit kept the backup separate and read 47,956 rows in memory from 32 pinned CSV files. The JSON includes exact byte ranges and hashes. Set comparison found 3,205 of 3,892 RSTGCN train numbers represented by five-digit backup filenames.
+- Among 16,858 screened reported interior stops with consistent clocks/labels, 15,300 had distinct arrival and departure delays, and 11,936 had both distinct labels and dwell differing by at least two minutes. `reported_at` precedes the listed departure for 12,351 of these rows. A broader chronology scan found 348 inversions in 30,987 clock-testable file-order pairs. None occurred in the 25,850 clock-testable pairs satisfying the unique local sequence rule. Independent departure observation remains unverified.
+- Designed immutable role mapping, source IDs, uncertainty and eligibility masks, and chronological safeguards. Proposed a paper-compatible retrospective benchmark and a strict forecasting setting gated on historical as-of evidence. The 15/30/60/120/180-minute diagnostic used only the proposed training source dates and 303,060 tightly screened candidate arrivals. The 60-minute severe threshold is a candidate and no window was chosen from this diagnostic.
+- Recommended option A for approval. Shared arrival labels support train arrival, station aggregates, and severe probability. ETD would be schedule-based and explicitly derived where available. Allocation of the approved departure head remains open. A separate backup experiment requires qualified departure provenance and rights.
+- Verified SHA-256 for every raw file before and after the task against Tasks 1 and 1B. Production preprocessing and model execution were outside this task. Verification focused on audit arithmetic, reports, links, pinned metadata, and raw hashes.
+
+Core PowerShell invocations from `C:\DH-STGN`:
+
+```powershell
+git status --short --branch
+Get-ChildItem -LiteralPath 'data/raw' -File | Get-FileHash -Algorithm SHA256 | Format-List Hash,Path
+```
+
+The backup audit and training-date window diagnostic ran as inline Python fed to `& '.\.venv\Scripts\python.exe' -B -`. The former requested the pinned Hugging Face revision metadata endpoint and the recorded original CSV byte ranges. The latter reused `scripts/audit_dataset.py` and `scripts/investigate_dataset.py` helpers with source dates `2024-09-08` through `2024-09-20` and the masks documented in the experimental protocol.
+
+## Departure delay recalculation · 2026-12-10
+
+- Added `reports/data_audit/departure_recalculation.md` and `reports/data_audit/departure_recalculation.json`. Updated this log. The authorized work was a read-only clock recalculation and official-source verification.
+- Recalculated arrival/departure delay and scheduled/actual dwell on every one of 1,282,325 local rows. Direct clock subtraction yielded 1,908 unequal delay pairs. The differences were exactly −1,440 minutes on 1,488 rows and +1,440 on 420 rows. Arrival/departure delay residues and scheduled/actual dwell residues matched on every row. No event dates were assigned.
+- For each delay field, 1,222,878 residues exactly match the numerical label, 185 labels at least 24 hours match only modulo one day, and 59,262 shared zero labels have a one-minute clock discrepancy. Calendar-day components and the one-minute source convention remain unverified.
+- Re-read the pinned official nested JSON in memory. The exact train/date/station join matched all 1,282,325 clock and numeric label records, and independent nested calculations reproduced every aggregate. The five raw SHA-256 hashes matched before and after and against Task 1B. The existing synthetic audit suite returned `13 passed`.
+- The calculation recovers no independent departure supervision from RSTGCN. Keep the departure eligibility decision pending architecture review. Production preprocessing and model training remain outside the approved experiment.
+
+Core PowerShell invocations from `C:\DH-STGN`:
+
+```powershell
+git status --short --branch
+Get-ChildItem -LiteralPath 'data/raw' -File | Get-FileHash -Algorithm SHA256 | Format-List Hash,Path
+& '.\.venv\Scripts\python.exe' -B -m pytest -q -p no:cacheprovider tests/test_dataset_audit.py
+```
+
+The full local scan and official verification ran as inline Python fed to `& '.\.venv\Scripts\python.exe' -B -`. They used the exact clock arithmetic documented in the report and the existing content-based inventory, bounded nested JSON parser, and record-join helpers. The source URL, commit, and archive/member hashes are recorded in the JSON.
+
+## Task 1D · Historical departure recovery · 2026-12-10
+
+- Added `scripts/departure_recovery_source.py`, `scripts/historical_departure_recovery.py`, `tests/test_departure_recovery_pilot.py`, `reports/data_audit/historical_departure_recovery.md`, `reports/data_audit/historical_departure_recovery.json`, and `reports/data_audit/departure_recovery_pilot.parquet`. Updated this log. Scope was limited to source discovery, the 100-group audit, and separate enrichment evidence.
+- Covered all 17 mapped origin zones, 99 train IDs, and 2,355 visits, including `12303` on `2024-09-02`. RunningStatus.in and RouteAI restrict automated collection. Direct NTES/COA/RTIS September 2024 event archive access was unverified. Where Is My Train is the backup publisher's declared upstream.
+- The pinned public backup yielded 50 exact-date groups, 930 station-occurrence matches, 868 dated schedule matches, and 631 interior comparisons. Of those, 603 had distinct delays and dwell variation, 519 had a report time before departure, and none had verified independent departure provenance. All 2,355 masks in the evidence table are false. Train `12303` on the required date matched all 25 RSTGCN dated schedule visits, with only 3 of 24 comparable arrival clocks agreeing.
+- Bounded date ranges initially found 43 groups. Full reads of the 11 selected unordered train assets yielded seven more. Bounded full-file confirmation completed all 17 exact-date misses, and 33 other train IDs lacked a pinned five-digit CSV. The pilot used 409 logical requests, 63,991,657 response bytes, and zero paid calls. Every existing raw SHA-256 matched before, after and against the departure recalculation checkpoint.
+- The combined synthetic test suite returned `21 passed`. Partial recovery of departure-valued clocks is feasible, with independent supervision still unverified. The Parquet is audit evidence pending review. Production preprocessing, a nationwide recovery run, architecture changes, and model training are outside Task 1D.
+
+Core PowerShell invocations from `C:\DH-STGN`:
+
+```powershell
+git status --short --branch
+Get-ChildItem -LiteralPath 'data/raw' -File | Get-FileHash -Algorithm SHA256 | Format-List Hash,Path
+& '.\.venv\Scripts\python.exe' -B scripts/historical_departure_recovery.py --public-hf
+& '.\.venv\Scripts\python.exe' -B scripts/historical_departure_recovery.py --public-hf --retry-disordered
+& '.\.venv\Scripts\python.exe' -B scripts/historical_departure_recovery.py --public-hf --confirm-missing
+& '.\.venv\Scripts\python.exe' -B -m pytest -q -p no:cacheprovider tests/test_dataset_audit.py tests/test_departure_recovery_pilot.py
+```
+
+## Task 1D supplement · RunningStatus.in direct URL · 2026-12-10
+
+- The user opened the [dated 12303 record](https://runningstatus.in/status/12303-on-20240902) manually and reported equal displayed arrival and departure delays at all 18 visible intermediate stops. The workspace's default network could not connect. One approved header-only request to the exact URL returned `HTTP/1.1 403 Forbidden` with `Cf-Mitigated: challenge` and `Server: cloudflare`. The public web reader also could not retrieve the dated page. This reproduces the prior exact-path 403 and identifies the access challenge on the new request. Application rendering never received a journey response in this test. The current history index covers recent runs and its availability differs from the direct dated URL. [Cloudflare header documentation](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/detect-response/) · [RunningStatus.in history](https://runningstatus.in/history/12303) · [Terms](https://runningstatus.in/terms-and-conditions)
+- The released `12303` run for `2024-09-02` contains 25 visits, including 23 interior visits, with identical arrival/departure labels and equal clock-derived dwell modulo one day at 25/25. `HWH` and `DDU` have both clocks one minute later than schedule despite zero delays. The dated website comparison is limited to the user's aggregate observation. Station-level overlap and September actual-clock agreement are unverified. The earlier backup comparison was a different source. The RSTGCN paper identifies RunningStatus.in as its upstream. [Departure recalculation](reports/data_audit/departure_recalculation.md) · [Consolidated pilot findings](reports/data_audit/FINAL_DATASET_AUDIT.md) · [Paper](https://arxiv.org/html/2510.01262v2#S3)
+- The current timetable matched all 25 released stop codes in order and all 25 cumulative distances. Both scheduled clocks matched at 4/23 interior stops (`CNB`, `ETW`, `TDL`, `ALJN`) and both differed at the other 19. At `BWN` the release has 09:05/09:08 and the current timetable has 08:55/08:57. At `PNBE` the release has 16:00/16:10 and the current timetable has 15:43/15:50. The dated page needs a row-level comparison or timetable version metadata to identify whether it reuses a later schedule, reflects historical changes, or shows a different schedule snapshot. [Current timetable](https://runningstatus.in/timetable/12303)
+- All 23 numeric speeds on the current timetable match rounded segment distance divided by scheduled time from the previous departure to the current arrival, using the displayed day numbers. For `DGR`, `62 km / 50 min` rounds to `74 km/h` on that page. The historical speed formula is unverified. Applying three possible denominators to the released `BWN` to `DGR` data gives 100.54 km/h from previous actual departure, 93.00 km/h from previous actual arrival, and 79.16 km/h from origin actual departure with cumulative distance. Those benchmarks can distinguish the formulas after the dated clocks and speed are read. [Current timetable](https://runningstatus.in/timetable/12303)
+- No independently observed September 2024 departure was verified by this supplement. RunningStatus.in describes aggregated running data recorded as trains are queried. Its terms require prior written consent for automated extraction. A provider research export with source-event provenance and timetable version remains unverified. CRIS documents separate arrival and departure RTIS updates to COA, and public September 2024 event-level export access remains unverified. [RunningStatus.in disclaimer](https://runningstatus.in/disclaimer) · [Operator contact](https://www.runningstatus.in/about) · [CRIS RTIS](https://cris.org.in/loadpage?page=proRTIS) · [CRIS COA](https://cris.org.in/loadpage?page=proCOA)
+- No frozen Task 1E validation CSV was present. The draft selector's training-schedule screen yielded zero candidates for a long segment at a small station. An in-memory run used the draft seed and eligibility and relaxed only that extra screen for this stratum, where 69 rows met the other criteria. The resulting ten provisional links are listed below. No page in this list was fetched. No validation value or provenance was assigned. Both raw hash inventories matched. Only `PROGRESS.md` changed during the supplement.
+
+| Train | Run-date key | Stop and sequence | Draft selection | Browser link |
+| --- | --- | --- | --- | --- |
+| `12971` | 2024-09-27 | `ST` Surat, 7 | On time, major junction proxy | [Open](https://runningstatus.in/status/12971-on-20240927) |
+| `12995` | 2024-09-29 | `NSD` Nasirabad, 18 | On time, small station proxy | [Open](https://runningstatus.in/status/12995-on-20240929) |
+| `15204` | 2024-09-30 | `GD` Gonda, 9 | Small delay, short segment | [Open](https://runningstatus.in/status/15204-on-20240930) |
+| `22182` | 2024-09-27 | `VGLJ` Virangana Lakshmibai Jhansi, 5 | Small delay, midnight crossing | [Open](https://runningstatus.in/status/22182-on-20240927) |
+| `14610` | 2024-09-27 | `SRE` Saharanpur, 17 | Moderate delay, recovery | [Open](https://runningstatus.in/status/14610-on-20240927) |
+| `12111` | 2024-09-30 | `KYN` Kalyan, 4 | Moderate delay, long segment | [Open](https://runningstatus.in/status/12111-on-20240930) |
+| `15018` | 2024-09-26 | `MYR` Maihar, 37 | Severe delay, midnight crossing | [Open](https://runningstatus.in/status/15018-on-20240926) |
+| `18464` | 2024-09-27 | `ANV` Annavaram, 25 | Severe delay, recovery | [Open](https://runningstatus.in/status/18464-on-20240927) |
+| `12340` | 2024-09-29 | `MNAE` Mankar, 12 | 132 km, small station proxy, extra screen relaxed | [Open](https://runningstatus.in/status/12340-on-20240929) |
+| `16331` | 2024-09-29 | `MALM` Manthralayam Rd, 16 | Multiday scheduled route | [Open](https://runningstatus.in/status/16331-on-20240929) |
+
+PowerShell commands used from `C:\DH-STGN`
+
+```powershell
+git status --short --branch
+Get-ChildItem -LiteralPath 'data/raw' -File | Get-FileHash -Algorithm SHA256 | Format-List Hash,Path
+curl.exe --head --silent --show-error --max-time 15 https://runningstatus.in/status/12303-on-20240902
+```
+
+The local comparison and provisional selection used inline Python via `& '.\.venv\Scripts\python.exe' -B -`. It reused `base.inventory()`, `base.audit_schedule()`, `scan()`, `fit_segment_priors()`, `evaluate()` and `manual_rows()` from the existing Task 1E draft. It printed links and checked the raw hashes a second time. The public timetable checks used the timetable visible to the web reader and the local route summary. Git status again found no repository metadata in this workspace.
+
+## Task 1E · Physics-constrained departure delay reconstruction · 2026-12-10
+
+- Completed `scripts/physics_constrained_departure_reconstruction.py` and added `tests/test_departure_reconstruction.py`. Added `physics_departure_reconstruction.md`, `physics_departure_reconstruction.json`, `departure_method_comparison.csv`, `departure_sensitivity_analysis.csv`, `manual_departure_validation_10.csv`, `manual_departure_validation_10.md`, and `experimental_departure_reconstruction.parquet` under `reports/data_audit/`. The Parquet holds retrospective evidence and all independent supervision masks are false.
+- PC-WLS combines current and next candidate actual arrivals with released schedule references and clips dwell to the admissible closed interval. The primary assumptions are equal weights, zero minimum dwell and one minute minimum running. Of 1,282,325 rows, 494,167 (38.54%) pass the primary rule. Of 494,486 pairs tested after earlier checks, 319 have empty intervals. The largest earlier exclusions are candidate arrival inversions in a run (434,811 rows), disagreement between positive route and topology distances (182,460), and one-minute zero-label clock discrepancies at either endpoint (63,279). The results and evidence distinguish candidate timestamps, retained original labels and independently observed departure eligibility.
+- Primary M3 estimates differ from the original arrival label on 345,116 eligible rows. Median departure estimate is 10 minutes and median feasible interval width is 33 minutes. M0 equals unprojected M1 on the cohort, and both violate the experimental bounds on 958 rows. M3 produces no arithmetic bound violations. The sensitivity grid has 18 scenarios. Hypothetical 110 and 130 km/h ceilings with zero minimum dwell exclude 4,819 and 3,465 additional pairs. The interval and grid ranges express conditional feasibility and sensitivity. Verified September 2024 speed/dwell limits for M5 are unavailable. The primary elapsed-time bounds alone permit implausible implied speeds.
+- Approved for Task 1E only is the fit window `2024-09-08` through `2024-09-20` inclusive, with whole-journey purging. It gives 75,132 fit pairs, including 25,441 on 792 adequately supported directed segments. The internal Huber diagnostic scored arrival-to-arrival time at 7.48 minutes MAE versus 7.54 for schedule on the later internal cohort. That result concerns an elapsed-time proxy. The separate dwell and running durations remain unidentified.
+- All ten provisional manual visits passed primary eligibility and were frozen. Mankar had two training rows on the directed Mankar–Howrah pair and fell short of the 20-row auxiliary screen. Its primary estimate is 39 minutes with bounds [39, 150]. No replacement was needed. The two sets of website consistency and independent accuracy fields remain empty. The user reported eight historical displayed speeds matched the displayed departure/arrival fields after rounding. These speed values were omitted as independent constraints. No historical website pages were requested in Task 1E.
+- The complete CPU scan and Parquet export took 21.83 wall seconds and peaked at 354.3 MiB process RSS. All 41 tests passed. Read-back verified all 494,167 reconstructed departures against their timestamps and matched the ten frozen estimates, checked blank external columns and checked all five raw SHA-256 hashes against both the initial inventory and departure recalculation checkpoint. `pip check` reports no broken requirements. Git inspection found no `.git` metadata.
+- Proposed for review is M3 as an experimental, retrospective mathematical reference. Independent departure accuracy is unmeasured. Point pseudo-target, interval and combined losses remain proposed only. Production preprocessing, model training and operational ETD use require a separate decision. The user-approved title, architecture and four heads govern subsequent work.
+
+Core commands used from `C:\DH-STGN`
+
+```powershell
+git status --short --branch
+& '.\.venv\Scripts\python.exe' -B -m pip check
+Get-ChildItem -LiteralPath 'data/raw' -File | Get-FileHash -Algorithm SHA256 | Format-List Hash,Path
+Get-FileHash -LiteralPath 'docs/DH-STGN_Architecture.webp' -Algorithm SHA256
+& '.\.venv\Scripts\python.exe' -B scripts/physics_constrained_departure_reconstruction.py --evidence
+& '.\.venv\Scripts\python.exe' -B -m pytest -q -p no:cacheprovider
+```
+
+The independent read-back used inline `& '.\.venv\Scripts\python.exe' -B -` with `pyarrow.parquet.ParquetFile.iter_batches`, recomputed the departure timestamps and manually frozen values, and compared `base.inventory()` with the departure recalculation JSON. The Task 1E report and frozen lookup table were retired in Task 2. [Consolidated historical findings](reports/data_audit/FINAL_DATASET_AUDIT.md)
+
+## Task 2 · Phase A inventory and preprocessing plan · 2026-12-10
+
+- The user finalized official RSTGCN September 2024 as the sole dataset and concluded the alternative-source, departure recovery and PC-WLS investigations. Both original delay labels are to be preserved. Independent departure accuracy remains unestablished. The finalized title, diagram, four heads and application deliverables govern the project.
+- Inspected the workspace hierarchy, project instructions, progress, source documentation and architecture diagram. The removal inventory specifies 17 individual experimental files totaling 22,279,370 bytes with current SHA-256 fingerprints. The retained audit scripts and tests have no imports from these candidates. No separate sample downloads or project cache files were found outside the preserved `.venv`. Created `reports/data_audit/FINAL_DATASET_AUDIT.md` and `reports/data_audit/TASK_2_CLEANUP_AND_PLAN.md`.
+- Rechecked the five raw fingerprints against the recorded official comparison. The diagram SHA-256 matches Task 1E. The existing `.venv` reported no broken requirements. The 13 retained audit tests passed. Git found no repository metadata. The workspace inventory and import/reference check used inline Python via `& '.\.venv\Scripts\python.exe' -B -` with read-only `os.walk`, file hashing and AST import inspection.
+- Awaiting approval for the exact proposed list. Kept the original files and pre-approval code in place. After approval, verify each listed path and fingerprint, remove only authorized files, update current documentation references, and implement and validate the versioned preprocessing stage. [Consolidated audit](reports/data_audit/FINAL_DATASET_AUDIT.md) · [Exact cleanup list and production plan](reports/data_audit/TASK_2_CLEANUP_AND_PLAN.md)
+
+Verification commands used from `C:\DH-STGN`
+
+```powershell
+git status --short --branch
+Get-ChildItem -LiteralPath . -Force
+Get-ChildItem -LiteralPath 'data/raw' -File | Get-FileHash -Algorithm SHA256 | Format-List Hash,Path
+& '.\.venv\Scripts\python.exe' -B -m pip check
+& '.\.venv\Scripts\python.exe' -B -m pytest -q -p no:cacheprovider tests/test_dataset_audit.py
+```
+
+## Task 2 · Approved Phase A execution · 2026-12-10
+
+- The user approved the exact 17-file inventory and the seven preprocessing steps. The initial authorized PowerShell execution resolved all paths under the workspace and checked each SHA-256 and length, the consolidated findings and retained Python references. It used `Remove-Item -LiteralPath $name -ErrorAction Stop` for each verified file and checked `Test-Path -LiteralPath $name` afterward. Successful output listed all 17 paths, totaling 22,279,370 bytes.
+- On resumption, the successful tool execution record matched the approved inventory exactly. The same 17 paths were still absent. Recorded the verification results in `reports/data_audit/TASK_2_CLEANUP_RECEIPT.json`. Updated the project context and protocols for the sole RSTGCN dataset decision and resolved links to the retired evidence. Historical reports and test results in this log retain their dated scope. [Cleanup receipt](reports/data_audit/TASK_2_CLEANUP_RECEIPT.json) · [Final dataset audit](reports/data_audit/FINAL_DATASET_AUDIT.md)
+
+## Task 2 · Production preprocessing and acceptance · 2026-12-10
+
+- Completed `configs/source_manifest.json`, `configs/preprocessing.yaml`, the `src/data_preparation/` package, `scripts/preprocess_dataset.py` and `tests/test_preprocessing.py`. The package includes the source loader, explicit Arrow schemas, route alignment, candidate time and quality processing, independent Parquet reconciliation, staged publication and reporting.
+- Published `train_observations.parquet`, `train_schedules.parquet`, `station_metadata.parquet`, `railway_topology.parquet` and `preprocessing_manifest.json` under `data/interim/rstgcn_v1/`. The validation reports are `reports/data_audit/preprocessing_report.md` and `preprocessing_report.json`. Updated `PROJECT_CONTEXT.md`, `DEVELOPMENT_PLAN.md`, the Task 2 plan and both protocols with the approved dataset decision and current gate.
+- Both staged runs reconciled 1,282,325 observations, 85,055 schedule rows, 4,735 station mappings across 17 zones and 9,336 released edges. Every original train and station code, date key, four clocks, and both raw and typed delay labels matched. The 3,892 train IDs retain 745 leading-zero IDs. Literal `NAN` is preserved on 246 observations and `TMA` is flagged as unmapped on 30. Both original labels range from 0 to 4,336 minutes, with 458,792 zeros and 185 values at least 24 hours each. All edge pairs, distances and passage counts reconcile to the release. Component sizes are 4,727, 6 and 2.
+- The pipeline found 1,261,530 unique schedule-clock matches and 1,260,730 valid ordered alignments. Candidate timestamps require matching dated and static schedule offsets. Of 1,108,885 assessed consecutive gaps, 28,542 are negative and retain their sign. Retrospective reported-label eligibility is 1,282,295 rows per delay field. Candidate arrival-timing eligibility is 1,142,957 rows. Strict forecasting eligibility and independent departure provenance are zero. All verified-event and availability timestamps are null.
+- The two runs reproduced all logical table fingerprints, schemas, row counts, labels, alignment results, candidate timestamps, masks and topology. They took 126.692 s and 115.419 s. The process high-water RSS readings were 658.47 and 698.05 MiB. The latter includes the first run. All 28 tests passed in the CLI gate. `pip check` returned `No broken requirements found.`
+- An independent read-back confirmed publication receipts, the exact set of staged artifacts, physical Parquet hashes, schemas and forecasting metadata, mask totals, and links to active local documentation. Final raw hashes matched both pre-run inventories and the pinned release. The diagram hash remained `3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112`. Git status found no repository metadata. [Production validation](reports/data_audit/preprocessing_report.md) · [Production manifest](data/interim/rstgcn_v1/preprocessing_manifest.json)
+
+PowerShell commands executed from `C:\DH-STGN`
+
+```powershell
+git status --short --branch
+& '.\.venv\Scripts\python.exe' -B -m pip check
+& '.\.venv\Scripts\python.exe' -B -m pytest -q -p no:cacheprovider tests/test_dataset_audit.py
+& '.\.venv\Scripts\python.exe' -B -m pytest -q -p no:cacheprovider
+& '.\.venv\Scripts\python.exe' -B scripts/preprocess_dataset.py --run-tests
+Get-ChildItem -LiteralPath 'data/raw' -File | Get-FileHash -Algorithm SHA256 | Format-List Hash,Path
+Get-FileHash -LiteralPath 'docs/DH-STGN_Architecture.webp' -Algorithm SHA256 | Format-List Hash,Path
+```
+
+The receipt recovery and independent published-artifact checks used inline PowerShell here-strings piped to `& '.\.venv\Scripts\python.exe' -B -` and `& '.\.venv\Scripts\python.exe' -X utf8 -B -`. The published-artifact check used `hashlib.file_digest` and `pyarrow.parquet.ParquetFile` against the saved manifest, raw files, and diagram. The cleanup receipt was checked against both the original successful execution output and the exact approved inventory.
+
+## Task 3 · Production feature engineering · 2026-12-11
+
+- The user accepted Task 2 and approved the retrospective 60-minute grid, 1/2/3-hour station horizons, 168-hour context, inclusive 60-minute severe threshold, minutes and assumed Asia/Kolkata wall time. The context, training, validation and testing partitions contain 168, 386, 54 and 112 hours. The approximation and exact boundaries are recorded in `configs/feature_engineering.yaml` and the split manifest.
+- Added `configs/feature_schema.json`, `reports/data_audit/feature_specification.md`, `scripts/build_features.py`, `tests/test_feature_engineering.py` and the feature engineering, chronological splitting, temporal, spatial, train, station, target construction, normalization, validation and reporting modules under `src/data_preparation/`. The historical input stream uses row-local clock congruence and static route alignment. Task 2's later-stop chronology is restricted to screening retrospective supervision. Train feature snapshots index the most recent eligible history. Train targets retain null forecast issue and lead fields pending sampling approval.
+- Published 14 Parquet tables and three JSON manifests under `data/preprocessed/rstgcn_v1/`, totaling 260,491,479 bytes. There are 1,178,918 train feature snapshots, 3,409,200 station-hour feature rows and 1,282,325 original visit target candidates. Both original labels, source IDs, leading zeros, literal `NAN` and unmapped `TMA` reconcile. Eligible visit candidates total 775,035 (579,195 train, 49,962 validation and 145,878 test). The first-exclusion whole-run quarantine withheld 102,688 additional visits after prior screens.
+- The actual-hour target view contains 513,807 nonempty station-hours and 1,540,923 available cutoff/horizon targets after joining the interval index. The scheduled-hour sensitivity contains 514,349 nonempty station-hours and 1,542,449 available cutoff/horizon targets. Both views use the exact same visit cohort. A shared cutoff/horizon index reconstructs the empty masked cells without dense target copies. All 1,550,070 hierarchical membership rows reconcile to their view, station, hour and eligible visit. The released topology retains all 9,336 records and three components. The five nonpositive distances retain connectivity and have null usable kilometres.
+- Two builds matched logical fingerprints, schemas, counts, row order, target membership, splits and training-only normalization. Core build times were 119.255 s and 137.553 s, totaling 256.808 s. Peak process RSS was 2,960.60 MiB. All 42 tests passed before and after construction. `pip check` found no broken requirements. An independent publication check verified output hashes and schemas, numeric input authorization and finiteness, fitted training row counts, the severe threshold, and original raw, intermediate, manifest and diagram hashes. Git status found no repository metadata.
+- Train supervision sampling, fixed-time and station-step horizons, independently verified departure supervision, service rosters and observation availability remain unresolved. The template headway and neighbour features use conditional released static evidence. Strict historical eligibility is zero. Updated `DEVELOPMENT_PLAN.md` and this handoff. [Feature specification](reports/data_audit/feature_specification.md) · [Validation report](reports/data_audit/feature_engineering_report.md) · [Manifest](data/preprocessed/rstgcn_v1/feature_manifest.json)
+
+PowerShell commands executed from `C:\DH-STGN`
+
+```powershell
+git status --short --branch
+& '.\.venv\Scripts\python.exe' -B -m pip check
+& '.\.venv\Scripts\python.exe' -B -m pytest -q -p no:cacheprovider
+& '.\.venv\Scripts\python.exe' -B scripts/build_features.py
+```
+
+The independent post-publication checks used an inline PowerShell here-string piped to `& '.\.venv\Scripts\python.exe' -X utf8 -B -` with `verify_inputs`, `sha256_file`, `ParquetFile`, `iter_model_inputs` and Polars full-table scans. Both preprocessing and newly added feature tests were included in the CLI gates.
+
+## Blockers and next action
+
+Task 3 has no outstanding acceptance work. Review the feature specification, sparse target joins, cutoff-local eligibility and validation results before Task 4. Independent event timestamps, date-specific future rosters and verified departure provenance require separate evidence. Train forecast sampling and the Learning & Prediction decisions remain deferred.
+
+## Handoff for ChatGPT
+
+Task 3 is complete. Official RSTGCN September 2024 is the sole dataset. The feature manifest and separate baseline allowlist govern retrospective inputs. Keep supervision membership separate from graph inputs. Both reported delays and all four finalized prediction heads remain in scope. Await user review before graph construction.
+
+## Session log template
+Date / task / files changed / commands executed / observed output and tests / approved decisions / proposed decisions / blockers / next action.

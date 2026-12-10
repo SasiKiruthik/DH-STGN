@@ -1,0 +1,39 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Dataset files
+data/raw/
+data/interim/
+data/preprocessed/
+data/processed/
+data/graphs/
+*.parquet
+
+# Model artifacts
+artifacts/checkpoints/
+artifacts/results/
+*.pt
+*.pth
+*.ckpt
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/

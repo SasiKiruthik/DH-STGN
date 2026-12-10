@@ -1,0 +1,32 @@
+version: rstgcn_features_v1
+dataset_version: rstgcn_v1
+task2_manifest_sha256: 3712334630466c544e438bbdfeb4c7d45f3d8f905cf9c1abc9c928eeb5d7b79d
+setting: retrospective_chronological
+time_basis: assumed Asia/Kolkata local wall time
+availability_proxy: candidate event minute, strictly earlier than cutoff
+strict_historical_eligible: false
+station_interval_minutes: 60
+station_horizons_hours: [1, 2, 3]
+context_hours: 168
+severe_threshold_minutes: 60
+delay_unit: minutes
+splits:
+  context: ['2024-09-01 00:00', '2024-09-08 00:00']
+  train: ['2024-09-08 00:00', '2024-09-24 02:00']
+  validation: ['2024-09-24 02:00', '2024-09-26 08:00']
+  test: ['2024-09-26 08:00', '2024-10-01 00:00']
+train_windows_hours: [1, 3, 6, 24, 168]
+station_lags_hours: [1, 2, 3, 6, 12, 24, 48, 168]
+station_windows_hours: [3, 6, 12, 24, 168]
+train_snapshot: one minute after each distinct eligible arrival minute per train number
+train_sampling_policy: deferred
+target_policy: Task 2 retrospective arrival timing, common actual and scheduled split, quarantine split-crossing runs
+rolling_origin: earlier observed validation and test history may enter later inputs without refitting
+normalization:
+  fit_partition: train
+  continuous: population_z_score
+  missing: training_mean_then_zero_after_scaling_with_indicator
+  zero_variance_scale: 1
+  unknown_category_index: 0
+station_block_size: 128
+parquet_batch_rows: 32768

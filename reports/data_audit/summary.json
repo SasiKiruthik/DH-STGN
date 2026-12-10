@@ -1,0 +1,1273 @@
+{
+  "elapsed_seconds": 51.616,
+  "joins": {
+    "observations_schedule_station_intersection": 4735,
+    "observations_topology_station_intersection": 4735,
+    "observations_zones_station_intersection": 4735,
+    "schedule_topology_station_intersection": 4735,
+    "schedule_zones_station_intersection": 4735,
+    "scheduled_consecutive_stop_occurrences": 81163,
+    "scheduled_occurrences_match_ordered_topology": 40538,
+    "scheduled_occurrences_match_unordered_topology": 81160,
+    "stations_in_observations_not_schedule": [
+      "TMA"
+    ],
+    "stations_in_schedule_not_observations": [],
+    "stations_in_topology_not_zone_mapping": [],
+    "stations_in_zone_mapping_not_topology": [],
+    "topology_zones_station_intersection": 4735,
+    "train_ids_in_observations_not_schedule": [],
+    "train_ids_in_schedule_not_observations": []
+  },
+  "observations": {
+    "blank_fields": {
+      "act_arr": 0,
+      "act_dep": 0,
+      "arr_delay": 0,
+      "date": 0,
+      "dep_delay": 0,
+      "sch_arr": 0,
+      "sch_dep": 0,
+      "station": 0,
+      "train": 0
+    },
+    "candidate_clock_consistent_actual_arrival": {
+      "date_range": {
+        "max": "2024-10-03",
+        "min": "2024-09-01"
+      },
+      "records": 1203076,
+      "rows_by_candidate_date": {
+        "2024-09-01": 21495,
+        "2024-09-02": 37165,
+        "2024-09-03": 38850,
+        "2024-09-04": 39600,
+        "2024-09-05": 40052,
+        "2024-09-06": 39949,
+        "2024-09-07": 40366,
+        "2024-09-08": 40307,
+        "2024-09-09": 41205,
+        "2024-09-10": 39927,
+        "2024-09-11": 39489,
+        "2024-09-12": 39566,
+        "2024-09-13": 39937,
+        "2024-09-14": 40119,
+        "2024-09-15": 40164,
+        "2024-09-16": 41049,
+        "2024-09-17": 41492,
+        "2024-09-18": 41148,
+        "2024-09-19": 40439,
+        "2024-09-20": 40596,
+        "2024-09-21": 40297,
+        "2024-09-22": 40124,
+        "2024-09-23": 40641,
+        "2024-09-24": 39712,
+        "2024-09-25": 39648,
+        "2024-09-26": 39772,
+        "2024-09-27": 40601,
+        "2024-09-28": 40301,
+        "2024-09-29": 39575,
+        "2024-09-30": 40212,
+        "2024-10-01": 17253,
+        "2024-10-02": 1903,
+        "2024-10-03": 122
+      }
+    },
+    "candidate_scheduled_station_hours": {
+      "buckets_with_rows": 802762,
+      "buckets_with_two_or_more_rows": 255568,
+      "candidate_date_range": {
+        "max": "2024-10-03",
+        "min": "2024-09-01"
+      },
+      "covered_stations": 4602,
+      "max_rows_per_nonempty_bucket": 17,
+      "one_row_buckets": 547194
+    },
+    "columns": [
+      "train",
+      "date",
+      "station",
+      "sch_arr",
+      "act_arr",
+      "arr_delay",
+      "sch_dep",
+      "act_dep",
+      "dep_delay"
+    ],
+    "counts": {
+      "actual_clocks_equal": 114927,
+      "aligned_rows_with_scheduled_arrival_after_key_date": 530866,
+      "candidate_actual_arrival_after_key_date": 532971,
+      "candidate_actual_arrival_before_key_date": 0,
+      "candidate_actual_arrival_before_previous_departure": 28606,
+      "consecutive_observed_pairs": 1224840,
+      "equal_scheduled_arrival_departure_clocks": 114927,
+      "exact_duplicate_rows": 0,
+      "extra_rows_per_train_date_station": 0,
+      "file_order_schedule_clock_drops_between_stops": 38650,
+      "groups_covering_all_route_serials_with_matching_clocks": 56319,
+      "groups_with_candidate_cross_stop_time_inversion": 15492,
+      "groups_with_file_order_clock_drops_between_stops": 33106,
+      "groups_with_nonincreasing_matched_serials": 20,
+      "identical_arrival_departure_delay_text": 1282325,
+      "identical_numeric_arrival_departure_delays": 1282325,
+      "invalid_service_dates": 0,
+      "invalid_station_codes": 0,
+      "invalid_train_codes": 0,
+      "multiple_schedule_clock_pair_matches": 1070,
+      "no_train_station_schedule_match": 62,
+      "no_unique_matching_scheduled_clock_pair": 20733,
+      "no_zone_rows": 30,
+      "observed_pairs_match_ordered_topology": 611449,
+      "observed_pairs_match_unordered_topology": 1224750,
+      "paired_numeric_labels": 1282325,
+      "repeated_train_date_station_keys": 0,
+      "rows_in_candidate_scheduled_station_hours": 1261530,
+      "rows_on_repeated_route_stations": 1070,
+      "scheduled_dwell_modulo_day_matches_actual": 1282325,
+      "unique_schedule_clock_pair_matches": 1261530,
+      "uniquely_aligned_origin_rows": 56371,
+      "uniquely_aligned_terminal_rows": 56369
+    },
+    "date_key_range": {
+      "max": "2024-09-30",
+      "min": "2024-09-01"
+    },
+    "examples": {
+      "arrival_clock_delay_mismatch": [
+        [
+          "12303",
+          "2024-09-02",
+          "HWH",
+          "08:00 AM",
+          "08:01 AM",
+          "0.0",
+          "08:00 AM",
+          "08:01 AM",
+          "0.0"
+        ],
+        [
+          "12303",
+          "2024-09-02",
+          "DDU",
+          "07:30 PM",
+          "07:31 PM",
+          "0.0",
+          "07:40 PM",
+          "07:41 PM",
+          "0.0"
+        ],
+        [
+          "12303",
+          "2024-09-06",
+          "JMT",
+          "11:15 AM",
+          "11:16 AM",
+          "0.0",
+          "11:17 AM",
+          "11:18 AM",
+          "0.0"
+        ],
+        [
+          "12303",
+          "2024-09-06",
+          "JAJ",
+          "01:12 PM",
+          "01:13 PM",
+          "0.0",
+          "01:17 PM",
+          "01:18 PM",
+          "0.0"
+        ],
+        [
+          "12303",
+          "2024-09-10",
+          "HWH",
+          "08:00 AM",
+          "08:01 AM",
+          "0.0",
+          "08:00 AM",
+          "08:01 AM",
+          "0.0"
+        ]
+      ],
+      "candidate_cross_stop_time_inversion": [
+        [
+          [
+            "12303",
+            "2024-09-03",
+            "BARH",
+            "02:46 PM",
+            "02:46 PM",
+            "0.0",
+            "02:48 PM",
+            "02:48 PM",
+            "0.0"
+          ],
+          886.0,
+          1092.0
+        ],
+        [
+          [
+            "12303",
+            "2024-09-10",
+            "BXR",
+            "05:40 PM",
+            "05:40 PM",
+            "0.0",
+            "05:42 PM",
+            "05:42 PM",
+            "0.0"
+          ],
+          1060.0,
+          1340.0
+        ],
+        [
+          [
+            "17020",
+            "2024-09-14",
+            "MED",
+            "04:19 PM",
+            "04:19 PM",
+            "0.0",
+            "04:20 PM",
+            "04:20 PM",
+            "0.0"
+          ],
+          979.0,
+          1011.0
+        ],
+        [
+          [
+            "14233",
+            "2024-09-01",
+            "KJA",
+            "10:05 PM",
+            "10:05 PM",
+            "0.0",
+            "10:06 PM",
+            "10:06 PM",
+            "0.0"
+          ],
+          1325.0,
+          1336.0
+        ],
+        [
+          [
+            "14233",
+            "2024-09-02",
+            "MEQ",
+            "10:17 PM",
+            "10:17 PM",
+            "0.0",
+            "10:18 PM",
+            "10:18 PM",
+            "0.0"
+          ],
+          1337.0,
+          1360.0
+        ]
+      ],
+      "departure_clock_delay_mismatch": [
+        [
+          "12303",
+          "2024-09-02",
+          "HWH",
+          "08:00 AM",
+          "08:01 AM",
+          "0.0",
+          "08:00 AM",
+          "08:01 AM",
+          "0.0"
+        ],
+        [
+          "12303",
+          "2024-09-02",
+          "DDU",
+          "07:30 PM",
+          "07:31 PM",
+          "0.0",
+          "07:40 PM",
+          "07:41 PM",
+          "0.0"
+        ],
+        [
+          "12303",
+          "2024-09-06",
+          "JMT",
+          "11:15 AM",
+          "11:16 AM",
+          "0.0",
+          "11:17 AM",
+          "11:18 AM",
+          "0.0"
+        ],
+        [
+          "12303",
+          "2024-09-06",
+          "JAJ",
+          "01:12 PM",
+          "01:13 PM",
+          "0.0",
+          "01:17 PM",
+          "01:18 PM",
+          "0.0"
+        ],
+        [
+          "12303",
+          "2024-09-10",
+          "HWH",
+          "08:00 AM",
+          "08:01 AM",
+          "0.0",
+          "08:00 AM",
+          "08:01 AM",
+          "0.0"
+        ]
+      ],
+      "maximum_reported_arrival_delay": [
+        [
+          "13484",
+          "2024-09-22",
+          "BNDP",
+          "10:55 AM",
+          "11:11 AM",
+          "4336.0",
+          "10:57 AM",
+          "11:13 AM",
+          "4336.0"
+        ]
+      ],
+      "missing_train_station_schedule_match": [
+        [
+          "13212",
+          "2024-09-01",
+          "TMA",
+          "12:09 PM",
+          "12:09 PM",
+          "0.0",
+          "12:11 PM",
+          "12:11 PM",
+          "0.0"
+        ],
+        [
+          "13212",
+          "2024-09-02",
+          "TMA",
+          "12:09 PM",
+          "12:09 PM",
+          "0.0",
+          "12:11 PM",
+          "12:11 PM",
+          "0.0"
+        ],
+        [
+          "13212",
+          "2024-09-03",
+          "TMA",
+          "12:09 PM",
+          "12:09 PM",
+          "0.0",
+          "12:11 PM",
+          "12:11 PM",
+          "0.0"
+        ],
+        [
+          "13212",
+          "2024-09-04",
+          "TMA",
+          "12:09 PM",
+          "12:09 PM",
+          "0.0",
+          "12:11 PM",
+          "12:11 PM",
+          "0.0"
+        ],
+        [
+          "13212",
+          "2024-09-05",
+          "TMA",
+          "12:09 PM",
+          "12:09 PM",
+          "0.0",
+          "12:11 PM",
+          "12:11 PM",
+          "0.0"
+        ]
+      ],
+      "no_unique_matching_scheduled_clock_pair": [
+        [
+          [
+            "22968",
+            "2024-09-20",
+            "PRYJ",
+            "06:50 PM",
+            "06:50 PM",
+            "0.0",
+            "06:50 PM",
+            "06:50 PM",
+            "0.0"
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            "22968",
+            "2024-09-20",
+            "MKP",
+            "08:43 PM",
+            "08:43 PM",
+            "0.0",
+            "08:45 PM",
+            "08:45 PM",
+            "0.0"
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [
+            "22968",
+            "2024-09-20",
+            "STA",
+            "09:45 PM",
+            "10:15 PM",
+            "30.0",
+            "09:50 PM",
+            "10:20 PM",
+            "30.0"
+          ],
+          [
+            3
+          ]
+        ],
+        [
+          [
+            "22968",
+            "2024-09-20",
+            "MYR",
+            "10:13 PM",
+            "11:10 PM",
+            "57.0",
+            "10:15 PM",
+            "11:12 PM",
+            "57.0"
+          ],
+          [
+            4
+          ]
+        ],
+        [
+          [
+            "22968",
+            "2024-09-20",
+            "KTE",
+            "11:05 PM",
+            "12:34 AM",
+            "89.0",
+            "11:10 PM",
+            "12:39 AM",
+            "89.0"
+          ],
+          [
+            5
+          ]
+        ]
+      ]
+    },
+    "fields_with_outer_whitespace": {
+      "act_arr": 0,
+      "act_dep": 0,
+      "arr_delay": 0,
+      "date": 0,
+      "dep_delay": 0,
+      "sch_arr": 0,
+      "sch_dep": 0,
+      "station": 0,
+      "train": 0
+    },
+    "groups_per_date_key": {
+      "2024-09-01": 1803,
+      "2024-09-02": 1810,
+      "2024-09-03": 1844,
+      "2024-09-04": 1859,
+      "2024-09-05": 1848,
+      "2024-09-06": 1911,
+      "2024-09-07": 1860,
+      "2024-09-08": 1912,
+      "2024-09-09": 1936,
+      "2024-09-10": 1846,
+      "2024-09-11": 1874,
+      "2024-09-12": 1880,
+      "2024-09-13": 1963,
+      "2024-09-14": 1923,
+      "2024-09-15": 1932,
+      "2024-09-16": 2006,
+      "2024-09-17": 1988,
+      "2024-09-18": 1995,
+      "2024-09-19": 1939,
+      "2024-09-20": 1988,
+      "2024-09-21": 1963,
+      "2024-09-22": 1943,
+      "2024-09-23": 1952,
+      "2024-09-24": 1873,
+      "2024-09-25": 1920,
+      "2024-09-26": 1933,
+      "2024-09-27": 2002,
+      "2024-09-28": 1959,
+      "2024-09-29": 1898,
+      "2024-09-30": 1925
+    },
+    "no_zone_station_codes": {
+      "TMA": 30
+    },
+    "numeric_arrival_delay": {
+      "clock_checks": {
+        "actual_clock_earlier_than_scheduled_clock": 26049,
+        "clock_delay_match_modulo_day": 1223063,
+        "clock_delay_mismatch_actual_one_minute_later_modulo_day": 59262,
+        "clock_delay_mismatch_modulo_day": 59262,
+        "clock_delay_mismatch_one_minute_modulo_day": 59262,
+        "invalid_or_missing_delays": 0,
+        "missing_actual_clocks": 0,
+        "missing_scheduled_clocks": 0,
+        "testable_clock_delay_records": 1282325
+      },
+      "fractional": 0,
+      "mean": 32.89657068215936,
+      "median": 8.0,
+      "minutes_range": {
+        "max": 4336.0,
+        "min": 0.0
+      },
+      "mismatch_by_reported_delay_top10": [
+        [
+          0.0,
+          59262
+        ]
+      ],
+      "nearest_rank_percentiles": {
+        "p90": 78.0,
+        "p95": 149.0,
+        "p99": 413.0
+      },
+      "negative": 0,
+      "records_at_or_above_minutes": {
+        "15": 499273,
+        "30": 310791,
+        "60": 166339,
+        "120": 82981,
+        "360": 16888,
+        "1440": 185
+      },
+      "valid_numeric_records": 1282325,
+      "zero": 458792
+    },
+    "numeric_departure_delay": {
+      "clock_checks": {
+        "actual_clock_earlier_than_scheduled_clock": 27117,
+        "clock_delay_match_modulo_day": 1223063,
+        "clock_delay_mismatch_actual_one_minute_later_modulo_day": 59262,
+        "clock_delay_mismatch_modulo_day": 59262,
+        "clock_delay_mismatch_one_minute_modulo_day": 59262,
+        "invalid_or_missing_delays": 0,
+        "missing_actual_clocks": 0,
+        "missing_scheduled_clocks": 0,
+        "testable_clock_delay_records": 1282325
+      },
+      "fractional": 0,
+      "mean": 32.89657068215936,
+      "median": 8.0,
+      "minutes_range": {
+        "max": 4336.0,
+        "min": 0.0
+      },
+      "mismatch_by_reported_delay_top10": [
+        [
+          0.0,
+          59262
+        ]
+      ],
+      "nearest_rank_percentiles": {
+        "p90": 78.0,
+        "p95": 149.0,
+        "p99": 413.0
+      },
+      "negative": 0,
+      "records_at_or_above_minutes": {
+        "15": 499273,
+        "30": 310791,
+        "60": 166339,
+        "120": 82981,
+        "360": 16888,
+        "1440": 185
+      },
+      "valid_numeric_records": 1282325,
+      "zero": 458792
+    },
+    "other_missing_token_spellings": {
+      "station": {
+        "NAN": 246
+      }
+    },
+    "other_missing_tokens": {
+      "act_arr": 0,
+      "act_dep": 0,
+      "arr_delay": 0,
+      "date": 0,
+      "dep_delay": 0,
+      "sch_arr": 0,
+      "sch_dep": 0,
+      "station": 246,
+      "train": 0
+    },
+    "records": 1282325,
+    "rows_per_date_key": {
+      "2024-09-01": 40571,
+      "2024-09-02": 40786,
+      "2024-09-03": 41418,
+      "2024-09-04": 41738,
+      "2024-09-05": 41671,
+      "2024-09-06": 42811,
+      "2024-09-07": 41616,
+      "2024-09-08": 42968,
+      "2024-09-09": 42970,
+      "2024-09-10": 42055,
+      "2024-09-11": 41908,
+      "2024-09-12": 42296,
+      "2024-09-13": 43334,
+      "2024-09-14": 42788,
+      "2024-09-15": 43119,
+      "2024-09-16": 44604,
+      "2024-09-17": 44447,
+      "2024-09-18": 43788,
+      "2024-09-19": 43432,
+      "2024-09-20": 43974,
+      "2024-09-21": 43317,
+      "2024-09-22": 43172,
+      "2024-09-23": 43150,
+      "2024-09-24": 42296,
+      "2024-09-25": 42315,
+      "2024-09-26": 43433,
+      "2024-09-27": 44139,
+      "2024-09-28": 43033,
+      "2024-09-29": 42399,
+      "2024-09-30": 42777
+    },
+    "rows_per_group_range": {
+      "max": 119,
+      "min": 2
+    },
+    "samples": [
+      [
+        "12303",
+        "2024-09-02",
+        "HWH",
+        "08:00 AM",
+        "08:01 AM",
+        "0.0",
+        "08:00 AM",
+        "08:01 AM",
+        "0.0"
+      ],
+      [
+        "12303",
+        "2024-09-02",
+        "BWN",
+        "09:05 AM",
+        "09:20 AM",
+        "15.0",
+        "09:08 AM",
+        "09:23 AM",
+        "15.0"
+      ],
+      [
+        "12303",
+        "2024-09-02",
+        "DGR",
+        "09:57 AM",
+        "10:00 AM",
+        "3.0",
+        "09:59 AM",
+        "10:02 AM",
+        "3.0"
+      ],
+      [
+        "12303",
+        "2024-09-02",
+        "ASN",
+        "10:32 AM",
+        "10:34 AM",
+        "2.0",
+        "10:37 AM",
+        "10:39 AM",
+        "2.0"
+      ],
+      [
+        "12303",
+        "2024-09-02",
+        "CRJ",
+        "11:00 AM",
+        "11:04 AM",
+        "4.0",
+        "11:02 AM",
+        "11:06 AM",
+        "4.0"
+      ]
+    ],
+    "station_codes": 4736,
+    "train_date_groups": 57485,
+    "train_dates_per_train_range": {
+      "max": 30,
+      "min": 1
+    },
+    "train_numbers": 3892,
+    "unmatched_stations_top10": [
+      [
+        "TMA",
+        30
+      ],
+      [
+        "KSG",
+        26
+      ],
+      [
+        "KWP",
+        3
+      ],
+      [
+        "OGL",
+        3
+      ]
+    ],
+    "wrong_width": 0
+  },
+  "raw_files": {
+    "IRN_edges.csv": {
+      "bytes": 5353376,
+      "role": "schedule",
+      "sha256": "127b933ca1baa1c23f595f6bb71f310634199be88c67a139a88f27912f702cb2"
+    },
+    "README.md": {
+      "bytes": 9989,
+      "role": "readme",
+      "sha256": "36b3ceb0b48f9d890a39cd5eafd197eb6d4db5535d413afbc594ee7918a5005b"
+    },
+    "stations_zones_mapping.json": {
+      "bytes": 84928205,
+      "role": "observations",
+      "sha256": "732308d17b3006856536061fdbe762026ca9d84489fa6b882d68d6cd4936e492"
+    },
+    "train_delays_Sep2024.json": {
+      "bytes": 66202,
+      "role": "json_object",
+      "sha256": "b0864d086db014359f6253aaa19b010b0c33767c56e0bc56730e27a7374aa382"
+    },
+    "train_routes_delays_Sep2024.csv": {
+      "bytes": 135055,
+      "role": "topology",
+      "sha256": "8d9f04bff1b935bfb9b30aa37af630471b74dd1739a01310e3f298b68ca80482"
+    }
+  },
+  "schedule": {
+    "blank_fields": {
+      "arrivalTime": 0,
+      "departureTime": 0,
+      "distance": 0,
+      "station_code": 0,
+      "station_name": 7,
+      "stnSerialNumber": 0,
+      "trainName": 0,
+      "trainNumber": 0
+    },
+    "candidate_route_duration_ge_24h": 1190,
+    "candidate_route_duration_ge_48h": 145,
+    "candidate_route_elapsed_minutes_range": {
+      "max": 4525,
+      "min": 0
+    },
+    "candidate_route_last_departure_day_offset_counts": {
+      "0": 1344,
+      "1": 1959,
+      "2": 544,
+      "3": 45
+    },
+    "columns": [
+      "stnSerialNumber",
+      "trainNumber",
+      "trainName",
+      "station_code",
+      "station_name",
+      "distance",
+      "arrivalTime",
+      "departureTime"
+    ],
+    "counts": {
+      "candidate_scheduled_dwell_ge_60_min": 9,
+      "clock_drop_at_station_arrival": 3129,
+      "clock_drop_within_stop": 53,
+      "equal_arrival_departure_clocks": 13259,
+      "equal_destination_arrival_departure_clock": 3892,
+      "equal_origin_arrival_departure_clock": 3889,
+      "exact_duplicate_rows": 0,
+      "extra_rows_per_train_serial": 1,
+      "invalid_arrival_clocks": 0,
+      "invalid_departure_clocks": 0,
+      "invalid_distances": 0,
+      "invalid_serials": 0,
+      "invalid_station_codes": 0,
+      "invalid_train_codes": 0,
+      "negative_cumulative_distance": 0,
+      "negative_distance_steps": 2,
+      "routes_with_all_clocks_equal": 343,
+      "self_steps": 0,
+      "trains_out_of_file_sequence": 1,
+      "trains_without_contiguous_unique_serials": 1,
+      "zero_candidate_route_duration": 343,
+      "zero_distance_steps": 6
+    },
+    "cumulative_distance_range": {
+      "max": 4162,
+      "min": 0
+    },
+    "examples": {
+      "candidate_duration_ge_48h": [
+        [
+          "15656",
+          "SVDK",
+          "KYQ",
+          3270,
+          2
+        ],
+        [
+          "22501",
+          "SMVB",
+          "NTSK",
+          3675,
+          2
+        ],
+        [
+          "19616",
+          "KYQ",
+          "UDZ",
+          3235,
+          3
+        ],
+        [
+          "07029",
+          "AGTL",
+          "SC",
+          3475,
+          2
+        ],
+        [
+          "15946",
+          "DBRG",
+          "LTT",
+          3625,
+          2
+        ]
+      ],
+      "long_candidate_dwell": [
+        [
+          "14814",
+          40,
+          "DPA",
+          68
+        ],
+        [
+          "09590",
+          3,
+          "CWA",
+          65
+        ],
+        [
+          "16546",
+          1,
+          "SNNR",
+          690
+        ],
+        [
+          "16546",
+          41,
+          "SNNR",
+          690
+        ],
+        [
+          "14526",
+          5,
+          "BTI",
+          65
+        ]
+      ],
+      "route_with_all_clocks_equal": [
+        [
+          "22968",
+          21,
+          "PRYJ",
+          "ADI"
+        ],
+        [
+          "21894",
+          9,
+          "PNBE",
+          "TATA"
+        ],
+        [
+          "12849",
+          18,
+          "BSP",
+          "PUNE"
+        ],
+        [
+          "12735",
+          12,
+          "SC",
+          "YPR"
+        ],
+        [
+          "08602",
+          11,
+          "RNC",
+          "PNBE"
+        ]
+      ]
+    },
+    "extra_rows_per_train_station": 42,
+    "fields_with_outer_whitespace": {
+      "arrivalTime": 0,
+      "departureTime": 0,
+      "distance": 0,
+      "station_code": 0,
+      "station_name": 0,
+      "stnSerialNumber": 0,
+      "trainName": 0,
+      "trainNumber": 0
+    },
+    "leading_zero_train_ids": 745,
+    "other_missing_token_spellings": {
+      "station_code": {
+        "NAN": 16
+      }
+    },
+    "other_missing_tokens": {
+      "arrivalTime": 0,
+      "departureTime": 0,
+      "distance": 0,
+      "station_code": 16,
+      "station_name": 0,
+      "stnSerialNumber": 0,
+      "trainName": 0,
+      "trainNumber": 0
+    },
+    "records": 85055,
+    "repeated_train_station_examples": [
+      [
+        "17030",
+        "HG",
+        [
+          18,
+          20
+        ]
+      ],
+      [
+        "16546",
+        "SNNR",
+        [
+          1,
+          41
+        ]
+      ],
+      [
+        "16546",
+        "KTGG",
+        [
+          2,
+          42
+        ]
+      ],
+      [
+        "16546",
+        "SIDG",
+        [
+          3,
+          43
+        ]
+      ],
+      [
+        "16546",
+        "SRNM",
+        [
+          4,
+          44
+        ]
+      ]
+    ],
+    "repeated_train_station_keys": 42,
+    "samples": [
+      [
+        "1",
+        "12303",
+        "Poorva Express",
+        "HWH",
+        "Howrah",
+        "0",
+        "08:00 AM",
+        "08:00 AM"
+      ],
+      [
+        "2",
+        "12303",
+        "Poorva Express",
+        "BWN",
+        "Bardhaman",
+        "95",
+        "09:05 AM",
+        "09:08 AM"
+      ],
+      [
+        "3",
+        "12303",
+        "Poorva Express",
+        "DGR",
+        "Durgapur",
+        "157",
+        "09:57 AM",
+        "09:59 AM"
+      ],
+      [
+        "4",
+        "12303",
+        "Poorva Express",
+        "ASN",
+        "Asansol",
+        "199",
+        "10:32 AM",
+        "10:37 AM"
+      ],
+      [
+        "5",
+        "12303",
+        "Poorva Express",
+        "CRJ",
+        "Chittaranjan",
+        "224",
+        "11:00 AM",
+        "11:02 AM"
+      ]
+    ],
+    "station_name_variants": 30,
+    "stations": 4735,
+    "stops_per_train_range": {
+      "max": 119,
+      "min": 2
+    },
+    "train_name_variants": 0,
+    "trains": 3892,
+    "wrong_width": 0
+  },
+  "topology": {
+    "blank_fields": {
+      "distance": 0,
+      "from": 0,
+      "ntrains": 0,
+      "to": 0
+    },
+    "columns": [
+      "from",
+      "to",
+      "distance",
+      "ntrains"
+    ],
+    "component_sizes": [
+      4727,
+      6,
+      2
+    ],
+    "counts": {
+      "distance_matches_any_route_distance_delta": 9336,
+      "exact_duplicate_rows": 0,
+      "extra_ordered_pair_rows": 0,
+      "extra_unordered_pair_rows": 0,
+      "invalid_distances": 0,
+      "invalid_endpoint_codes": 0,
+      "invalid_ntrains": 0,
+      "negative_distances": 1,
+      "nonpositive_ntrains": 0,
+      "ntrains_matches_distinct_scheduled_trains": 9296,
+      "self_loops": 0,
+      "zero_distances": 4
+    },
+    "distance_range": {
+      "max": 3433,
+      "min": -624
+    },
+    "examples": {
+      "nonpositive_distance": [
+        [
+          "BBHT",
+          "NERH",
+          "0",
+          "2"
+        ],
+        [
+          "DBEC",
+          "DCAB",
+          "0",
+          "1"
+        ],
+        [
+          "DYE",
+          "SFX",
+          "0",
+          "1"
+        ],
+        [
+          "SEJ",
+          "VTP",
+          "0",
+          "2"
+        ],
+        [
+          "SNNR",
+          "YPR",
+          "-624",
+          "1"
+        ]
+      ]
+    },
+    "fields_with_outer_whitespace": {
+      "distance": 0,
+      "from": 0,
+      "ntrains": 0,
+      "to": 0
+    },
+    "ntrains_range": {
+      "max": 227,
+      "min": 1
+    },
+    "ordered_pairs": 9336,
+    "other_missing_token_spellings": {
+      "from": {
+        "NAN": 1
+      },
+      "to": {
+        "NAN": 2
+      }
+    },
+    "other_missing_tokens": {
+      "distance": 0,
+      "from": 1,
+      "ntrains": 0,
+      "to": 2
+    },
+    "pairs_present_in_both_directions": 0,
+    "records": 9336,
+    "samples": [
+      [
+        "AADR",
+        "UHL",
+        "28",
+        "10"
+      ],
+      [
+        "AADR",
+        "DLPC",
+        "15",
+        "6"
+      ],
+      [
+        "AAG",
+        "WKA",
+        "6",
+        "1"
+      ],
+      [
+        "AAG",
+        "MKPT",
+        "7",
+        "1"
+      ],
+      [
+        "AAL",
+        "BUH",
+        "9",
+        "14"
+      ]
+    ],
+    "schedule_pairs_missing_examples": [
+      [
+        "BAHI",
+        "BOMN"
+      ],
+      [
+        "CHKE",
+        "GNR"
+      ],
+      [
+        "CHKE",
+        "TNGL"
+      ]
+    ],
+    "schedule_pairs_missing_from_topology": 3,
+    "shared_unordered_pairs": 9336,
+    "stations": 4735,
+    "topology_pairs_missing_examples": [],
+    "topology_pairs_missing_from_schedule": 0,
+    "unique_scheduled_unordered_pairs": 9339,
+    "unordered_pairs": 9336,
+    "wrong_width": 0
+  },
+  "zone_mapping": {
+    "blank_zones": 0,
+    "duplicate_keys": 0,
+    "invalid_station_codes": 0,
+    "pairs": 4735,
+    "sample": [
+      [
+        "AADR",
+        "NR"
+      ],
+      [
+        "AAG",
+        "CR"
+      ],
+      [
+        "AAL",
+        "SECR"
+      ],
+      [
+        "AAM",
+        "SR"
+      ],
+      [
+        "AAR",
+        "WR"
+      ]
+    ],
+    "stations": 4735,
+    "zones": {
+      "CR": 272,
+      "ECOR": 264,
+      "ECR": 354,
+      "ER": 236,
+      "KRCL": 72,
+      "NCR": 240,
+      "NE": 218,
+      "NFR": 286,
+      "NR": 449,
+      "NWR": 334,
+      "SCR": 499,
+      "SECR": 113,
+      "SER": 205,
+      "SR": 316,
+      "SWR": 237,
+      "WCR": 216,
+      "WR": 424
+    }
+  }
+}
