@@ -1,0 +1,1083 @@
+{
+  "configuration": {
+    "activation": {
+      "evidence": "first eligible candidate run arrival strictly before cutoff",
+      "stale_expiration": null,
+      "stale_expiration_status": "awaiting_training_diagnostic_and_policy_review",
+      "terminal": "deactivate after first eligible terminal arrival, including simultaneous batches"
+    },
+    "additional_train_cutoffs": "one minute after eligible arrival event minute",
+    "availability_proxy": "candidate event minute strictly before prediction cutoff",
+    "context_hours": 168,
+    "dataset_version": "rstgcn_v1",
+    "delay_unit": "minutes",
+    "expiration_diagnostic": {
+      "comparison_age_minutes": 120,
+      "fixed_caps_minutes": [
+        120,
+        240,
+        360,
+        480,
+        720,
+        1440
+      ],
+      "initialize_from_context": true,
+      "schedule_aware": {
+        "maximum_cap_minutes": 720,
+        "minimum_cap_minutes": 120,
+        "next_scheduled_grace_minutes": 60
+      },
+      "split": "train"
+    },
+    "graph_update_strategy": "hybrid",
+    "graph_version": "dhstgn_graph_v1",
+    "independent_departure_supervision": false,
+    "maximum_potential_train_neighbors": 16,
+    "potential_interaction_window_minutes": 30,
+    "primary_joint_cutoffs": "hourly",
+    "setting": "retrospective_chronological",
+    "severe_threshold_minutes": 60,
+    "splits": {
+      "context": [
+        "2024-09-01 00:00",
+        "2024-09-08 00:00"
+      ],
+      "test": [
+        "2024-09-26 08:00",
+        "2024-10-01 00:00"
+      ],
+      "train": [
+        "2024-09-08 00:00",
+        "2024-09-24 02:00"
+      ],
+      "validation": [
+        "2024-09-24 02:00",
+        "2024-09-26 08:00"
+      ]
+    },
+    "station_horizons_hours": [
+      1,
+      2,
+      3
+    ],
+    "station_interval_minutes": 60,
+    "strict_historical_forecasting_eligible": 0,
+    "task3_manifest_sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f",
+    "temporal_history": [
+      "recent",
+      "daily",
+      "weekly"
+    ],
+    "time_basis": "assumed Asia/Kolkata local wall time",
+    "train_horizons_scheduled_visits": [
+      1,
+      2,
+      3
+    ]
+  },
+  "diagnostic_rerun_equal": true,
+  "diagnostic_wall_seconds": 31.961,
+  "directed_edge_bound_at_largest_training_event_roster": 63936,
+  "git_commit": "e9d39e01e375629b1c72766e8aee1da9e735f0fe",
+  "inputs_after": {
+    "available_actual_station_horizon_targets": 1540923,
+    "eligible_visit_candidates_by_split": {
+      "test": 145878,
+      "train": 579195,
+      "validation": 49962
+    },
+    "task2": {
+      "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+      "interim": {
+        "railway_topology.parquet": {
+          "bytes": 117149,
+          "file_sha256": "57c53a07e3d3cc3a660a20fc1cda683f54fd4a39dbef6c2c6a97d6a53d173e70",
+          "rows": 9336
+        },
+        "station_metadata.parquet": {
+          "bytes": 44777,
+          "file_sha256": "87b3038175c0fc843e71822d7756ae7d65b8fcaff16a563bf9be7e357418ef67",
+          "rows": 4735
+        },
+        "train_observations.parquet": {
+          "bytes": 59863369,
+          "file_sha256": "16458f8d06b0f5587dea95c1da5effe2ace7858cd6a744e5dac3a3b3c264f418",
+          "rows": 1282325
+        },
+        "train_schedules.parquet": {
+          "bytes": 1924599,
+          "file_sha256": "99a6facfbfb84c1d5844be5e9325b92694e44258f0bc1067a17454f6168c5d65",
+          "rows": 85055
+        }
+      },
+      "preprocessing_manifest_sha256": "3712334630466c544e438bbdfeb4c7d45f3d8f905cf9c1abc9c928eeb5d7b79d",
+      "raw": {
+        "observations": {
+          "bytes": 84928205,
+          "canonical_role": "observations",
+          "local_filename": "stations_zones_mapping.json",
+          "official_filename": "train_routes_delays_Sep2024.csv",
+          "sha256": "732308d17b3006856536061fdbe762026ca9d84489fa6b882d68d6cd4936e492"
+        },
+        "readme": {
+          "bytes": 9989,
+          "canonical_role": "readme",
+          "local_filename": "README.md",
+          "official_filename": "README.md",
+          "sha256": "36b3ceb0b48f9d890a39cd5eafd197eb6d4db5535d413afbc594ee7918a5005b"
+        },
+        "schedule": {
+          "bytes": 5353376,
+          "canonical_role": "schedule",
+          "local_filename": "IRN_edges.csv",
+          "official_filename": "train_routes_Sep2024.csv",
+          "sha256": "127b933ca1baa1c23f595f6bb71f310634199be88c67a139a88f27912f702cb2"
+        },
+        "station_zones": {
+          "bytes": 66202,
+          "canonical_role": "station_zones",
+          "local_filename": "train_delays_Sep2024.json",
+          "official_filename": "stations_zones_mapping.json",
+          "sha256": "b0864d086db014359f6253aaa19b010b0c33767c56e0bc56730e27a7374aa382"
+        },
+        "topology": {
+          "bytes": 135055,
+          "canonical_role": "topology",
+          "local_filename": "train_routes_delays_Sep2024.csv",
+          "official_filename": "IRN_edges.csv",
+          "sha256": "8d9f04bff1b935bfb9b30aa37af630471b74dd1739a01310e3f298b68ca80482"
+        }
+      }
+    },
+    "task3_manifest_sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f",
+    "task3_metadata": {
+      "feature_manifest.json": {
+        "bytes": 145623,
+        "sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f"
+      },
+      "normalization_parameters.json": {
+        "bytes": 368079,
+        "sha256": "a6fb4215fcd36aadc2cd76c0dd1891304ed9e8c7753087966169fb961e283e1f"
+      },
+      "split_manifest.json": {
+        "bytes": 7428,
+        "sha256": "2929404e73d6cafcd353c94df3013f9e64bae4d6171d141c3de3df675dc7ab3a"
+      }
+    },
+    "task3_tables": {
+      "baseline_station_features": {
+        "bytes": 8001810,
+        "file_sha256": "c996bce95609b5b7797347d2f68ef9aae2f7a02f847e889f12ed24f48b8c4d6a",
+        "rows": 784962
+      },
+      "hierarchical_target_membership": {
+        "bytes": 9146177,
+        "file_sha256": "911f9aa7f1cb5ed62465d2b52620c225570fb908aa402b2f6bb65f062c4246ef",
+        "rows": 1550070
+      },
+      "route_features": {
+        "bytes": 1473704,
+        "file_sha256": "cad86527bdad8d1fe1e06b293d033aed58856795a0b4d9706c1fbde5673aa29a",
+        "rows": 85055
+      },
+      "spatial_features": {
+        "bytes": 44726,
+        "file_sha256": "25bf3ad0eb5712150a78d93a1465feaeb3300268a2c968f0a66b1b1bbe57d8d5",
+        "rows": 4735
+      },
+      "station_features": {
+        "bytes": 53956483,
+        "file_sha256": "f4725897ced769027cbf672c74098dc4f0b73d2a9509bb6274e0889516a12e8a",
+        "rows": 3409200
+      },
+      "station_hour_observations": {
+        "bytes": 7886860,
+        "file_sha256": "8bda5fd08d24231da684611509a42276215f3bab1f2e71a465dd4eac625188d9",
+        "rows": 765624
+      },
+      "station_prediction_targets": {
+        "bytes": 1952402,
+        "file_sha256": "8b19cf4a68e4aac929aab6f99b589db8c27a8752b53a3228dd54adbdad267de2",
+        "rows": 513807
+      },
+      "station_target_intervals": {
+        "bytes": 19948,
+        "file_sha256": "d9edd5a18a45182a3b75f955789efaffa7086b3ff11e806cb2a278270d32f6ef",
+        "rows": 1647
+      },
+      "station_targets_scheduled_sensitivity": {
+        "bytes": 1935463,
+        "file_sha256": "019ed5dbb004af057225946a5b93ea7d4ff52977346e77ee521725069e857185",
+        "rows": 514349
+      },
+      "temporal_features": {
+        "bytes": 9057,
+        "file_sha256": "7304d5205fa67b1bdc1199724c95e0d81b86a78f51fd40f8d57a05eaba5e3b30",
+        "rows": 720
+      },
+      "timetable_slots": {
+        "bytes": 117876,
+        "file_sha256": "0023b6872d964c38c7ae6794f4805c636c9312f195e05f8ba6c52258ed774e0b",
+        "rows": 33283
+      },
+      "topology_features": {
+        "bytes": 114456,
+        "file_sha256": "457c62afdb16ce7fe09ea41a43856cc02e4124941b334710121973e635b74035",
+        "rows": 9336
+      },
+      "train_features": {
+        "bytes": 136561754,
+        "file_sha256": "c4860df10663904143f6ba61552c14f2290f840e42d5e2d0bf751c8ec45b25af",
+        "rows": 1178918
+      },
+      "train_prediction_targets": {
+        "bytes": 38749633,
+        "file_sha256": "cd8cede7f1c271092b1dbbf8e3888a092c6016bc9f9285d96023bc23f3693cf8",
+        "rows": 1282325
+      }
+    }
+  },
+  "inputs_before": {
+    "available_actual_station_horizon_targets": 1540923,
+    "eligible_visit_candidates_by_split": {
+      "test": 145878,
+      "train": 579195,
+      "validation": 49962
+    },
+    "task2": {
+      "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+      "interim": {
+        "railway_topology.parquet": {
+          "bytes": 117149,
+          "file_sha256": "57c53a07e3d3cc3a660a20fc1cda683f54fd4a39dbef6c2c6a97d6a53d173e70",
+          "rows": 9336
+        },
+        "station_metadata.parquet": {
+          "bytes": 44777,
+          "file_sha256": "87b3038175c0fc843e71822d7756ae7d65b8fcaff16a563bf9be7e357418ef67",
+          "rows": 4735
+        },
+        "train_observations.parquet": {
+          "bytes": 59863369,
+          "file_sha256": "16458f8d06b0f5587dea95c1da5effe2ace7858cd6a744e5dac3a3b3c264f418",
+          "rows": 1282325
+        },
+        "train_schedules.parquet": {
+          "bytes": 1924599,
+          "file_sha256": "99a6facfbfb84c1d5844be5e9325b92694e44258f0bc1067a17454f6168c5d65",
+          "rows": 85055
+        }
+      },
+      "preprocessing_manifest_sha256": "3712334630466c544e438bbdfeb4c7d45f3d8f905cf9c1abc9c928eeb5d7b79d",
+      "raw": {
+        "observations": {
+          "bytes": 84928205,
+          "canonical_role": "observations",
+          "local_filename": "stations_zones_mapping.json",
+          "official_filename": "train_routes_delays_Sep2024.csv",
+          "sha256": "732308d17b3006856536061fdbe762026ca9d84489fa6b882d68d6cd4936e492"
+        },
+        "readme": {
+          "bytes": 9989,
+          "canonical_role": "readme",
+          "local_filename": "README.md",
+          "official_filename": "README.md",
+          "sha256": "36b3ceb0b48f9d890a39cd5eafd197eb6d4db5535d413afbc594ee7918a5005b"
+        },
+        "schedule": {
+          "bytes": 5353376,
+          "canonical_role": "schedule",
+          "local_filename": "IRN_edges.csv",
+          "official_filename": "train_routes_Sep2024.csv",
+          "sha256": "127b933ca1baa1c23f595f6bb71f310634199be88c67a139a88f27912f702cb2"
+        },
+        "station_zones": {
+          "bytes": 66202,
+          "canonical_role": "station_zones",
+          "local_filename": "train_delays_Sep2024.json",
+          "official_filename": "stations_zones_mapping.json",
+          "sha256": "b0864d086db014359f6253aaa19b010b0c33767c56e0bc56730e27a7374aa382"
+        },
+        "topology": {
+          "bytes": 135055,
+          "canonical_role": "topology",
+          "local_filename": "train_routes_delays_Sep2024.csv",
+          "official_filename": "IRN_edges.csv",
+          "sha256": "8d9f04bff1b935bfb9b30aa37af630471b74dd1739a01310e3f298b68ca80482"
+        }
+      }
+    },
+    "task3_manifest_sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f",
+    "task3_metadata": {
+      "feature_manifest.json": {
+        "bytes": 145623,
+        "sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f"
+      },
+      "normalization_parameters.json": {
+        "bytes": 368079,
+        "sha256": "a6fb4215fcd36aadc2cd76c0dd1891304ed9e8c7753087966169fb961e283e1f"
+      },
+      "split_manifest.json": {
+        "bytes": 7428,
+        "sha256": "2929404e73d6cafcd353c94df3013f9e64bae4d6171d141c3de3df675dc7ab3a"
+      }
+    },
+    "task3_tables": {
+      "baseline_station_features": {
+        "bytes": 8001810,
+        "file_sha256": "c996bce95609b5b7797347d2f68ef9aae2f7a02f847e889f12ed24f48b8c4d6a",
+        "rows": 784962
+      },
+      "hierarchical_target_membership": {
+        "bytes": 9146177,
+        "file_sha256": "911f9aa7f1cb5ed62465d2b52620c225570fb908aa402b2f6bb65f062c4246ef",
+        "rows": 1550070
+      },
+      "route_features": {
+        "bytes": 1473704,
+        "file_sha256": "cad86527bdad8d1fe1e06b293d033aed58856795a0b4d9706c1fbde5673aa29a",
+        "rows": 85055
+      },
+      "spatial_features": {
+        "bytes": 44726,
+        "file_sha256": "25bf3ad0eb5712150a78d93a1465feaeb3300268a2c968f0a66b1b1bbe57d8d5",
+        "rows": 4735
+      },
+      "station_features": {
+        "bytes": 53956483,
+        "file_sha256": "f4725897ced769027cbf672c74098dc4f0b73d2a9509bb6274e0889516a12e8a",
+        "rows": 3409200
+      },
+      "station_hour_observations": {
+        "bytes": 7886860,
+        "file_sha256": "8bda5fd08d24231da684611509a42276215f3bab1f2e71a465dd4eac625188d9",
+        "rows": 765624
+      },
+      "station_prediction_targets": {
+        "bytes": 1952402,
+        "file_sha256": "8b19cf4a68e4aac929aab6f99b589db8c27a8752b53a3228dd54adbdad267de2",
+        "rows": 513807
+      },
+      "station_target_intervals": {
+        "bytes": 19948,
+        "file_sha256": "d9edd5a18a45182a3b75f955789efaffa7086b3ff11e806cb2a278270d32f6ef",
+        "rows": 1647
+      },
+      "station_targets_scheduled_sensitivity": {
+        "bytes": 1935463,
+        "file_sha256": "019ed5dbb004af057225946a5b93ea7d4ff52977346e77ee521725069e857185",
+        "rows": 514349
+      },
+      "temporal_features": {
+        "bytes": 9057,
+        "file_sha256": "7304d5205fa67b1bdc1199724c95e0d81b86a78f51fd40f8d57a05eaba5e3b30",
+        "rows": 720
+      },
+      "timetable_slots": {
+        "bytes": 117876,
+        "file_sha256": "0023b6872d964c38c7ae6794f4805c636c9312f195e05f8ba6c52258ed774e0b",
+        "rows": 33283
+      },
+      "topology_features": {
+        "bytes": 114456,
+        "file_sha256": "457c62afdb16ce7fe09ea41a43856cc02e4124941b334710121973e635b74035",
+        "rows": 9336
+      },
+      "train_features": {
+        "bytes": 136561754,
+        "file_sha256": "c4860df10663904143f6ba61552c14f2290f840e42d5e2d0bf751c8ec45b25af",
+        "rows": 1178918
+      },
+      "train_prediction_targets": {
+        "bytes": 38749633,
+        "file_sha256": "cd8cede7f1c271092b1dbbf8e3888a092c6016bc9f9285d96023bc23f3693cf8",
+        "rows": 1282325
+      }
+    }
+  },
+  "largest_training_event_roster": 1886,
+  "optional_dependencies_available": {
+    "torch": false,
+    "torch_geometric": false
+  },
+  "process_peak_rss_bytes": 2280873984,
+  "production_graph_published": false,
+  "replay_seconds": [
+    14.623,
+    14.595
+  ],
+  "retrospective_only": true,
+  "static_validation": {
+    "TMA_observations_unmapped": 30,
+    "component_sizes": [
+      4727,
+      6,
+      2
+    ],
+    "directed_connectivity_edges": 18672,
+    "leading_zero_service_ids": 745,
+    "literal_NAN_mapped": true,
+    "nonpositive_distance_connectivity_records": 5,
+    "released_topology_records": 9336,
+    "schedule_visit_occurrences": 85055,
+    "station_nodes": 4735,
+    "train_service_ids": 3892,
+    "train_services_with_unknown_frozen_category": 399
+  },
+  "status": "awaiting_expiration_policy_approval",
+  "training_only_expiration_diagnostic": {
+    "context_event_rows": 257294,
+    "diagnostic_age_minutes": 120,
+    "observed_terminal_support_at_train_end": {
+      "with_terminal": 29991,
+      "without_terminal": 1680
+    },
+    "policy_results": {
+      "age_120m": {
+        "active_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 1291,
+          "mean": 1111.8310880829015,
+          "min": 846,
+          "p50": 1143.0,
+          "p95": 1242.0
+        },
+        "active_hourly": {
+          "cutoffs": 386,
+          "max": 1284,
+          "mean": 1110.158031088083,
+          "min": 848,
+          "p50": 1142.0,
+          "p95": 1239.75
+        },
+        "age_above_diagnostic_threshold_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "age_above_diagnostic_threshold_hourly": {
+          "cutoffs": 386,
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "expiration_transitions_in_training": 36388,
+        "expired_intervals_followed_by_observed_nonterminal_reactivation": 32675,
+        "forecast_coverage": {
+          "event_driven": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 616241,
+                "supervised": 530721
+              },
+              "2": {
+                "queries": 587128,
+                "supervised": 501636
+              },
+              "3": {
+                "queries": 558014,
+                "supervised": 476157
+              }
+            },
+            "queries": 1761383,
+            "supervised": 1508514,
+            "unavailable_queries": 252869,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 549836
+          },
+          "hourly_joint": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 428521,
+                "supervised": 347013
+              },
+              "2": {
+                "queries": 400076,
+                "supervised": 342884
+              },
+              "3": {
+                "queries": 378065,
+                "supervised": 324442
+              }
+            },
+            "queries": 1206662,
+            "supervised": 1014339,
+            "unavailable_queries": 192323,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 494179
+          }
+        }
+      },
+      "age_1440m": {
+        "active_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 1417,
+          "mean": 1241.5230138169256,
+          "min": 956,
+          "p50": 1281.0,
+          "p95": 1371.0
+        },
+        "active_hourly": {
+          "cutoffs": 386,
+          "max": 1402,
+          "mean": 1239.9093264248704,
+          "min": 956,
+          "p50": 1277.0,
+          "p95": 1368.75
+        },
+        "age_above_diagnostic_threshold_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 195,
+          "mean": 129.69192573402418,
+          "min": 77,
+          "p50": 127.0,
+          "p95": 167.0
+        },
+        "age_above_diagnostic_threshold_hourly": {
+          "cutoffs": 386,
+          "max": 189,
+          "mean": 129.75129533678756,
+          "min": 82,
+          "p50": 126.0,
+          "p95": 167.0
+        },
+        "expiration_transitions_in_training": 416,
+        "expired_intervals_followed_by_observed_nonterminal_reactivation": 20,
+        "forecast_coverage": {
+          "event_driven": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 616241,
+                "supervised": 530721
+              },
+              "2": {
+                "queries": 587128,
+                "supervised": 501636
+              },
+              "3": {
+                "queries": 558014,
+                "supervised": 476157
+              }
+            },
+            "queries": 1761383,
+            "supervised": 1508514,
+            "unavailable_queries": 252869,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 549836
+          },
+          "hourly_joint": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 478605,
+                "supervised": 374419
+              },
+              "2": {
+                "queries": 438481,
+                "supervised": 372727
+              },
+              "3": {
+                "queries": 412969,
+                "supervised": 353287
+              }
+            },
+            "queries": 1330055,
+            "supervised": 1100433,
+            "unavailable_queries": 229622,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 494179
+          }
+        }
+      },
+      "age_240m": {
+        "active_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 1375,
+          "mean": 1196.4619602763385,
+          "min": 918,
+          "p50": 1234.0,
+          "p95": 1324.0
+        },
+        "active_hourly": {
+          "cutoffs": 386,
+          "max": 1357,
+          "mean": 1195.0077720207255,
+          "min": 919,
+          "p50": 1233.0,
+          "p95": 1323.75
+        },
+        "age_above_diagnostic_threshold_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 129,
+          "mean": 84.63087219343696,
+          "min": 47,
+          "p50": 82.0,
+          "p95": 111.0
+        },
+        "age_above_diagnostic_threshold_hourly": {
+          "cutoffs": 386,
+          "max": 128,
+          "mean": 84.84974093264249,
+          "min": 52,
+          "p50": 82.0,
+          "p95": 111.75
+        },
+        "expiration_transitions_in_training": 6229,
+        "expired_intervals_followed_by_observed_nonterminal_reactivation": 4936,
+        "forecast_coverage": {
+          "event_driven": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 616241,
+                "supervised": 530721
+              },
+              "2": {
+                "queries": 587128,
+                "supervised": 501636
+              },
+              "3": {
+                "queries": 558014,
+                "supervised": 476157
+              }
+            },
+            "queries": 1761383,
+            "supervised": 1508514,
+            "unavailable_queries": 252869,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 549836
+          },
+          "hourly_joint": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 461273,
+                "supervised": 368979
+              },
+              "2": {
+                "queries": 429560,
+                "supervised": 366867
+              },
+              "3": {
+                "queries": 405570,
+                "supervised": 347532
+              }
+            },
+            "queries": 1296403,
+            "supervised": 1083378,
+            "unavailable_queries": 213025,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 494179
+          }
+        }
+      },
+      "age_360m": {
+        "active_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 1389,
+          "mean": 1215.5001295336788,
+          "min": 933,
+          "p50": 1254.0,
+          "p95": 1342.0
+        },
+        "active_hourly": {
+          "cutoffs": 386,
+          "max": 1375,
+          "mean": 1213.919689119171,
+          "min": 933,
+          "p50": 1252.0,
+          "p95": 1340.5
+        },
+        "age_above_diagnostic_threshold_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 159,
+          "mean": 103.6690414507772,
+          "min": 59,
+          "p50": 101.0,
+          "p95": 137.0
+        },
+        "age_above_diagnostic_threshold_hourly": {
+          "cutoffs": 386,
+          "max": 158,
+          "mean": 103.76165803108809,
+          "min": 64,
+          "p50": 100.0,
+          "p95": 137.0
+        },
+        "expiration_transitions_in_training": 1924,
+        "expired_intervals_followed_by_observed_nonterminal_reactivation": 1185,
+        "forecast_coverage": {
+          "event_driven": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 616241,
+                "supervised": 530721
+              },
+              "2": {
+                "queries": 587128,
+                "supervised": 501636
+              },
+              "3": {
+                "queries": 558014,
+                "supervised": 476157
+              }
+            },
+            "queries": 1761383,
+            "supervised": 1508514,
+            "unavailable_queries": 252869,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 549836
+          },
+          "hourly_joint": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 468573,
+                "supervised": 373179
+              },
+              "2": {
+                "queries": 435126,
+                "supervised": 371098
+              },
+              "3": {
+                "queries": 410619,
+                "supervised": 351686
+              }
+            },
+            "queries": 1314318,
+            "supervised": 1095963,
+            "unavailable_queries": 218355,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 494179
+          }
+        }
+      },
+      "age_480m": {
+        "active_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 1392,
+          "mean": 1221.8975388601036,
+          "min": 939,
+          "p50": 1261.0,
+          "p95": 1348.0
+        },
+        "active_hourly": {
+          "cutoffs": 386,
+          "max": 1380,
+          "mean": 1220.2927461139896,
+          "min": 939,
+          "p50": 1258.0,
+          "p95": 1346.5
+        },
+        "age_above_diagnostic_threshold_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 167,
+          "mean": 110.06645077720208,
+          "min": 65,
+          "p50": 107.0,
+          "p95": 144.0
+        },
+        "age_above_diagnostic_threshold_hourly": {
+          "cutoffs": 386,
+          "max": 164,
+          "mean": 110.13471502590673,
+          "min": 70,
+          "p50": 106.0,
+          "p95": 145.0
+        },
+        "expiration_transitions_in_training": 817,
+        "expired_intervals_followed_by_observed_nonterminal_reactivation": 324,
+        "forecast_coverage": {
+          "event_driven": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 616241,
+                "supervised": 530721
+              },
+              "2": {
+                "queries": 587128,
+                "supervised": 501636
+              },
+              "3": {
+                "queries": 558014,
+                "supervised": 476157
+              }
+            },
+            "queries": 1761383,
+            "supervised": 1508514,
+            "unavailable_queries": 252869,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 549836
+          },
+          "hourly_joint": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 471033,
+                "supervised": 374047
+              },
+              "2": {
+                "queries": 436605,
+                "supervised": 372085
+              },
+              "3": {
+                "queries": 411865,
+                "supervised": 352663
+              }
+            },
+            "queries": 1319503,
+            "supervised": 1098795,
+            "unavailable_queries": 220708,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 494179
+          }
+        }
+      },
+      "age_720m": {
+        "active_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 1403,
+          "mean": 1228.1095423143352,
+          "min": 947,
+          "p50": 1266.0,
+          "p95": 1357.0
+        },
+        "active_hourly": {
+          "cutoffs": 386,
+          "max": 1391,
+          "mean": 1226.5155440414508,
+          "min": 947,
+          "p50": 1263.0,
+          "p95": 1354.75
+        },
+        "age_above_diagnostic_threshold_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 173,
+          "mean": 116.2784542314335,
+          "min": 67,
+          "p50": 114.0,
+          "p95": 148.0
+        },
+        "age_above_diagnostic_threshold_hourly": {
+          "cutoffs": 386,
+          "max": 166,
+          "mean": 116.35751295336787,
+          "min": 73,
+          "p50": 113.0,
+          "p95": 148.75
+        },
+        "expiration_transitions_in_training": 472,
+        "expired_intervals_followed_by_observed_nonterminal_reactivation": 60,
+        "forecast_coverage": {
+          "event_driven": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 616241,
+                "supervised": 530721
+              },
+              "2": {
+                "queries": 587128,
+                "supervised": 501636
+              },
+              "3": {
+                "queries": 558014,
+                "supervised": 476157
+              }
+            },
+            "queries": 1761383,
+            "supervised": 1508514,
+            "unavailable_queries": 252869,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 549836
+          },
+          "hourly_joint": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 473435,
+                "supervised": 374349
+              },
+              "2": {
+                "queries": 437534,
+                "supervised": 372532
+              },
+              "3": {
+                "queries": 412517,
+                "supervised": 353083
+              }
+            },
+            "queries": 1323486,
+            "supervised": 1099964,
+            "unavailable_queries": 223522,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 494179
+          }
+        }
+      },
+      "next_schedule_with_bounded_grace": {
+        "active_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 1352,
+          "mean": 1178.65,
+          "min": 910,
+          "p50": 1216.0,
+          "p95": 1308.0
+        },
+        "active_hourly": {
+          "cutoffs": 386,
+          "max": 1347,
+          "mean": 1177.30310880829,
+          "min": 913,
+          "p50": 1215.0,
+          "p95": 1304.75
+        },
+        "age_above_diagnostic_threshold_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 115,
+          "mean": 66.81891191709845,
+          "min": 30,
+          "p50": 64.0,
+          "p95": 94.0
+        },
+        "age_above_diagnostic_threshold_hourly": {
+          "cutoffs": 386,
+          "max": 110,
+          "mean": 67.14507772020725,
+          "min": 35,
+          "p50": 64.0,
+          "p95": 95.75
+        },
+        "expiration_transitions_in_training": 14877,
+        "expired_intervals_followed_by_observed_nonterminal_reactivation": 13396,
+        "forecast_coverage": {
+          "event_driven": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 616241,
+                "supervised": 530721
+              },
+              "2": {
+                "queries": 587128,
+                "supervised": 501636
+              },
+              "3": {
+                "queries": 558014,
+                "supervised": 476157
+              }
+            },
+            "queries": 1761383,
+            "supervised": 1508514,
+            "unavailable_queries": 252869,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 549836
+          },
+          "hourly_joint": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 454439,
+                "supervised": 366638
+              },
+              "2": {
+                "queries": 422816,
+                "supervised": 362299
+              },
+              "3": {
+                "queries": 399301,
+                "supervised": 342663
+              }
+            },
+            "queries": 1276556,
+            "supervised": 1071600,
+            "unavailable_queries": 204956,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 494179
+          }
+        }
+      },
+      "terminal_only": {
+        "active_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 1886,
+          "mean": 1559.1548791018997,
+          "min": 1128,
+          "p50": 1548.0,
+          "p95": 1827.0
+        },
+        "active_hourly": {
+          "cutoffs": 386,
+          "max": 1879,
+          "mean": 1557.0129533678758,
+          "min": 1130,
+          "p50": 1548.0,
+          "p95": 1827.0
+        },
+        "age_above_diagnostic_threshold_event_cutoffs": {
+          "cutoffs": 23160,
+          "max": 695,
+          "mean": 447.3237910189983,
+          "min": 229,
+          "p50": 444.0,
+          "p95": 635.0
+        },
+        "age_above_diagnostic_threshold_hourly": {
+          "cutoffs": 386,
+          "max": 677,
+          "mean": 446.85492227979273,
+          "min": 231,
+          "p50": 445.5,
+          "p95": 632.75
+        },
+        "expiration_transitions_in_training": 0,
+        "expired_intervals_followed_by_observed_nonterminal_reactivation": 0,
+        "forecast_coverage": {
+          "event_driven": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 616241,
+                "supervised": 530721
+              },
+              "2": {
+                "queries": 587128,
+                "supervised": 501636
+              },
+              "3": {
+                "queries": 558014,
+                "supervised": 476157
+              }
+            },
+            "queries": 1761383,
+            "supervised": 1508514,
+            "unavailable_queries": 252869,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 549836
+          },
+          "hourly_joint": {
+            "by_scheduled_step": {
+              "1": {
+                "queries": 601007,
+                "supervised": 374419
+              },
+              "2": {
+                "queries": 450679,
+                "supervised": 372737
+              },
+              "3": {
+                "queries": 414924,
+                "supervised": 353287
+              }
+            },
+            "queries": 1466610,
+            "supervised": 1100443,
+            "unavailable_queries": 366167,
+            "unique_target_coverage_vs_terminal_only": 1.0,
+            "unique_target_visits": 494179
+          }
+        }
+      }
+    },
+    "post_terminal_conflicting_training_events": 1316,
+    "training_event_cutoffs": 23160,
+    "training_event_rows": 648715,
+    "training_hours": 386,
+    "training_runs_with_events": 31671
+  }
+}

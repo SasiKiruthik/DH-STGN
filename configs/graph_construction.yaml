@@ -1,0 +1,40 @@
+dataset_version: rstgcn_v1
+graph_version: dhstgn_graph_v1
+task3_manifest_sha256: 84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f
+setting: retrospective_chronological
+time_basis: assumed Asia/Kolkata local wall time
+availability_proxy: candidate event minute strictly before prediction cutoff
+strict_historical_forecasting_eligible: 0
+independent_departure_supervision: false
+delay_unit: minutes
+severe_threshold_minutes: 60
+station_interval_minutes: 60
+station_horizons_hours: [1, 2, 3]
+train_horizons_scheduled_visits: [1, 2, 3]
+context_hours: 168
+graph_update_strategy: hybrid
+primary_joint_cutoffs: hourly
+additional_train_cutoffs: one minute after eligible arrival event minute
+potential_interaction_window_minutes: 30
+maximum_potential_train_neighbors: 16
+temporal_history: [recent, daily, weekly]
+splits:
+  context: ['2024-09-01 00:00', '2024-09-08 00:00']
+  train: ['2024-09-08 00:00', '2024-09-24 02:00']
+  validation: ['2024-09-24 02:00', '2024-09-26 08:00']
+  test: ['2024-09-26 08:00', '2024-10-01 00:00']
+activation:
+  evidence: first eligible candidate run arrival strictly before cutoff
+  terminal: deactivate after first eligible terminal arrival, including simultaneous batches
+  stale_expiration: 360
+  stale_expiration_status: approved_observation_age_minutes
+  stale_reactivation: allow_fresh_eligible_arrival_for_nonterminal_run
+expiration_diagnostic:
+  split: train
+  initialize_from_context: true
+  fixed_caps_minutes: [120, 240, 360, 480, 720, 1440]
+  comparison_age_minutes: 120
+  schedule_aware:
+    minimum_cap_minutes: 120
+    next_scheduled_grace_minutes: 60
+    maximum_cap_minutes: 720

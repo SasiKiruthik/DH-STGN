@@ -1,0 +1,609 @@
+{
+  "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+  "configuration_sha256": {
+    "feature_engineering.yaml": "c1de4bd928d5b7927b4feb74ab5d4c2df161e4956d2a7cf652ae868dfe0c5a56",
+    "feature_schema.json": "8da7731530ace22e2fbf8a3c48b2a04c5f005bf569556941c0015993d740311f",
+    "graph_construction.yaml": "a8e7af52ae75ab312400f9dd5601905891872ab7f96cbe1faf71648d5855df44",
+    "preprocessing.yaml": "0105055e4d40a85049462320c1554f7806aeb8d2c3d834138f316567af775bc1",
+    "source_manifest.json": "fd953a070792fb139d7259108e4ec103262d6032ff2e7419f32bda7093807040"
+  },
+  "dataset_source_commit": "160da04cd3b5dd72588b6cc72b08e84e0b7210b4",
+  "dataset_version": "rstgcn_v1",
+  "deferred_checks": [
+    "PyTorch/PyG are unavailable locally. Validate HeteroData conversion, batching, edge attributes, targets and presence before modelling.",
+    "Exact original baseline configurations, adapted cohorts and scoring comparability require review before experiments.",
+    "Neural dimensions, temporal sequence lengths, probability-aware aggregation/loss and weighting remain Learning-phase decisions."
+  ],
+  "feature_schema": {
+    "allowlists": {
+      "baseline_station_features": {
+        "continuous": [
+          "hourly_mean_arrival_delay_minutes",
+          "hourly_total_arrival_delay_minutes",
+          "hourly_mean_departure_delay_minutes",
+          "hourly_total_departure_delay_minutes",
+          "template_headway_minutes"
+        ]
+      },
+      "hierarchical_target_membership": {},
+      "route_features": {},
+      "spatial_features": {},
+      "station_features": {
+        "binary": [
+          "neighbor_previous_hour_has_history",
+          "lag_1h_has_history",
+          "lag_2h_has_history",
+          "lag_3h_has_history",
+          "lag_6h_has_history",
+          "lag_12h_has_history",
+          "lag_24h_has_history",
+          "lag_48h_has_history",
+          "lag_168h_has_history",
+          "rolling_3h_has_history",
+          "rolling_6h_has_history",
+          "rolling_12h_has_history",
+          "rolling_24h_has_history",
+          "rolling_168h_has_history"
+        ],
+        "categorical": [
+          "station_code",
+          "station_zone"
+        ],
+        "continuous": [
+          "station_degree",
+          "template_departure_slots",
+          "template_headway_minutes",
+          "previous_hour_delayed_ratio",
+          "previous_hour_severe_ratio",
+          "previous_hour_train_run_count",
+          "neighbor_previous_hour_mean_minutes",
+          "neighbor_previous_hour_count",
+          "lag_1h_mean_minutes",
+          "lag_1h_count",
+          "lag_2h_mean_minutes",
+          "lag_2h_count",
+          "lag_3h_mean_minutes",
+          "lag_3h_count",
+          "lag_6h_mean_minutes",
+          "lag_6h_count",
+          "lag_12h_mean_minutes",
+          "lag_12h_count",
+          "lag_24h_mean_minutes",
+          "lag_24h_count",
+          "lag_48h_mean_minutes",
+          "lag_48h_count",
+          "lag_168h_mean_minutes",
+          "lag_168h_count",
+          "rolling_3h_mean_minutes",
+          "rolling_3h_count",
+          "rolling_3h_valid_hours",
+          "rolling_6h_mean_minutes",
+          "rolling_6h_count",
+          "rolling_6h_valid_hours",
+          "rolling_12h_mean_minutes",
+          "rolling_12h_count",
+          "rolling_12h_valid_hours",
+          "rolling_24h_mean_minutes",
+          "rolling_24h_count",
+          "rolling_24h_valid_hours",
+          "rolling_168h_mean_minutes",
+          "rolling_168h_count",
+          "rolling_168h_valid_hours"
+        ]
+      },
+      "station_hour_observations": {},
+      "station_prediction_targets": {},
+      "station_target_intervals": {},
+      "station_targets_scheduled_sensitivity": {},
+      "temporal_features": {
+        "binary": [
+          "weekend"
+        ],
+        "bounded": [
+          "hour_sin",
+          "hour_cos",
+          "day_sin",
+          "day_cos"
+        ],
+        "categorical": [
+          "hour_of_day",
+          "day_of_week"
+        ]
+      },
+      "timetable_slots": {},
+      "topology_features": {},
+      "train_features": {
+        "binary": [
+          "is_origin",
+          "is_destination"
+        ],
+        "categorical": [
+          "train_number",
+          "current_station_code"
+        ],
+        "continuous": [
+          "latest_arrival_delay_minutes",
+          "previous_arrival_delay_minutes",
+          "since_latest_minutes",
+          "historical_arrival_count",
+          "historical_mean_minutes",
+          "historical_std_minutes",
+          "historical_max_minutes",
+          "historical_median_minutes",
+          "historical_delayed_ratio",
+          "historical_severe_ratio",
+          "delay_change_count",
+          "previous_delay_change_minutes",
+          "positive_delay_accumulation_minutes",
+          "negative_delay_recovery_minutes",
+          "delay_change_mean_minutes",
+          "delay_change_std_minutes",
+          "route_position",
+          "scheduled_route_stops",
+          "scheduled_progress_ratio",
+          "scheduled_distance_km",
+          "remaining_scheduled_distance_km",
+          "remaining_scheduled_stops",
+          "scheduled_dwell_minutes",
+          "scheduled_running_minutes",
+          "station_occurrence",
+          "rolling_1h_mean_minutes",
+          "rolling_1h_std_minutes",
+          "rolling_1h_max_minutes",
+          "rolling_1h_count",
+          "rolling_1h_severe_ratio",
+          "rolling_3h_mean_minutes",
+          "rolling_3h_std_minutes",
+          "rolling_3h_max_minutes",
+          "rolling_3h_count",
+          "rolling_3h_severe_ratio",
+          "rolling_6h_mean_minutes",
+          "rolling_6h_std_minutes",
+          "rolling_6h_max_minutes",
+          "rolling_6h_count",
+          "rolling_6h_severe_ratio",
+          "rolling_24h_mean_minutes",
+          "rolling_24h_std_minutes",
+          "rolling_24h_max_minutes",
+          "rolling_24h_count",
+          "rolling_24h_severe_ratio",
+          "rolling_168h_mean_minutes",
+          "rolling_168h_std_minutes",
+          "rolling_168h_max_minutes",
+          "rolling_168h_count",
+          "rolling_168h_severe_ratio"
+        ]
+      },
+      "train_prediction_targets": {}
+    },
+    "path": "configs/feature_schema.json"
+  },
+  "git_commit": "e9d39e01e375629b1c72766e8aee1da9e735f0fe",
+  "graph_schema": {
+    "node_types": [
+      "train_node",
+      "station_node"
+    ],
+    "path": "data/graphs/rstgcn_v1/graph_schema.json",
+    "relations": [
+      [
+        "station_node",
+        "connected_to",
+        "station_node"
+      ],
+      [
+        "train_node",
+        "latest_observed_at",
+        "station_node"
+      ],
+      [
+        "train_node",
+        "scheduled_to_visit",
+        "station_node"
+      ],
+      [
+        "station_node",
+        "observed_train",
+        "train_node"
+      ],
+      [
+        "station_node",
+        "scheduled_train",
+        "train_node"
+      ],
+      [
+        "train_node",
+        "potential_interaction",
+        "train_node"
+      ]
+    ],
+    "sha256": "4d78c3f7369d33bd6cadf551c14758c0121d5a99f6a36d9d2b3ea0e0547d3df0"
+  },
+  "graph_version": "dhstgn_graph_v1",
+  "interaction_neighbour_limit": 16,
+  "interaction_window_minutes": 30,
+  "known_limitations": [
+    "Candidate timing uses an assumed source date, clock and availability proxy. Strict historical forecasting eligibility is zero.",
+    "Original reported labels are preserved. Independent departure provenance and identifiable physical dwell residuals remain unavailable.",
+    "The timetable, run activity and interactions are conditional proxies. Repeated query rows are correlated, and partial cohorts cannot support direct full-station consistency."
+  ],
+  "production_table_inventory": {
+    "task2": {
+      "railway_topology": {
+        "bytes": 117149,
+        "logical_sha256": "2406426ed10a5af8381b1867f1729cab4e480471febf91e66c15b87b94307681",
+        "path": "data/interim/rstgcn_v1/railway_topology.parquet",
+        "rows": 9336,
+        "sha256": "57c53a07e3d3cc3a660a20fc1cda683f54fd4a39dbef6c2c6a97d6a53d173e70"
+      },
+      "station_metadata": {
+        "bytes": 44777,
+        "logical_sha256": "203dfa6b12c9f5b261df565945ffa4c0d30c40cc3ffe1136d2276b799bd7fdfd",
+        "path": "data/interim/rstgcn_v1/station_metadata.parquet",
+        "rows": 4735,
+        "sha256": "87b3038175c0fc843e71822d7756ae7d65b8fcaff16a563bf9be7e357418ef67"
+      },
+      "train_observations": {
+        "bytes": 59863369,
+        "logical_sha256": "cd632979e05b7d2a287199a71c0aaa10419261b9a3b4ff190b596b0231c2c66a",
+        "path": "data/interim/rstgcn_v1/train_observations.parquet",
+        "rows": 1282325,
+        "sha256": "16458f8d06b0f5587dea95c1da5effe2ace7858cd6a744e5dac3a3b3c264f418"
+      },
+      "train_schedules": {
+        "bytes": 1924599,
+        "logical_sha256": "ac348c51a45bd0674981b8b5adecd990dd9ff387be45dfea4956eb209e4a3faf",
+        "path": "data/interim/rstgcn_v1/train_schedules.parquet",
+        "rows": 85055,
+        "sha256": "99a6facfbfb84c1d5844be5e9325b92694e44258f0bc1067a17454f6168c5d65"
+      }
+    },
+    "task3": {
+      "baseline_station_features": {
+        "bytes": 8001810,
+        "logical_sha256": "76cc59821aad4b59bfcbf712333c58ebb46b0a7009633b75672a0399ddae392d",
+        "path": "data/preprocessed/rstgcn_v1/baseline_station_features.parquet",
+        "rows": 784962,
+        "sha256": "c996bce95609b5b7797347d2f68ef9aae2f7a02f847e889f12ed24f48b8c4d6a"
+      },
+      "hierarchical_target_membership": {
+        "bytes": 9146177,
+        "logical_sha256": "4aae40ca6bd431620606693172123413ab67db9c0c78529fce724c4c422638a7",
+        "path": "data/preprocessed/rstgcn_v1/hierarchical_target_membership.parquet",
+        "rows": 1550070,
+        "sha256": "911f9aa7f1cb5ed62465d2b52620c225570fb908aa402b2f6bb65f062c4246ef"
+      },
+      "route_features": {
+        "bytes": 1473704,
+        "logical_sha256": "1ca3a4fd243f801471be2e919fb5f2cc14124f22affa1f6420462615ec96cbbe",
+        "path": "data/preprocessed/rstgcn_v1/route_features.parquet",
+        "rows": 85055,
+        "sha256": "cad86527bdad8d1fe1e06b293d033aed58856795a0b4d9706c1fbde5673aa29a"
+      },
+      "spatial_features": {
+        "bytes": 44726,
+        "logical_sha256": "90d7345a356b14161bdb78efebd1148d824f79c60560d1d552d044d7f2822edb",
+        "path": "data/preprocessed/rstgcn_v1/spatial_features.parquet",
+        "rows": 4735,
+        "sha256": "25bf3ad0eb5712150a78d93a1465feaeb3300268a2c968f0a66b1b1bbe57d8d5"
+      },
+      "station_features": {
+        "bytes": 53956483,
+        "logical_sha256": "9ce6b2d5912410e33c339f55a2adc90df5cad0c88bd4e672e1dafea8d58865cd",
+        "path": "data/preprocessed/rstgcn_v1/station_features.parquet",
+        "rows": 3409200,
+        "sha256": "f4725897ced769027cbf672c74098dc4f0b73d2a9509bb6274e0889516a12e8a"
+      },
+      "station_hour_observations": {
+        "bytes": 7886860,
+        "logical_sha256": "0df05672d5c602553246142b8e20e9338627965b91490e03f2860ecbac57f1b2",
+        "path": "data/preprocessed/rstgcn_v1/station_hour_observations.parquet",
+        "rows": 765624,
+        "sha256": "8bda5fd08d24231da684611509a42276215f3bab1f2e71a465dd4eac625188d9"
+      },
+      "station_prediction_targets": {
+        "bytes": 1952402,
+        "logical_sha256": "06b1ac06997edfbdfbfd15f408126ae259a30afbc2876417b6772f07de3eb251",
+        "path": "data/preprocessed/rstgcn_v1/station_prediction_targets.parquet",
+        "rows": 513807,
+        "sha256": "8b19cf4a68e4aac929aab6f99b589db8c27a8752b53a3228dd54adbdad267de2"
+      },
+      "station_target_intervals": {
+        "bytes": 19948,
+        "logical_sha256": "e69e06b8d3775b5ab794e85a798db03e83c50a146334a5bf2b94351393361adc",
+        "path": "data/preprocessed/rstgcn_v1/station_target_intervals.parquet",
+        "rows": 1647,
+        "sha256": "d9edd5a18a45182a3b75f955789efaffa7086b3ff11e806cb2a278270d32f6ef"
+      },
+      "station_targets_scheduled_sensitivity": {
+        "bytes": 1935463,
+        "logical_sha256": "cf9dc1fcf8940012083755a121ab121030380aa438f8dafcebecdc3e58349bef",
+        "path": "data/preprocessed/rstgcn_v1/station_targets_scheduled_sensitivity.parquet",
+        "rows": 514349,
+        "sha256": "019ed5dbb004af057225946a5b93ea7d4ff52977346e77ee521725069e857185"
+      },
+      "temporal_features": {
+        "bytes": 9057,
+        "logical_sha256": "e53223fd10e540bafd44ece3295b0de5e2f0116763453a2bc49f61048a47c9f5",
+        "path": "data/preprocessed/rstgcn_v1/temporal_features.parquet",
+        "rows": 720,
+        "sha256": "7304d5205fa67b1bdc1199724c95e0d81b86a78f51fd40f8d57a05eaba5e3b30"
+      },
+      "timetable_slots": {
+        "bytes": 117876,
+        "logical_sha256": "8752f14fd82ffba7d0ad03f5e9e3f8accf78529f84bda52497ac3c73c28b6caa",
+        "path": "data/preprocessed/rstgcn_v1/timetable_slots.parquet",
+        "rows": 33283,
+        "sha256": "0023b6872d964c38c7ae6794f4805c636c9312f195e05f8ba6c52258ed774e0b"
+      },
+      "topology_features": {
+        "bytes": 114456,
+        "logical_sha256": "deb9d9b316c4501a3fef1abcd0d79cda18250dc8c3319273cd138f36d60f1242",
+        "path": "data/preprocessed/rstgcn_v1/topology_features.parquet",
+        "rows": 9336,
+        "sha256": "457c62afdb16ce7fe09ea41a43856cc02e4124941b334710121973e635b74035"
+      },
+      "train_features": {
+        "bytes": 136561754,
+        "logical_sha256": "6fd397859e6a94f86b85ee2c70abfa9fafba0a0a32d62277a9fef02073493ced",
+        "path": "data/preprocessed/rstgcn_v1/train_features.parquet",
+        "rows": 1178918,
+        "sha256": "c4860df10663904143f6ba61552c14f2290f840e42d5e2d0bf751c8ec45b25af"
+      },
+      "train_prediction_targets": {
+        "bytes": 38749633,
+        "logical_sha256": "3f5cf87ed0a93baf0469eabe911be7fd17fd046b95c6060fbea6076d57b8492d",
+        "path": "data/preprocessed/rstgcn_v1/train_prediction_targets.parquet",
+        "rows": 1282325,
+        "sha256": "cd8cede7f1c271092b1dbbf8e3888a092c6016bc9f9285d96023bc23f3693cf8"
+      }
+    },
+    "task4": {
+      "dynamic/event_cutoff_index.parquet": {
+        "bytes": 347861,
+        "logical_sha256": "62e53735308434cdb499f9b67c50720d166494eaf56b2afdafc8b16f43e577f2",
+        "path": "data/graphs/rstgcn_v1/dynamic/event_cutoff_index.parquet",
+        "rows": 43089,
+        "sha256": "26efd773fac939b6309d0df3cacca60cf721e5b922ff3d5724dab2d923fde9c1"
+      },
+      "dynamic/station_feature_index.parquet": {
+        "bytes": 4819,
+        "logical_sha256": "560868b2e0de8f7e363e140fb969d45d4bb72cecd8b9f11078fb7a0d944a69e3",
+        "path": "data/graphs/rstgcn_v1/dynamic/station_feature_index.parquet",
+        "rows": 720,
+        "sha256": "9b894052ec5694ffb594983f3e9bea810464da8c8f1b757eeeb38cf9d16a4824"
+      },
+      "dynamic/terminal_updates.parquet": {
+        "bytes": 417409,
+        "logical_sha256": "32e156fe2b46394660543565f2e0569bf8482e25426820dcb1c837e7a7eda93a",
+        "path": "data/graphs/rstgcn_v1/dynamic/terminal_updates.parquet",
+        "rows": 54314,
+        "sha256": "b9530e18a416dbff52f7a04a5c6e9e9dcdf44b98505c10003f5483aea1e2c5aa"
+      },
+      "dynamic/train_node_updates.parquet": {
+        "bytes": 33904419,
+        "logical_sha256": "f151311268b09b044c17f97842c2e908c04a857af73ba230f50ea11c506a766f",
+        "path": "data/graphs/rstgcn_v1/dynamic/train_node_updates.parquet",
+        "rows": 1124176,
+        "sha256": "6377c4c6f47659d0b33a97a24b1866a7f6f5ab81d5180e44e219e4ee9c85e58d"
+      },
+      "graph_snapshot_index.parquet": {
+        "bytes": 27849,
+        "logical_sha256": "08340aeb40fb8d8b991afe9cef383a427669a11f1f47da451211dac8b86d4b35",
+        "path": "data/graphs/rstgcn_v1/graph_snapshot_index.parquet",
+        "rows": 720,
+        "sha256": "be50a524917d9b2f41169c375a472d36f1ac7580a510733dd6aea5e1ecefeab7"
+      },
+      "static/station_edges.parquet": {
+        "bytes": 277744,
+        "logical_sha256": "51689d13e43969858dc5f369c8054760e9d6d1a20c82af6170b44a14ed53fa2f",
+        "path": "data/graphs/rstgcn_v1/static/station_edges.parquet",
+        "rows": 18672,
+        "sha256": "14ef7c64ff634fe2285eb72d641ed9f8a9a05feb38e8119f8920bdb6eddd4787"
+      },
+      "static/station_nodes.parquet": {
+        "bytes": 31008,
+        "logical_sha256": "90d7345a356b14161bdb78efebd1148d824f79c60560d1d552d044d7f2822edb",
+        "path": "data/graphs/rstgcn_v1/static/station_nodes.parquet",
+        "rows": 4735,
+        "sha256": "2f541a3eb21189422986a4e3579849105610881475728a88883e14d64388fbfa"
+      },
+      "static/train_route_templates.parquet": {
+        "bytes": 1951288,
+        "logical_sha256": "ee0aec4cf2e1164baee55483e1e5bdecbb65a2b55f9b8df0acffabb15af5526b",
+        "path": "data/graphs/rstgcn_v1/static/train_route_templates.parquet",
+        "rows": 85055,
+        "sha256": "4fa9edac93de1096a5567546811b4de0da97dcb8f23d9739b4363eced29b6343"
+      },
+      "static/train_run_index.parquet": {
+        "bytes": 287428,
+        "logical_sha256": "d1c6e7f54e563fba1f6c7a5e2f408f52bc1e9544f200c4272db1ba0d057daeb3",
+        "path": "data/graphs/rstgcn_v1/static/train_run_index.parquet",
+        "rows": 57485,
+        "sha256": "197bd71f4f2b21376da8e39a8cfda7e2dff66aa95e99c2d7fd4fee8a444c4761"
+      },
+      "static/train_service_index.parquet": {
+        "bytes": 22582,
+        "logical_sha256": "5b24b0be7ae19a552a5cc300ff311fa12c5ba974c1f07a0da19adf8a38086402",
+        "path": "data/graphs/rstgcn_v1/static/train_service_index.parquet",
+        "rows": 3892,
+        "sha256": "b61694c42e5f736cdb9b04c09f0109fbd58eb5a0feaa87c91fa828b63972a2cf"
+      },
+      "supervision/event_driven_train_queries.parquet": {
+        "bytes": 61746759,
+        "logical_sha256": "0729e78022c369234ba41f2aec5c1c971958e136c14b4d5fd586d8112278d633",
+        "path": "data/graphs/rstgcn_v1/supervision/event_driven_train_queries.parquet",
+        "rows": 2513012,
+        "sha256": "1d4e35ad2c968218186f6bd38e5233d5661f1ab143b982d56f204d9eecc87088"
+      },
+      "supervision/event_driven_train_supervision.parquet": {
+        "bytes": 31813468,
+        "logical_sha256": "f612029030b548a02226da10565509f8e5882f9a7fbce77f22875ecd358cbd11",
+        "path": "data/graphs/rstgcn_v1/supervision/event_driven_train_supervision.parquet",
+        "rows": 2513012,
+        "sha256": "38f68583f7f2e3957107e9039e15f292f30256734d1ef72bf702001a37385a95"
+      },
+      "supervision/hierarchical_alignment.parquet": {
+        "bytes": 18647000,
+        "logical_sha256": "c8ca8991bc0658570251f3c46d9bfd3b53c8a367b0ecdb5b16aec1804922d004",
+        "path": "data/graphs/rstgcn_v1/supervision/hierarchical_alignment.parquet",
+        "rows": 3083372,
+        "sha256": "f77c3ffdc611ef0ce09137802d0e9975ef6b940a85cf9c3029499ffa7747542e"
+      },
+      "supervision/hierarchical_matches.parquet": {
+        "bytes": 19849915,
+        "logical_sha256": "9a89d593700d3e59cff4cb5ebd11adc813296f9e6a4ac5e5ff39d2c5644c9389",
+        "path": "data/graphs/rstgcn_v1/supervision/hierarchical_matches.parquet",
+        "rows": 2215924,
+        "sha256": "8c2470fc0e9619bdc5177ada9e059eafe2306132e68b98441529b64d37a9d833"
+      },
+      "supervision/hourly_joint_train_queries.parquet": {
+        "bytes": 41124396,
+        "logical_sha256": "a747c8dc99794857ec56861bca28bcfbfbcef849d4db1d4c1149378f7f8dffe9",
+        "path": "data/graphs/rstgcn_v1/supervision/hourly_joint_train_queries.parquet",
+        "rows": 1871848,
+        "sha256": "c0f46df5c0c6c903fc5f819d0e561a000669a545b978764ced8693bef7ab27bd"
+      },
+      "supervision/hourly_joint_train_supervision.parquet": {
+        "bytes": 22863007,
+        "logical_sha256": "8db6616d80c776538679676cc103fc7b021ae0c1ee2a28968e9d2fb16e45eff8",
+        "path": "data/graphs/rstgcn_v1/supervision/hourly_joint_train_supervision.parquet",
+        "rows": 1871848,
+        "sha256": "d8864598a3c396002f2042bf9067dcbae8d87771de195556a1fb13b25adee7aa"
+      },
+      "supervision/station_forecast_index.parquet": {
+        "bytes": 20194,
+        "logical_sha256": "e69e06b8d3775b5ab794e85a798db03e83c50a146334a5bf2b94351393361adc",
+        "path": "data/graphs/rstgcn_v1/supervision/station_forecast_index.parquet",
+        "rows": 1647,
+        "sha256": "c7660a276a185f780a637f966bf44a7e65ad1439568848d039deb9fbba4e92d2"
+      }
+    }
+  },
+  "release_identifier": "dhstgn-data-rstgcn-v1",
+  "release_status": "validated_pending_user_acceptance",
+  "severe_delay_threshold_minutes": 60,
+  "software": {
+    "numpy": "2.5.5",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "python": "3.12.2"
+  },
+  "source_hashes": {
+    "observations": {
+      "bytes": 84928205,
+      "path": "data/raw/stations_zones_mapping.json",
+      "sha256": "732308d17b3006856536061fdbe762026ca9d84489fa6b882d68d6cd4936e492"
+    },
+    "readme": {
+      "bytes": 9989,
+      "path": "data/raw/README.md",
+      "sha256": "36b3ceb0b48f9d890a39cd5eafd197eb6d4db5535d413afbc594ee7918a5005b"
+    },
+    "schedule": {
+      "bytes": 5353376,
+      "path": "data/raw/IRN_edges.csv",
+      "sha256": "127b933ca1baa1c23f595f6bb71f310634199be88c67a139a88f27912f702cb2"
+    },
+    "station_zones": {
+      "bytes": 66202,
+      "path": "data/raw/train_delays_Sep2024.json",
+      "sha256": "b0864d086db014359f6253aaa19b010b0c33767c56e0bc56730e27a7374aa382"
+    },
+    "topology": {
+      "bytes": 135055,
+      "path": "data/raw/train_routes_delays_Sep2024.csv",
+      "sha256": "8d9f04bff1b935bfb9b30aa37af630471b74dd1739a01310e3f298b68ca80482"
+    }
+  },
+  "split_boundaries": {
+    "context": [
+      "2024-09-01 00:00",
+      "2024-09-08 00:00"
+    ],
+    "test": [
+      "2024-09-26 08:00",
+      "2024-10-01 00:00"
+    ],
+    "train": [
+      "2024-09-08 00:00",
+      "2024-09-24 02:00"
+    ],
+    "validation": [
+      "2024-09-24 02:00",
+      "2024-09-26 08:00"
+    ]
+  },
+  "stale_run_policy": {
+    "evidence": "first eligible candidate run arrival strictly before cutoff",
+    "stale_expiration": 360,
+    "stale_expiration_status": "approved_observation_age_minutes",
+    "stale_reactivation": "allow_fresh_eligible_arrival_for_nonterminal_run",
+    "terminal": "deactivate after first eligible terminal arrival, including simultaneous batches"
+  },
+  "station_horizons_hours": [
+    1,
+    2,
+    3
+  ],
+  "tests": {
+    "command": "python -B -m pytest -q -p no:cacheprovider",
+    "exit_code": 0,
+    "output": "...............................................................          [100%]\n63 passed in 3.62s",
+    "passed": 63
+  },
+  "train_horizons_station_steps": [
+    1,
+    2,
+    3
+  ],
+  "upstream_metadata_sha256": {
+    "data/graphs/rstgcn_v1/graph_normalization_parameters.json": "d7d14a1e14dd0588827ae0d56076e8d26453dc6324beac53069357be7612ef8a",
+    "data/graphs/rstgcn_v1/graph_schema.json": "4d78c3f7369d33bd6cadf551c14758c0121d5a99f6a36d9d2b3ea0e0547d3df0",
+    "data/preprocessed/rstgcn_v1/feature_manifest.json": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f",
+    "data/preprocessed/rstgcn_v1/normalization_parameters.json": "a6fb4215fcd36aadc2cd76c0dd1891304ed9e8c7753087966169fb961e283e1f",
+    "data/preprocessed/rstgcn_v1/split_manifest.json": "2929404e73d6cafcd353c94df3013f9e64bae4d6171d141c3de3df675dc7ab3a"
+  },
+  "upstream_release_manifests": {
+    "task2": {
+      "path": "data/interim/rstgcn_v1/preprocessing_manifest.json",
+      "sha256": "3712334630466c544e438bbdfeb4c7d45f3d8f905cf9c1abc9c928eeb5d7b79d"
+    },
+    "task3": {
+      "path": "data/preprocessed/rstgcn_v1/feature_manifest.json",
+      "sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f"
+    },
+    "task4": {
+      "path": "data/graphs/rstgcn_v1/graph_manifest.json",
+      "sha256": "459ae3bc25df5af71b92cc6acc5c4fe2a732ed6963b779568a7b9c572f5dbd63"
+    }
+  },
+  "validation_counts": {
+    "DEFERRED": 3,
+    "FAIL": 0,
+    "KNOWN LIMITATION": 3,
+    "PASS": 15
+  },
+  "validation_reports": {
+    "final_data_layer_validation.json": {
+      "path": "reports/data_audit/final_data_layer_validation.json",
+      "sha256": "448e988947eb9f9d11d33f7a7220dde780ab35604f866a437296573ff229335f"
+    },
+    "final_data_layer_validation.md": {
+      "path": "reports/data_audit/final_data_layer_validation.md",
+      "sha256": "5fbf2d5f6701fad527e9002d7ae7be013eab21a1b31eb5c6d6a2d0c34721657c"
+    },
+    "learning_phase_handoff.md": {
+      "path": "reports/data_audit/learning_phase_handoff.md",
+      "sha256": "d8abf6bf9129fe9ce89139d6a510a4378710a28e5a6b9c106d1c0920c9b63c89"
+    },
+    "model_input_contract.json": {
+      "path": "reports/data_audit/model_input_contract.json",
+      "sha256": "00e029e479fe052fc49949cd805c7416d35a0cde8a205d51ac1b6d077956daf0"
+    },
+    "model_input_contract.md": {
+      "path": "reports/data_audit/model_input_contract.md",
+      "sha256": "fdc527c69fefaa02dd4f048b7becc2ff08232aeaf6ea92f95ac42af49d33e418"
+    }
+  }
+}

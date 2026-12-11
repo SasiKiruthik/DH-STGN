@@ -1,5 +1,5 @@
 # DH-STGN progress and handoff
-Last snapshot: 2026-12-11. Task 3 feature engineering and validation are complete. The release is ready for review before Task 4.
+Last snapshot: 2026-12-11. Task 5 independent validation is complete. The Data & Preparation freeze is pending user acceptance.
 
 ## Historical setup notes from the initial workspace screenshot
 - Research direction, primary dataset and latest architecture finalized at design level.
@@ -228,13 +228,79 @@ git status --short --branch
 
 The independent post-publication checks used an inline PowerShell here-string piped to `& '.\.venv\Scripts\python.exe' -X utf8 -B -` with `verify_inputs`, `sha256_file`, `ParquetFile`, `iter_model_inputs` and Polars full-table scans. Both preprocessing and newly added feature tests were included in the CLI gates.
 
+## Task 4 · Static validation and expiration policy review · 2026-12-11
+
+- The user accepted Tasks 1–3 and authorized graph construction subject to the stale-run policy gate. Inspected clean local `main` at `e9d39e01e375629b1c72766e8aee1da9e735f0fe` and confirmed `data/graphs/` is ignored. Verified raw files, four Task 2 Parquet inputs, 14 Task 3 Parquet inputs, both release manifests, split and normalization manifests, and the diagram before and after execution. The 42 existing tests passed, `pip check` found no broken requirements, and PyTorch and PyG were unavailable locally.
+- Added `configs/graph_construction.yaml`, `reports/data_audit/graph_specification.md`, `scripts/build_graphs.py`, `tests/test_graph_construction.py` and four graph package modules for input verification, static indexing, causal run state and expiration diagnostics. The configuration records hourly and arrival-event cutoffs, approved 1/2/3 station-hour and train-visit horizons, a 30-minute interaction window, and a symmetric 16-neighbour cap. The production expiration parameter stays null.
+- Validated in memory 4,735 station nodes, 9,336 topology records with 18,672 directed connectivity edges, 3,892 train service identities and 85,055 route occurrences. The three components have 4,727, 6 and 2 stations. The five nonpositive distances retain both orientations with unavailable usable distance. The 745 leading-zero service IDs, literal `NAN` and 30 unmapped `TMA` visits remain accounted for. The frozen training vocabulary maps 399 released services to unknown. The primary station-horizon target inventory reconciles to 1,540,923.
+- Two training-only replays matched on all metrics. They evaluated 386 hourly and 23,160 distinct arrival-event cutoffs with context history. Of 31,671 runs with eligible training events, 1,680 had no eligible terminal arrival by the training boundary. Terminal-only retained 1,557.0 mean active runs. The proposed six-hour cap retained 1,213.9, with the same 494,179 unique hourly target visits and 99.59% of supervised hourly queries. The four- and two-hour caps retained 98.45% and 92.18% of supervised hourly queries. These diagnostics compare retrospective coverage and roster churn. They cannot establish physical run status.
+- The diagnostic took 31.961 s including verification, with replay times of 14.623 and 14.595 s and peak RSS of 2,175.21 MiB. The extended suite passed 47 tests. Graph publication remained gated during this diagnostic. The archived reports preserve the original reviewed statistics. [Specification](reports/data_audit/graph_specification.md) · [Policy review report](reports/data_audit/graph_expiration_diagnostic.md)
+
+PowerShell commands executed from `C:\DH-STGN`
+
+```powershell
+git --no-optional-locks status --short --branch
+git rev-parse HEAD
+git check-ignore -v --no-index 'data/graphs/rstgcn_v1/graph_manifest.json'
+& '.\.venv\Scripts\python.exe' -B -m pip check
+& '.\.venv\Scripts\python.exe' -B -m pytest -q -p no:cacheprovider
+& '.\.venv\Scripts\python.exe' -B scripts/build_graphs.py --diagnose-expiration
+```
+
+The input read-back also used an inline PowerShell here-string piped to `& '.\.venv\Scripts\python.exe' -X utf8 -B -` to compare all pinned file hashes, Parquet schemas and allowlist counts. The diagnostic recomputed independent before and after inventories through `verify_graph_inputs`.
+
+## Task 4 · Approved production graph release · 2026-12-11
+
+- The user approved expiration when observation age exceeds 360 minutes, with reactivation from a fresh eligible observation unless terminal evidence has closed the run. Implemented sparse static indexing and run deltas, six message-passing relations, on-demand station-indexed interactions, hourly and updated-run event issuance, multiscale history, separate forecast labels and exact station target membership. The graph package includes the public NumPy/Polars loader and training-only graph normalization. PyTorch and PyG were unavailable locally.
+- Published `data/graphs/rstgcn_v1/` with 17 Parquet tables and three JSON metadata files, totaling 233,408,642 bytes. The release includes 4,735 station nodes, 18,672 directed connectivity edges from 9,336 original records, 3,892 indexed services and 57,485 candidate run identities. There are 1,124,176 nonterminal updates, 54,314 terminal updates, 720 hourly cutoffs and 43,089 event cutoffs. Hourly graphs peak at 1,375 active run nodes and 33,716 directed edges. The event index peaks at 1,389 active runs. Interaction ranking is deterministic and bounded to 16 unique neighbours after symmetrization.
+- Hourly issuance produced 1,871,848 queries and 1,444,685 supervised queries covering 659,039 unique target visits. Updated-run event issuance produced 2,513,012 queries and 2,015,574 supervised queries covering 735,193 unique visits. Query counts include repeated forecasts within splits. Both original labels, the departure validity mask and the separate false independent mask reconcile to Task 3. Strict historical eligibility remains zero.
+- Preserved all 1,540,923 valid actual-hour station-horizon targets and 1,542,449 scheduled-hour sensitivity targets. The actual-hour hierarchy has 649,804 complete, 188,225 partial and 702,894 unmatched groups. Only the complete mask qualifies for direct full-station consistency. The matched-subset statistic remains separate supervision metadata. Stage and publication tests verified the same snapshot with every supervision table read blocked.
+- An initial two-stage deterministic comparison failed. Persisted labels now have explicit sample-key ordering, and aggregate coverage precision and Parquet write batching are fixed. The next comparison matched, and the loader gate exposed JSON serialization order sensitivity. Reconstructed partitions by their explicit chronological names and added a regression test. The final two stages matched on schemas, counts, logical hashes, split assignments, graph statistics and normalization.
+- Both CLI test gates passed all 55 tests. The stages took 31.055 and 32.089 s. Total production time was 77.198 s, with 4,530.34 MiB peak process RSS. The loader measured 1.886 s for the empty and first hourly requests together, 0.029 s for one event request and 0.726 s for four history snapshots. Independent read-back checked published hashes and schemas, input pinning, cutoff queries, and history masks. Git HEAD remained at the original Task 4 baseline, with graph outputs ignored and no files staged. [Production validation](reports/data_audit/graph_construction_report.md) · [Published manifest](data/graphs/rstgcn_v1/graph_manifest.json)
+
+PowerShell commands executed from `C:\DH-STGN`
+
+```powershell
+& '.\.venv\Scripts\python.exe' -B scripts/build_graphs.py
+git --no-optional-locks diff --check
+git --no-optional-locks status --short --branch
+git --no-optional-locks diff --cached --name-only
+git check-ignore -v --no-index 'data/graphs/rstgcn_v1/graph_manifest.json'
+git rev-parse HEAD
+```
+
+An inline here-string piped to `& '.\.venv\Scripts\python.exe' -X utf8 -B -` independently compared manifests, file hashes, Parquet metadata, normalized snapshot arrays, and station targets. A guarded read rejected all supervision paths during input snapshot and history retrieval.
+
+## Task 5 · Independent end-to-end validation and freeze · 2026-12-11
+
+- The user accepted Tasks 1–4 and authorized read-only validation of their production artifacts. Added `scripts/validate_data_layer.py`, `tests/test_data_layer_validation.py` and the independent `src/validation/` validators. Published the final validation and model input contracts in Markdown and JSON, `reports/data_audit/learning_phase_handoff.md` and `configs/data_layer_release.json`. The freeze status is `validated_pending_user_acceptance`. The Git commit reference is `e9d39e01e375629b1c72766e8aee1da9e735f0fe`. The status record includes uncommitted Task 4/5 files. Git staging was empty.
+- All 55 existing tests passed before independent validation. The final suite passed 63 tests. The audit reports 15 mandatory passes, zero failures, three deferred checks and three known limitations. Independently verified the five raw hashes, all 35 production Parquet file and logical fingerprints, counts, schemas, metadata/configuration pins and diagram. Final checks found the same hashes. Reconciled all 1,282,325 original visits and 2,564,650 arrival/departure values through source lineage. The candidate target split remains 579,195 train, 49,962 validation and 145,878 test. No supervised visit straddles partitions.
+- Replayed all 720 hourly graph counts, 43,089 event index rows, and 1,124,176 persisted causal run states. Independently sampled 23 complete hourly snapshots and 23 complete event-driven snapshots across all partitions. Recomputed the entire historical station-hour and calendar populations, 20 train feature samples and 60 station feature samples. Training-only counts and moments matched 100 fitted Task 3 field definitions and 28 fitted graph fields. Perturbing 800 future arrival rows and 128 future membership rows left earlier graph inputs and queries unchanged. The public input loader also reconstructed snapshots and history while supervision reads were blocked.
+- Full-population validation matched 1,444,685 supervised hourly forecasts and 2,015,574 supervised event-driven forecasts. The families share 659,039 target visits and cover 735,193 unique visits in union. Mean repeats are 2.19 hourly and 2.74 event-driven per unique target. Full, partial and unmatched actual-hour hierarchy counts are 649,804, 188,225 and 702,894. Complete groups span 404,180 unique station-hours, including 108,789 multi-visit hours. All hierarchy masks and integer sums were independently reconciled. No final query weighting policy was selected.
+- The model input contract records 96 float32 train fields and 101 float32 station fields with separate categorical int32 indices, presence and relation masks. The three-snapshot NumPy batch verified typed source/destination offsets and no cross-snapshot edges. Median/P95 timings in ms were 339.231/409.148 for a new loader, 12.023/60.085 warm hourly, 11.942/15.015 event-driven and 2.645/3.034 for a three-snapshot batch. The audit took 62.481 s with 5.08 GiB peak process RSS. These are local data-loading measurements and do not estimate neural training memory.
+- Strict historical availability is zero and departure provenance remains unavailable. The deferred checks concern the CPU PyTorch/PyG adapter, baseline protocol parity, and Learning-phase architecture and uncertainty settings. The original architecture, both reported delay labels and four heads remain the basis for later work. [Final data audit](reports/data_audit/final_data_layer_validation.md) · [Model input contract](reports/data_audit/model_input_contract.md) · [Freeze manifest](configs/data_layer_release.json)
+
+PowerShell commands executed from `C:\DH-STGN`
+
+```powershell
+git --no-optional-locks status --short --branch
+git rev-parse HEAD
+& '.\.venv\Scripts\python.exe' -B -m pip check
+& '.\.venv\Scripts\python.exe' -B -m pytest -q -p no:cacheprovider
+& '.\.venv\Scripts\python.exe' -B scripts/validate_data_layer.py
+git --no-optional-locks diff --check
+git --no-optional-locks diff --cached --name-only
+```
+
+Before the integrated run, inline commands using `& '.\.venv\Scripts\python.exe' -X utf8 -B -` exercised the independent integrity, source and graph/target reconciliations. After the integrated run, the same inline Python entry point verified the freeze's pinned hashes and collected the split and coverage summaries. No production data or normalization file was rewritten.
+
 ## Blockers and next action
 
-Task 3 has no outstanding acceptance work. Review the feature specification, sparse target joins, cutoff-local eligibility and validation results before Task 4. Independent event timestamps, date-specific future rosters and verified departure provenance require separate evidence. Train forecast sampling and the Learning & Prediction decisions remain deferred.
+Task 5 passed independent validation. User acceptance of the freeze is required before beginning the Learning & Prediction Layer. The CPU PyTorch/PyG adapter and batching checks remain pending an approved framework environment. Review baseline protocol mapping, weighting, uncertainty and hierarchy decisions in the Learning-phase handoff.
 
 ## Handoff for ChatGPT
 
-Task 3 is complete. Official RSTGCN September 2024 is the sole dataset. The feature manifest and separate baseline allowlist govern retrospective inputs. Keep supervision membership separate from graph inputs. Both reported delays and all four finalized prediction heads remain in scope. Await user review before graph construction.
+Task 5 is validated and pending acceptance. Use the release manifest, exact model input contract and separate supervision APIs after approval. Keep the RSTGCN-only dataset, six-hour cutoff-local policy, full-cohort consistency mask, separate reported departure provenance and all four prediction heads. [Learning-phase handoff](reports/data_audit/learning_phase_handoff.md)
 
 ## Session log template
 Date / task / files changed / commands executed / observed output and tests / approved decisions / proposed decisions / blockers / next action.

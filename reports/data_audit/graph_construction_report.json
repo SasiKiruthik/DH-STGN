@@ -1,0 +1,4318 @@
+{
+  "expiration_policy_diagnostic": {
+    "configuration": {
+      "activation": {
+        "evidence": "first eligible candidate run arrival strictly before cutoff",
+        "stale_expiration": null,
+        "stale_expiration_status": "awaiting_training_diagnostic_and_policy_review",
+        "terminal": "deactivate after first eligible terminal arrival, including simultaneous batches"
+      },
+      "additional_train_cutoffs": "one minute after eligible arrival event minute",
+      "availability_proxy": "candidate event minute strictly before prediction cutoff",
+      "context_hours": 168,
+      "dataset_version": "rstgcn_v1",
+      "delay_unit": "minutes",
+      "expiration_diagnostic": {
+        "comparison_age_minutes": 120,
+        "fixed_caps_minutes": [
+          120,
+          240,
+          360,
+          480,
+          720,
+          1440
+        ],
+        "initialize_from_context": true,
+        "schedule_aware": {
+          "maximum_cap_minutes": 720,
+          "minimum_cap_minutes": 120,
+          "next_scheduled_grace_minutes": 60
+        },
+        "split": "train"
+      },
+      "graph_update_strategy": "hybrid",
+      "graph_version": "dhstgn_graph_v1",
+      "independent_departure_supervision": false,
+      "maximum_potential_train_neighbors": 16,
+      "potential_interaction_window_minutes": 30,
+      "primary_joint_cutoffs": "hourly",
+      "setting": "retrospective_chronological",
+      "severe_threshold_minutes": 60,
+      "splits": {
+        "context": [
+          "2024-09-01 00:00",
+          "2024-09-08 00:00"
+        ],
+        "test": [
+          "2024-09-26 08:00",
+          "2024-10-01 00:00"
+        ],
+        "train": [
+          "2024-09-08 00:00",
+          "2024-09-24 02:00"
+        ],
+        "validation": [
+          "2024-09-24 02:00",
+          "2024-09-26 08:00"
+        ]
+      },
+      "station_horizons_hours": [
+        1,
+        2,
+        3
+      ],
+      "station_interval_minutes": 60,
+      "strict_historical_forecasting_eligible": 0,
+      "task3_manifest_sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f",
+      "temporal_history": [
+        "recent",
+        "daily",
+        "weekly"
+      ],
+      "time_basis": "assumed Asia/Kolkata local wall time",
+      "train_horizons_scheduled_visits": [
+        1,
+        2,
+        3
+      ]
+    },
+    "diagnostic_rerun_equal": true,
+    "diagnostic_wall_seconds": 31.961,
+    "directed_edge_bound_at_largest_training_event_roster": 63936,
+    "git_commit": "e9d39e01e375629b1c72766e8aee1da9e735f0fe",
+    "inputs_after": {
+      "available_actual_station_horizon_targets": 1540923,
+      "eligible_visit_candidates_by_split": {
+        "test": 145878,
+        "train": 579195,
+        "validation": 49962
+      },
+      "task2": {
+        "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+        "interim": {
+          "railway_topology.parquet": {
+            "bytes": 117149,
+            "file_sha256": "57c53a07e3d3cc3a660a20fc1cda683f54fd4a39dbef6c2c6a97d6a53d173e70",
+            "rows": 9336
+          },
+          "station_metadata.parquet": {
+            "bytes": 44777,
+            "file_sha256": "87b3038175c0fc843e71822d7756ae7d65b8fcaff16a563bf9be7e357418ef67",
+            "rows": 4735
+          },
+          "train_observations.parquet": {
+            "bytes": 59863369,
+            "file_sha256": "16458f8d06b0f5587dea95c1da5effe2ace7858cd6a744e5dac3a3b3c264f418",
+            "rows": 1282325
+          },
+          "train_schedules.parquet": {
+            "bytes": 1924599,
+            "file_sha256": "99a6facfbfb84c1d5844be5e9325b92694e44258f0bc1067a17454f6168c5d65",
+            "rows": 85055
+          }
+        },
+        "preprocessing_manifest_sha256": "3712334630466c544e438bbdfeb4c7d45f3d8f905cf9c1abc9c928eeb5d7b79d",
+        "raw": {
+          "observations": {
+            "bytes": 84928205,
+            "canonical_role": "observations",
+            "local_filename": "stations_zones_mapping.json",
+            "official_filename": "train_routes_delays_Sep2024.csv",
+            "sha256": "732308d17b3006856536061fdbe762026ca9d84489fa6b882d68d6cd4936e492"
+          },
+          "readme": {
+            "bytes": 9989,
+            "canonical_role": "readme",
+            "local_filename": "README.md",
+            "official_filename": "README.md",
+            "sha256": "36b3ceb0b48f9d890a39cd5eafd197eb6d4db5535d413afbc594ee7918a5005b"
+          },
+          "schedule": {
+            "bytes": 5353376,
+            "canonical_role": "schedule",
+            "local_filename": "IRN_edges.csv",
+            "official_filename": "train_routes_Sep2024.csv",
+            "sha256": "127b933ca1baa1c23f595f6bb71f310634199be88c67a139a88f27912f702cb2"
+          },
+          "station_zones": {
+            "bytes": 66202,
+            "canonical_role": "station_zones",
+            "local_filename": "train_delays_Sep2024.json",
+            "official_filename": "stations_zones_mapping.json",
+            "sha256": "b0864d086db014359f6253aaa19b010b0c33767c56e0bc56730e27a7374aa382"
+          },
+          "topology": {
+            "bytes": 135055,
+            "canonical_role": "topology",
+            "local_filename": "train_routes_delays_Sep2024.csv",
+            "official_filename": "IRN_edges.csv",
+            "sha256": "8d9f04bff1b935bfb9b30aa37af630471b74dd1739a01310e3f298b68ca80482"
+          }
+        }
+      },
+      "task3_manifest_sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f",
+      "task3_metadata": {
+        "feature_manifest.json": {
+          "bytes": 145623,
+          "sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f"
+        },
+        "normalization_parameters.json": {
+          "bytes": 368079,
+          "sha256": "a6fb4215fcd36aadc2cd76c0dd1891304ed9e8c7753087966169fb961e283e1f"
+        },
+        "split_manifest.json": {
+          "bytes": 7428,
+          "sha256": "2929404e73d6cafcd353c94df3013f9e64bae4d6171d141c3de3df675dc7ab3a"
+        }
+      },
+      "task3_tables": {
+        "baseline_station_features": {
+          "bytes": 8001810,
+          "file_sha256": "c996bce95609b5b7797347d2f68ef9aae2f7a02f847e889f12ed24f48b8c4d6a",
+          "rows": 784962
+        },
+        "hierarchical_target_membership": {
+          "bytes": 9146177,
+          "file_sha256": "911f9aa7f1cb5ed62465d2b52620c225570fb908aa402b2f6bb65f062c4246ef",
+          "rows": 1550070
+        },
+        "route_features": {
+          "bytes": 1473704,
+          "file_sha256": "cad86527bdad8d1fe1e06b293d033aed58856795a0b4d9706c1fbde5673aa29a",
+          "rows": 85055
+        },
+        "spatial_features": {
+          "bytes": 44726,
+          "file_sha256": "25bf3ad0eb5712150a78d93a1465feaeb3300268a2c968f0a66b1b1bbe57d8d5",
+          "rows": 4735
+        },
+        "station_features": {
+          "bytes": 53956483,
+          "file_sha256": "f4725897ced769027cbf672c74098dc4f0b73d2a9509bb6274e0889516a12e8a",
+          "rows": 3409200
+        },
+        "station_hour_observations": {
+          "bytes": 7886860,
+          "file_sha256": "8bda5fd08d24231da684611509a42276215f3bab1f2e71a465dd4eac625188d9",
+          "rows": 765624
+        },
+        "station_prediction_targets": {
+          "bytes": 1952402,
+          "file_sha256": "8b19cf4a68e4aac929aab6f99b589db8c27a8752b53a3228dd54adbdad267de2",
+          "rows": 513807
+        },
+        "station_target_intervals": {
+          "bytes": 19948,
+          "file_sha256": "d9edd5a18a45182a3b75f955789efaffa7086b3ff11e806cb2a278270d32f6ef",
+          "rows": 1647
+        },
+        "station_targets_scheduled_sensitivity": {
+          "bytes": 1935463,
+          "file_sha256": "019ed5dbb004af057225946a5b93ea7d4ff52977346e77ee521725069e857185",
+          "rows": 514349
+        },
+        "temporal_features": {
+          "bytes": 9057,
+          "file_sha256": "7304d5205fa67b1bdc1199724c95e0d81b86a78f51fd40f8d57a05eaba5e3b30",
+          "rows": 720
+        },
+        "timetable_slots": {
+          "bytes": 117876,
+          "file_sha256": "0023b6872d964c38c7ae6794f4805c636c9312f195e05f8ba6c52258ed774e0b",
+          "rows": 33283
+        },
+        "topology_features": {
+          "bytes": 114456,
+          "file_sha256": "457c62afdb16ce7fe09ea41a43856cc02e4124941b334710121973e635b74035",
+          "rows": 9336
+        },
+        "train_features": {
+          "bytes": 136561754,
+          "file_sha256": "c4860df10663904143f6ba61552c14f2290f840e42d5e2d0bf751c8ec45b25af",
+          "rows": 1178918
+        },
+        "train_prediction_targets": {
+          "bytes": 38749633,
+          "file_sha256": "cd8cede7f1c271092b1dbbf8e3888a092c6016bc9f9285d96023bc23f3693cf8",
+          "rows": 1282325
+        }
+      }
+    },
+    "inputs_before": {
+      "available_actual_station_horizon_targets": 1540923,
+      "eligible_visit_candidates_by_split": {
+        "test": 145878,
+        "train": 579195,
+        "validation": 49962
+      },
+      "task2": {
+        "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+        "interim": {
+          "railway_topology.parquet": {
+            "bytes": 117149,
+            "file_sha256": "57c53a07e3d3cc3a660a20fc1cda683f54fd4a39dbef6c2c6a97d6a53d173e70",
+            "rows": 9336
+          },
+          "station_metadata.parquet": {
+            "bytes": 44777,
+            "file_sha256": "87b3038175c0fc843e71822d7756ae7d65b8fcaff16a563bf9be7e357418ef67",
+            "rows": 4735
+          },
+          "train_observations.parquet": {
+            "bytes": 59863369,
+            "file_sha256": "16458f8d06b0f5587dea95c1da5effe2ace7858cd6a744e5dac3a3b3c264f418",
+            "rows": 1282325
+          },
+          "train_schedules.parquet": {
+            "bytes": 1924599,
+            "file_sha256": "99a6facfbfb84c1d5844be5e9325b92694e44258f0bc1067a17454f6168c5d65",
+            "rows": 85055
+          }
+        },
+        "preprocessing_manifest_sha256": "3712334630466c544e438bbdfeb4c7d45f3d8f905cf9c1abc9c928eeb5d7b79d",
+        "raw": {
+          "observations": {
+            "bytes": 84928205,
+            "canonical_role": "observations",
+            "local_filename": "stations_zones_mapping.json",
+            "official_filename": "train_routes_delays_Sep2024.csv",
+            "sha256": "732308d17b3006856536061fdbe762026ca9d84489fa6b882d68d6cd4936e492"
+          },
+          "readme": {
+            "bytes": 9989,
+            "canonical_role": "readme",
+            "local_filename": "README.md",
+            "official_filename": "README.md",
+            "sha256": "36b3ceb0b48f9d890a39cd5eafd197eb6d4db5535d413afbc594ee7918a5005b"
+          },
+          "schedule": {
+            "bytes": 5353376,
+            "canonical_role": "schedule",
+            "local_filename": "IRN_edges.csv",
+            "official_filename": "train_routes_Sep2024.csv",
+            "sha256": "127b933ca1baa1c23f595f6bb71f310634199be88c67a139a88f27912f702cb2"
+          },
+          "station_zones": {
+            "bytes": 66202,
+            "canonical_role": "station_zones",
+            "local_filename": "train_delays_Sep2024.json",
+            "official_filename": "stations_zones_mapping.json",
+            "sha256": "b0864d086db014359f6253aaa19b010b0c33767c56e0bc56730e27a7374aa382"
+          },
+          "topology": {
+            "bytes": 135055,
+            "canonical_role": "topology",
+            "local_filename": "train_routes_delays_Sep2024.csv",
+            "official_filename": "IRN_edges.csv",
+            "sha256": "8d9f04bff1b935bfb9b30aa37af630471b74dd1739a01310e3f298b68ca80482"
+          }
+        }
+      },
+      "task3_manifest_sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f",
+      "task3_metadata": {
+        "feature_manifest.json": {
+          "bytes": 145623,
+          "sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f"
+        },
+        "normalization_parameters.json": {
+          "bytes": 368079,
+          "sha256": "a6fb4215fcd36aadc2cd76c0dd1891304ed9e8c7753087966169fb961e283e1f"
+        },
+        "split_manifest.json": {
+          "bytes": 7428,
+          "sha256": "2929404e73d6cafcd353c94df3013f9e64bae4d6171d141c3de3df675dc7ab3a"
+        }
+      },
+      "task3_tables": {
+        "baseline_station_features": {
+          "bytes": 8001810,
+          "file_sha256": "c996bce95609b5b7797347d2f68ef9aae2f7a02f847e889f12ed24f48b8c4d6a",
+          "rows": 784962
+        },
+        "hierarchical_target_membership": {
+          "bytes": 9146177,
+          "file_sha256": "911f9aa7f1cb5ed62465d2b52620c225570fb908aa402b2f6bb65f062c4246ef",
+          "rows": 1550070
+        },
+        "route_features": {
+          "bytes": 1473704,
+          "file_sha256": "cad86527bdad8d1fe1e06b293d033aed58856795a0b4d9706c1fbde5673aa29a",
+          "rows": 85055
+        },
+        "spatial_features": {
+          "bytes": 44726,
+          "file_sha256": "25bf3ad0eb5712150a78d93a1465feaeb3300268a2c968f0a66b1b1bbe57d8d5",
+          "rows": 4735
+        },
+        "station_features": {
+          "bytes": 53956483,
+          "file_sha256": "f4725897ced769027cbf672c74098dc4f0b73d2a9509bb6274e0889516a12e8a",
+          "rows": 3409200
+        },
+        "station_hour_observations": {
+          "bytes": 7886860,
+          "file_sha256": "8bda5fd08d24231da684611509a42276215f3bab1f2e71a465dd4eac625188d9",
+          "rows": 765624
+        },
+        "station_prediction_targets": {
+          "bytes": 1952402,
+          "file_sha256": "8b19cf4a68e4aac929aab6f99b589db8c27a8752b53a3228dd54adbdad267de2",
+          "rows": 513807
+        },
+        "station_target_intervals": {
+          "bytes": 19948,
+          "file_sha256": "d9edd5a18a45182a3b75f955789efaffa7086b3ff11e806cb2a278270d32f6ef",
+          "rows": 1647
+        },
+        "station_targets_scheduled_sensitivity": {
+          "bytes": 1935463,
+          "file_sha256": "019ed5dbb004af057225946a5b93ea7d4ff52977346e77ee521725069e857185",
+          "rows": 514349
+        },
+        "temporal_features": {
+          "bytes": 9057,
+          "file_sha256": "7304d5205fa67b1bdc1199724c95e0d81b86a78f51fd40f8d57a05eaba5e3b30",
+          "rows": 720
+        },
+        "timetable_slots": {
+          "bytes": 117876,
+          "file_sha256": "0023b6872d964c38c7ae6794f4805c636c9312f195e05f8ba6c52258ed774e0b",
+          "rows": 33283
+        },
+        "topology_features": {
+          "bytes": 114456,
+          "file_sha256": "457c62afdb16ce7fe09ea41a43856cc02e4124941b334710121973e635b74035",
+          "rows": 9336
+        },
+        "train_features": {
+          "bytes": 136561754,
+          "file_sha256": "c4860df10663904143f6ba61552c14f2290f840e42d5e2d0bf751c8ec45b25af",
+          "rows": 1178918
+        },
+        "train_prediction_targets": {
+          "bytes": 38749633,
+          "file_sha256": "cd8cede7f1c271092b1dbbf8e3888a092c6016bc9f9285d96023bc23f3693cf8",
+          "rows": 1282325
+        }
+      }
+    },
+    "largest_training_event_roster": 1886,
+    "optional_dependencies_available": {
+      "torch": false,
+      "torch_geometric": false
+    },
+    "process_peak_rss_bytes": 2280873984,
+    "production_graph_published": false,
+    "replay_seconds": [
+      14.623,
+      14.595
+    ],
+    "retrospective_only": true,
+    "static_validation": {
+      "TMA_observations_unmapped": 30,
+      "component_sizes": [
+        4727,
+        6,
+        2
+      ],
+      "directed_connectivity_edges": 18672,
+      "leading_zero_service_ids": 745,
+      "literal_NAN_mapped": true,
+      "nonpositive_distance_connectivity_records": 5,
+      "released_topology_records": 9336,
+      "schedule_visit_occurrences": 85055,
+      "station_nodes": 4735,
+      "train_service_ids": 3892,
+      "train_services_with_unknown_frozen_category": 399
+    },
+    "status": "awaiting_expiration_policy_approval",
+    "training_only_expiration_diagnostic": {
+      "context_event_rows": 257294,
+      "diagnostic_age_minutes": 120,
+      "observed_terminal_support_at_train_end": {
+        "with_terminal": 29991,
+        "without_terminal": 1680
+      },
+      "policy_results": {
+        "age_120m": {
+          "active_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 1291,
+            "mean": 1111.8310880829015,
+            "min": 846,
+            "p50": 1143.0,
+            "p95": 1242.0
+          },
+          "active_hourly": {
+            "cutoffs": 386,
+            "max": 1284,
+            "mean": 1110.158031088083,
+            "min": 848,
+            "p50": 1142.0,
+            "p95": 1239.75
+          },
+          "age_above_diagnostic_threshold_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "age_above_diagnostic_threshold_hourly": {
+            "cutoffs": 386,
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "expiration_transitions_in_training": 36388,
+          "expired_intervals_followed_by_observed_nonterminal_reactivation": 32675,
+          "forecast_coverage": {
+            "event_driven": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 616241,
+                  "supervised": 530721
+                },
+                "2": {
+                  "queries": 587128,
+                  "supervised": 501636
+                },
+                "3": {
+                  "queries": 558014,
+                  "supervised": 476157
+                }
+              },
+              "queries": 1761383,
+              "supervised": 1508514,
+              "unavailable_queries": 252869,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 549836
+            },
+            "hourly_joint": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 428521,
+                  "supervised": 347013
+                },
+                "2": {
+                  "queries": 400076,
+                  "supervised": 342884
+                },
+                "3": {
+                  "queries": 378065,
+                  "supervised": 324442
+                }
+              },
+              "queries": 1206662,
+              "supervised": 1014339,
+              "unavailable_queries": 192323,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 494179
+            }
+          }
+        },
+        "age_1440m": {
+          "active_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 1417,
+            "mean": 1241.5230138169256,
+            "min": 956,
+            "p50": 1281.0,
+            "p95": 1371.0
+          },
+          "active_hourly": {
+            "cutoffs": 386,
+            "max": 1402,
+            "mean": 1239.9093264248704,
+            "min": 956,
+            "p50": 1277.0,
+            "p95": 1368.75
+          },
+          "age_above_diagnostic_threshold_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 195,
+            "mean": 129.69192573402418,
+            "min": 77,
+            "p50": 127.0,
+            "p95": 167.0
+          },
+          "age_above_diagnostic_threshold_hourly": {
+            "cutoffs": 386,
+            "max": 189,
+            "mean": 129.75129533678756,
+            "min": 82,
+            "p50": 126.0,
+            "p95": 167.0
+          },
+          "expiration_transitions_in_training": 416,
+          "expired_intervals_followed_by_observed_nonterminal_reactivation": 20,
+          "forecast_coverage": {
+            "event_driven": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 616241,
+                  "supervised": 530721
+                },
+                "2": {
+                  "queries": 587128,
+                  "supervised": 501636
+                },
+                "3": {
+                  "queries": 558014,
+                  "supervised": 476157
+                }
+              },
+              "queries": 1761383,
+              "supervised": 1508514,
+              "unavailable_queries": 252869,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 549836
+            },
+            "hourly_joint": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 478605,
+                  "supervised": 374419
+                },
+                "2": {
+                  "queries": 438481,
+                  "supervised": 372727
+                },
+                "3": {
+                  "queries": 412969,
+                  "supervised": 353287
+                }
+              },
+              "queries": 1330055,
+              "supervised": 1100433,
+              "unavailable_queries": 229622,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 494179
+            }
+          }
+        },
+        "age_240m": {
+          "active_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 1375,
+            "mean": 1196.4619602763385,
+            "min": 918,
+            "p50": 1234.0,
+            "p95": 1324.0
+          },
+          "active_hourly": {
+            "cutoffs": 386,
+            "max": 1357,
+            "mean": 1195.0077720207255,
+            "min": 919,
+            "p50": 1233.0,
+            "p95": 1323.75
+          },
+          "age_above_diagnostic_threshold_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 129,
+            "mean": 84.63087219343696,
+            "min": 47,
+            "p50": 82.0,
+            "p95": 111.0
+          },
+          "age_above_diagnostic_threshold_hourly": {
+            "cutoffs": 386,
+            "max": 128,
+            "mean": 84.84974093264249,
+            "min": 52,
+            "p50": 82.0,
+            "p95": 111.75
+          },
+          "expiration_transitions_in_training": 6229,
+          "expired_intervals_followed_by_observed_nonterminal_reactivation": 4936,
+          "forecast_coverage": {
+            "event_driven": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 616241,
+                  "supervised": 530721
+                },
+                "2": {
+                  "queries": 587128,
+                  "supervised": 501636
+                },
+                "3": {
+                  "queries": 558014,
+                  "supervised": 476157
+                }
+              },
+              "queries": 1761383,
+              "supervised": 1508514,
+              "unavailable_queries": 252869,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 549836
+            },
+            "hourly_joint": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 461273,
+                  "supervised": 368979
+                },
+                "2": {
+                  "queries": 429560,
+                  "supervised": 366867
+                },
+                "3": {
+                  "queries": 405570,
+                  "supervised": 347532
+                }
+              },
+              "queries": 1296403,
+              "supervised": 1083378,
+              "unavailable_queries": 213025,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 494179
+            }
+          }
+        },
+        "age_360m": {
+          "active_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 1389,
+            "mean": 1215.5001295336788,
+            "min": 933,
+            "p50": 1254.0,
+            "p95": 1342.0
+          },
+          "active_hourly": {
+            "cutoffs": 386,
+            "max": 1375,
+            "mean": 1213.919689119171,
+            "min": 933,
+            "p50": 1252.0,
+            "p95": 1340.5
+          },
+          "age_above_diagnostic_threshold_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 159,
+            "mean": 103.6690414507772,
+            "min": 59,
+            "p50": 101.0,
+            "p95": 137.0
+          },
+          "age_above_diagnostic_threshold_hourly": {
+            "cutoffs": 386,
+            "max": 158,
+            "mean": 103.76165803108809,
+            "min": 64,
+            "p50": 100.0,
+            "p95": 137.0
+          },
+          "expiration_transitions_in_training": 1924,
+          "expired_intervals_followed_by_observed_nonterminal_reactivation": 1185,
+          "forecast_coverage": {
+            "event_driven": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 616241,
+                  "supervised": 530721
+                },
+                "2": {
+                  "queries": 587128,
+                  "supervised": 501636
+                },
+                "3": {
+                  "queries": 558014,
+                  "supervised": 476157
+                }
+              },
+              "queries": 1761383,
+              "supervised": 1508514,
+              "unavailable_queries": 252869,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 549836
+            },
+            "hourly_joint": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 468573,
+                  "supervised": 373179
+                },
+                "2": {
+                  "queries": 435126,
+                  "supervised": 371098
+                },
+                "3": {
+                  "queries": 410619,
+                  "supervised": 351686
+                }
+              },
+              "queries": 1314318,
+              "supervised": 1095963,
+              "unavailable_queries": 218355,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 494179
+            }
+          }
+        },
+        "age_480m": {
+          "active_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 1392,
+            "mean": 1221.8975388601036,
+            "min": 939,
+            "p50": 1261.0,
+            "p95": 1348.0
+          },
+          "active_hourly": {
+            "cutoffs": 386,
+            "max": 1380,
+            "mean": 1220.2927461139896,
+            "min": 939,
+            "p50": 1258.0,
+            "p95": 1346.5
+          },
+          "age_above_diagnostic_threshold_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 167,
+            "mean": 110.06645077720208,
+            "min": 65,
+            "p50": 107.0,
+            "p95": 144.0
+          },
+          "age_above_diagnostic_threshold_hourly": {
+            "cutoffs": 386,
+            "max": 164,
+            "mean": 110.13471502590673,
+            "min": 70,
+            "p50": 106.0,
+            "p95": 145.0
+          },
+          "expiration_transitions_in_training": 817,
+          "expired_intervals_followed_by_observed_nonterminal_reactivation": 324,
+          "forecast_coverage": {
+            "event_driven": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 616241,
+                  "supervised": 530721
+                },
+                "2": {
+                  "queries": 587128,
+                  "supervised": 501636
+                },
+                "3": {
+                  "queries": 558014,
+                  "supervised": 476157
+                }
+              },
+              "queries": 1761383,
+              "supervised": 1508514,
+              "unavailable_queries": 252869,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 549836
+            },
+            "hourly_joint": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 471033,
+                  "supervised": 374047
+                },
+                "2": {
+                  "queries": 436605,
+                  "supervised": 372085
+                },
+                "3": {
+                  "queries": 411865,
+                  "supervised": 352663
+                }
+              },
+              "queries": 1319503,
+              "supervised": 1098795,
+              "unavailable_queries": 220708,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 494179
+            }
+          }
+        },
+        "age_720m": {
+          "active_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 1403,
+            "mean": 1228.1095423143352,
+            "min": 947,
+            "p50": 1266.0,
+            "p95": 1357.0
+          },
+          "active_hourly": {
+            "cutoffs": 386,
+            "max": 1391,
+            "mean": 1226.5155440414508,
+            "min": 947,
+            "p50": 1263.0,
+            "p95": 1354.75
+          },
+          "age_above_diagnostic_threshold_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 173,
+            "mean": 116.2784542314335,
+            "min": 67,
+            "p50": 114.0,
+            "p95": 148.0
+          },
+          "age_above_diagnostic_threshold_hourly": {
+            "cutoffs": 386,
+            "max": 166,
+            "mean": 116.35751295336787,
+            "min": 73,
+            "p50": 113.0,
+            "p95": 148.75
+          },
+          "expiration_transitions_in_training": 472,
+          "expired_intervals_followed_by_observed_nonterminal_reactivation": 60,
+          "forecast_coverage": {
+            "event_driven": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 616241,
+                  "supervised": 530721
+                },
+                "2": {
+                  "queries": 587128,
+                  "supervised": 501636
+                },
+                "3": {
+                  "queries": 558014,
+                  "supervised": 476157
+                }
+              },
+              "queries": 1761383,
+              "supervised": 1508514,
+              "unavailable_queries": 252869,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 549836
+            },
+            "hourly_joint": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 473435,
+                  "supervised": 374349
+                },
+                "2": {
+                  "queries": 437534,
+                  "supervised": 372532
+                },
+                "3": {
+                  "queries": 412517,
+                  "supervised": 353083
+                }
+              },
+              "queries": 1323486,
+              "supervised": 1099964,
+              "unavailable_queries": 223522,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 494179
+            }
+          }
+        },
+        "next_schedule_with_bounded_grace": {
+          "active_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 1352,
+            "mean": 1178.65,
+            "min": 910,
+            "p50": 1216.0,
+            "p95": 1308.0
+          },
+          "active_hourly": {
+            "cutoffs": 386,
+            "max": 1347,
+            "mean": 1177.30310880829,
+            "min": 913,
+            "p50": 1215.0,
+            "p95": 1304.75
+          },
+          "age_above_diagnostic_threshold_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 115,
+            "mean": 66.81891191709845,
+            "min": 30,
+            "p50": 64.0,
+            "p95": 94.0
+          },
+          "age_above_diagnostic_threshold_hourly": {
+            "cutoffs": 386,
+            "max": 110,
+            "mean": 67.14507772020725,
+            "min": 35,
+            "p50": 64.0,
+            "p95": 95.75
+          },
+          "expiration_transitions_in_training": 14877,
+          "expired_intervals_followed_by_observed_nonterminal_reactivation": 13396,
+          "forecast_coverage": {
+            "event_driven": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 616241,
+                  "supervised": 530721
+                },
+                "2": {
+                  "queries": 587128,
+                  "supervised": 501636
+                },
+                "3": {
+                  "queries": 558014,
+                  "supervised": 476157
+                }
+              },
+              "queries": 1761383,
+              "supervised": 1508514,
+              "unavailable_queries": 252869,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 549836
+            },
+            "hourly_joint": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 454439,
+                  "supervised": 366638
+                },
+                "2": {
+                  "queries": 422816,
+                  "supervised": 362299
+                },
+                "3": {
+                  "queries": 399301,
+                  "supervised": 342663
+                }
+              },
+              "queries": 1276556,
+              "supervised": 1071600,
+              "unavailable_queries": 204956,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 494179
+            }
+          }
+        },
+        "terminal_only": {
+          "active_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 1886,
+            "mean": 1559.1548791018997,
+            "min": 1128,
+            "p50": 1548.0,
+            "p95": 1827.0
+          },
+          "active_hourly": {
+            "cutoffs": 386,
+            "max": 1879,
+            "mean": 1557.0129533678758,
+            "min": 1130,
+            "p50": 1548.0,
+            "p95": 1827.0
+          },
+          "age_above_diagnostic_threshold_event_cutoffs": {
+            "cutoffs": 23160,
+            "max": 695,
+            "mean": 447.3237910189983,
+            "min": 229,
+            "p50": 444.0,
+            "p95": 635.0
+          },
+          "age_above_diagnostic_threshold_hourly": {
+            "cutoffs": 386,
+            "max": 677,
+            "mean": 446.85492227979273,
+            "min": 231,
+            "p50": 445.5,
+            "p95": 632.75
+          },
+          "expiration_transitions_in_training": 0,
+          "expired_intervals_followed_by_observed_nonterminal_reactivation": 0,
+          "forecast_coverage": {
+            "event_driven": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 616241,
+                  "supervised": 530721
+                },
+                "2": {
+                  "queries": 587128,
+                  "supervised": 501636
+                },
+                "3": {
+                  "queries": 558014,
+                  "supervised": 476157
+                }
+              },
+              "queries": 1761383,
+              "supervised": 1508514,
+              "unavailable_queries": 252869,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 549836
+            },
+            "hourly_joint": {
+              "by_scheduled_step": {
+                "1": {
+                  "queries": 601007,
+                  "supervised": 374419
+                },
+                "2": {
+                  "queries": 450679,
+                  "supervised": 372737
+                },
+                "3": {
+                  "queries": 414924,
+                  "supervised": 353287
+                }
+              },
+              "queries": 1466610,
+              "supervised": 1100443,
+              "unavailable_queries": 366167,
+              "unique_target_coverage_vs_terminal_only": 1.0,
+              "unique_target_visits": 494179
+            }
+          }
+        }
+      },
+      "post_terminal_conflicting_training_events": 1316,
+      "training_event_cutoffs": 23160,
+      "training_event_rows": 648715,
+      "training_hours": 386,
+      "training_runs_with_events": 31671
+    }
+  },
+  "graph_manifest": {
+    "artifacts": {
+      "dynamic/event_cutoff_index.parquet": {
+        "bytes": 347861,
+        "file_sha256": "26efd773fac939b6309d0df3cacca60cf721e5b922ff3d5724dab2d923fde9c1",
+        "logical_sha256": "62e53735308434cdb499f9b67c50720d166494eaf56b2afdafc8b16f43e577f2",
+        "rows": 43089,
+        "schema": [
+          {
+            "name": "cutoff_minute",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "available_arrivals",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "affected_runs",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "active_train_nodes",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "prediction_cutoff",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          },
+          {
+            "name": "split",
+            "nullable": true,
+            "type": "large_string"
+          }
+        ]
+      },
+      "dynamic/station_feature_index.parquet": {
+        "bytes": 4819,
+        "file_sha256": "9b894052ec5694ffb594983f3e9bea810464da8c8f1b757eeeb38cf9d16a4824",
+        "logical_sha256": "560868b2e0de8f7e363e140fb969d45d4bb72cecd8b9f11078fb7a0d944a69e3",
+        "rows": 720,
+        "schema": [
+          {
+            "name": "cutoff_hour",
+            "nullable": true,
+            "type": "int16"
+          },
+          {
+            "name": "prediction_cutoff",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          },
+          {
+            "name": "split",
+            "nullable": true,
+            "type": "large_string"
+          }
+        ]
+      },
+      "dynamic/terminal_updates.parquet": {
+        "bytes": 417409,
+        "file_sha256": "b9530e18a416dbff52f7a04a5c6e9e9dcdf44b98505c10003f5483aea1e2c5aa",
+        "logical_sha256": "32e156fe2b46394660543565f2e0569bf8482e25426820dcb1c837e7a7eda93a",
+        "rows": 54314,
+        "schema": [
+          {
+            "name": "run_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "source_row_number",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "deactivation_cutoff_minute",
+            "nullable": true,
+            "type": "int32"
+          }
+        ]
+      },
+      "dynamic/train_node_updates.parquet": {
+        "bytes": 33904419,
+        "file_sha256": "6377c4c6f47659d0b33a97a24b1866a7f6f5ab81d5180e44e219e4ee9c85e58d",
+        "logical_sha256": "f151311268b09b044c17f97842c2e908c04a857af73ba230f50ea11c506a766f",
+        "rows": 1124176,
+        "schema": [
+          {
+            "name": "update_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "run_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "service_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "station_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "source_row_number",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "matched_schedule_source_row",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "origin_minute",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "event_minute",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "state_start",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "active_until",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "latest_arrival_delay_minutes",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "route_position",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "scheduled_route_stops",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "scheduled_progress_ratio",
+            "nullable": true,
+            "type": "double"
+          },
+          {
+            "name": "scheduled_distance_km",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "remaining_scheduled_distance_km",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "remaining_scheduled_stops",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "scheduled_dwell_minutes",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "scheduled_running_minutes",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "station_occurrence",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "run_delay_change_count",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "run_latest_delay_change_minutes",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "run_mean_delay_change_minutes",
+            "nullable": true,
+            "type": "double"
+          }
+        ]
+      },
+      "graph_snapshot_index.parquet": {
+        "bytes": 27849,
+        "file_sha256": "be50a524917d9b2f41169c375a472d36f1ac7580a510733dd6aea5e1ecefeab7",
+        "logical_sha256": "08340aeb40fb8d8b991afe9cef383a427669a11f1f47da451211dac8b86d4b35",
+        "rows": 720,
+        "schema": [
+          {
+            "name": "cutoff_minute",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "cutoff_hour",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "split",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "active_train_nodes",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "station_nodes",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "interaction_candidates",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "interaction_pairs_retained",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "interaction_pairs_dropped",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "isolated_interaction_train_nodes",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "edge_count_connected_to",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "edge_count_latest_observed_at",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "edge_count_scheduled_to_visit",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "edge_count_observed_train",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "edge_count_scheduled_train",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "edge_count_potential_interaction",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "total_directed_edges",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "prediction_cutoff",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          }
+        ]
+      },
+      "static/station_edges.parquet": {
+        "bytes": 277744,
+        "file_sha256": "14ef7c64ff634fe2285eb72d641ed9f8a9a05feb38e8119f8920bdb6eddd4787",
+        "logical_sha256": "51689d13e43969858dc5f369c8054760e9d6d1a20c82af6170b44a14ed53fa2f",
+        "rows": 18672,
+        "schema": [
+          {
+            "name": "source_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "destination_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "source_row_number",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "from_station_code",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "to_station_code",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "distance_raw",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "distance_km",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "ntrains_raw",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "ntrains",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "valid_topology_distance",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "released_connectivity_eligible",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "released_component_id",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "usable_distance_km",
+            "nullable": true,
+            "type": "int32"
+          }
+        ]
+      },
+      "static/station_nodes.parquet": {
+        "bytes": 31008,
+        "file_sha256": "2f541a3eb21189422986a4e3579849105610881475728a88883e14d64388fbfa",
+        "logical_sha256": "90d7345a356b14161bdb78efebd1148d824f79c60560d1d552d044d7f2822edb",
+        "rows": 4735,
+        "schema": [
+          {
+            "name": "station_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "station_code",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "station_zone",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "released_component_id",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "released_component_size",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "station_degree",
+            "nullable": true,
+            "type": "int32"
+          }
+        ]
+      },
+      "static/train_route_templates.parquet": {
+        "bytes": 1951288,
+        "file_sha256": "4fa9edac93de1096a5567546811b4de0da97dcb8f23d9739b4363eced29b6343",
+        "logical_sha256": "ee0aec4cf2e1164baee55483e1e5bdecbb65a2b55f9b8df0acffabb15af5526b",
+        "rows": 85055,
+        "schema": [
+          {
+            "name": "schedule_row_number",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "train_number",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "station_code",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "scheduled_arrival_clock_minute",
+            "nullable": true,
+            "type": "int16"
+          },
+          {
+            "name": "scheduled_departure_clock_minute",
+            "nullable": true,
+            "type": "int16"
+          },
+          {
+            "name": "candidate_arrival_offset_minutes",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "candidate_departure_offset_minutes",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "route_position_valid",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "route_position",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "scheduled_route_stops",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "scheduled_progress_ratio",
+            "nullable": true,
+            "type": "double"
+          },
+          {
+            "name": "scheduled_distance_km",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "remaining_scheduled_distance_km",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "remaining_scheduled_stops",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "is_origin",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "is_destination",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "scheduled_dwell_minutes",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "scheduled_running_minutes",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "station_occurrence",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "route_file_order",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "route_serial",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "route_serial_order",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "station_occurrence_in_file_order",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "station_occurrence_by_route_serial",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "route_order_conflict",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "duplicate_route_serial",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "constant_clock_multistop_route",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "repeated_station_in_route",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "distance_from_origin_km",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "service_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "station_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "next_1_schedule_row",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "next_2_schedule_row",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "next_3_schedule_row",
+            "nullable": true,
+            "type": "int64"
+          }
+        ]
+      },
+      "static/train_run_index.parquet": {
+        "bytes": 287428,
+        "file_sha256": "197bd71f4f2b21376da8e39a8cfda7e2dff66aa95e99c2d7fd4fee8a444c4761",
+        "logical_sha256": "d1c6e7f54e563fba1f6c7a5e2f408f52bc1e9544f200c4272db1ba0d057daeb3",
+        "rows": 57485,
+        "schema": [
+          {
+            "name": "run_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "train_number",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "date_key_raw",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "candidate_run_id",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "service_index",
+            "nullable": true,
+            "type": "uint32"
+          }
+        ]
+      },
+      "static/train_service_index.parquet": {
+        "bytes": 22582,
+        "file_sha256": "b61694c42e5f736cdb9b04c09f0109fbd58eb5a0feaa87c91fa828b63972a2cf",
+        "logical_sha256": "5b24b0be7ae19a552a5cc300ff311fa12c5ba974c1f07a0da19adf8a38086402",
+        "rows": 3892,
+        "schema": [
+          {
+            "name": "service_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "train_number",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "frozen_train_category",
+            "nullable": true,
+            "type": "int32"
+          }
+        ]
+      },
+      "supervision/event_driven_train_queries.parquet": {
+        "bytes": 61746759,
+        "file_sha256": "1d4e35ad2c968218186f6bd38e5233d5661f1ab143b982d56f204d9eecc87088",
+        "logical_sha256": "0729e78022c369234ba41f2aec5c1c971958e136c14b4d5fd586d8112278d633",
+        "rows": 2513012,
+        "schema": [
+          {
+            "name": "sample_id",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "family",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "split",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "cutoff_minute",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "prediction_cutoff",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          },
+          {
+            "name": "run_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "candidate_run_id",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "service_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "train_number",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "update_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "latest_source_row_number",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "matched_schedule_source_row",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "target_schedule_row",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "target_station_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "target_station_code",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "station_step",
+            "nullable": true,
+            "type": "int8"
+          },
+          {
+            "name": "conditional_scheduled_target_time",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          },
+          {
+            "name": "scheduled_lead_minutes",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "scheduled_dwell_minutes",
+            "nullable": true,
+            "type": "int32"
+          }
+        ]
+      },
+      "supervision/event_driven_train_supervision.parquet": {
+        "bytes": 31813468,
+        "file_sha256": "38f68583f7f2e3957107e9039e15f292f30256734d1ef72bf702001a37385a95",
+        "logical_sha256": "f612029030b548a02226da10565509f8e5882f9a7fbce77f22875ecd358cbd11",
+        "rows": 2513012,
+        "schema": [
+          {
+            "name": "sample_id",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "target_available",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "supervision_outcome",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "source_row_number",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "source_row_id",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "arrival_delay_minutes",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "departure_delay_minutes",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "valid_reported_departure_label",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "independent_departure_provenance",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "severe_delay",
+            "nullable": true,
+            "type": "int8"
+          },
+          {
+            "name": "candidate_reported_actual_arrival",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          },
+          {
+            "name": "candidate_actual_hour",
+            "nullable": true,
+            "type": "int16"
+          },
+          {
+            "name": "candidate_scheduled_hour",
+            "nullable": true,
+            "type": "int16"
+          },
+          {
+            "name": "realized_lead_minutes",
+            "nullable": true,
+            "type": "int32"
+          }
+        ]
+      },
+      "supervision/hierarchical_alignment.parquet": {
+        "bytes": 18647000,
+        "file_sha256": "f77c3ffdc611ef0ce09137802d0e9975ef6b940a85cf9c3029499ffa7747542e",
+        "logical_sha256": "c8ca8991bc0658570251f3c46d9bfd3b53c8a367b0ecdb5b16aec1804922d004",
+        "rows": 3083372,
+        "schema": [
+          {
+            "name": "station_code",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "split",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "target_hour",
+            "nullable": true,
+            "type": "int16"
+          },
+          {
+            "name": "target_delay_sum_minutes",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "eligible_observation_count",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "target_mean_minutes",
+            "nullable": true,
+            "type": "double"
+          },
+          {
+            "name": "target_available",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "view",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "cutoff_hour",
+            "nullable": true,
+            "type": "int16"
+          },
+          {
+            "name": "horizon_hours",
+            "nullable": true,
+            "type": "int8"
+          },
+          {
+            "name": "prediction_cutoff",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          },
+          {
+            "name": "target_interval_start",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          },
+          {
+            "name": "target_interval_end",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          },
+          {
+            "name": "matched_query_count",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "matched_unique_visit_count",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "matched_delay_sum_minutes",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "full_station_target_member_count",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "unmatched_visit_count",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "coverage_ratio",
+            "nullable": true,
+            "type": "double"
+          },
+          {
+            "name": "full_cohort_alignment",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "partial_cohort_alignment",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "matched_subset_mean_minutes",
+            "nullable": true,
+            "type": "double"
+          }
+        ]
+      },
+      "supervision/hierarchical_matches.parquet": {
+        "bytes": 19849915,
+        "file_sha256": "8c2470fc0e9619bdc5177ada9e059eafe2306132e68b98441529b64d37a9d833",
+        "logical_sha256": "9a89d593700d3e59cff4cb5ebd11adc813296f9e6a4ac5e5ff39d2c5644c9389",
+        "rows": 2215924,
+        "schema": [
+          {
+            "name": "view",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "split",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "cutoff_hour",
+            "nullable": true,
+            "type": "int16"
+          },
+          {
+            "name": "horizon_hours",
+            "nullable": true,
+            "type": "int8"
+          },
+          {
+            "name": "target_hour",
+            "nullable": true,
+            "type": "int16"
+          },
+          {
+            "name": "station_code",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "sample_id",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "source_row_number",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "arrival_delay_minutes",
+            "nullable": true,
+            "type": "int32"
+          }
+        ]
+      },
+      "supervision/hourly_joint_train_queries.parquet": {
+        "bytes": 41124396,
+        "file_sha256": "c0f46df5c0c6c903fc5f819d0e561a000669a545b978764ced8693bef7ab27bd",
+        "logical_sha256": "a747c8dc99794857ec56861bca28bcfbfbcef849d4db1d4c1149378f7f8dffe9",
+        "rows": 1871848,
+        "schema": [
+          {
+            "name": "sample_id",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "family",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "split",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "cutoff_minute",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "prediction_cutoff",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          },
+          {
+            "name": "run_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "candidate_run_id",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "service_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "train_number",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "update_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "latest_source_row_number",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "matched_schedule_source_row",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "target_schedule_row",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "target_station_index",
+            "nullable": true,
+            "type": "uint32"
+          },
+          {
+            "name": "target_station_code",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "station_step",
+            "nullable": true,
+            "type": "int8"
+          },
+          {
+            "name": "conditional_scheduled_target_time",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          },
+          {
+            "name": "scheduled_lead_minutes",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "scheduled_dwell_minutes",
+            "nullable": true,
+            "type": "int32"
+          }
+        ]
+      },
+      "supervision/hourly_joint_train_supervision.parquet": {
+        "bytes": 22863007,
+        "file_sha256": "d8864598a3c396002f2042bf9067dcbae8d87771de195556a1fb13b25adee7aa",
+        "logical_sha256": "8db6616d80c776538679676cc103fc7b021ae0c1ee2a28968e9d2fb16e45eff8",
+        "rows": 1871848,
+        "schema": [
+          {
+            "name": "sample_id",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "target_available",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "supervision_outcome",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "source_row_number",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "source_row_id",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "arrival_delay_minutes",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "departure_delay_minutes",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "valid_reported_departure_label",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "independent_departure_provenance",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "severe_delay",
+            "nullable": true,
+            "type": "int8"
+          },
+          {
+            "name": "candidate_reported_actual_arrival",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          },
+          {
+            "name": "candidate_actual_hour",
+            "nullable": true,
+            "type": "int16"
+          },
+          {
+            "name": "candidate_scheduled_hour",
+            "nullable": true,
+            "type": "int16"
+          },
+          {
+            "name": "realized_lead_minutes",
+            "nullable": true,
+            "type": "int32"
+          }
+        ]
+      },
+      "supervision/station_forecast_index.parquet": {
+        "bytes": 20194,
+        "file_sha256": "c7660a276a185f780a637f966bf44a7e65ad1439568848d039deb9fbba4e92d2",
+        "logical_sha256": "e69e06b8d3775b5ab794e85a798db03e83c50a146334a5bf2b94351393361adc",
+        "rows": 1647,
+        "schema": [
+          {
+            "name": "split",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "cutoff_hour",
+            "nullable": true,
+            "type": "int16"
+          },
+          {
+            "name": "horizon_hours",
+            "nullable": true,
+            "type": "int8"
+          },
+          {
+            "name": "target_hour",
+            "nullable": true,
+            "type": "int16"
+          },
+          {
+            "name": "prediction_cutoff",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          },
+          {
+            "name": "target_interval_start",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          },
+          {
+            "name": "target_interval_end",
+            "nullable": true,
+            "type": "timestamp[ms]"
+          }
+        ]
+      }
+    },
+    "availability": "Assumed candidate event minute strictly before cutoff. Run date, timetable, and topology historically unverified.",
+    "configuration": {
+      "activation": {
+        "evidence": "first eligible candidate run arrival strictly before cutoff",
+        "stale_expiration": 360,
+        "stale_expiration_status": "approved_observation_age_minutes",
+        "stale_reactivation": "allow_fresh_eligible_arrival_for_nonterminal_run",
+        "terminal": "deactivate after first eligible terminal arrival, including simultaneous batches"
+      },
+      "additional_train_cutoffs": "one minute after eligible arrival event minute",
+      "availability_proxy": "candidate event minute strictly before prediction cutoff",
+      "context_hours": 168,
+      "dataset_version": "rstgcn_v1",
+      "delay_unit": "minutes",
+      "expiration_diagnostic": {
+        "comparison_age_minutes": 120,
+        "fixed_caps_minutes": [
+          120,
+          240,
+          360,
+          480,
+          720,
+          1440
+        ],
+        "initialize_from_context": true,
+        "schedule_aware": {
+          "maximum_cap_minutes": 720,
+          "minimum_cap_minutes": 120,
+          "next_scheduled_grace_minutes": 60
+        },
+        "split": "train"
+      },
+      "graph_update_strategy": "hybrid",
+      "graph_version": "dhstgn_graph_v1",
+      "independent_departure_supervision": false,
+      "maximum_potential_train_neighbors": 16,
+      "potential_interaction_window_minutes": 30,
+      "primary_joint_cutoffs": "hourly",
+      "setting": "retrospective_chronological",
+      "severe_threshold_minutes": 60,
+      "splits": {
+        "context": [
+          "2024-09-01 00:00",
+          "2024-09-08 00:00"
+        ],
+        "test": [
+          "2024-09-26 08:00",
+          "2024-10-01 00:00"
+        ],
+        "train": [
+          "2024-09-08 00:00",
+          "2024-09-24 02:00"
+        ],
+        "validation": [
+          "2024-09-24 02:00",
+          "2024-09-26 08:00"
+        ]
+      },
+      "station_horizons_hours": [
+        1,
+        2,
+        3
+      ],
+      "station_interval_minutes": 60,
+      "strict_historical_forecasting_eligible": 0,
+      "task3_manifest_sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f",
+      "temporal_history": [
+        "recent",
+        "daily",
+        "weekly"
+      ],
+      "time_basis": "assumed Asia/Kolkata local wall time",
+      "train_horizons_scheduled_visits": [
+        1,
+        2,
+        3
+      ]
+    },
+    "dataset_version": "rstgcn_v1",
+    "deterministic_rerun": true,
+    "external_datasets": [],
+    "future_target_membership_used_in_inputs": false,
+    "graph_version": "dhstgn_graph_v1",
+    "hierarchy": "Exact same-cutoff and same-visit membership per view. Direct consistency requires full-cohort coverage.",
+    "independent_departure_supervision": false,
+    "indexing": "Persistent lexical station and service indices. Lexical release run IDs, active nodes locally compacted at each cutoff.",
+    "inputs": {
+      "available_actual_station_horizon_targets": 1540923,
+      "eligible_visit_candidates_by_split": {
+        "test": 145878,
+        "train": 579195,
+        "validation": 49962
+      },
+      "task2": {
+        "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+        "interim": {
+          "railway_topology.parquet": {
+            "bytes": 117149,
+            "file_sha256": "57c53a07e3d3cc3a660a20fc1cda683f54fd4a39dbef6c2c6a97d6a53d173e70",
+            "rows": 9336
+          },
+          "station_metadata.parquet": {
+            "bytes": 44777,
+            "file_sha256": "87b3038175c0fc843e71822d7756ae7d65b8fcaff16a563bf9be7e357418ef67",
+            "rows": 4735
+          },
+          "train_observations.parquet": {
+            "bytes": 59863369,
+            "file_sha256": "16458f8d06b0f5587dea95c1da5effe2ace7858cd6a744e5dac3a3b3c264f418",
+            "rows": 1282325
+          },
+          "train_schedules.parquet": {
+            "bytes": 1924599,
+            "file_sha256": "99a6facfbfb84c1d5844be5e9325b92694e44258f0bc1067a17454f6168c5d65",
+            "rows": 85055
+          }
+        },
+        "preprocessing_manifest_sha256": "3712334630466c544e438bbdfeb4c7d45f3d8f905cf9c1abc9c928eeb5d7b79d",
+        "raw": {
+          "observations": {
+            "bytes": 84928205,
+            "canonical_role": "observations",
+            "local_filename": "stations_zones_mapping.json",
+            "official_filename": "train_routes_delays_Sep2024.csv",
+            "sha256": "732308d17b3006856536061fdbe762026ca9d84489fa6b882d68d6cd4936e492"
+          },
+          "readme": {
+            "bytes": 9989,
+            "canonical_role": "readme",
+            "local_filename": "README.md",
+            "official_filename": "README.md",
+            "sha256": "36b3ceb0b48f9d890a39cd5eafd197eb6d4db5535d413afbc594ee7918a5005b"
+          },
+          "schedule": {
+            "bytes": 5353376,
+            "canonical_role": "schedule",
+            "local_filename": "IRN_edges.csv",
+            "official_filename": "train_routes_Sep2024.csv",
+            "sha256": "127b933ca1baa1c23f595f6bb71f310634199be88c67a139a88f27912f702cb2"
+          },
+          "station_zones": {
+            "bytes": 66202,
+            "canonical_role": "station_zones",
+            "local_filename": "train_delays_Sep2024.json",
+            "official_filename": "stations_zones_mapping.json",
+            "sha256": "b0864d086db014359f6253aaa19b010b0c33767c56e0bc56730e27a7374aa382"
+          },
+          "topology": {
+            "bytes": 135055,
+            "canonical_role": "topology",
+            "local_filename": "train_routes_delays_Sep2024.csv",
+            "official_filename": "IRN_edges.csv",
+            "sha256": "8d9f04bff1b935bfb9b30aa37af630471b74dd1739a01310e3f298b68ca80482"
+          }
+        }
+      },
+      "task3_manifest_sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f",
+      "task3_metadata": {
+        "feature_manifest.json": {
+          "bytes": 145623,
+          "sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f"
+        },
+        "normalization_parameters.json": {
+          "bytes": 368079,
+          "sha256": "a6fb4215fcd36aadc2cd76c0dd1891304ed9e8c7753087966169fb961e283e1f"
+        },
+        "split_manifest.json": {
+          "bytes": 7428,
+          "sha256": "2929404e73d6cafcd353c94df3013f9e64bae4d6171d141c3de3df675dc7ab3a"
+        }
+      },
+      "task3_tables": {
+        "baseline_station_features": {
+          "bytes": 8001810,
+          "file_sha256": "c996bce95609b5b7797347d2f68ef9aae2f7a02f847e889f12ed24f48b8c4d6a",
+          "rows": 784962
+        },
+        "hierarchical_target_membership": {
+          "bytes": 9146177,
+          "file_sha256": "911f9aa7f1cb5ed62465d2b52620c225570fb908aa402b2f6bb65f062c4246ef",
+          "rows": 1550070
+        },
+        "route_features": {
+          "bytes": 1473704,
+          "file_sha256": "cad86527bdad8d1fe1e06b293d033aed58856795a0b4d9706c1fbde5673aa29a",
+          "rows": 85055
+        },
+        "spatial_features": {
+          "bytes": 44726,
+          "file_sha256": "25bf3ad0eb5712150a78d93a1465feaeb3300268a2c968f0a66b1b1bbe57d8d5",
+          "rows": 4735
+        },
+        "station_features": {
+          "bytes": 53956483,
+          "file_sha256": "f4725897ced769027cbf672c74098dc4f0b73d2a9509bb6274e0889516a12e8a",
+          "rows": 3409200
+        },
+        "station_hour_observations": {
+          "bytes": 7886860,
+          "file_sha256": "8bda5fd08d24231da684611509a42276215f3bab1f2e71a465dd4eac625188d9",
+          "rows": 765624
+        },
+        "station_prediction_targets": {
+          "bytes": 1952402,
+          "file_sha256": "8b19cf4a68e4aac929aab6f99b589db8c27a8752b53a3228dd54adbdad267de2",
+          "rows": 513807
+        },
+        "station_target_intervals": {
+          "bytes": 19948,
+          "file_sha256": "d9edd5a18a45182a3b75f955789efaffa7086b3ff11e806cb2a278270d32f6ef",
+          "rows": 1647
+        },
+        "station_targets_scheduled_sensitivity": {
+          "bytes": 1935463,
+          "file_sha256": "019ed5dbb004af057225946a5b93ea7d4ff52977346e77ee521725069e857185",
+          "rows": 514349
+        },
+        "temporal_features": {
+          "bytes": 9057,
+          "file_sha256": "7304d5205fa67b1bdc1199724c95e0d81b86a78f51fd40f8d57a05eaba5e3b30",
+          "rows": 720
+        },
+        "timetable_slots": {
+          "bytes": 117876,
+          "file_sha256": "0023b6872d964c38c7ae6794f4805c636c9312f195e05f8ba6c52258ed774e0b",
+          "rows": 33283
+        },
+        "topology_features": {
+          "bytes": 114456,
+          "file_sha256": "457c62afdb16ce7fe09ea41a43856cc02e4124941b334710121973e635b74035",
+          "rows": 9336
+        },
+        "train_features": {
+          "bytes": 136561754,
+          "file_sha256": "c4860df10663904143f6ba61552c14f2290f840e42d5e2d0bf751c8ec45b25af",
+          "rows": 1178918
+        },
+        "train_prediction_targets": {
+          "bytes": 38749633,
+          "file_sha256": "cd8cede7f1c271092b1dbbf8e3888a092c6016bc9f9285d96023bc23f3693cf8",
+          "rows": 1282325
+        }
+      }
+    },
+    "model_training_performed": false,
+    "node_types": [
+      "train_node",
+      "station_node"
+    ],
+    "normalization_sha256": "d7d14a1e14dd0588827ae0d56076e8d26453dc6324beac53069357be7612ef8a",
+    "optional_frameworks": {
+      "torch": false,
+      "torch_geometric": false
+    },
+    "potential_interactions_are_inferred_proxies": true,
+    "relations": [
+      [
+        "station_node",
+        "connected_to",
+        "station_node"
+      ],
+      [
+        "train_node",
+        "latest_observed_at",
+        "station_node"
+      ],
+      [
+        "train_node",
+        "scheduled_to_visit",
+        "station_node"
+      ],
+      [
+        "station_node",
+        "observed_train",
+        "train_node"
+      ],
+      [
+        "station_node",
+        "scheduled_train",
+        "train_node"
+      ],
+      [
+        "train_node",
+        "potential_interaction",
+        "train_node"
+      ]
+    ],
+    "schema_sha256": "4d78c3f7369d33bd6cadf551c14758c0121d5a99f6a36d9d2b3ea0e0547d3df0",
+    "snapshot_semantics": "Hourly joint and indexed arrival-event query modes. One shared topology and cutoff-local run state deltas.",
+    "software": {
+      "numpy": "2.5.5",
+      "polars": "2.2.0",
+      "pyarrow": "26.0.1",
+      "python": "3.12.2"
+    },
+    "strict_historical_forecasting_eligible": 0,
+    "task3_relative_path": "data/preprocessed/rstgcn_v1",
+    "temporal_history": "Separate recent, daily, weekly and event branches with explicit minute offsets and run presence.",
+    "train_sampling": "Next three supported static visit occurrences from latest eligible run state. Label availability separate."
+  },
+  "inputs_after": {
+    "available_actual_station_horizon_targets": 1540923,
+    "eligible_visit_candidates_by_split": {
+      "test": 145878,
+      "train": 579195,
+      "validation": 49962
+    },
+    "task2": {
+      "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+      "interim": {
+        "railway_topology.parquet": {
+          "bytes": 117149,
+          "file_sha256": "57c53a07e3d3cc3a660a20fc1cda683f54fd4a39dbef6c2c6a97d6a53d173e70",
+          "rows": 9336
+        },
+        "station_metadata.parquet": {
+          "bytes": 44777,
+          "file_sha256": "87b3038175c0fc843e71822d7756ae7d65b8fcaff16a563bf9be7e357418ef67",
+          "rows": 4735
+        },
+        "train_observations.parquet": {
+          "bytes": 59863369,
+          "file_sha256": "16458f8d06b0f5587dea95c1da5effe2ace7858cd6a744e5dac3a3b3c264f418",
+          "rows": 1282325
+        },
+        "train_schedules.parquet": {
+          "bytes": 1924599,
+          "file_sha256": "99a6facfbfb84c1d5844be5e9325b92694e44258f0bc1067a17454f6168c5d65",
+          "rows": 85055
+        }
+      },
+      "preprocessing_manifest_sha256": "3712334630466c544e438bbdfeb4c7d45f3d8f905cf9c1abc9c928eeb5d7b79d",
+      "raw": {
+        "observations": {
+          "bytes": 84928205,
+          "canonical_role": "observations",
+          "local_filename": "stations_zones_mapping.json",
+          "official_filename": "train_routes_delays_Sep2024.csv",
+          "sha256": "732308d17b3006856536061fdbe762026ca9d84489fa6b882d68d6cd4936e492"
+        },
+        "readme": {
+          "bytes": 9989,
+          "canonical_role": "readme",
+          "local_filename": "README.md",
+          "official_filename": "README.md",
+          "sha256": "36b3ceb0b48f9d890a39cd5eafd197eb6d4db5535d413afbc594ee7918a5005b"
+        },
+        "schedule": {
+          "bytes": 5353376,
+          "canonical_role": "schedule",
+          "local_filename": "IRN_edges.csv",
+          "official_filename": "train_routes_Sep2024.csv",
+          "sha256": "127b933ca1baa1c23f595f6bb71f310634199be88c67a139a88f27912f702cb2"
+        },
+        "station_zones": {
+          "bytes": 66202,
+          "canonical_role": "station_zones",
+          "local_filename": "train_delays_Sep2024.json",
+          "official_filename": "stations_zones_mapping.json",
+          "sha256": "b0864d086db014359f6253aaa19b010b0c33767c56e0bc56730e27a7374aa382"
+        },
+        "topology": {
+          "bytes": 135055,
+          "canonical_role": "topology",
+          "local_filename": "train_routes_delays_Sep2024.csv",
+          "official_filename": "IRN_edges.csv",
+          "sha256": "8d9f04bff1b935bfb9b30aa37af630471b74dd1739a01310e3f298b68ca80482"
+        }
+      }
+    },
+    "task3_manifest_sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f",
+    "task3_metadata": {
+      "feature_manifest.json": {
+        "bytes": 145623,
+        "sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f"
+      },
+      "normalization_parameters.json": {
+        "bytes": 368079,
+        "sha256": "a6fb4215fcd36aadc2cd76c0dd1891304ed9e8c7753087966169fb961e283e1f"
+      },
+      "split_manifest.json": {
+        "bytes": 7428,
+        "sha256": "2929404e73d6cafcd353c94df3013f9e64bae4d6171d141c3de3df675dc7ab3a"
+      }
+    },
+    "task3_tables": {
+      "baseline_station_features": {
+        "bytes": 8001810,
+        "file_sha256": "c996bce95609b5b7797347d2f68ef9aae2f7a02f847e889f12ed24f48b8c4d6a",
+        "rows": 784962
+      },
+      "hierarchical_target_membership": {
+        "bytes": 9146177,
+        "file_sha256": "911f9aa7f1cb5ed62465d2b52620c225570fb908aa402b2f6bb65f062c4246ef",
+        "rows": 1550070
+      },
+      "route_features": {
+        "bytes": 1473704,
+        "file_sha256": "cad86527bdad8d1fe1e06b293d033aed58856795a0b4d9706c1fbde5673aa29a",
+        "rows": 85055
+      },
+      "spatial_features": {
+        "bytes": 44726,
+        "file_sha256": "25bf3ad0eb5712150a78d93a1465feaeb3300268a2c968f0a66b1b1bbe57d8d5",
+        "rows": 4735
+      },
+      "station_features": {
+        "bytes": 53956483,
+        "file_sha256": "f4725897ced769027cbf672c74098dc4f0b73d2a9509bb6274e0889516a12e8a",
+        "rows": 3409200
+      },
+      "station_hour_observations": {
+        "bytes": 7886860,
+        "file_sha256": "8bda5fd08d24231da684611509a42276215f3bab1f2e71a465dd4eac625188d9",
+        "rows": 765624
+      },
+      "station_prediction_targets": {
+        "bytes": 1952402,
+        "file_sha256": "8b19cf4a68e4aac929aab6f99b589db8c27a8752b53a3228dd54adbdad267de2",
+        "rows": 513807
+      },
+      "station_target_intervals": {
+        "bytes": 19948,
+        "file_sha256": "d9edd5a18a45182a3b75f955789efaffa7086b3ff11e806cb2a278270d32f6ef",
+        "rows": 1647
+      },
+      "station_targets_scheduled_sensitivity": {
+        "bytes": 1935463,
+        "file_sha256": "019ed5dbb004af057225946a5b93ea7d4ff52977346e77ee521725069e857185",
+        "rows": 514349
+      },
+      "temporal_features": {
+        "bytes": 9057,
+        "file_sha256": "7304d5205fa67b1bdc1199724c95e0d81b86a78f51fd40f8d57a05eaba5e3b30",
+        "rows": 720
+      },
+      "timetable_slots": {
+        "bytes": 117876,
+        "file_sha256": "0023b6872d964c38c7ae6794f4805c636c9312f195e05f8ba6c52258ed774e0b",
+        "rows": 33283
+      },
+      "topology_features": {
+        "bytes": 114456,
+        "file_sha256": "457c62afdb16ce7fe09ea41a43856cc02e4124941b334710121973e635b74035",
+        "rows": 9336
+      },
+      "train_features": {
+        "bytes": 136561754,
+        "file_sha256": "c4860df10663904143f6ba61552c14f2290f840e42d5e2d0bf751c8ec45b25af",
+        "rows": 1178918
+      },
+      "train_prediction_targets": {
+        "bytes": 38749633,
+        "file_sha256": "cd8cede7f1c271092b1dbbf8e3888a092c6016bc9f9285d96023bc23f3693cf8",
+        "rows": 1282325
+      }
+    }
+  },
+  "inputs_before": {
+    "available_actual_station_horizon_targets": 1540923,
+    "eligible_visit_candidates_by_split": {
+      "test": 145878,
+      "train": 579195,
+      "validation": 49962
+    },
+    "task2": {
+      "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+      "interim": {
+        "railway_topology.parquet": {
+          "bytes": 117149,
+          "file_sha256": "57c53a07e3d3cc3a660a20fc1cda683f54fd4a39dbef6c2c6a97d6a53d173e70",
+          "rows": 9336
+        },
+        "station_metadata.parquet": {
+          "bytes": 44777,
+          "file_sha256": "87b3038175c0fc843e71822d7756ae7d65b8fcaff16a563bf9be7e357418ef67",
+          "rows": 4735
+        },
+        "train_observations.parquet": {
+          "bytes": 59863369,
+          "file_sha256": "16458f8d06b0f5587dea95c1da5effe2ace7858cd6a744e5dac3a3b3c264f418",
+          "rows": 1282325
+        },
+        "train_schedules.parquet": {
+          "bytes": 1924599,
+          "file_sha256": "99a6facfbfb84c1d5844be5e9325b92694e44258f0bc1067a17454f6168c5d65",
+          "rows": 85055
+        }
+      },
+      "preprocessing_manifest_sha256": "3712334630466c544e438bbdfeb4c7d45f3d8f905cf9c1abc9c928eeb5d7b79d",
+      "raw": {
+        "observations": {
+          "bytes": 84928205,
+          "canonical_role": "observations",
+          "local_filename": "stations_zones_mapping.json",
+          "official_filename": "train_routes_delays_Sep2024.csv",
+          "sha256": "732308d17b3006856536061fdbe762026ca9d84489fa6b882d68d6cd4936e492"
+        },
+        "readme": {
+          "bytes": 9989,
+          "canonical_role": "readme",
+          "local_filename": "README.md",
+          "official_filename": "README.md",
+          "sha256": "36b3ceb0b48f9d890a39cd5eafd197eb6d4db5535d413afbc594ee7918a5005b"
+        },
+        "schedule": {
+          "bytes": 5353376,
+          "canonical_role": "schedule",
+          "local_filename": "IRN_edges.csv",
+          "official_filename": "train_routes_Sep2024.csv",
+          "sha256": "127b933ca1baa1c23f595f6bb71f310634199be88c67a139a88f27912f702cb2"
+        },
+        "station_zones": {
+          "bytes": 66202,
+          "canonical_role": "station_zones",
+          "local_filename": "train_delays_Sep2024.json",
+          "official_filename": "stations_zones_mapping.json",
+          "sha256": "b0864d086db014359f6253aaa19b010b0c33767c56e0bc56730e27a7374aa382"
+        },
+        "topology": {
+          "bytes": 135055,
+          "canonical_role": "topology",
+          "local_filename": "train_routes_delays_Sep2024.csv",
+          "official_filename": "IRN_edges.csv",
+          "sha256": "8d9f04bff1b935bfb9b30aa37af630471b74dd1739a01310e3f298b68ca80482"
+        }
+      }
+    },
+    "task3_manifest_sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f",
+    "task3_metadata": {
+      "feature_manifest.json": {
+        "bytes": 145623,
+        "sha256": "84bd53decb1658f8030ec1d6edceb313ba31bbf96987ffd745f9aebbd90b6f9f"
+      },
+      "normalization_parameters.json": {
+        "bytes": 368079,
+        "sha256": "a6fb4215fcd36aadc2cd76c0dd1891304ed9e8c7753087966169fb961e283e1f"
+      },
+      "split_manifest.json": {
+        "bytes": 7428,
+        "sha256": "2929404e73d6cafcd353c94df3013f9e64bae4d6171d141c3de3df675dc7ab3a"
+      }
+    },
+    "task3_tables": {
+      "baseline_station_features": {
+        "bytes": 8001810,
+        "file_sha256": "c996bce95609b5b7797347d2f68ef9aae2f7a02f847e889f12ed24f48b8c4d6a",
+        "rows": 784962
+      },
+      "hierarchical_target_membership": {
+        "bytes": 9146177,
+        "file_sha256": "911f9aa7f1cb5ed62465d2b52620c225570fb908aa402b2f6bb65f062c4246ef",
+        "rows": 1550070
+      },
+      "route_features": {
+        "bytes": 1473704,
+        "file_sha256": "cad86527bdad8d1fe1e06b293d033aed58856795a0b4d9706c1fbde5673aa29a",
+        "rows": 85055
+      },
+      "spatial_features": {
+        "bytes": 44726,
+        "file_sha256": "25bf3ad0eb5712150a78d93a1465feaeb3300268a2c968f0a66b1b1bbe57d8d5",
+        "rows": 4735
+      },
+      "station_features": {
+        "bytes": 53956483,
+        "file_sha256": "f4725897ced769027cbf672c74098dc4f0b73d2a9509bb6274e0889516a12e8a",
+        "rows": 3409200
+      },
+      "station_hour_observations": {
+        "bytes": 7886860,
+        "file_sha256": "8bda5fd08d24231da684611509a42276215f3bab1f2e71a465dd4eac625188d9",
+        "rows": 765624
+      },
+      "station_prediction_targets": {
+        "bytes": 1952402,
+        "file_sha256": "8b19cf4a68e4aac929aab6f99b589db8c27a8752b53a3228dd54adbdad267de2",
+        "rows": 513807
+      },
+      "station_target_intervals": {
+        "bytes": 19948,
+        "file_sha256": "d9edd5a18a45182a3b75f955789efaffa7086b3ff11e806cb2a278270d32f6ef",
+        "rows": 1647
+      },
+      "station_targets_scheduled_sensitivity": {
+        "bytes": 1935463,
+        "file_sha256": "019ed5dbb004af057225946a5b93ea7d4ff52977346e77ee521725069e857185",
+        "rows": 514349
+      },
+      "temporal_features": {
+        "bytes": 9057,
+        "file_sha256": "7304d5205fa67b1bdc1199724c95e0d81b86a78f51fd40f8d57a05eaba5e3b30",
+        "rows": 720
+      },
+      "timetable_slots": {
+        "bytes": 117876,
+        "file_sha256": "0023b6872d964c38c7ae6794f4805c636c9312f195e05f8ba6c52258ed774e0b",
+        "rows": 33283
+      },
+      "topology_features": {
+        "bytes": 114456,
+        "file_sha256": "457c62afdb16ce7fe09ea41a43856cc02e4124941b334710121973e635b74035",
+        "rows": 9336
+      },
+      "train_features": {
+        "bytes": 136561754,
+        "file_sha256": "c4860df10663904143f6ba61552c14f2290f840e42d5e2d0bf751c8ec45b25af",
+        "rows": 1178918
+      },
+      "train_prediction_targets": {
+        "bytes": 38749633,
+        "file_sha256": "cd8cede7f1c271092b1dbbf8e3888a092c6016bc9f9285d96023bc23f3693cf8",
+        "rows": 1282325
+      }
+    }
+  },
+  "loader_validation": {
+    "elapsed_seconds": 3.747,
+    "empty_and_first_hour_seconds": 1.886,
+    "event_snapshot_seconds": 0.029,
+    "four_snapshot_history_seconds": 0.726
+  },
+  "normalization": {
+    "fit_partition": "train",
+    "fitted": {
+      "connected_to": {
+        "ntrains": {
+          "has_training_support": true,
+          "max": 227.0,
+          "mean": 8.693551842330763,
+          "min": 1.0,
+          "quantile_sample_count": 97,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            1.0,
+            2.0,
+            4.0,
+            8.0,
+            52.079999999999785
+          ],
+          "scale": 15.257797014389615,
+          "skewness": 4.765561445654445,
+          "training_nonnull_count": 9336,
+          "zero_variance": false
+        },
+        "usable_distance_km": {
+          "has_training_support": true,
+          "max": 3433.0,
+          "mean": 38.134712249490946,
+          "min": 1.0,
+          "quantile_sample_count": 97,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            3.0,
+            7.0,
+            15.0,
+            36.0,
+            308.7599999999999
+          ],
+          "scale": 69.45242885787441,
+          "skewness": 18.53189374710561,
+          "training_nonnull_count": 9331,
+          "zero_variance": false
+        }
+      },
+      "latest_observed_at": {
+        "latest_arrival_delay_minutes": {
+          "has_training_support": true,
+          "max": 1428.0,
+          "mean": 40.97382905118306,
+          "min": 0.0,
+          "quantile_sample_count": 4831,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            0.0,
+            0.0,
+            9.0,
+            31.0,
+            530.6999999999998
+          ],
+          "scale": 99.00267249971084,
+          "skewness": 5.198686708600082,
+          "training_nonnull_count": 468573,
+          "zero_variance": false
+        },
+        "observation_age_minutes": {
+          "has_training_support": true,
+          "max": 360.0,
+          "mean": 46.96161750677056,
+          "min": 1.0,
+          "quantile_sample_count": 4831,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            1.0,
+            12.0,
+            28.0,
+            59.0,
+            268.6999999999998
+          ],
+          "scale": 53.561067814384785,
+          "skewness": 2.4046506611648786,
+          "training_nonnull_count": 468573,
+          "zero_variance": false
+        }
+      },
+      "potential_interaction": {
+        "arrival_delay_difference_minutes": {
+          "has_training_support": true,
+          "max": 745.0,
+          "mean": 0.0,
+          "min": -745.0,
+          "quantile_sample_count": 10962,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            -230.78,
+            -13.0,
+            0.0,
+            14.0,
+            238.38999999999942
+          ],
+          "scale": 63.63010553581353,
+          "skewness": 0.0,
+          "training_nonnull_count": 1063302,
+          "zero_variance": false
+        },
+        "destination_observation_age_minutes": {
+          "has_training_support": true,
+          "max": 360.0,
+          "mean": 55.08340057669411,
+          "min": 1.0,
+          "quantile_sample_count": 10962,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            1.0,
+            16.0,
+            37.0,
+            73.0,
+            280.0
+          ],
+          "scale": 57.82050797343939,
+          "skewness": 2.0364204835487456,
+          "training_nonnull_count": 1063302,
+          "zero_variance": false
+        },
+        "minimum_scheduled_gap_minutes": {
+          "has_training_support": true,
+          "max": 30.0,
+          "mean": 16.306814056589754,
+          "min": 0.0,
+          "quantile_sample_count": 10962,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            0.0,
+            10.0,
+            15.0,
+            25.0,
+            30.0
+          ],
+          "scale": 8.818965197048394,
+          "skewness": -0.059832379381083024,
+          "training_nonnull_count": 1063302,
+          "zero_variance": false
+        },
+        "shared_station_count": {
+          "has_training_support": true,
+          "max": 3.0,
+          "mean": 1.1271228681973702,
+          "min": 1.0,
+          "quantile_sample_count": 10962,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            3.0
+          ],
+          "scale": 0.3746386342472151,
+          "skewness": 3.0374663371125834,
+          "training_nonnull_count": 1063302,
+          "zero_variance": false
+        },
+        "source_observation_age_minutes": {
+          "has_training_support": true,
+          "max": 360.0,
+          "mean": 55.08340057669411,
+          "min": 1.0,
+          "quantile_sample_count": 10962,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            1.0,
+            16.0,
+            35.5,
+            73.0,
+            280.0
+          ],
+          "scale": 57.82050797343939,
+          "skewness": 2.0364204835487456,
+          "training_nonnull_count": 1063302,
+          "zero_variance": false
+        }
+      },
+      "scheduled_to_visit": {
+        "conditional_arrival_offset_minutes": {
+          "has_training_support": true,
+          "max": 5705.0,
+          "mean": 1645.768051567429,
+          "min": 17.0,
+          "quantile_sample_count": 13550,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            378.49,
+            1140.0,
+            1572.0,
+            2025.0,
+            3818.5300000000007
+          ],
+          "scale": 747.3372827091987,
+          "skewness": 0.8773777562108518,
+          "training_nonnull_count": 1314318,
+          "zero_variance": false
+        },
+        "scheduled_distance_from_latest_km": {
+          "has_training_support": true,
+          "max": 1234.0,
+          "mean": 128.74030029262326,
+          "min": 0.0,
+          "quantile_sample_count": 13550,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            6.0,
+            44.0,
+            87.0,
+            163.0,
+            674.5300000000007
+          ],
+          "scale": 132.7486706545932,
+          "skewness": 2.4849738786696354,
+          "training_nonnull_count": 1314318,
+          "zero_variance": false
+        },
+        "scheduled_dwell_minutes": {
+          "has_training_support": true,
+          "max": 75.0,
+          "mean": 3.595546892000262,
+          "min": 0.0,
+          "quantile_sample_count": 13550,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            0.0,
+            2.0,
+            2.0,
+            5.0,
+            20.0
+          ],
+          "scale": 3.895034143487471,
+          "skewness": 3.4624282601411673,
+          "training_nonnull_count": 1314318,
+          "zero_variance": false
+        },
+        "scheduled_lead_minutes": {
+          "has_training_support": true,
+          "max": 1573.0,
+          "mean": 50.43838249190835,
+          "min": -1717.0,
+          "quantile_sample_count": 13550,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            -441.53,
+            3.0,
+            41.0,
+            105.0,
+            460.0
+          ],
+          "scale": 139.56075875816586,
+          "skewness": -0.7386359092329958,
+          "training_nonnull_count": 1314318,
+          "zero_variance": false
+        },
+        "scheduled_running_minutes": {
+          "has_training_support": true,
+          "max": 1405.0,
+          "mean": 64.87367288586172,
+          "min": 1.0,
+          "quantile_sample_count": 13550,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            6.0,
+            24.0,
+            45.0,
+            82.0,
+            325.0
+          ],
+          "scale": 63.42110720200708,
+          "skewness": 3.1086590246830754,
+          "training_nonnull_count": 1314318,
+          "zero_variance": false
+        }
+      },
+      "train_node": {
+        "latest_arrival_delay_minutes": {
+          "has_training_support": true,
+          "max": 1428.0,
+          "mean": 34.23880539006036,
+          "min": 0.0,
+          "quantile_sample_count": 6367,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            0.0,
+            0.0,
+            9.0,
+            30.0,
+            432.7000000000007
+          ],
+          "scale": 80.88383362331136,
+          "skewness": 5.891355257621882,
+          "training_nonnull_count": 617507,
+          "zero_variance": false
+        },
+        "observation_age_minutes": {
+          "has_training_support": true,
+          "max": 360.0,
+          "mean": 46.96161750677056,
+          "min": 1.0,
+          "quantile_sample_count": 4831,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            1.0,
+            12.0,
+            28.0,
+            59.0,
+            268.6999999999998
+          ],
+          "scale": 53.561067814384785,
+          "skewness": 2.4046506611648786,
+          "training_nonnull_count": 468573,
+          "zero_variance": false
+        },
+        "remaining_scheduled_distance_km": {
+          "has_training_support": true,
+          "max": 4162.0,
+          "mean": 537.6445416813089,
+          "min": 1.0,
+          "quantile_sample_count": 6367,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            7.0,
+            154.0,
+            346.0,
+            702.0,
+            2396.7400000000016
+          ],
+          "scale": 540.8717585165665,
+          "skewness": 1.7776330353718157,
+          "training_nonnull_count": 617507,
+          "zero_variance": false
+        },
+        "remaining_scheduled_stops": {
+          "has_training_support": true,
+          "max": 118.0,
+          "mean": 16.135370125358904,
+          "min": 1.0,
+          "quantile_sample_count": 6367,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            1.0,
+            6.0,
+            12.0,
+            21.0,
+            65.0
+          ],
+          "scale": 14.049173012136006,
+          "skewness": 1.6646367125532733,
+          "training_nonnull_count": 617507,
+          "zero_variance": false
+        },
+        "route_position": {
+          "has_training_support": true,
+          "max": 118.0,
+          "mean": 16.44741517100211,
+          "min": 1.0,
+          "quantile_sample_count": 6367,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            1.0,
+            6.0,
+            13.0,
+            22.0,
+            66.0
+          ],
+          "scale": 14.107913879196067,
+          "skewness": 1.6510294572958015,
+          "training_nonnull_count": 617507,
+          "zero_variance": false
+        },
+        "run_delay_change_count": {
+          "has_training_support": true,
+          "max": 117.0,
+          "mean": 13.760014056520816,
+          "min": 0.0,
+          "quantile_sample_count": 6367,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            0.0,
+            4.0,
+            10.0,
+            19.0,
+            59.0
+          ],
+          "scale": 12.998519631220407,
+          "skewness": 1.7114243134872662,
+          "training_nonnull_count": 617507,
+          "zero_variance": false
+        },
+        "run_latest_delay_change_minutes": {
+          "has_training_support": true,
+          "max": 1409.0,
+          "mean": 2.866719758858689,
+          "min": -271.0,
+          "quantile_sample_count": 6017,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            -35.0,
+            -1.0,
+            0.0,
+            5.0,
+            71.0
+          ],
+          "scale": 23.02345289265194,
+          "skewness": 14.285185236995643,
+          "training_nonnull_count": 583890,
+          "zero_variance": false
+        },
+        "run_mean_delay_change_minutes": {
+          "has_training_support": true,
+          "max": 923.0,
+          "mean": 3.7235540497288784,
+          "min": -115.0,
+          "quantile_sample_count": 6017,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            -4.0,
+            0.0,
+            1.5609756097560976,
+            4.423076923076923,
+            37.0
+          ],
+          "scale": 9.539071448862,
+          "skewness": 14.244996150658489,
+          "training_nonnull_count": 583890,
+          "zero_variance": false
+        },
+        "scheduled_distance_km": {
+          "has_training_support": true,
+          "max": 4137.0,
+          "mean": 509.4847993625983,
+          "min": 0.0,
+          "quantile_sample_count": 6367,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            0.0,
+            136.0,
+            329.0,
+            715.0,
+            2438.3600000000006
+          ],
+          "scale": 537.209994278843,
+          "skewness": 1.8110997549557504,
+          "training_nonnull_count": 617507,
+          "zero_variance": false
+        },
+        "scheduled_dwell_minutes": {
+          "has_training_support": true,
+          "max": 1080.0,
+          "mean": 2.9881653163445923,
+          "min": 0.0,
+          "quantile_sample_count": 6367,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            20.0
+          ],
+          "scale": 5.01862913450853,
+          "skewness": 113.49862100990528,
+          "training_nonnull_count": 617507,
+          "zero_variance": false
+        },
+        "scheduled_progress_ratio": {
+          "has_training_support": true,
+          "max": 0.9915254237288136,
+          "mean": 0.482953372452087,
+          "min": 0.0,
+          "quantile_sample_count": 6367,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            0.0,
+            0.24390243902439024,
+            0.5,
+            0.7368421052631579,
+            0.967741935483871
+          ],
+          "scale": 0.2863083712682043,
+          "skewness": -0.011447089223128452,
+          "training_nonnull_count": 617507,
+          "zero_variance": false
+        },
+        "scheduled_route_stops": {
+          "has_training_support": true,
+          "max": 119.0,
+          "mean": 32.58278529636101,
+          "min": 2.0,
+          "quantile_sample_count": 6367,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            7.0,
+            19.0,
+            28.0,
+            42.0,
+            86.0
+          ],
+          "scale": 18.671424934921134,
+          "skewness": 1.1622336305406835,
+          "training_nonnull_count": 617507,
+          "zero_variance": false
+        },
+        "scheduled_running_minutes": {
+          "has_training_support": true,
+          "max": 1405.0,
+          "mean": 38.34471854215472,
+          "min": 1.0,
+          "quantile_sample_count": 6113,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            4.0,
+            14.0,
+            26.0,
+            49.0,
+            200.0
+          ],
+          "scale": 39.82762721876474,
+          "skewness": 4.152221317192897,
+          "training_nonnull_count": 594192,
+          "zero_variance": false
+        },
+        "station_occurrence": {
+          "has_training_support": true,
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "quantile_sample_count": 6367,
+          "sample_quantiles_p01_p25_p50_p75_p99": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "scale": 1.0,
+          "skewness": null,
+          "training_nonnull_count": 617507,
+          "zero_variance": true
+        }
+      }
+    },
+    "frozen_task3_normalization_sha256": "a6fb4215fcd36aadc2cd76c0dd1891304ed9e8c7753087966169fb961e283e1f",
+    "missing": "training mean then zero after scaling plus feature-specific missing indicator",
+    "training_weighting": {
+      "connected_to": "Once per unique released topology record, identical for both directions",
+      "latest_observed_at": "Once per edge per training hourly cutoff, reused for reverse",
+      "potential_interaction": "Once per directed retained edge per training hourly cutoff",
+      "scheduled_to_visit": "Once per occurrence edge per training hourly cutoff, reused for reverse",
+      "train_node_age": "Once per active run at each training hourly cutoff",
+      "train_node_fixed": "Once per eligible run state whose active interval overlaps training"
+    }
+  },
+  "peak_process_rss_bytes": 4750401536,
+  "post_publication_validation": {
+    "json_artifacts": {
+      "graph_manifest.json": {
+        "bytes": 42388,
+        "sha256": "459ae3bc25df5af71b92cc6acc5c4fe2a732ed6963b779568a7b9c572f5dbd63"
+      },
+      "graph_normalization_parameters.json": {
+        "bytes": 15382,
+        "sha256": "d7d14a1e14dd0588827ae0d56076e8d26453dc6324beac53069357be7612ef8a"
+      },
+      "graph_schema.json": {
+        "bytes": 13726,
+        "sha256": "4d78c3f7369d33bd6cadf551c14758c0121d5a99f6a36d9d2b3ea0e0547d3df0"
+      }
+    },
+    "model_input_numeric_dimensions": {
+      "station_node": 101,
+      "train_node": 96
+    },
+    "primary_and_scheduled_hour_target_cohorts_reconciled": true,
+    "published_directory_bytes": 233408642,
+    "snapshot_and_history_reconstructed_with_supervision_reads_blocked": true,
+    "verified_all_published_parquet_schemas_and_counts": true,
+    "verified_exact_input_and_output_hashes": true
+  },
+  "repeatable_logical_builds": true,
+  "runs": [
+    {
+      "per_stage_seconds": {
+        "event_cutoff_index": 0.009,
+        "event_driven_train_queries": 0.724,
+        "event_driven_train_supervision": 1.336,
+        "forecast_readback_validation": 1.965,
+        "graph_snapshot_index": 0.005,
+        "hierarchical_alignment": 1.95,
+        "hierarchical_matches": 0.968,
+        "hourly_joint_train_queries": 0.585,
+        "hourly_joint_train_supervision": 1.006,
+        "hourly_sparse_validation_and_fit": 11.207,
+        "logical_readback": 6.678,
+        "run_state_preparation": 2.194,
+        "static_preparation": 0.345,
+        "station_edges": 0.01,
+        "station_feature_index": 0.005,
+        "station_forecast_index": 0.012,
+        "station_nodes": 0.01,
+        "terminal_updates": 0.01,
+        "train_node_updates": 0.152,
+        "train_route_templates": 0.022,
+        "train_run_index": 0.013,
+        "train_service_index": 0.008
+      },
+      "process_peak_rss_bytes": 3499720704,
+      "wall_seconds": 31.055
+    },
+    {
+      "per_stage_seconds": {
+        "event_cutoff_index": 0.01,
+        "event_driven_train_queries": 0.696,
+        "event_driven_train_supervision": 1.73,
+        "forecast_readback_validation": 2.017,
+        "graph_snapshot_index": 0.029,
+        "hierarchical_alignment": 2.023,
+        "hierarchical_matches": 1.056,
+        "hourly_joint_train_queries": 0.522,
+        "hourly_joint_train_supervision": 1.077,
+        "hourly_sparse_validation_and_fit": 11.135,
+        "logical_readback": 6.536,
+        "run_state_preparation": 2.76,
+        "static_preparation": 0.413,
+        "station_edges": 0.01,
+        "station_feature_index": 0.006,
+        "station_forecast_index": 0.036,
+        "station_nodes": 0.008,
+        "terminal_updates": 0.01,
+        "train_node_updates": 0.136,
+        "train_route_templates": 0.03,
+        "train_run_index": 0.023,
+        "train_service_index": 0.009
+      },
+      "process_peak_rss_bytes": 4750401536,
+      "wall_seconds": 32.089
+    }
+  ],
+  "statistics": {
+    "event_by_split": [
+      {
+        "event_cutoffs": 9969,
+        "max_active_train_nodes": 1356,
+        "mean_active_train_nodes": 1103.6055772895977,
+        "split": "context"
+      },
+      {
+        "event_cutoffs": 6720,
+        "max_active_train_nodes": 1367,
+        "mean_active_train_nodes": 1203.427232142857,
+        "split": "test"
+      },
+      {
+        "event_cutoffs": 23160,
+        "max_active_train_nodes": 1389,
+        "mean_active_train_nodes": 1215.5001295336788,
+        "split": "train"
+      },
+      {
+        "event_cutoffs": 3240,
+        "max_active_train_nodes": 1335,
+        "mean_active_train_nodes": 1194.3734567901236,
+        "split": "validation"
+      }
+    ],
+    "forecasts": {
+      "event_driven": {
+        "by_split_and_step": [
+          {
+            "distinct_visits": 133544,
+            "max_realized_lead_minutes": 1484,
+            "median_realized_lead_minutes": 30.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 118.0,
+            "queries": 178545,
+            "scheduled_overdue": 48459,
+            "severe": 16179,
+            "split": "test",
+            "station_step": 1,
+            "supervised": 133544
+          },
+          {
+            "distinct_visits": 126008,
+            "max_realized_lead_minutes": 1844,
+            "median_realized_lead_minutes": 65.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 215.0,
+            "queries": 170069,
+            "scheduled_overdue": 23774,
+            "severe": 15882,
+            "split": "test",
+            "station_step": 2,
+            "supervised": 126008
+          },
+          {
+            "distinct_visits": 119372,
+            "max_realized_lead_minutes": 1947,
+            "median_realized_lead_minutes": 99.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 308.0,
+            "queries": 161654,
+            "scheduled_overdue": 13826,
+            "severe": 15497,
+            "split": "test",
+            "station_step": 3,
+            "supervised": 119372
+          },
+          {
+            "distinct_visits": 530721,
+            "max_realized_lead_minutes": 1465,
+            "median_realized_lead_minutes": 31.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 123.0,
+            "queries": 616241,
+            "scheduled_overdue": 167932,
+            "severe": 74651,
+            "split": "train",
+            "station_step": 1,
+            "supervised": 530721
+          },
+          {
+            "distinct_visits": 501636,
+            "max_realized_lead_minutes": 1613,
+            "median_realized_lead_minutes": 66.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 225.0,
+            "queries": 587128,
+            "scheduled_overdue": 86297,
+            "severe": 73251,
+            "split": "train",
+            "station_step": 2,
+            "supervised": 501636
+          },
+          {
+            "distinct_visits": 476157,
+            "max_realized_lead_minutes": 1709,
+            "median_realized_lead_minutes": 102.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 324.0,
+            "queries": 558014,
+            "scheduled_overdue": 52293,
+            "severe": 71434,
+            "split": "train",
+            "station_step": 3,
+            "supervised": 476157
+          },
+          {
+            "distinct_visits": 45465,
+            "max_realized_lead_minutes": 1044,
+            "median_realized_lead_minutes": 28.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 108.0,
+            "queries": 84530,
+            "scheduled_overdue": 22242,
+            "severe": 4614,
+            "split": "validation",
+            "station_step": 1,
+            "supervised": 45465
+          },
+          {
+            "distinct_visits": 42604,
+            "max_realized_lead_minutes": 1485,
+            "median_realized_lead_minutes": 59.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 196.0,
+            "queries": 80464,
+            "scheduled_overdue": 11032,
+            "severe": 4522,
+            "split": "validation",
+            "station_step": 2,
+            "supervised": 42604
+          },
+          {
+            "distinct_visits": 40067,
+            "max_realized_lead_minutes": 1589,
+            "median_realized_lead_minutes": 91.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 276.0,
+            "queries": 76367,
+            "scheduled_overdue": 6548,
+            "severe": 4396,
+            "split": "validation",
+            "station_step": 3,
+            "supervised": 40067
+          }
+        ],
+        "exclusive_outcomes": [
+          {
+            "len": 37410,
+            "supervision_outcome": "already_observed"
+          },
+          {
+            "len": 2015574,
+            "supervision_outcome": "eligible"
+          },
+          {
+            "len": 459858,
+            "supervision_outcome": "no_eligible_exact_visit"
+          },
+          {
+            "len": 170,
+            "supervision_outcome": "target_at_or_before_issue"
+          }
+        ],
+        "queries": 2513012,
+        "queries_per_unique_visit_histogram": [
+          {
+            "len": 1,
+            "visits": 47939
+          },
+          {
+            "len": 2,
+            "visits": 94127
+          },
+          {
+            "len": 3,
+            "visits": 593127
+          }
+        ],
+        "supervised": 2015574,
+        "unique_visits": 735193
+      },
+      "hourly_joint": {
+        "by_split_and_step": [
+          {
+            "distinct_visits": 72523,
+            "max_realized_lead_minutes": 1455,
+            "median_realized_lead_minutes": 26.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 140.0,
+            "queries": 134620,
+            "scheduled_overdue": 51752,
+            "severe": 14728,
+            "split": "test",
+            "station_step": 1,
+            "supervised": 91123
+          },
+          {
+            "distinct_visits": 70605,
+            "max_realized_lead_minutes": 1815,
+            "median_realized_lead_minutes": 73.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 275.0,
+            "queries": 124801,
+            "scheduled_overdue": 19744,
+            "severe": 14749,
+            "split": "test",
+            "station_step": 2,
+            "supervised": 90213
+          },
+          {
+            "distinct_visits": 66657,
+            "max_realized_lead_minutes": 1935,
+            "median_realized_lead_minutes": 120.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 403.0,
+            "queries": 117707,
+            "scheduled_overdue": 10217,
+            "severe": 14315,
+            "split": "test",
+            "station_step": 3,
+            "supervised": 85287
+          },
+          {
+            "distinct_visits": 292498,
+            "max_realized_lead_minutes": 1459,
+            "median_realized_lead_minutes": 27.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 149.0,
+            "queries": 468573,
+            "scheduled_overdue": 180390,
+            "severe": 70145,
+            "split": "train",
+            "station_step": 1,
+            "supervised": 373179
+          },
+          {
+            "distinct_visits": 285745,
+            "max_realized_lead_minutes": 1612,
+            "median_realized_lead_minutes": 76.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 294.0,
+            "queries": 435126,
+            "scheduled_overdue": 73734,
+            "severe": 70375,
+            "split": "train",
+            "station_step": 2,
+            "supervised": 371098
+          },
+          {
+            "distinct_visits": 270343,
+            "max_realized_lead_minutes": 1708,
+            "median_realized_lead_minutes": 125.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 429.0,
+            "queries": 410619,
+            "scheduled_overdue": 40039,
+            "severe": 68123,
+            "split": "train",
+            "station_step": 3,
+            "supervised": 351686
+          },
+          {
+            "distinct_visits": 23149,
+            "max_realized_lead_minutes": 970,
+            "median_realized_lead_minutes": 24.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 134.0,
+            "queries": 64409,
+            "scheduled_overdue": 24069,
+            "severe": 3889,
+            "split": "validation",
+            "station_step": 1,
+            "supervised": 28332
+          },
+          {
+            "distinct_visits": 22373,
+            "max_realized_lead_minutes": 1282,
+            "median_realized_lead_minutes": 66.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 264.0,
+            "queries": 59720,
+            "scheduled_overdue": 9608,
+            "severe": 3854,
+            "split": "validation",
+            "station_step": 2,
+            "supervised": 27773
+          },
+          {
+            "distinct_visits": 20912,
+            "max_realized_lead_minutes": 1585,
+            "median_realized_lead_minutes": 109.0,
+            "min_realized_lead_minutes": 1,
+            "p95_realized_lead_minutes": 383.0,
+            "queries": 56273,
+            "scheduled_overdue": 5077,
+            "severe": 3686,
+            "split": "validation",
+            "station_step": 3,
+            "supervised": 25994
+          }
+        ],
+        "exclusive_outcomes": [
+          {
+            "len": 19726,
+            "supervision_outcome": "already_observed"
+          },
+          {
+            "len": 1444685,
+            "supervision_outcome": "eligible"
+          },
+          {
+            "len": 389220,
+            "supervision_outcome": "no_eligible_exact_visit"
+          },
+          {
+            "len": 18217,
+            "supervision_outcome": "target_at_or_before_issue"
+          }
+        ],
+        "queries": 1871848,
+        "queries_per_unique_visit_histogram": [
+          {
+            "len": 1,
+            "visits": 275388
+          },
+          {
+            "len": 2,
+            "visits": 199254
+          },
+          {
+            "len": 3,
+            "visits": 92214
+          },
+          {
+            "len": 4,
+            "visits": 40987
+          },
+          {
+            "len": 5,
+            "visits": 21500
+          },
+          {
+            "len": 6,
+            "visits": 12202
+          },
+          {
+            "len": 7,
+            "visits": 6827
+          },
+          {
+            "len": 8,
+            "visits": 4180
+          },
+          {
+            "len": 9,
+            "visits": 2492
+          },
+          {
+            "len": 10,
+            "visits": 1465
+          },
+          {
+            "len": 11,
+            "visits": 1005
+          },
+          {
+            "len": 12,
+            "visits": 683
+          },
+          {
+            "len": 13,
+            "visits": 358
+          },
+          {
+            "len": 14,
+            "visits": 217
+          },
+          {
+            "len": 15,
+            "visits": 123
+          },
+          {
+            "len": 16,
+            "visits": 68
+          },
+          {
+            "len": 17,
+            "visits": 64
+          },
+          {
+            "len": 18,
+            "visits": 12
+          }
+        ],
+        "supervised": 1444685,
+        "unique_visits": 659039
+      }
+    },
+    "hierarchical": {
+      "by_split_and_horizon": [
+        {
+          "complete": 75595,
+          "horizon_hours": 1,
+          "partial": 8036,
+          "split": "test",
+          "station_horizon_targets": 98669,
+          "unmatched": 15038,
+          "view": "actual"
+        },
+        {
+          "complete": 36451,
+          "horizon_hours": 2,
+          "partial": 13982,
+          "split": "test",
+          "station_horizon_targets": 98574,
+          "unmatched": 48141,
+          "view": "actual"
+        },
+        {
+          "complete": 12925,
+          "horizon_hours": 3,
+          "partial": 12069,
+          "split": "test",
+          "station_horizon_targets": 98390,
+          "unmatched": 73396,
+          "view": "actual"
+        },
+        {
+          "complete": 288701,
+          "horizon_hours": 1,
+          "partial": 34279,
+          "split": "train",
+          "station_horizon_targets": 377817,
+          "unmatched": 54837,
+          "view": "actual"
+        },
+        {
+          "complete": 139803,
+          "horizon_hours": 2,
+          "partial": 58725,
+          "split": "train",
+          "station_horizon_targets": 377789,
+          "unmatched": 179261,
+          "view": "actual"
+        },
+        {
+          "complete": 50631,
+          "horizon_hours": 3,
+          "partial": 51560,
+          "split": "train",
+          "station_horizon_targets": 377747,
+          "unmatched": 275556,
+          "view": "actual"
+        },
+        {
+          "complete": 28227,
+          "horizon_hours": 1,
+          "partial": 2426,
+          "split": "validation",
+          "station_horizon_targets": 37321,
+          "unmatched": 6668,
+          "view": "actual"
+        },
+        {
+          "complete": 12911,
+          "horizon_hours": 2,
+          "partial": 4030,
+          "split": "validation",
+          "station_horizon_targets": 37318,
+          "unmatched": 20377,
+          "view": "actual"
+        },
+        {
+          "complete": 4560,
+          "horizon_hours": 3,
+          "partial": 3118,
+          "split": "validation",
+          "station_horizon_targets": 37298,
+          "unmatched": 29620,
+          "view": "actual"
+        },
+        {
+          "complete": 62362,
+          "horizon_hours": 1,
+          "partial": 11601,
+          "split": "test",
+          "station_horizon_targets": 98827,
+          "unmatched": 24864,
+          "view": "scheduled"
+        },
+        {
+          "complete": 25759,
+          "horizon_hours": 2,
+          "partial": 14642,
+          "split": "test",
+          "station_horizon_targets": 98708,
+          "unmatched": 58307,
+          "view": "scheduled"
+        },
+        {
+          "complete": 8982,
+          "horizon_hours": 3,
+          "partial": 10618,
+          "split": "test",
+          "station_horizon_targets": 98493,
+          "unmatched": 78893,
+          "view": "scheduled"
+        },
+        {
+          "complete": 233611,
+          "horizon_hours": 1,
+          "partial": 50416,
+          "split": "train",
+          "station_horizon_targets": 378187,
+          "unmatched": 94160,
+          "view": "scheduled"
+        },
+        {
+          "complete": 97438,
+          "horizon_hours": 2,
+          "partial": 61502,
+          "split": "train",
+          "station_horizon_targets": 378151,
+          "unmatched": 219211,
+          "view": "scheduled"
+        },
+        {
+          "complete": 34414,
+          "horizon_hours": 3,
+          "partial": 44962,
+          "split": "train",
+          "station_horizon_targets": 378108,
+          "unmatched": 298732,
+          "view": "scheduled"
+        },
+        {
+          "complete": 23708,
+          "horizon_hours": 1,
+          "partial": 3205,
+          "split": "validation",
+          "station_horizon_targets": 37335,
+          "unmatched": 10422,
+          "view": "scheduled"
+        },
+        {
+          "complete": 9602,
+          "horizon_hours": 2,
+          "partial": 3971,
+          "split": "validation",
+          "station_horizon_targets": 37332,
+          "unmatched": 23759,
+          "view": "scheduled"
+        },
+        {
+          "complete": 3295,
+          "horizon_hours": 3,
+          "partial": 2636,
+          "split": "validation",
+          "station_horizon_targets": 37308,
+          "unmatched": 31377,
+          "view": "scheduled"
+        }
+      ],
+      "views": [
+        {
+          "all_memberships": 2324559,
+          "complete": 649804,
+          "matched_memberships": 1217286,
+          "mean_coverage_ratio": 0.485387620765,
+          "partial": 188225,
+          "station_horizon_targets": 1540923,
+          "unmatched": 702894,
+          "view": "actual"
+        },
+        {
+          "all_memberships": 2324436,
+          "complete": 499171,
+          "matched_memberships": 998638,
+          "mean_coverage_ratio": 0.390935445734,
+          "partial": 203553,
+          "station_horizon_targets": 1542449,
+          "unmatched": 839725,
+          "view": "scheduled"
+        }
+      ]
+    },
+    "hourly_active_train_counts": {
+      "cutoffs": 720,
+      "max": 1375,
+      "mean": 1180.6555555555556,
+      "min": 0,
+      "p50": 1241.5,
+      "p95": 1335.0
+    },
+    "hourly_by_split": [
+      {
+        "edge_count_connected_to": 3136896,
+        "edge_count_latest_observed_at": 182470,
+        "edge_count_observed_train": 182470,
+        "edge_count_potential_interaction": 391666,
+        "edge_count_scheduled_to_visit": 512985,
+        "edge_count_scheduled_train": 512985,
+        "hourly_cutoffs": 168,
+        "interaction_candidates": 195857,
+        "interaction_pairs_dropped": 24,
+        "interaction_pairs_retained": 195833,
+        "isolated_interaction_train_nodes": 52438,
+        "max_active_train_nodes": 1347,
+        "max_directed_edges": 33270,
+        "mean_active_train_nodes": 1086.1309523809523,
+        "split": "context"
+      },
+      {
+        "edge_count_connected_to": 2091264,
+        "edge_count_latest_observed_at": 134620,
+        "edge_count_observed_train": 134620,
+        "edge_count_potential_interaction": 308772,
+        "edge_count_scheduled_to_visit": 377128,
+        "edge_count_scheduled_train": 377128,
+        "hourly_cutoffs": 112,
+        "interaction_candidates": 154402,
+        "interaction_pairs_dropped": 16,
+        "interaction_pairs_retained": 154386,
+        "isolated_interaction_train_nodes": 35840,
+        "max_active_train_nodes": 1354,
+        "max_directed_edges": 33558,
+        "mean_active_train_nodes": 1201.9642857142858,
+        "split": "test"
+      },
+      {
+        "edge_count_connected_to": 7207392,
+        "edge_count_latest_observed_at": 468573,
+        "edge_count_observed_train": 468573,
+        "edge_count_potential_interaction": 1063302,
+        "edge_count_scheduled_to_visit": 1314318,
+        "edge_count_scheduled_train": 1314318,
+        "hourly_cutoffs": 386,
+        "interaction_candidates": 531708,
+        "interaction_pairs_dropped": 57,
+        "interaction_pairs_retained": 531651,
+        "isolated_interaction_train_nodes": 126524,
+        "max_active_train_nodes": 1375,
+        "max_directed_edges": 33716,
+        "mean_active_train_nodes": 1213.919689119171,
+        "split": "train"
+      },
+      {
+        "edge_count_connected_to": 1008288,
+        "edge_count_latest_observed_at": 64409,
+        "edge_count_observed_train": 64409,
+        "edge_count_potential_interaction": 144946,
+        "edge_count_scheduled_to_visit": 180402,
+        "edge_count_scheduled_train": 180402,
+        "hourly_cutoffs": 54,
+        "interaction_candidates": 72481,
+        "interaction_pairs_dropped": 8,
+        "interaction_pairs_retained": 72473,
+        "isolated_interaction_train_nodes": 17510,
+        "max_active_train_nodes": 1322,
+        "max_directed_edges": 32882,
+        "mean_active_train_nodes": 1192.7592592592594,
+        "split": "validation"
+      }
+    ],
+    "hourly_graph_size": {
+      "cutoffs": 720,
+      "max": 33716,
+      "mean": 30308.8,
+      "min": 18672,
+      "p50": 30619.0,
+      "p95": 32897.7
+    },
+    "interaction_degree_by_split": {
+      "context": {
+        "0": 52438,
+        "1": 39008,
+        "10": 968,
+        "11": 512,
+        "12": 326,
+        "13": 186,
+        "14": 68,
+        "15": 41,
+        "16": 36,
+        "2": 29162,
+        "3": 20895,
+        "4": 14435,
+        "5": 9923,
+        "6": 6394,
+        "7": 4028,
+        "8": 2501,
+        "9": 1549
+      },
+      "test": {
+        "0": 35840,
+        "1": 27725,
+        "10": 822,
+        "11": 435,
+        "12": 264,
+        "13": 135,
+        "14": 56,
+        "15": 23,
+        "16": 29,
+        "2": 21694,
+        "3": 16072,
+        "4": 11362,
+        "5": 8031,
+        "6": 5294,
+        "7": 3456,
+        "8": 2075,
+        "9": 1307
+      },
+      "train": {
+        "0": 126524,
+        "1": 97065,
+        "10": 2663,
+        "11": 1606,
+        "12": 963,
+        "13": 482,
+        "14": 258,
+        "15": 105,
+        "16": 101,
+        "2": 75765,
+        "3": 55462,
+        "4": 39263,
+        "5": 27306,
+        "6": 17666,
+        "7": 11472,
+        "8": 7330,
+        "9": 4542
+      },
+      "validation": {
+        "0": 17510,
+        "1": 13682,
+        "10": 394,
+        "11": 211,
+        "12": 143,
+        "13": 41,
+        "14": 23,
+        "15": 11,
+        "16": 9,
+        "2": 10187,
+        "3": 7512,
+        "4": 5406,
+        "5": 3683,
+        "6": 2337,
+        "7": 1589,
+        "8": 1010,
+        "9": 661
+      }
+    },
+    "static_components": [
+      4727,
+      6,
+      2
+    ]
+  },
+  "status": "published",
+  "tests": {
+    "after": {
+      "command": "python -B -m pytest -q -p no:cacheprovider",
+      "exit_code": 0,
+      "output": ".......................................................                  [100%]\n55 passed in 7.54s"
+    },
+    "before": {
+      "command": "python -B -m pytest -q -p no:cacheprovider",
+      "exit_code": 0,
+      "output": ".......................................................                  [100%]\n55 passed in 6.91s"
+    }
+  },
+  "total_wall_seconds": 77.198
+}

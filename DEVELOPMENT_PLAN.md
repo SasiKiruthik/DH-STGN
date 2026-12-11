@@ -9,15 +9,21 @@ Design canonical schema and validation rules after audit. Preserve original fiel
 
 Task 2 published the four `rstgcn_v1` Parquet tables after full raw-to-derived reconciliation and a verified deterministic rerun. The user accepted Task 2 before authorizing Task 3. [Production validation](reports/data_audit/preprocessing_report.md)
 
-## C. Feature engineering and split (Task 3 complete, review pending)
+## C. Feature engineering and split (Task 3 accepted)
 Define prediction cutoff and label horizon first. Choose chronological splits based on actual date coverage; prevent label windows crossing boundaries and document permissible historical context. Fit scalers/imputers on training only. Use causal lag/rolling features, scheduled information known at cutoff, topology and operational features only when supported. Headway/dwell/frequency definitions must respect observation availability. Preserve missingness and units. Test with future perturbation: earlier features must not change. Gate: approved feature dictionary, split manifest, leakage tests.
 
-Task 3 published the retrospective feature release under `data/preprocessed/rstgcn_v1/` with the approved hourly split, train-visit target candidates and separate station target membership. Strict historical forecasting eligibility is zero. Train forecast sampling and dynamic graph construction remain review decisions. [Feature validation](reports/data_audit/feature_engineering_report.md)
+Task 3 published the retrospective feature release under `data/preprocessed/rstgcn_v1/` with the approved hourly split, train-visit target candidates and separate station target membership. The user accepted Task 3 and approved hourly and event-driven issuance for the next three scheduled visits in Task 4. Strict historical forecasting eligibility is zero. [Feature validation](reports/data_audit/feature_engineering_report.md)
 
-## D. Dynamic heterogeneous graph
-Define train/station node identity, relation semantics, edge direction and temporal availability. Candidate relations (not approved): train→station scheduled visit, reverse station→train, station→station adjacency; operational relations only if supported. Avoid using future actual traversal to construct input graph. Build sparse snapshots or sampled subgraphs, not dense all-pairs tensors; ensure stable index mapping, masks and aligned temporal windows. Use PyG HeteroData if compatible; prefer node type names train_node/station_node to avoid earlier HGTConv naming collision. Validate edge bounds, types, time ordering, isolated nodes, target alignment and memory footprint. Visualize small subgraph. Gate: validated model-ready sample, manifests, tests and resource estimate.
+## D. Dynamic heterogeneous graph (Task 4 accepted)
+Define train and station identity, relation direction and temporal availability using the approved Task 4 specification. Use sparse snapshots, stable index mappings, explicit masks and time-aligned supervision. Validate edge bounds, temporal ordering, isolated nodes, target alignment and memory footprint before release.
 
-## E. Later phases (not authorized yet)
+Task 4 published six concrete relations, using observed stations, upcoming scheduled occurrences and bounded potential interactions under the approved six-hour observation-age cap. Two staged builds matched. The user accepted Task 4 before authorizing independent validation. [Graph specification](reports/data_audit/graph_specification.md) · [Production validation](reports/data_audit/graph_construction_report.md)
+
+## E. Final Data & Preparation validation (Task 5 validated, acceptance pending)
+
+Independent checks matched the pinned production population, cutoff-local graph replay, separate supervision, training-only fitting and framework-independent batching contract. The freeze records status `validated_pending_user_acceptance`. The PyTorch/PyG adapter and experimentally comparable baseline protocols remain deferred. [Final audit](reports/data_audit/final_data_layer_validation.md) · [Release freeze](configs/data_layer_release.json)
+
+## F. Later phases (not authorized yet)
 Implement approved SHGT and GD-TCN branches, fusion and hierarchy; define probabilistic heads and consistency objective with mathematical review. CPU smoke tests before GPU profiling. Train and compare baselines, run ablations and calibration evaluation. Implement XAI, historical replay, scenario simulator and advisory optimization. Build passenger/admin panels, integrate, test and document. No performance promises.
 
 ## Reproducibility
