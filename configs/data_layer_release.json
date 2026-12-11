@@ -1,4 +1,11 @@
 {
+  "acceptance": {
+    "accepted_by": "user",
+    "date": "2026-12-11",
+    "scope": "Tasks 1–5 and the completed DH-STGN Data & Preparation Layer",
+    "source": "Explicit acceptance in the project conversation",
+    "timezone": "Asia/Kolkata"
+  },
   "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
   "configuration_sha256": {
     "feature_engineering.yaml": "c1de4bd928d5b7927b4feb74ab5d4c2df161e4956d2a7cf652ae868dfe0c5a56",
@@ -481,7 +488,7 @@
     }
   },
   "release_identifier": "dhstgn-data-rstgcn-v1",
-  "release_status": "validated_pending_user_acceptance",
+  "release_status": "accepted_and_frozen",
   "severe_delay_threshold_minutes": 60,
   "software": {
     "numpy": "2.5.5",

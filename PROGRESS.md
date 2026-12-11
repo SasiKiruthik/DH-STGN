@@ -1,5 +1,5 @@
 # DH-STGN progress and handoff
-Last snapshot: 2026-12-11. Task 5 independent validation is complete. The Data & Preparation freeze is pending user acceptance.
+Last snapshot: 2026-12-11. Tasks 1–5 and the Data & Preparation Layer are complete. The user accepted and froze `dhstgn-data-rstgcn-v1`.
 
 ## Historical setup notes from the initial workspace screenshot
 - Research direction, primary dataset and latest architecture finalized at design level.
@@ -273,7 +273,7 @@ An inline here-string piped to `& '.\.venv\Scripts\python.exe' -X utf8 -B -` ind
 
 ## Task 5 · Independent end-to-end validation and freeze · 2026-12-11
 
-- The user accepted Tasks 1–4 and authorized read-only validation of their production artifacts. Added `scripts/validate_data_layer.py`, `tests/test_data_layer_validation.py` and the independent `src/validation/` validators. Published the final validation and model input contracts in Markdown and JSON, `reports/data_audit/learning_phase_handoff.md` and `configs/data_layer_release.json`. The freeze status is `validated_pending_user_acceptance`. The Git commit reference is `e9d39e01e375629b1c72766e8aee1da9e735f0fe`. The status record includes uncommitted Task 4/5 files. Git staging was empty.
+- The user accepted Tasks 1–4 and authorized read-only validation of their production artifacts. Added `scripts/validate_data_layer.py`, `tests/test_data_layer_validation.py` and the independent `src/validation/` validators. Published the final validation and model input contracts in Markdown and JSON, `reports/data_audit/learning_phase_handoff.md` and `configs/data_layer_release.json`. At validation, the freeze status was `validated_pending_user_acceptance`. The Git commit reference was `e9d39e01e375629b1c72766e8aee1da9e735f0fe`. The status record included uncommitted Task 4/5 files. Git staging was empty at validation.
 - All 55 existing tests passed before independent validation. The final suite passed 63 tests. The audit reports 15 mandatory passes, zero failures, three deferred checks and three known limitations. Independently verified the five raw hashes, all 35 production Parquet file and logical fingerprints, counts, schemas, metadata/configuration pins and diagram. Final checks found the same hashes. Reconciled all 1,282,325 original visits and 2,564,650 arrival/departure values through source lineage. The candidate target split remains 579,195 train, 49,962 validation and 145,878 test. No supervised visit straddles partitions.
 - Replayed all 720 hourly graph counts, 43,089 event index rows, and 1,124,176 persisted causal run states. Independently sampled 23 complete hourly snapshots and 23 complete event-driven snapshots across all partitions. Recomputed the entire historical station-hour and calendar populations, 20 train feature samples and 60 station feature samples. Training-only counts and moments matched 100 fitted Task 3 field definitions and 28 fitted graph fields. Perturbing 800 future arrival rows and 128 future membership rows left earlier graph inputs and queries unchanged. The public input loader also reconstructed snapshots and history while supervision reads were blocked.
 - Full-population validation matched 1,444,685 supervised hourly forecasts and 2,015,574 supervised event-driven forecasts. The families share 659,039 target visits and cover 735,193 unique visits in union. Mean repeats are 2.19 hourly and 2.74 event-driven per unique target. Full, partial and unmatched actual-hour hierarchy counts are 649,804, 188,225 and 702,894. Complete groups span 404,180 unique station-hours, including 108,789 multi-visit hours. All hierarchy masks and integer sums were independently reconciled. No final query weighting policy was selected.
@@ -294,13 +294,21 @@ git --no-optional-locks diff --cached --name-only
 
 Before the integrated run, inline commands using `& '.\.venv\Scripts\python.exe' -X utf8 -B -` exercised the independent integrity, source and graph/target reconciliations. After the integrated run, the same inline Python entry point verified the freeze's pinned hashes and collected the split and coverage summaries. No production data or normalization file was rewritten.
 
+## Administrative release acceptance · 2026-12-11
+
+- The user formally accepted Task 5 and the completed Data & Preparation Layer on 11 December 2026 (Asia/Kolkata). Updated `configs/data_layer_release.json` to `accepted_and_frozen` and recorded the user acceptance and date. Updated `PROJECT_CONTEXT.md`, `DEVELOPMENT_PLAN.md` and this log. The pinned Task 5 reports and Learning handoff document the validation-time state.
+- RSTGCN September 2024 remains the sole approved dataset. The approved architecture, all four prediction heads, and all finalized application deliverables govern subsequent work. Strict historical forecasting eligibility remains zero. Independent departure provenance and identifiable physical dwell residuals remain unavailable. Timetable, run activity and interaction estimates retain their conditional interpretation.
+- Read-only verification before and after acceptance matched physical and logical fingerprints for all 35 production Parquet tables, hashes for the five raw files, and pins for upstream manifests, metadata, production configurations, the architecture diagram and all five validation reports. The manifest diff contains only the release status and acceptance record. Git HEAD advanced independently to `a9c7782b48debee05b150a542f694d6d7f06bf2d` during finalization. The Task 5 validation commit reference was preserved, and the acceptance edits are unstaged.
+
+Hash verification ran as an inline PowerShell here-string piped to `& '.\.venv\Scripts\python.exe' -X utf8 -B -` using `Release.verify(logical=True)` and `sha`. Read-only Git checks used `git --no-optional-locks status --short --branch`, `git rev-parse HEAD`, `git --no-optional-locks ls-files --stage -z` and `git --no-optional-locks diff --check`.
+
 ## Blockers and next action
 
-Task 5 passed independent validation. User acceptance of the freeze is required before beginning the Learning & Prediction Layer. The CPU PyTorch/PyG adapter and batching checks remain pending an approved framework environment. Review baseline protocol mapping, weighting, uncertainty and hierarchy decisions in the Learning-phase handoff.
+The Data & Preparation Layer is accepted and frozen. Await the separately approved mathematical design and implementation prompt before beginning Learning & Prediction. The three deferred checks cover the CPU PyTorch/PyG adapter, baseline protocol parity, and Learning-phase architecture and uncertainty settings.
 
 ## Handoff for ChatGPT
 
-Task 5 is validated and pending acceptance. Use the release manifest, exact model input contract and separate supervision APIs after approval. Keep the RSTGCN-only dataset, six-hour cutoff-local policy, full-cohort consistency mask, separate reported departure provenance and all four prediction heads. [Learning-phase handoff](reports/data_audit/learning_phase_handoff.md)
+Tasks 1–5 are accepted. Once Learning & Prediction is separately authorized, use the frozen release manifest, exact model input contract and separate supervision APIs. Keep the RSTGCN-only dataset, six-hour cutoff-local policy, full-cohort consistency mask, separate reported departure provenance and all four prediction heads. [Release manifest](configs/data_layer_release.json) · [Learning-phase handoff](reports/data_audit/learning_phase_handoff.md)
 
 ## Session log template
 Date / task / files changed / commands executed / observed output and tests / approved decisions / proposed decisions / blockers / next action.

@@ -1,5 +1,5 @@
 # Implementation roadmap and gates
-Current scope: Data & Preparation only. Each gate requires actual evidence and user review before advancing. Paths below are proposed, not claims of existing files.
+Tasks 1–5 and the Data & Preparation Layer are complete. The user accepted and froze `dhstgn-data-rstgcn-v1` on 11 December 2026. Learning & Prediction is the next phase and awaits its separately approved mathematical design and implementation prompt. [Release manifest](configs/data_layer_release.json)
 
 ## A. Environment and read-only audit (complete)
 Verify interpreter and `python -m pip check`; inventory raw files and SHA-256 hashes (streamed), sizes and README. Inspect CSV headers and nested JSON schema with bounded memory; detect encoding, malformed records, nulls, duplicate candidates, date ranges, delay units/signs, identifiers, route ordering and topology endpoints. Distinguish train number from dated train run. Report actual counts and discrepancies from paper. Check whether scheduled/actual timestamps are explicit or reconstructible, including overnight/multi-day journeys; do not invent dates. Assess all four targets, station aggregation, topology joins and potential leakage. Output proposed `scripts/audit_dataset.py` and `reports/data_audit/` machine-readable summary plus human-readable findings; no raw edits. If full scans are expensive, disclose sampling vs full counts. Gate: evidence-based feasibility and user approval.
@@ -19,9 +19,9 @@ Define train and station identity, relation direction and temporal availability 
 
 Task 4 published six concrete relations, using observed stations, upcoming scheduled occurrences and bounded potential interactions under the approved six-hour observation-age cap. Two staged builds matched. The user accepted Task 4 before authorizing independent validation. [Graph specification](reports/data_audit/graph_specification.md) · [Production validation](reports/data_audit/graph_construction_report.md)
 
-## E. Final Data & Preparation validation (Task 5 validated, acceptance pending)
+## E. Final Data & Preparation validation (Task 5 accepted and frozen)
 
-Independent checks matched the pinned production population, cutoff-local graph replay, separate supervision, training-only fitting and framework-independent batching contract. The freeze records status `validated_pending_user_acceptance`. The PyTorch/PyG adapter and experimentally comparable baseline protocols remain deferred. [Final audit](reports/data_audit/final_data_layer_validation.md) · [Release freeze](configs/data_layer_release.json)
+Independent checks matched the pinned production population, cutoff-local graph replay, separate supervision, training-only fitting and framework-independent batching contract. The freeze records `accepted_and_frozen`. The three deferred checks remain the CPU PyTorch/PyG adapter, baseline protocol parity, and Learning-phase architecture and uncertainty settings. [Final audit](reports/data_audit/final_data_layer_validation.md) · [Release freeze](configs/data_layer_release.json)
 
 ## F. Later phases (not authorized yet)
 Implement approved SHGT and GD-TCN branches, fusion and hierarchy; define probabilistic heads and consistency objective with mathematical review. CPU smoke tests before GPU profiling. Train and compare baselines, run ablations and calibration evaluation. Implement XAI, historical replay, scenario simulator and advisory optimization. Build passenger/admin panels, integrate, test and document. No performance promises.

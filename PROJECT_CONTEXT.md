@@ -1,5 +1,9 @@
 # DH-STGN — project context
-Status snapshot: 2026-12-10. Final-year B.E. CSE project, College of Engineering Guindy, Anna University.
+Status snapshot: 2026-12-11. Final-year B.E. CSE project, College of Engineering Guindy, Anna University.
+
+## Data & Preparation release
+
+The user accepted Tasks 1–5 and froze `dhstgn-data-rstgcn-v1` on 11 December 2026. The frozen contract includes the chronological split, station and train horizons, severe-delay threshold, feature definitions, normalization parameters, and graph settings. RSTGCN September 2024 remains the sole dataset. The approved architecture, four prediction heads, and application deliverables remain in force. Learning & Prediction awaits a separately approved mathematical design and implementation prompt. [Release manifest](configs/data_layer_release.json) · [Task 5 validation record](reports/data_audit/final_data_layer_validation.md)
 
 ## Approved research direction
 Title: Dynamic Heterogeneous Spatio-Temporal Graph Learning for Joint Train-Level and Station-Level Delay Prediction (DH-STGN).
@@ -18,4 +22,4 @@ Root C:\DH-STGN; VS Code PowerShell, normal .py files, existing `.venv`; local l
 Proposed stack (not mandatory): Pandas/Polars, NumPy, PyArrow, PyYAML, pytest; later PyTorch/PyG, Captum, FastAPI, React/TypeScript, Leaflet, SimPy, OR-Tools. Select only necessary libraries and verify compatibility.
 
 ## Unresolved decisions
-Absolute event dates and train-run semantics, evidence of historical feature and label availability, station aggregation, prediction horizons and severe threshold, graph relation definitions and snapshot cadence, split dates, uncertainty parameterization and consistency formula, model settings, simulation constraints and map coordinate availability. Resolve from evidence and user approval.
+Absolute event dates, train-run semantics and historical feature and label availability remain conditional. Independent departure provenance remains unavailable. The three deferred checks cover the CPU PyTorch/PyG adapter, baseline protocol parity, and Learning-phase architecture and uncertainty settings. Model settings, simulation constraints and map coordinate availability remain open for their respective phases. [Learning-phase handoff](reports/data_audit/learning_phase_handoff.md)
