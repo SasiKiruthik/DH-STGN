@@ -380,7 +380,111 @@ git --no-optional-locks diff --check
 
 The standalone validator passed dimensions, numerical checks and the frozen physical and logical fingerprints for all 35 tables, including checks against raw file, architecture, metadata and report pins. An inline PyTorch fixture passed via `.\.venv\Scripts\python.exe -X utf8 -B -`. It verified the workload counts, 12/15 recent-window specification, full versus bounded same-run gathers, masked weekly train output with available station history, and equality of separate backward passes with the globally normalized update for empty-cutoff and short-update cases.
 
-Formal Task 7 acceptance and separate Task 8 authorization remain pending. Full-model runtime and memory, department CUDA, baseline parity and the stated scientific limitations remain open. [Feasibility and review report](reports/learning/complexity_and_feasibility.md)
+The refinements were ready for formal acceptance at the close of this review. Full-model runtime and memory, department CUDA, baseline parity and the stated scientific limitations remain open. [Feasibility and review report](reports/learning/complexity_and_feasibility.md)
+
+## Task 7 formal acceptance · 2026-12-12
+
+- The user formally accepted Task 7, Complete Mathematical Design, Architectural Specification and Feasibility Validation, on 12 December 2026 (Asia/Kolkata). Recorded the acceptance in `PROGRESS.md`, `PROJECT_CONTEXT.md` and `DEVELOPMENT_PLAN.md`. Tasks 1–7 are accepted and complete.
+- Acceptance covers type-specific inputs and embeddings, edge-aware SHGT, multiscale GD-TCN and irregular event encoding, adaptive spatial-temporal and bidirectional hierarchical fusion, the four probabilistic prediction heads, permanent unified dwell-time and departure-delay estimation, probability-aware hierarchical consistency, globally normalized training objectives, the experimental, evaluation and feasibility protocols and all final review refinements.
+- The approved initial design estimates are **2,171,943 trainable parameters** in RSTGCN reported-delay mode and **2,180,459** in future adaptive dwell mode. Both remain estimates pending verification against the production model.
+- The accepted specifications and initial configurations constitute the authoritative implementation contract. This dated record establishes acceptance of the reviewed artifacts. Any necessary scientific or architectural change requires separate review before implementation. [Mathematical design](reports/learning/mathematical_design.md) · [Model configuration](configs/model_design.yaml) · [Training configuration](configs/training_initial.yaml)
+- Independent physical dwell supervision remains unavailable. Strict historical forecasting validity remains unverified, weekly evidence is limited to station history, and baseline parity, full-model runtime, training memory and department CUDA compatibility remain unverified. The other scientific and engineering limitations in the review evidence continue to apply. [Feasibility and review evidence](reports/learning/complexity_and_feasibility.md)
+
+Acceptance integrity verification used `.\.venv\Scripts\python.exe -X utf8 -B -` with an inline `Release.verify(logical=True)` check and comparisons to every accepted freeze pin. All 35 physical and logical Parquet fingerprints, five raw files, upstream metadata, configurations and pinned validation reports matched. The release remains `accepted_and_frozen` with manifest SHA-256 `309a5f6234712e2c3269847668cbd2e6398deba58dbed73f34d00df20d3d6f27`. The approved architecture SHA-256 matched `3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112`.
+
+Git inspection used `git --no-optional-locks status --short --branch --untracked-files=all`, `git rev-parse HEAD`, `git --no-optional-locks diff --cached --name-only` and `git --no-optional-locks diff --check`. During the acceptance step, `main` advanced independently from `e8380fc` to `54205078e234a6ad22a6bd94a3f6e70afb020f3d`, which includes the previously untracked work. The final working tree has only the three unstaged acceptance documents.
+
+At Task 7 acceptance, separate authorization was required for Task 8 production input representation and SHGT.
+
+## Task 8 · Production input representation and SHGT implementation review · 2026-12-12
+
+- Started on `main` at `54205078e234a6ad22a6bd94a3f6e70afb020f3d`, with the three existing Task 7 acceptance documentation edits unstaged. The user resolved the §4 dropout discrepancy before implementation. Both current and historical projection use affine → GELU → LayerNorm → presence mask with shared parameters. SHGT retains its specified 0.1 dropout.
+- Added `src/learning/models/input_representation.py`, `edge_encoder.py`, `shgt.py` and `spatial_encoder.py`, `tests/test_spatial_encoder.py` and `scripts/profile_spatial_encoder.py`. Added the Task 8 Markdown and JSON review reports under `reports/learning/` and updated the three project status documents.
+- Reconciled 344,632 input and edge encoding parameters and 841,264 SHGT parameters, for 1,185,896 total. Both sparse layers matched independent FP32 reference weights and messages. The final run passed 113 tests in 39.93 s with one existing TorchScript deprecation warning. `pip check` found no broken requirements.
+- Five real context and training graphs passed inference and disposable backward checks. Training minute 11,880 retained parallel visits 18,554 and 18,556. The independent real two-graph evaluation batch matched separate forwards. At minute 11,580, median inference was 242.972 ms and backward alone was 518.728 ms, with a 1,745.6 MiB measured process peak and 2.83B estimated scoped forward MACs.
+- The pre-implementation full suite reached the existing 2 GiB RAM guard at 980,029,440 bytes available. The initial multi-cutoff profile stopped at 1,960,116,224 bytes before minute 6. Fresh per-cutoff processes retained the guard and completed the cases, and the final full suite passed. The batch-only profile needed explicit evaluation mode for equivalent dropout behavior and passed after correction.
+
+```powershell
+git --no-optional-locks status --short --branch
+git rev-parse HEAD
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_spatial_encoder.py
+.\.venv\Scripts\python.exe -X utf8 -B scripts/profile_spatial_encoder.py --repeats 5 --output reports/learning/task8_spatial_encoder_report.json
+# Repeated for 11580, 11880, 14821 and 6 in separate processes with distinct output paths.
+.\.venv\Scripts\python.exe -X utf8 -B scripts/profile_spatial_encoder.py --cutoff $task8Cutoff --repeats 5 --output $task8Out
+.\.venv\Scripts\python.exe -X utf8 -B scripts/profile_spatial_encoder.py --batch-only --repeats 5 --output (Join-Path $task8Dir 'batch.json')
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_learning_adapter.py tests/test_spatial_encoder.py tests/test_data_layer_validation.py tests/test_dataset_audit.py tests/test_feature_engineering.py tests/test_graph_construction.py tests/test_preprocessing.py
+.\.venv\Scripts\python.exe -B -m pip check
+git --no-optional-locks diff --check
+```
+
+The preflight and final inline integrity checks ran through `.\.venv\Scripts\python.exe -X utf8 -B -` using `scripts.validate_mathematical_design.frozen_integrity()`. All 35 physical and logical fingerprints, five raw files, the approved diagram and all pinned metadata and reports matched. The accepted Task 7 specifications and initial configurations were preserved. The project remains on the September 2024 retrospective benchmark. Full-model profiling, CUDA and other recorded limitations remain open. [Task 8 review report](reports/learning/task8_spatial_encoder_report.md)
+
+## Task 8 formal acceptance · 2026-12-12
+
+- The user formally accepted Task 8, Production Input Representation and Sparse Heterogeneous Graph Transformer, on 12 December 2026 (Asia/Kolkata) after reviewing the report and machine-readable evidence. Tasks 1–8 are accepted and complete. This entry records the acceptance in `PROGRESS.md`, `PROJECT_CONTEXT.md` and `DEVELOPMENT_PLAN.md`. [Task 8 review report](reports/learning/task8_spatial_encoder_report.md) · [Validation evidence](reports/learning/task8_spatial_encoder_report.json)
+- The verified counts are **344,632** parameters for input and edge encoding, **841,264** for two-layer SHGT and **1,185,896** total trainable production parameters. All counts exactly match the accepted Task 7 estimates.
+- All **113 automated tests** passed, including **18 new Task 8 tests**. Both SHGT layers matched the independent FP32 mathematical reference. All five real frozen graph smoke tests, the independent two-graph batching check and all frozen release integrity checks passed during implementation validation.
+- The reference graph had **6,076 nodes and 33,716 directed edge instances**. Median inference was **242.972 ms**, median autograd forward was **350.599 ms** and median backward alone was **518.728 ms**. Peak measured process working set was **1,745.6 MiB**.
+- The accepted Task 7 mathematical design remains the authoritative implementation contract. The shared projection for current and historical inputs is **affine → GELU → LayerNorm → presence mask**. The input projection has no dropout. Dropout remains authorized only at explicitly approved locations, including the two SHGT residual branches. [Mathematical design](reports/learning/mathematical_design.md)
+- The CPU profile remains preliminary and scoped to the spatial encoder. Supervision retrieval overhead remains a potential bottleneck. Independent physical dwell supervision remains unavailable. Strict historical forecasting validity, baseline parity, department CUDA compatibility and full-model training feasibility remain unverified. [Feasibility report](reports/learning/complexity_and_feasibility.md)
+
+Acceptance verification used `.\.venv\Scripts\python.exe -X utf8 -B -` with an inline `Release.verify(logical=True)` check against every accepted freeze pin. All 35 physical and logical Parquet fingerprints, five raw files, the approved architecture, configurations, metadata and pinned reports matched. The release remains `accepted_and_frozen`. `Get-FileHash -Algorithm SHA256 -LiteralPath $paths` also matched before and after for all 20 inspected files, including the Task 8 code and evidence and the accepted Task 7 specifications and configurations.
+
+Git verification used `git --no-optional-locks status --short --branch --untracked-files=all`, `git rev-parse HEAD`, `git --no-optional-locks diff --cached --name-only` and `git --no-optional-locks diff --check`. The three status documents are unstaged on `main` at `5420507`. The eight existing Task 8 files remain untracked and the index is empty.
+
+Await separate Task 9 authorization for production GD-TCN.
+
+## Task 9 · Production temporal encoder implementation review · 2026-12-12
+
+- Implemented strictly earlier recent, daily, weekly and event histories, shared historical input projection, three gated dilated branches, the irregular elapsed-time recurrence and masked adaptive branch weighting. Added `src/learning/models/temporal_history.py`, `gd_tcn.py`, `event_temporal_encoder.py` and `temporal_encoder.py`. Extended the existing cutoff-local input path in `src/graph_construction/graph_loader.py` and `dynamic_graph.py` with a node-only snapshot interface. The accepted Task 7 design and the Task 8 input projection govern the implementation.
+- Added `tests/test_temporal_encoder.py`, `scripts/profile_temporal_encoder.py` and the Task 9 Markdown and JSON review reports. Updated `PROJECT_CONTEXT.md`, `DEVELOPMENT_PLAN.md` and this log. The starting Git commit was `54205078e234a6ad22a6bd94a3f6e70afb020f3d` on `main`, with the three status documents already unstaged and eight existing Task 8 paths untracked.
+- Reconciled 592,896 regular, 66,432 event and 516 branch-scoring parameters. The 659,844 new parameters bring the unique Tasks 8–9 total to 1,845,740, counting the shared projection once. The six gated layers and irregular recurrence matched independent FP32 references. Equivalence checks covered masked row compaction, gradients and controlled dropout.
+- All 129 tests passed in 33.63 seconds, including all 18 Task 8 tests and 16 Task 9 tests. Full frozen forward/backward checks passed at minutes 0, 26 and 11,580. The independent real batch of minutes 0 and 26 matched separate execution. The reference graph had 1,341 runs and 4,735 stations, 106 services with multiple active runs, no available weekly train rows, and 4,735 available weekly station rows.
+- Reference temporal inference took 2,692.519 ms median, autograd forward took 2,585.756 ms and backward alone took 5,798.648 ms. Peak process working set was 2,629.3 MiB. The original 2 GiB guard was retained before graph profiling. Forward and backward profiles ran in separate processes, and the dense comparison used 192 runs and 192 stations after the initial full comparison was guarded. [Review report](reports/learning/task9_temporal_encoder_report.md) · [Validation evidence](reports/learning/task9_temporal_encoder_report.json)
+
+Validation commands used the existing Windows environment. The cutoff, stage and output values in the profile command were supplied for each run.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m pytest -q tests/test_temporal_encoder.py
+.\.venv\Scripts\python.exe -X utf8 -B -m pytest -q
+.\.venv\Scripts\python.exe -X utf8 -B scripts/profile_temporal_encoder.py --cutoff $cutoff --part $part --repeats 3 --output $output
+.\.venv\Scripts\python.exe -X utf8 -B scripts/profile_temporal_encoder.py --batch --repeats 3 --output $output
+.\.venv\Scripts\python.exe -X utf8 -B -m pip check
+.\.venv\Scripts\python.exe -X utf8 -B -c "import json; from scripts.validate_mathematical_design import frozen_integrity; print(json.dumps(frozen_integrity()))"
+Get-FileHash -Algorithm SHA256 -LiteralPath $task9PinnedPaths
+git --no-optional-locks status --short --branch --untracked-files=all
+git rev-parse HEAD
+git --no-optional-locks diff --cached --name-only
+git --no-optional-locks diff --check
+```
+
+The forward and backward stages covered `0`, `26` and `11580`. The optimization stage covered `11580`. The integrated suite included one PyTorch deprecation warning. Dependency integrity and all 35 frozen physical and logical fingerprints, the five raw hashes, the approved diagram and pinned metadata and validation reports passed. The 20 recorded specification, configuration, architecture and Task 8 file hashes matched before and after. Diagnostic objectives used random initialization. The release remains `accepted_and_frozen`.
+
+Task 9 is complete and awaiting review. Independent dwell supervision, strict historical forecasting validity, station-only weekly evidence, baseline parity, supervision throughput, department CUDA and full-model training feasibility remain open. Begin Task 10 only after separate authorization. All work remains uncommitted.
+
+## Task 9 formal acceptance · 2026-12-12
+
+- The user formally accepted Task 9, Production Gated Dilated Temporal Convolutional Network, on 12 December 2026 (Asia/Kolkata). Tasks 1–9 are accepted and complete. This administrative update covers `PROGRESS.md`, `PROJECT_CONTEXT.md` and `DEVELOPMENT_PLAN.md`.
+- The accepted scope includes strictly pre-issue history preparation, candidate-run and station alignment, the shared Task 8 input projection, recent, daily and weekly causal GD-TCN branches, irregular elapsed-time event recurrence and masked adaptive temporal branch fusion. Task 9 adds **659,844 trainable parameters**, bringing Tasks 8–9 to **1,845,740 unique trainable parameters**.
+- The review accepted the **129 passing automated tests**, independent FP32 reference agreement, full forward and backward checks at three frozen cutoffs, independent two-graph batching, bounded CPU profiles and equivalent computational optimizations, and frozen integrity evidence. The dense optimization comparison used a subset of 192 runs and 192 stations. [Task 9 review report](reports/learning/task9_temporal_encoder_report.md) · [Validation evidence](reports/learning/task9_temporal_encoder_report.json)
+- Weekly evidence remains limited to stations. Full-model training feasibility, department CUDA compatibility, baseline parity, supervision throughput and strict historical forecasting validity remain unverified. Independent physical dwell supervision remains unavailable. The accepted Task 7 design, sole RSTGCN dataset, finalized architecture, four prediction heads, permanent unified dwell mechanism and Passenger and Admin Panel deliverables continue to govern the project.
+
+Acceptance verification matched all 35 frozen production Parquet physical and logical fingerprints, five raw file hashes, the approved architecture, and pinned configurations, metadata and validation reports. The release remains `accepted_and_frozen`. Before-and-after SHA-256 hashes matched for all 45 checked files, including the Task 8 and Task 9 implementations, the graph loader changes, validation scripts, tests, review evidence, the Task 7 specifications and configurations.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -c "import json; from scripts.validate_mathematical_design import frozen_integrity; print(json.dumps(frozen_integrity()))"
+Get-FileHash -ErrorAction Stop -Algorithm SHA256 -LiteralPath $acceptancePaths
+.\.venv\Scripts\python.exe -X utf8 -B -m pip check
+git --no-optional-locks status --porcelain=v1 --branch --untracked-files=all
+git rev-parse HEAD
+git --no-optional-locks diff --cached --name-only
+git --no-optional-locks diff --check
+```
+
+`pip check` found no broken requirements and `git diff --check` passed. Git remains at `54205078e234a6ad22a6bd94a3f6e70afb020f3d` on `main`, with five tracked files modified and unstaged, 16 untracked files and an empty index. Only the three status documents were edited during acceptance.
+
+Task 10, Adaptive Spatial-Temporal Fusion, requires separate authorization.
 
 ## Session log template
 Date / task / files changed / commands executed / observed output and tests / approved decisions / proposed decisions / blockers / next action.

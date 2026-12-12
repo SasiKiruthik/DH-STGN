@@ -1,5 +1,5 @@
 # DH-STGN — project context
-Status snapshot: 2026-12-11. Final-year B.E. CSE project, College of Engineering Guindy, Anna University.
+Status snapshot: 2026-12-12. Final-year B.E. CSE project, College of Engineering Guindy, Anna University.
 
 ## Data & Preparation release
 
@@ -11,7 +11,21 @@ Task 6 is accepted and complete. The user accepted the CPU PyTorch/PyG input int
 
 ## Task 7 mathematical design
 
-Task 7 design is complete and awaiting review. The specification and standalone checks cover the input representation, SHGT, the four temporal branches, both fusions, four probabilistic heads, unified dwell equations and the training objective. The initial RSTGCN design counts 2,171,943 trainable parameters. The 95 existing tests and frozen integrity checks passed. Task 8 awaits separate authorization for the production input representation and SHGT implementation. [Mathematical design](reports/learning/mathematical_design.md) · [Feasibility and review evidence](reports/learning/complexity_and_feasibility.md)
+Task 7 is complete and was formally accepted on 12 December 2026, including the final review refinements. The accepted design covers type-specific inputs and embeddings, edge-aware SHGT, multiscale GD-TCN and irregular event encoding, both adaptive fusion stages, four probabilistic heads, the permanent unified dwell mechanism, probability-aware hierarchical consistency, globally normalized objectives and the experimental, evaluation and feasibility protocols. The initial design estimates are 2,171,943 trainable parameters for RSTGCN reported-delay mode and 2,180,459 for future adaptive dwell mode. Both estimates await verification against the production model. [Mathematical design](reports/learning/mathematical_design.md) · [Feasibility and review evidence](reports/learning/complexity_and_feasibility.md)
+
+The accepted mathematical specifications, final refinements and initial configurations are the authoritative implementation contract. This dated acceptance records the current status of artifacts prepared for review. Any scientific or architectural change requires separate review. [Acceptance record](PROGRESS.md#task-7-formal-acceptance--2026-12-12) · [Model configuration](configs/model_design.yaml) · [Training configuration](configs/training_initial.yaml)
+
+## Task 8 production spatial encoder
+
+Task 8 was formally accepted on 12 December 2026 after review of the spatial encoder report and machine-readable validation evidence. The shared type-specific input and six edge encoders account for 344,632 trainable parameters. The two sparse SHGT layers account for 841,264, for 1,185,896 in total, exactly matching Task 7. All 113 tests passed, including 18 Task 8 tests. Both layers matched the independent FP32 reference, and five real frozen graphs, an independent two-graph batch and the frozen release checks passed. [Task 8 review report](reports/learning/task8_spatial_encoder_report.md) · [Validation evidence](reports/learning/task8_spatial_encoder_report.json)
+
+The accepted Task 7 design remains the authoritative implementation contract. Current and historical inputs share the affine → GELU → LayerNorm → presence mask projection. Dropout is authorized only at explicitly approved locations, and the input projection has none. [Mathematical design](reports/learning/mathematical_design.md)
+
+## Task 9 production temporal encoder
+
+Task 9 was formally accepted and completed on 12 December 2026. Strictly pre-issue histories feed recent, daily and weekly causal gated dilated convolutions and an irregular elapsed-time recurrence. Masked branch weighting returns embeddings in current candidate-run and station order. The temporal encoder shares Task 8's input projection and adds 659,844 parameters, for 1,845,740 unique Tasks 8–9 parameters. Acceptance covers the 129 passing tests, independent FP32 reference agreement, full forward and backward checks at three frozen cutoffs, independent two-graph batching, bounded CPU profiling and frozen release integrity. [Acceptance record](PROGRESS.md#task-9-formal-acceptance--2026-12-12) · [Task 9 review report](reports/learning/task9_temporal_encoder_report.md) · [Validation evidence](reports/learning/task9_temporal_encoder_report.json)
+
+The dense optimization comparison used a subset of 192 runs and 192 stations. The weekly station branch executed at the reference cutoff, while weekly histories for current train runs were entirely masked. Task 10, Adaptive Spatial-Temporal Fusion, awaits separate authorization.
 
 ## Approved research direction
 Title: Dynamic Heterogeneous Spatio-Temporal Graph Learning for Joint Train-Level and Station-Level Delay Prediction (DH-STGN).
@@ -31,6 +45,6 @@ Proposed stack (not mandatory): Pandas/Polars, NumPy, PyArrow, PyYAML, pytest; l
 
 ## Unresolved decisions
 
-The benchmark remains retrospective and strict historical forecasting eligibility is zero. Candidate event dates and feature and label availability depend on the release's timing assumptions. Independent departure provenance remains unavailable. Repeated forecasts are correlated, and timetable, run activity and interactions remain conditional proxies. [Frozen handoff](reports/data_audit/learning_phase_handoff.md)
+The benchmark remains retrospective and strict historical forecasting validity remains unverified. Strict historical forecasting eligibility in the frozen release is zero. Candidate event dates and feature and label availability depend on the release's timing assumptions. Independent departure provenance and independent physical dwell supervision remain unavailable. Repeated forecasts are correlated, and timetable, run activity and interactions remain conditional proxies. [Frozen handoff](reports/data_audit/learning_phase_handoff.md)
 
-Department CUDA validation, baseline protocol parity and full-model training resource measurements remain pending. The September release supports up to three weekly station history positions and no weekly history for a current candidate run. Predictive distribution suitability, train delay dependence and realized-cohort selection require experimental validation. The Task 6 CPU benchmark measured supervision retrieval, validation and conversion at 600.119 ms median and 645.818 ms p95. This latency may limit future training throughput. Simulation constraints and map coordinate availability remain open for their respective phases. [Feasibility evidence](reports/learning/complexity_and_feasibility.md)
+Tasks 8 and 9 measured the spatial and temporal encoders in isolated CPU profiles. Department CUDA compatibility, baseline protocol parity, full-model runtime, training memory and training feasibility remain unverified. The September release supports up to three weekly station history positions and no weekly history for a current candidate run. Predictive distribution suitability, train delay dependence and realized-cohort selection require experimental validation. The Task 6 CPU benchmark measured supervision retrieval, validation and conversion at 600.119 ms median and 645.818 ms p95. This overhead may limit future training throughput. Simulation constraints and map coordinate availability remain open for their respective phases. [Feasibility evidence](reports/learning/complexity_and_feasibility.md) · [Task 8 CPU profile](reports/learning/task8_spatial_encoder_report.md#real-frozen-graphs-and-cpu-profile) · [Task 9 CPU profile](reports/learning/task9_temporal_encoder_report.md#cpu-profiling-and-complexity)

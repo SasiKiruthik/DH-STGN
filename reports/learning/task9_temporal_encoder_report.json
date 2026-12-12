@@ -1,0 +1,1729 @@
+{
+  "status": "complete_awaiting_review",
+  "date": "2026-12-12",
+  "timezone": "Asia/Kolkata",
+  "specification": "Accepted Task 7 mathematical design and initial configurations",
+  "task8_formal_acceptance_confirmed": true,
+  "specification_discrepancies": [],
+  "git": {
+    "branch": "main",
+    "upstream": "origin/main",
+    "starting_commit": "54205078e234a6ad22a6bd94a3f6e70afb020f3d",
+    "ending_commit": "54205078e234a6ad22a6bd94a3f6e70afb020f3d",
+    "starting_unstaged_documents": [
+      "PROGRESS.md",
+      "PROJECT_CONTEXT.md",
+      "DEVELOPMENT_PLAN.md"
+    ],
+    "starting_untracked_task8_files": [
+      "reports/learning/task8_spatial_encoder_report.json",
+      "reports/learning/task8_spatial_encoder_report.md",
+      "scripts/profile_spatial_encoder.py",
+      "src/learning/models/edge_encoder.py",
+      "src/learning/models/input_representation.py",
+      "src/learning/models/shgt.py",
+      "src/learning/models/spatial_encoder.py",
+      "tests/test_spatial_encoder.py"
+    ],
+    "ending_unstaged_paths": [
+      "src/graph_construction/graph_loader.py",
+      "src/graph_construction/dynamic_graph.py",
+      "PROGRESS.md",
+      "PROJECT_CONTEXT.md",
+      "DEVELOPMENT_PLAN.md"
+    ],
+    "ending_untracked_paths": [
+      "reports/learning/task8_spatial_encoder_report.json",
+      "reports/learning/task8_spatial_encoder_report.md",
+      "scripts/profile_spatial_encoder.py",
+      "src/learning/models/edge_encoder.py",
+      "src/learning/models/input_representation.py",
+      "src/learning/models/shgt.py",
+      "src/learning/models/spatial_encoder.py",
+      "tests/test_spatial_encoder.py",
+      "src/learning/models/temporal_history.py",
+      "src/learning/models/gd_tcn.py",
+      "src/learning/models/event_temporal_encoder.py",
+      "src/learning/models/temporal_encoder.py",
+      "scripts/profile_temporal_encoder.py",
+      "tests/test_temporal_encoder.py",
+      "reports/learning/task9_temporal_encoder_report.md",
+      "reports/learning/task9_temporal_encoder_report.json"
+    ],
+    "staged_paths": [],
+    "committed": false,
+    "pushed": false
+  },
+  "files": {
+    "created": [
+      "src/learning/models/temporal_history.py",
+      "src/learning/models/gd_tcn.py",
+      "src/learning/models/event_temporal_encoder.py",
+      "src/learning/models/temporal_encoder.py",
+      "scripts/profile_temporal_encoder.py",
+      "tests/test_temporal_encoder.py",
+      "reports/learning/task9_temporal_encoder_report.md",
+      "reports/learning/task9_temporal_encoder_report.json"
+    ],
+    "modified": [
+      "src/graph_construction/graph_loader.py",
+      "src/graph_construction/dynamic_graph.py",
+      "PROGRESS.md",
+      "PROJECT_CONTEXT.md",
+      "DEVELOPMENT_PLAN.md"
+    ]
+  },
+  "interfaces": {
+    "numeric_history": [
+      "L, N_train, 96",
+      "L, N_station, 101"
+    ],
+    "categorical_and_presence": "L, N",
+    "offsets": "L",
+    "projected_history": "L, N, 128",
+    "regular_dilations": {
+      "recent": [
+        1,
+        2,
+        4
+      ],
+      "daily": [
+        1,
+        2
+      ],
+      "weekly": [
+        1
+      ]
+    },
+    "maximum_positions": {
+      "recent": 12,
+      "daily": 7,
+      "weekly": 3,
+      "event": 8
+    },
+    "receptive_fields": {
+      "recent": 15,
+      "daily": 7,
+      "weekly": 3
+    },
+    "event_affine_width": 257,
+    "branch_outputs": "N, 4, 128",
+    "branch_masks_scores_and_weights": "N, 4",
+    "outputs": [
+      "N_train, 128",
+      "N_station, 128"
+    ],
+    "input_projection": "Affine -> GELU -> LayerNorm -> Presence Mask",
+    "input_projection_dropout": 0,
+    "regular_gated_update_dropout": 0.1,
+    "shared_input_owned_by": "Task 8 SpatialEncoder.input_representation",
+    "training_or_checkpoint_created": false
+  },
+  "parameters": {
+    "recent": 296448,
+    "daily": 197632,
+    "weekly": 98816,
+    "regular_total": 592896,
+    "event": 66432,
+    "branch_scoring": 516,
+    "temporal_total": 659844,
+    "task8_total": 1185896,
+    "cumulative_unique": 1845740,
+    "task7_estimates_matched": true,
+    "duplicate_registration": false
+  },
+  "validation": {
+    "fp32_reference": {
+      "absolute_tolerance": 0.000003,
+      "relative_tolerance": 0.00003,
+      "regular_gate_equations": "passed",
+      "irregular_independent_reference": "passed",
+      "event_example_minute": 22,
+      "event_example_offsets": [
+        -16,
+        -13,
+        -11,
+        -1
+      ],
+      "optimized_output_and_gradient_equivalence": "passed",
+      "controlled_dropout_compaction": "passed"
+    },
+    "automated_tests": {
+      "passed": 129,
+      "previous_tasks_1_to_7": 95,
+      "task8": 18,
+      "task9": 16,
+      "warnings": 1,
+      "elapsed_seconds": 33.63,
+      "exit_code": 0,
+      "pip_check": "No broken requirements found.",
+      "pip_check_exit_code": 0
+    },
+    "accepted_task8_regressions_passed": true
+  },
+  "profiling": {
+    "scope": "Isolated evaluation-mode FP32 CPU runs, randomly initialized models and synthetic eight-channel autograd objective",
+    "guard_minimum_available_bytes": 2147483648,
+    "warm_repetitions_per_timing": 3,
+    "guarded_attempts": [
+      {
+        "case": "11580 initial combined dense comparison",
+        "available_bytes": 1592766464
+      },
+      {
+        "case": "11580 backward before model pass",
+        "available_bytes": 1707401216
+      },
+      {
+        "case": "0 backward before model pass",
+        "available_bytes": 2123792384
+      },
+      {
+        "case": "26 backward before model pass",
+        "available_bytes": 1913139200
+      },
+      {
+        "case": "11580 dense optimization subset before model pass",
+        "available_bytes": 1776820224
+      }
+    ],
+    "resolution": "Fresh processes separated inference, backward and subset comparison. The existing 2 GiB guard was applied before graph loading for every case.",
+    "task7_mac_reference": {
+      "regular_convolution": 30460000000,
+      "historical_input_projection": 3340000000,
+      "irregular_recurrence": 3200000000
+    },
+    "graphs": [
+      {
+        "cutoff_minute": 0,
+        "forward": {
+          "environment": {
+            "device": "cpu",
+            "dtype": "float32",
+            "python": "3.12.2",
+            "pytorch": "2.15.0+cpu",
+            "pyg": "2.8.1",
+            "threads": 4,
+            "workers": 0,
+            "total_physical_memory_bytes": 16831942656,
+            "initial_available_bytes": 2638618624
+          },
+          "cold_initialization": {
+            "loader": {
+              "median_ms": 838.908,
+              "p95_ms": 838.908,
+              "repetitions": 1
+            },
+            "spatial_and_shared_input": {
+              "median_ms": 41.919,
+              "p95_ms": 41.919,
+              "repetitions": 1
+            },
+            "temporal": {
+              "median_ms": 18.683,
+              "p95_ms": 18.683,
+              "repetitions": 1
+            }
+          },
+          "run": {
+            "status": "passed",
+            "cutoff_minute": 0,
+            "cutoff": "2024-09-01T00:00:00",
+            "mode": "hourly_joint",
+            "split": "context",
+            "available_memory_at_start_bytes": 2238480384,
+            "overlapping_service_count": 0,
+            "output_shapes": {
+              "train_node": [
+                0,
+                128
+              ],
+              "station_node": [
+                4735,
+                128
+              ]
+            },
+            "history": {
+              "positions_minutes": {
+                "recent": [],
+                "daily": [],
+                "weekly": [],
+                "event": []
+              },
+              "offsets_minutes": {
+                "recent": [],
+                "daily": [],
+                "weekly": [],
+                "event": []
+              },
+              "historical_train_union_size": 0,
+              "reconciled_full_snapshot_positions": [],
+              "historical_snapshot_requests_without_reuse": 0,
+              "historical_snapshot_requests_with_reuse": 0,
+              "train_feature_rows": {}
+            },
+            "complexity": {
+              "by_branch_and_type": {
+                "recent": {
+                  "train_node": {
+                    "current_nodes": 0,
+                    "supplied_positions": 0,
+                    "available_nodes": 0,
+                    "available_node_time_positions": 0,
+                    "projected_node_time_rows": 0,
+                    "historical_input_projection_macs": 0,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 0,
+                    "raw_aligned_tensor_bytes": 0,
+                    "projected_history_tensor_bytes": 0
+                  },
+                  "station_node": {
+                    "current_nodes": 4735,
+                    "supplied_positions": 0,
+                    "available_nodes": 0,
+                    "available_node_time_positions": 0,
+                    "projected_node_time_rows": 0,
+                    "historical_input_projection_macs": 0,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 606080,
+                    "raw_aligned_tensor_bytes": 0,
+                    "projected_history_tensor_bytes": 0
+                  }
+                },
+                "daily": {
+                  "train_node": {
+                    "current_nodes": 0,
+                    "supplied_positions": 0,
+                    "available_nodes": 0,
+                    "available_node_time_positions": 0,
+                    "projected_node_time_rows": 0,
+                    "historical_input_projection_macs": 0,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 0,
+                    "raw_aligned_tensor_bytes": 0,
+                    "projected_history_tensor_bytes": 0
+                  },
+                  "station_node": {
+                    "current_nodes": 4735,
+                    "supplied_positions": 0,
+                    "available_nodes": 0,
+                    "available_node_time_positions": 0,
+                    "projected_node_time_rows": 0,
+                    "historical_input_projection_macs": 0,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 606080,
+                    "raw_aligned_tensor_bytes": 0,
+                    "projected_history_tensor_bytes": 0
+                  }
+                },
+                "weekly": {
+                  "train_node": {
+                    "current_nodes": 0,
+                    "supplied_positions": 0,
+                    "available_nodes": 0,
+                    "available_node_time_positions": 0,
+                    "projected_node_time_rows": 0,
+                    "historical_input_projection_macs": 0,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 0,
+                    "raw_aligned_tensor_bytes": 0,
+                    "projected_history_tensor_bytes": 0
+                  },
+                  "station_node": {
+                    "current_nodes": 4735,
+                    "supplied_positions": 0,
+                    "available_nodes": 0,
+                    "available_node_time_positions": 0,
+                    "projected_node_time_rows": 0,
+                    "historical_input_projection_macs": 0,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 606080,
+                    "raw_aligned_tensor_bytes": 0,
+                    "projected_history_tensor_bytes": 0
+                  }
+                },
+                "event": {
+                  "train_node": {
+                    "current_nodes": 0,
+                    "supplied_positions": 0,
+                    "available_nodes": 0,
+                    "available_node_time_positions": 0,
+                    "projected_node_time_rows": 0,
+                    "historical_input_projection_macs": 0,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 0,
+                    "raw_aligned_tensor_bytes": 0,
+                    "projected_history_tensor_bytes": 0
+                  },
+                  "station_node": {
+                    "current_nodes": 4735,
+                    "supplied_positions": 0,
+                    "available_nodes": 0,
+                    "available_node_time_positions": 0,
+                    "projected_node_time_rows": 0,
+                    "historical_input_projection_macs": 0,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 606080,
+                    "raw_aligned_tensor_bytes": 0,
+                    "projected_history_tensor_bytes": 0
+                  }
+                }
+              },
+              "totals": {
+                "historical_input_projection_macs": 0,
+                "regular_convolution_macs": 0,
+                "irregular_recurrence_macs": 0,
+                "branch_score_and_combination_macs": 2424320,
+                "raw_aligned_tensor_bytes": 0,
+                "projected_history_tensor_bytes": 0,
+                "elapsed_affine_macs": 0
+              }
+            },
+            "timings": {
+              "first_current_snapshot": {
+                "median_ms": 277.458,
+                "p95_ms": 277.458,
+                "repetitions": 1
+              },
+              "first_history_preparation": {
+                "median_ms": 3.199,
+                "p95_ms": 3.199,
+                "repetitions": 1
+              },
+              "gather_stages": {
+                "history_snapshot_retrieval": {
+                  "median_ms": 0,
+                  "p95_ms": 0,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "candidate_and_station_alignment": {
+                  "median_ms": 0,
+                  "p95_ms": 0,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "historical_categorical_gathering": {
+                  "median_ms": 0,
+                  "p95_ms": 0,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "gather_variants": {
+                "bounded_reused": {
+                  "median_ms": 1.855,
+                  "p95_ms": 1.866,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "unbounded_reused": {
+                  "median_ms": 1.696,
+                  "p95_ms": 1.832,
+                  "repetitions": 3
+                },
+                "bounded_without_reuse": {
+                  "median_ms": 1.627,
+                  "p95_ms": 2.198,
+                  "repetitions": 3
+                }
+              },
+              "model_stages": {
+                "shared_historical_projection": {
+                  "median_ms": 0,
+                  "p95_ms": 0,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "recent": {
+                  "median_ms": 0,
+                  "p95_ms": 0,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "daily": {
+                  "median_ms": 0,
+                  "p95_ms": 0,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "weekly": {
+                  "median_ms": 0,
+                  "p95_ms": 0,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "event": {
+                  "median_ms": 0,
+                  "p95_ms": 0,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "branch_fusion": {
+                  "median_ms": 14.31,
+                  "p95_ms": 15.309,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    2,
+                    2,
+                    2
+                  ]
+                }
+              },
+              "complete_inference": {
+                "median_ms": 29.838,
+                "p95_ms": 30.386,
+                "repetitions": 3,
+                "calls_per_repetition": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "process_peak_working_set_bytes": 889937920
+        },
+        "backward": {
+          "environment": {
+            "device": "cpu",
+            "dtype": "float32",
+            "python": "3.12.2",
+            "pytorch": "2.15.0+cpu",
+            "pyg": "2.8.1",
+            "threads": 4,
+            "workers": 0,
+            "total_physical_memory_bytes": 16831942656,
+            "initial_available_bytes": 2953134080
+          },
+          "cold_initialization": {
+            "loader": {
+              "median_ms": 791.337,
+              "p95_ms": 791.337,
+              "repetitions": 1
+            },
+            "spatial_and_shared_input": {
+              "median_ms": 40.911,
+              "p95_ms": 40.911,
+              "repetitions": 1
+            },
+            "temporal": {
+              "median_ms": 21.764,
+              "p95_ms": 21.764,
+              "repetitions": 1
+            }
+          },
+          "run": {
+            "status": "passed",
+            "cutoff_minute": 0,
+            "cutoff": "2024-09-01T00:00:00",
+            "mode": "hourly_joint",
+            "split": "context",
+            "available_memory_at_start_bytes": 2552836096,
+            "available_memory_at_backward_start_bytes": 2476318720,
+            "gradients": {
+              "shared_input": {
+                "finite": true,
+                "gradient_tensors": 17,
+                "parameter_tensors": 17
+              },
+              "temporal": {
+                "finite": true,
+                "gradient_tensors": 0,
+                "parameter_tensors": 51
+              }
+            },
+            "timings": {
+              "logical_saved_tensor_bytes": 8648845,
+              "unique_saved_storage_bytes": 10921645,
+              "autograd_forward": {
+                "median_ms": 25.635,
+                "p95_ms": 29.927,
+                "repetitions": 3
+              },
+              "backward_only": {
+                "median_ms": 18.15,
+                "p95_ms": 28.213,
+                "repetitions": 3
+              }
+            }
+          },
+          "process_peak_working_set_bytes": 896065536
+        }
+      },
+      {
+        "cutoff_minute": 26,
+        "forward": {
+          "environment": {
+            "device": "cpu",
+            "dtype": "float32",
+            "python": "3.12.2",
+            "pytorch": "2.15.0+cpu",
+            "pyg": "2.8.1",
+            "threads": 4,
+            "workers": 0,
+            "total_physical_memory_bytes": 16831942656,
+            "initial_available_bytes": 2644918272
+          },
+          "cold_initialization": {
+            "loader": {
+              "median_ms": 766.746,
+              "p95_ms": 766.746,
+              "repetitions": 1
+            },
+            "spatial_and_shared_input": {
+              "median_ms": 37.867,
+              "p95_ms": 37.867,
+              "repetitions": 1
+            },
+            "temporal": {
+              "median_ms": 19.624,
+              "p95_ms": 19.624,
+              "repetitions": 1
+            }
+          },
+          "run": {
+            "status": "passed",
+            "cutoff_minute": 26,
+            "cutoff": "2024-09-01T00:26:00",
+            "mode": "event_driven",
+            "split": "context",
+            "available_memory_at_start_bytes": 2246389760,
+            "overlapping_service_count": 0,
+            "output_shapes": {
+              "train_node": [
+                6,
+                128
+              ],
+              "station_node": [
+                4735,
+                128
+              ]
+            },
+            "history": {
+              "positions_minutes": {
+                "recent": [
+                  0
+                ],
+                "daily": [],
+                "weekly": [],
+                "event": [
+                  6,
+                  9,
+                  11,
+                  21
+                ]
+              },
+              "offsets_minutes": {
+                "recent": [
+                  -26
+                ],
+                "daily": [],
+                "weekly": [],
+                "event": [
+                  -20,
+                  -17,
+                  -15,
+                  -5
+                ]
+              },
+              "historical_train_union_size": 5,
+              "reconciled_full_snapshot_positions": [
+                [
+                  "recent",
+                  0,
+                  "hourly_joint"
+                ],
+                [
+                  "event",
+                  6,
+                  "event_driven"
+                ],
+                [
+                  "event",
+                  21,
+                  "event_driven"
+                ]
+              ],
+              "historical_snapshot_requests_without_reuse": 5,
+              "historical_snapshot_requests_with_reuse": 5,
+              "train_feature_rows": {
+                "unrestricted_train_rows": 13,
+                "bounded_train_rows": 13
+              }
+            },
+            "complexity": {
+              "by_branch_and_type": {
+                "recent": {
+                  "train_node": {
+                    "current_nodes": 6,
+                    "supplied_positions": 1,
+                    "available_nodes": 0,
+                    "available_node_time_positions": 0,
+                    "projected_node_time_rows": 0,
+                    "historical_input_projection_macs": 0,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 768,
+                    "raw_aligned_tensor_bytes": 2406,
+                    "projected_history_tensor_bytes": 0
+                  },
+                  "station_node": {
+                    "current_nodes": 4735,
+                    "supplied_positions": 1,
+                    "available_nodes": 4735,
+                    "available_node_time_positions": 4735,
+                    "projected_node_time_rows": 4735,
+                    "historical_input_projection_macs": 104851840,
+                    "regular_convolution_macs": 1396408320,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 1212160,
+                    "raw_aligned_tensor_bytes": 2069195,
+                    "projected_history_tensor_bytes": 2424320
+                  }
+                },
+                "daily": {
+                  "train_node": {
+                    "current_nodes": 6,
+                    "supplied_positions": 0,
+                    "available_nodes": 0,
+                    "available_node_time_positions": 0,
+                    "projected_node_time_rows": 0,
+                    "historical_input_projection_macs": 0,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 768,
+                    "raw_aligned_tensor_bytes": 0,
+                    "projected_history_tensor_bytes": 0
+                  },
+                  "station_node": {
+                    "current_nodes": 4735,
+                    "supplied_positions": 0,
+                    "available_nodes": 0,
+                    "available_node_time_positions": 0,
+                    "projected_node_time_rows": 0,
+                    "historical_input_projection_macs": 0,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 606080,
+                    "raw_aligned_tensor_bytes": 0,
+                    "projected_history_tensor_bytes": 0
+                  }
+                },
+                "weekly": {
+                  "train_node": {
+                    "current_nodes": 6,
+                    "supplied_positions": 0,
+                    "available_nodes": 0,
+                    "available_node_time_positions": 0,
+                    "projected_node_time_rows": 0,
+                    "historical_input_projection_macs": 0,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 768,
+                    "raw_aligned_tensor_bytes": 0,
+                    "projected_history_tensor_bytes": 0
+                  },
+                  "station_node": {
+                    "current_nodes": 4735,
+                    "supplied_positions": 0,
+                    "available_nodes": 0,
+                    "available_node_time_positions": 0,
+                    "projected_node_time_rows": 0,
+                    "historical_input_projection_macs": 0,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 606080,
+                    "raw_aligned_tensor_bytes": 0,
+                    "projected_history_tensor_bytes": 0
+                  }
+                },
+                "event": {
+                  "train_node": {
+                    "current_nodes": 6,
+                    "supplied_positions": 4,
+                    "available_nodes": 5,
+                    "available_node_time_positions": 13,
+                    "projected_node_time_rows": 20,
+                    "historical_input_projection_macs": 389120,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 855296,
+                    "branch_score_and_combination_macs": 1408,
+                    "raw_aligned_tensor_bytes": 9624,
+                    "projected_history_tensor_bytes": 10240
+                  },
+                  "station_node": {
+                    "current_nodes": 4735,
+                    "supplied_positions": 4,
+                    "available_nodes": 4735,
+                    "available_node_time_positions": 18940,
+                    "projected_node_time_rows": 18940,
+                    "historical_input_projection_macs": 419407360,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 1246100480,
+                    "branch_score_and_combination_macs": 1212160,
+                    "raw_aligned_tensor_bytes": 8276780,
+                    "projected_history_tensor_bytes": 9697280
+                  }
+                }
+              },
+              "totals": {
+                "historical_input_projection_macs": 524648320,
+                "regular_convolution_macs": 1396408320,
+                "irregular_recurrence_macs": 1246955776,
+                "branch_score_and_combination_macs": 3640192,
+                "raw_aligned_tensor_bytes": 10358045,
+                "projected_history_tensor_bytes": 12131840,
+                "elapsed_affine_macs": 216
+              }
+            },
+            "timings": {
+              "first_current_snapshot": {
+                "median_ms": 729.843,
+                "p95_ms": 729.843,
+                "repetitions": 1
+              },
+              "first_history_preparation": {
+                "median_ms": 112.186,
+                "p95_ms": 112.186,
+                "repetitions": 1
+              },
+              "gather_stages": {
+                "history_snapshot_retrieval": {
+                  "median_ms": 76.526,
+                  "p95_ms": 82.165,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    5,
+                    5,
+                    5
+                  ]
+                },
+                "candidate_and_station_alignment": {
+                  "median_ms": 3.654,
+                  "p95_ms": 4.099,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    10,
+                    10,
+                    10
+                  ]
+                },
+                "historical_categorical_gathering": {
+                  "median_ms": 1.93,
+                  "p95_ms": 1.981,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    10,
+                    10,
+                    10
+                  ]
+                }
+              },
+              "gather_variants": {
+                "bounded_reused": {
+                  "median_ms": 98.678,
+                  "p95_ms": 105.903,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "unbounded_reused": {
+                  "median_ms": 115.518,
+                  "p95_ms": 115.955,
+                  "repetitions": 3
+                },
+                "bounded_without_reuse": {
+                  "median_ms": 109.85,
+                  "p95_ms": 110.11,
+                  "repetitions": 3
+                }
+              },
+              "model_stages": {
+                "shared_historical_projection": {
+                  "median_ms": 38.497,
+                  "p95_ms": 38.6,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    3,
+                    3,
+                    3
+                  ]
+                },
+                "recent": {
+                  "median_ms": 319.633,
+                  "p95_ms": 338.286,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "daily": {
+                  "median_ms": 0,
+                  "p95_ms": 0,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "weekly": {
+                  "median_ms": 0,
+                  "p95_ms": 0,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "event": {
+                  "median_ms": 85.131,
+                  "p95_ms": 85.78,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    2,
+                    2,
+                    2
+                  ]
+                },
+                "branch_fusion": {
+                  "median_ms": 13.683,
+                  "p95_ms": 14.587,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    2,
+                    2,
+                    2
+                  ]
+                }
+              },
+              "complete_inference": {
+                "median_ms": 494.993,
+                "p95_ms": 514.894,
+                "repetitions": 3,
+                "calls_per_repetition": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "process_peak_working_set_bytes": 1668894720
+        },
+        "backward": {
+          "environment": {
+            "device": "cpu",
+            "dtype": "float32",
+            "python": "3.12.2",
+            "pytorch": "2.15.0+cpu",
+            "pyg": "2.8.1",
+            "threads": 4,
+            "workers": 0,
+            "total_physical_memory_bytes": 16831942656,
+            "initial_available_bytes": 3109576704
+          },
+          "cold_initialization": {
+            "loader": {
+              "median_ms": 806.665,
+              "p95_ms": 806.665,
+              "repetitions": 1
+            },
+            "spatial_and_shared_input": {
+              "median_ms": 51.97,
+              "p95_ms": 51.97,
+              "repetitions": 1
+            },
+            "temporal": {
+              "median_ms": 28.308,
+              "p95_ms": 28.308,
+              "repetitions": 1
+            }
+          },
+          "run": {
+            "status": "passed",
+            "cutoff_minute": 26,
+            "cutoff": "2024-09-01T00:26:00",
+            "mode": "event_driven",
+            "split": "context",
+            "available_memory_at_start_bytes": 2713440256,
+            "available_memory_at_backward_start_bytes": 1912958976,
+            "gradients": {
+              "shared_input": {
+                "finite": true,
+                "gradient_tensors": 17,
+                "parameter_tensors": 17
+              },
+              "temporal": {
+                "finite": true,
+                "gradient_tensors": 29,
+                "parameter_tensors": 51
+              }
+            },
+            "timings": {
+              "logical_saved_tensor_bytes": 344089763,
+              "unique_saved_storage_bytes": 239445207,
+              "autograd_forward": {
+                "median_ms": 538.11,
+                "p95_ms": 796.453,
+                "repetitions": 3
+              },
+              "backward_only": {
+                "median_ms": 1045.899,
+                "p95_ms": 1052.339,
+                "repetitions": 3
+              }
+            }
+          },
+          "process_peak_working_set_bytes": 1844367360
+        }
+      },
+      {
+        "cutoff_minute": 11580,
+        "forward": {
+          "environment": {
+            "device": "cpu",
+            "dtype": "float32",
+            "python": "3.12.2",
+            "pytorch": "2.15.0+cpu",
+            "pyg": "2.8.1",
+            "threads": 4,
+            "workers": 0,
+            "total_physical_memory_bytes": 16831942656,
+            "initial_available_bytes": 2779766784
+          },
+          "cold_initialization": {
+            "loader": {
+              "median_ms": 814.427,
+              "p95_ms": 814.427,
+              "repetitions": 1
+            },
+            "spatial_and_shared_input": {
+              "median_ms": 74.891,
+              "p95_ms": 74.891,
+              "repetitions": 1
+            },
+            "temporal": {
+              "median_ms": 60.857,
+              "p95_ms": 60.857,
+              "repetitions": 1
+            }
+          },
+          "run": {
+            "status": "passed",
+            "cutoff_minute": 11580,
+            "cutoff": "2024-09-09T01:00:00",
+            "mode": "hourly_joint",
+            "split": "train",
+            "available_memory_at_start_bytes": 2185465856,
+            "overlapping_service_count": 106,
+            "output_shapes": {
+              "train_node": [
+                1341,
+                128
+              ],
+              "station_node": [
+                4735,
+                128
+              ]
+            },
+            "history": {
+              "positions_minutes": {
+                "recent": [
+                  10860,
+                  10920,
+                  10980,
+                  11040,
+                  11100,
+                  11160,
+                  11220,
+                  11280,
+                  11340,
+                  11400,
+                  11460,
+                  11520
+                ],
+                "daily": [
+                  1500,
+                  2940,
+                  4380,
+                  5820,
+                  7260,
+                  8700,
+                  10140
+                ],
+                "weekly": [
+                  1500
+                ],
+                "event": [
+                  11572,
+                  11573,
+                  11574,
+                  11575,
+                  11576,
+                  11577,
+                  11578,
+                  11579
+                ]
+              },
+              "offsets_minutes": {
+                "recent": [
+                  -720,
+                  -660,
+                  -600,
+                  -540,
+                  -480,
+                  -420,
+                  -360,
+                  -300,
+                  -240,
+                  -180,
+                  -120,
+                  -60
+                ],
+                "daily": [
+                  -10080,
+                  -8640,
+                  -7200,
+                  -5760,
+                  -4320,
+                  -2880,
+                  -1440
+                ],
+                "weekly": [
+                  -10080
+                ],
+                "event": [
+                  -8,
+                  -7,
+                  -6,
+                  -5,
+                  -4,
+                  -3,
+                  -2,
+                  -1
+                ]
+              },
+              "historical_train_union_size": 9247,
+              "reconciled_full_snapshot_positions": [
+                [
+                  "recent",
+                  10860,
+                  "hourly_joint"
+                ],
+                [
+                  "recent",
+                  11520,
+                  "hourly_joint"
+                ],
+                [
+                  "daily",
+                  1500,
+                  "hourly_joint"
+                ],
+                [
+                  "daily",
+                  10140,
+                  "hourly_joint"
+                ],
+                [
+                  "weekly",
+                  1500,
+                  "hourly_joint"
+                ],
+                [
+                  "event",
+                  11572,
+                  "event_driven"
+                ],
+                [
+                  "event",
+                  11579,
+                  "event_driven"
+                ]
+              ],
+              "historical_snapshot_requests_without_reuse": 28,
+              "historical_snapshot_requests_with_reuse": 27,
+              "train_feature_rows": {
+                "unrestricted_train_rows": 34979,
+                "bounded_train_rows": 20962
+              }
+            },
+            "complexity": {
+              "by_branch_and_type": {
+                "recent": {
+                  "train_node": {
+                    "current_nodes": 1341,
+                    "supplied_positions": 12,
+                    "available_nodes": 1296,
+                    "available_node_time_positions": 10025,
+                    "projected_node_time_rows": 15552,
+                    "historical_input_projection_macs": 302579712,
+                    "regular_convolution_macs": 4586471424,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 337536,
+                    "raw_aligned_tensor_bytes": 6452892,
+                    "projected_history_tensor_bytes": 7962624
+                  },
+                  "station_node": {
+                    "current_nodes": 4735,
+                    "supplied_positions": 12,
+                    "available_nodes": 4735,
+                    "available_node_time_positions": 56820,
+                    "projected_node_time_rows": 56820,
+                    "historical_input_projection_macs": 1258222080,
+                    "regular_convolution_macs": 16756899840,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 1212160,
+                    "raw_aligned_tensor_bytes": 24830340,
+                    "projected_history_tensor_bytes": 29091840
+                  }
+                },
+                "daily": {
+                  "train_node": {
+                    "current_nodes": 1341,
+                    "supplied_positions": 7,
+                    "available_nodes": 208,
+                    "available_node_time_positions": 222,
+                    "projected_node_time_rows": 1456,
+                    "historical_input_projection_macs": 28327936,
+                    "regular_convolution_macs": 286261248,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 198272,
+                    "raw_aligned_tensor_bytes": 3764187,
+                    "projected_history_tensor_bytes": 745472
+                  },
+                  "station_node": {
+                    "current_nodes": 4735,
+                    "supplied_positions": 7,
+                    "available_nodes": 4735,
+                    "available_node_time_positions": 33145,
+                    "projected_node_time_rows": 33145,
+                    "historical_input_projection_macs": 733962880,
+                    "regular_convolution_macs": 6516572160,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 1212160,
+                    "raw_aligned_tensor_bytes": 14484365,
+                    "projected_history_tensor_bytes": 16970240
+                  }
+                },
+                "weekly": {
+                  "train_node": {
+                    "current_nodes": 1341,
+                    "supplied_positions": 1,
+                    "available_nodes": 0,
+                    "available_node_time_positions": 0,
+                    "projected_node_time_rows": 0,
+                    "historical_input_projection_macs": 0,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 171648,
+                    "raw_aligned_tensor_bytes": 537741,
+                    "projected_history_tensor_bytes": 0
+                  },
+                  "station_node": {
+                    "current_nodes": 4735,
+                    "supplied_positions": 1,
+                    "available_nodes": 4735,
+                    "available_node_time_positions": 4735,
+                    "projected_node_time_rows": 4735,
+                    "historical_input_projection_macs": 104851840,
+                    "regular_convolution_macs": 465469440,
+                    "irregular_recurrence_macs": 0,
+                    "branch_score_and_combination_macs": 1212160,
+                    "raw_aligned_tensor_bytes": 2069195,
+                    "projected_history_tensor_bytes": 2424320
+                  }
+                },
+                "event": {
+                  "train_node": {
+                    "current_nodes": 1341,
+                    "supplied_positions": 8,
+                    "available_nodes": 1341,
+                    "available_node_time_positions": 10715,
+                    "projected_node_time_rows": 10728,
+                    "historical_input_projection_macs": 208723968,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 704961280,
+                    "branch_score_and_combination_macs": 343296,
+                    "raw_aligned_tensor_bytes": 4301928,
+                    "projected_history_tensor_bytes": 5492736
+                  },
+                  "station_node": {
+                    "current_nodes": 4735,
+                    "supplied_positions": 8,
+                    "available_nodes": 4735,
+                    "available_node_time_positions": 37880,
+                    "projected_node_time_rows": 37880,
+                    "historical_input_projection_macs": 838814720,
+                    "regular_convolution_macs": 0,
+                    "irregular_recurrence_macs": 2492200960,
+                    "branch_score_and_combination_macs": 1212160,
+                    "raw_aligned_tensor_bytes": 16553560,
+                    "projected_history_tensor_bytes": 19394560
+                  }
+                }
+              },
+              "totals": {
+                "historical_input_projection_macs": 3475483136,
+                "regular_convolution_macs": 28611674112,
+                "irregular_recurrence_macs": 3197162240,
+                "branch_score_and_combination_macs": 5899392,
+                "raw_aligned_tensor_bytes": 72994432,
+                "projected_history_tensor_bytes": 82081792,
+                "elapsed_affine_macs": 1320
+              }
+            },
+            "timings": {
+              "first_current_snapshot": {
+                "median_ms": 913.985,
+                "p95_ms": 913.985,
+                "repetitions": 1
+              },
+              "first_history_preparation": {
+                "median_ms": 5521.959,
+                "p95_ms": 5521.959,
+                "repetitions": 1
+              },
+              "gather_stages": {
+                "history_snapshot_retrieval": {
+                  "median_ms": 5630.03,
+                  "p95_ms": 5752.108,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    27,
+                    27,
+                    27
+                  ]
+                },
+                "candidate_and_station_alignment": {
+                  "median_ms": 24.899,
+                  "p95_ms": 25.326,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    56,
+                    56,
+                    56
+                  ]
+                },
+                "historical_categorical_gathering": {
+                  "median_ms": 11.088,
+                  "p95_ms": 11.18,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    56,
+                    56,
+                    56
+                  ]
+                }
+              },
+              "gather_variants": {
+                "bounded_reused": {
+                  "median_ms": 5772.595,
+                  "p95_ms": 5920.238,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "unbounded_reused": {
+                  "median_ms": 5461.799,
+                  "p95_ms": 5512.331,
+                  "repetitions": 3
+                },
+                "bounded_without_reuse": {
+                  "median_ms": 5694.24,
+                  "p95_ms": 5752.086,
+                  "repetitions": 3
+                }
+              },
+              "model_stages": {
+                "shared_historical_projection": {
+                  "median_ms": 315.765,
+                  "p95_ms": 317.805,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    7,
+                    7,
+                    7
+                  ]
+                },
+                "recent": {
+                  "median_ms": 1394.407,
+                  "p95_ms": 1408.579,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    2,
+                    2,
+                    2
+                  ]
+                },
+                "daily": {
+                  "median_ms": 502.008,
+                  "p95_ms": 514.639,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    2,
+                    2,
+                    2
+                  ]
+                },
+                "weekly": {
+                  "median_ms": 138.811,
+                  "p95_ms": 140.461,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "event": {
+                  "median_ms": 224.945,
+                  "p95_ms": 225.537,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    2,
+                    2,
+                    2
+                  ]
+                },
+                "branch_fusion": {
+                  "median_ms": 20.38,
+                  "p95_ms": 22.329,
+                  "repetitions": 3,
+                  "calls_per_repetition": [
+                    2,
+                    2,
+                    2
+                  ]
+                }
+              },
+              "complete_inference": {
+                "median_ms": 2692.519,
+                "p95_ms": 2695.07,
+                "repetitions": 3,
+                "calls_per_repetition": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "process_peak_working_set_bytes": 1912803328
+        },
+        "backward": {
+          "environment": {
+            "device": "cpu",
+            "dtype": "float32",
+            "python": "3.12.2",
+            "pytorch": "2.15.0+cpu",
+            "pyg": "2.8.1",
+            "threads": 4,
+            "workers": 0,
+            "total_physical_memory_bytes": 16831942656,
+            "initial_available_bytes": 2918961152
+          },
+          "cold_initialization": {
+            "loader": {
+              "median_ms": 787.156,
+              "p95_ms": 787.156,
+              "repetitions": 1
+            },
+            "spatial_and_shared_input": {
+              "median_ms": 45.501,
+              "p95_ms": 45.501,
+              "repetitions": 1
+            },
+            "temporal": {
+              "median_ms": 21.671,
+              "p95_ms": 21.671,
+              "repetitions": 1
+            }
+          },
+          "run": {
+            "status": "passed",
+            "cutoff_minute": 11580,
+            "cutoff": "2024-09-09T01:00:00",
+            "mode": "hourly_joint",
+            "split": "train",
+            "available_memory_at_start_bytes": 2524930048,
+            "available_memory_at_backward_start_bytes": 1927393280,
+            "gradients": {
+              "shared_input": {
+                "finite": true,
+                "gradient_tensors": 17,
+                "parameter_tensors": 17
+              },
+              "temporal": {
+                "finite": true,
+                "gradient_tensors": 51,
+                "parameter_tensors": 51
+              }
+            },
+            "timings": {
+              "logical_saved_tensor_bytes": 1889142531,
+              "unique_saved_storage_bytes": 1249558631,
+              "autograd_forward": {
+                "median_ms": 2585.756,
+                "p95_ms": 2618.533,
+                "repetitions": 3
+              },
+              "backward_only": {
+                "median_ms": 5798.648,
+                "p95_ms": 5805.953,
+                "repetitions": 3
+              }
+            }
+          },
+          "process_peak_working_set_bytes": 2757062656
+        }
+      }
+    ],
+    "independent_real_batch": {
+      "environment": {
+        "device": "cpu",
+        "dtype": "float32",
+        "python": "3.12.2",
+        "pytorch": "2.15.0+cpu",
+        "pyg": "2.8.1",
+        "threads": 4,
+        "workers": 0,
+        "total_physical_memory_bytes": 16831942656,
+        "initial_available_bytes": 2837917696
+      },
+      "cold_initialization": {
+        "loader": {
+          "median_ms": 771.747,
+          "p95_ms": 771.747,
+          "repetitions": 1
+        },
+        "spatial_and_shared_input": {
+          "median_ms": 35.562,
+          "p95_ms": 35.562,
+          "repetitions": 1
+        },
+        "temporal": {
+          "median_ms": 18.325,
+          "p95_ms": 18.325,
+          "repetitions": 1
+        }
+      },
+      "run": {
+        "status": "passed",
+        "cutoff_minutes": [
+          0,
+          26
+        ],
+        "available_memory_at_start_bytes": 2442821632,
+        "output_shapes": {
+          "train_node": [
+            6,
+            128
+          ],
+          "station_node": [
+            9470,
+            128
+          ]
+        },
+        "inference": {
+          "median_ms": 596.456,
+          "p95_ms": 658.223,
+          "repetitions": 3
+        }
+      },
+      "process_peak_working_set_bytes": 1824342016
+    },
+    "dense_optimization_subset": {
+      "environment": {
+        "device": "cpu",
+        "dtype": "float32",
+        "python": "3.12.2",
+        "pytorch": "2.15.0+cpu",
+        "pyg": "2.8.1",
+        "threads": 4,
+        "workers": 0,
+        "total_physical_memory_bytes": 16831942656,
+        "initial_available_bytes": 2766344192
+      },
+      "cold_initialization": {
+        "loader": {
+          "median_ms": 790.622,
+          "p95_ms": 790.622,
+          "repetitions": 1
+        },
+        "spatial_and_shared_input": {
+          "median_ms": 38.946,
+          "p95_ms": 38.946,
+          "repetitions": 1
+        },
+        "temporal": {
+          "median_ms": 19.187,
+          "p95_ms": 19.187,
+          "repetitions": 1
+        }
+      },
+      "run": {
+        "status": "passed",
+        "cutoff_minute": 11580,
+        "cutoff": "2024-09-09T01:00:00",
+        "mode": "hourly_joint",
+        "split": "train",
+        "available_memory_at_start_bytes": 2439970816,
+        "available_memory_at_subset_start_bytes": 1705988096,
+        "node_counts": {
+          "train_node": 192,
+          "station_node": 192
+        },
+        "available_nodes": {
+          "train_node": {
+            "recent": 184,
+            "daily": 25,
+            "weekly": 0,
+            "event": 192
+          },
+          "station_node": {
+            "recent": 192,
+            "daily": 192,
+            "weekly": 192,
+            "event": 192
+          }
+        },
+        "timings": {
+          "unoptimized": {
+            "median_ms": 221.496,
+            "p95_ms": 229.586,
+            "repetitions": 3
+          },
+          "skip_empty_only": {
+            "median_ms": 205.926,
+            "p95_ms": 214.007,
+            "repetitions": 3
+          },
+          "skip_empty_and_compact": {
+            "median_ms": 194.208,
+            "p95_ms": 200.165,
+            "repetitions": 3
+          }
+        }
+      },
+      "process_peak_working_set_bytes": 1626279936
+    },
+    "peak_process_working_set_bytes": 2757062656
+  },
+  "frozen_integrity": {
+    "release": "dhstgn-data-rstgcn-v1",
+    "status": "accepted_and_frozen",
+    "manifest_sha256": "309a5f6234712e2c3269847668cbd2e6398deba58dbed73f34d00df20d3d6f27",
+    "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+    "tables_by_stage": {
+      "task2": 4,
+      "task3": 14,
+      "task4": 17
+    },
+    "raw_files": 5,
+    "validation_reports": 5,
+    "production_tables": 35,
+    "physical_and_logical_fingerprints_verified": true,
+    "architecture_and_all_pinned_metadata_verified": true,
+    "upstream_configuration_pins_verified": true,
+    "preflight_and_completion_passed": true,
+    "accepted_specifications_and_task8_sha256_unchanged": {
+      "ARCHITECTURE.md": "a3c103c678487d01a195b78caef5ee73183f70b2aa55b4837da165fd6405567c",
+      "docs/DH-STGN_Architecture.webp": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+      "configs/model_design.yaml": "45324b4d4fb1dfd26868fe858437e47428ab5d58c90a26437e56efef25f050f2",
+      "configs/training_initial.yaml": "4257725e269431b6c878e603827f8b381f629f8313da76a2ae53d6d44af5c7a7",
+      "configs/learning_cpu.yaml": "ac4e0a53a760899ff681fa7a33561631948d85db675c4532dfc61557500fe6a9",
+      "reports/learning/mathematical_design.md": "2cd5dce038edee9096a1ac253e2881c9e50af7f74165f767d70ecee459a0209d",
+      "reports/learning/mathematical_design.json": "d6ce5342fc3434ef74ce5376cf48257f92a4660b506c1802f65ac81b29c03327",
+      "reports/learning/tensor_input_contract.md": "4d102a09fc214973f43d28fb65e8eaf345079c4225ed05516d40c10029bee29d",
+      "reports/learning/tensor_input_contract.json": "29167ca493b824541ece14c0196a6462d4d243d193637362688c15f1574ea62a",
+      "reports/learning/model_tensor_shapes.md": "916ec854e9bba28701b09825c641dbbcc8bc315d2e6b999578bafd4ce1aaebed",
+      "reports/learning/experimental_protocol.md": "4b801b5e7192a9fd48c0bd05a076a9dadf8c17aa9c735a298e0213ae7a994e2c",
+      "reports/learning/complexity_and_feasibility.md": "0c072e701c85342b70340464837460d30fdc2cce94f8c0c3912271b35c5c04e1",
+      "reports/learning/unified_dwell_specification.md": "2fbd18fe6ad001b092930bb4ebe5879df9e5dd78c0eec80cda2409fb5b672644",
+      "src/learning/models/input_representation.py": "755045524f3821aefe19624b963d43e370fef8cba9052e8bf4ec9dc90fdbe4f7",
+      "src/learning/models/edge_encoder.py": "dded2be271bb7ae3ab4834b56a360373fdee3dc8b420b441d315605bf65aba38",
+      "src/learning/models/shgt.py": "e6bf00cece9f97dae77233fbb7002c1f1ac32a495b861e2f2156e3e965782a7d",
+      "src/learning/models/spatial_encoder.py": "00b6f575a484add169a3fc1626dfd2f3e32b354477488c1090c6e992d7e43651",
+      "reports/learning/task8_spatial_encoder_report.md": "f96c4d70439f44a6568beb43f33e316e567256d242c7f91b1c3a3ade5e41d060",
+      "reports/learning/task8_spatial_encoder_report.json": "b018200ecced1e827c9a9f1269f2edbdcdbfb5775dc847b3b99eee12cbf5bc70",
+      "tests/test_spatial_encoder.py": "0aa886c2c7ec116c814c1466c6328832d233006b23972889449fe7331946febd"
+    }
+  },
+  "outstanding": [
+    "Task 9 review",
+    "Separate Task 10 authorization",
+    "Department CUDA validation",
+    "Baseline protocol parity",
+    "Full-model runtime, training memory and training feasibility",
+    "Supervision retrieval throughput",
+    "Weekly history limited to stations",
+    "Recent 15-position sensitivity experiment",
+    "Strict historical forecasting validity",
+    "Independent departure provenance and physical dwell supervision",
+    "Repeated forecast correlation and conditional graph relationships",
+    "Predictive distribution suitability, dependence and realized-cohort selection"
+  ],
+  "scope_compliance": {
+    "external_datasets_added": false,
+    "dependencies_installed": false,
+    "dataset_rebuilt": false,
+    "dataset_training_performed": false,
+    "task10_started": false
+  }
+}

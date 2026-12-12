@@ -1,0 +1,919 @@
+{
+  "status": "complete_awaiting_review",
+  "date": "2026-12-12",
+  "timezone": "Asia/Kolkata",
+  "starting_commit": "54205078e234a6ad22a6bd94a3f6e70afb020f3d",
+  "starting_unstaged_documents": [
+    "DEVELOPMENT_PLAN.md",
+    "PROGRESS.md",
+    "PROJECT_CONTEXT.md"
+  ],
+  "resolved_specification_discrepancy": "No dropout in either shared input projection. Keep 0.1 dropout after SHGT attention output projection and feedforward output before their residual additions.",
+  "environment": {
+    "python": "3.12.2",
+    "pytorch": "2.15.0+cpu",
+    "pyg": "2.8.1",
+    "device": "cpu",
+    "dtype": "float32",
+    "torch_threads": 4,
+    "dataloader_workers": 0,
+    "physical_memory_bytes": 16831942656,
+    "guard_minimum_available_bytes": 2147483648
+  },
+  "parameters": {
+    "categorical_tables": {
+      "train_service_category": 111808,
+      "current_station_category": 36624,
+      "station_code": 151552,
+      "station_zone": 144,
+      "day_of_week": 64,
+      "hour_of_day": 200
+    },
+    "node_type_embedding": 16,
+    "elapsed_affine": 32,
+    "node_projections_and_norms": 42368,
+    "edge_encoders": {
+      "connected_to": 192,
+      "latest_observed_at": 192,
+      "scheduled_to_visit": 416,
+      "observed_train": 192,
+      "scheduled_train": 416,
+      "potential_interaction": 416
+    },
+    "shgt_per_layer": [
+      {
+        "queries": 32768,
+        "keys": 98304,
+        "values": 98304,
+        "edge_scores": 768,
+        "edge_values": 24576,
+        "relation_bias": 24,
+        "output": 33024,
+        "attention_norm": 512,
+        "feedforward_norm": 512,
+        "feedforward": 131840
+      },
+      {
+        "queries": 32768,
+        "keys": 98304,
+        "values": 98304,
+        "edge_scores": 768,
+        "edge_values": 24576,
+        "relation_bias": 24,
+        "output": 33024,
+        "attention_norm": 512,
+        "feedforward_norm": 512,
+        "feedforward": 131840
+      }
+    ],
+    "input_and_edge_total": 344632,
+    "shgt_total": 841264,
+    "trainable_total": 1185896
+  },
+  "graph_profiles": [
+    {
+      "cutoff": "2024-09-01T00:00:00",
+      "cutoff_minute": 0,
+      "family": "hourly_joint",
+      "split": "context",
+      "nodes": {
+        "train_node": [
+          0,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          0,
+          5
+        ],
+        "scheduled_to_visit": [
+          0,
+          12
+        ],
+        "observed_train": [
+          0,
+          5
+        ],
+        "scheduled_train": [
+          0,
+          12
+        ],
+        "potential_interaction": [
+          0,
+          12
+        ]
+      },
+      "overlapping_service_count": 0,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 2286380,
+      "forward_macs": {
+        "current_node_projections": 104851864,
+        "edge_encoding": 2987520,
+        "per_layer": {
+          "queries": 77578240,
+          "keys_and_values": 155156480,
+          "scores": 4780032,
+          "edge_messages": 76480512,
+          "weighted_aggregation": 2390016,
+          "output": 77578240,
+          "feedforward": 310312960
+        },
+        "all_layers_and_inputs": 1516392344
+      },
+      "tensor_bytes": {
+        "input_graph_tensor_payload": 3369802,
+        "current_node_latents": 2424320,
+        "encoded_edge_rows": 2390016,
+        "one_edge_score_array": 298752,
+        "one_edge_message_array": 9560064,
+        "one_feedforward_hidden_array": 4848640
+      },
+      "finite_gradients": true,
+      "gradient_tensors": 45,
+      "parameter_tensors": 133,
+      "finite_ordered_outputs": true,
+      "output_shapes": {
+        "train_node": [
+          0,
+          128
+        ],
+        "station_node": [
+          4735,
+          128
+        ]
+      },
+      "available_memory_at_start_bytes": 2374754304,
+      "timings": {
+        "first_snapshot_load": {
+          "median_ms": 1110.0,
+          "p95_ms": 1110.0,
+          "repetitions": 1
+        },
+        "warm_snapshot_load": {
+          "median_ms": 22.655,
+          "p95_ms": 27.624,
+          "repetitions": 5
+        },
+        "graph_conversion": {
+          "median_ms": 22.933,
+          "p95_ms": 30.226,
+          "repetitions": 5
+        },
+        "input_projection": {
+          "median_ms": 10.622,
+          "p95_ms": 10.976,
+          "repetitions": 5
+        },
+        "edge_encoding": {
+          "median_ms": 2.108,
+          "p95_ms": 2.655,
+          "repetitions": 5
+        },
+        "shgt_layer_1": {
+          "median_ms": 65.526,
+          "p95_ms": 77.118,
+          "repetitions": 5
+        },
+        "shgt_layer_2": {
+          "median_ms": 63.488,
+          "p95_ms": 66.276,
+          "repetitions": 5
+        },
+        "inference_forward": {
+          "median_ms": 145.914,
+          "p95_ms": 156.872,
+          "repetitions": 5
+        },
+        "autograd_forward": {
+          "median_ms": 254.543,
+          "p95_ms": 287.309,
+          "repetitions": 5
+        },
+        "backward_only": {
+          "median_ms": 320.714,
+          "p95_ms": 516.556,
+          "repetitions": 5
+        }
+      },
+      "process_peak_rss_so_far_bytes": 1596764160
+    },
+    {
+      "cutoff": "2024-09-01T00:06:00",
+      "cutoff_minute": 6,
+      "family": "event_driven",
+      "split": "context",
+      "nodes": {
+        "train_node": [
+          1,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1,
+          5
+        ],
+        "scheduled_to_visit": [
+          3,
+          12
+        ],
+        "observed_train": [
+          1,
+          5
+        ],
+        "scheduled_train": [
+          3,
+          12
+        ],
+        "potential_interaction": [
+          0,
+          12
+        ]
+      },
+      "overlapping_service_count": 0,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 2287092,
+      "forward_macs": {
+        "current_node_projections": 104871320,
+        "edge_encoding": 2990144,
+        "per_layer": {
+          "queries": 77594624,
+          "keys_and_values": 465534976,
+          "scores": 4782080,
+          "edge_messages": 76513280,
+          "weighted_aggregation": 2391040,
+          "output": 77594624,
+          "feedforward": 310378496
+        },
+        "all_layers_and_inputs": 2137439704
+      },
+      "tensor_bytes": {
+        "input_graph_tensor_payload": 3370957,
+        "current_node_latents": 2424832,
+        "encoded_edge_rows": 2391040,
+        "one_edge_score_array": 298880,
+        "one_edge_message_array": 9564160,
+        "one_feedforward_hidden_array": 4849664
+      },
+      "finite_gradients": true,
+      "gradient_tensors": 121,
+      "parameter_tensors": 133,
+      "finite_ordered_outputs": true,
+      "output_shapes": {
+        "train_node": [
+          1,
+          128
+        ],
+        "station_node": [
+          4735,
+          128
+        ]
+      },
+      "available_memory_at_start_bytes": 3519041536,
+      "timings": {
+        "first_snapshot_load": {
+          "median_ms": 712.527,
+          "p95_ms": 712.527,
+          "repetitions": 1
+        },
+        "warm_snapshot_load": {
+          "median_ms": 20.182,
+          "p95_ms": 22.901,
+          "repetitions": 5
+        },
+        "graph_conversion": {
+          "median_ms": 13.043,
+          "p95_ms": 14.22,
+          "repetitions": 5
+        },
+        "input_projection": {
+          "median_ms": 7.758,
+          "p95_ms": 8.544,
+          "repetitions": 5
+        },
+        "edge_encoding": {
+          "median_ms": 1.959,
+          "p95_ms": 2.692,
+          "repetitions": 5
+        },
+        "shgt_layer_1": {
+          "median_ms": 63.551,
+          "p95_ms": 87.224,
+          "repetitions": 5
+        },
+        "shgt_layer_2": {
+          "median_ms": 62.807,
+          "p95_ms": 67.761,
+          "repetitions": 5
+        },
+        "inference_forward": {
+          "median_ms": 154.101,
+          "p95_ms": 160.645,
+          "repetitions": 5
+        },
+        "autograd_forward": {
+          "median_ms": 240.917,
+          "p95_ms": 255.506,
+          "repetitions": 5
+        },
+        "backward_only": {
+          "median_ms": 335.881,
+          "p95_ms": 369.453,
+          "repetitions": 5
+        }
+      },
+      "process_peak_rss_so_far_bytes": 1726337024
+    },
+    {
+      "cutoff": "2024-09-09T01:00:00",
+      "cutoff_minute": 11580,
+      "family": "hourly_joint",
+      "split": "train",
+      "nodes": {
+        "train_node": [
+          1341,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1341,
+          5
+        ],
+        "scheduled_to_visit": [
+          3938,
+          12
+        ],
+        "observed_train": [
+          1341,
+          5
+        ],
+        "scheduled_train": [
+          3938,
+          12
+        ],
+        "potential_interaction": [
+          4486,
+          12
+        ]
+      },
+      "overlapping_service_count": 106,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 3448340,
+      "forward_macs": {
+        "current_node_projections": 130942360,
+        "edge_encoding": 8163648,
+        "per_layer": {
+          "queries": 99549184,
+          "keys_and_values": 597295104,
+          "scores": 8631296,
+          "edge_messages": 138100736,
+          "weighted_aggregation": 4315648,
+          "output": 99549184,
+          "feedforward": 398196736
+        },
+        "all_layers_and_inputs": 2830381784
+      },
+      "tensor_bytes": {
+        "input_graph_tensor_payload": 5243953,
+        "current_node_latents": 3110912,
+        "encoded_edge_rows": 4315648,
+        "one_edge_score_array": 539456,
+        "one_edge_message_array": 17262592,
+        "one_feedforward_hidden_array": 6221824
+      },
+      "finite_gradients": true,
+      "gradient_tensors": 133,
+      "parameter_tensors": 133,
+      "finite_ordered_outputs": true,
+      "output_shapes": {
+        "train_node": [
+          1341,
+          128
+        ],
+        "station_node": [
+          4735,
+          128
+        ]
+      },
+      "available_memory_at_start_bytes": 3506872320,
+      "timings": {
+        "first_snapshot_load": {
+          "median_ms": 834.148,
+          "p95_ms": 834.148,
+          "repetitions": 1
+        },
+        "warm_snapshot_load": {
+          "median_ms": 44.322,
+          "p95_ms": 47.64,
+          "repetitions": 5
+        },
+        "graph_conversion": {
+          "median_ms": 23.056,
+          "p95_ms": 24.882,
+          "repetitions": 5
+        },
+        "input_projection": {
+          "median_ms": 11.148,
+          "p95_ms": 12.082,
+          "repetitions": 5
+        },
+        "edge_encoding": {
+          "median_ms": 4.696,
+          "p95_ms": 5.285,
+          "repetitions": 5
+        },
+        "shgt_layer_1": {
+          "median_ms": 103.962,
+          "p95_ms": 107.565,
+          "repetitions": 5
+        },
+        "shgt_layer_2": {
+          "median_ms": 105.186,
+          "p95_ms": 112.89,
+          "repetitions": 5
+        },
+        "inference_forward": {
+          "median_ms": 242.972,
+          "p95_ms": 248.662,
+          "repetitions": 5
+        },
+        "autograd_forward": {
+          "median_ms": 350.599,
+          "p95_ms": 366.287,
+          "repetitions": 5
+        },
+        "backward_only": {
+          "median_ms": 518.728,
+          "p95_ms": 589.816,
+          "repetitions": 5
+        }
+      },
+      "process_peak_rss_so_far_bytes": 1830363136
+    },
+    {
+      "cutoff": "2024-09-09T06:00:00",
+      "cutoff_minute": 11880,
+      "family": "hourly_joint",
+      "split": "train",
+      "nodes": {
+        "train_node": [
+          1269,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1269,
+          5
+        ],
+        "scheduled_to_visit": [
+          3444,
+          12
+        ],
+        "observed_train": [
+          1269,
+          5
+        ],
+        "scheduled_train": [
+          3444,
+          12
+        ],
+        "potential_interaction": [
+          2648,
+          12
+        ]
+      },
+      "overlapping_service_count": 73,
+      "parallel_scheduled_edges_beyond_first": 1,
+      "numerical_tensor_bytes": 3282164,
+      "parallel_scheduled_visit_ids": [
+        18554,
+        18556
+      ],
+      "forward_macs": {
+        "current_node_projections": 129541528,
+        "edge_encoding": 7055424,
+        "per_layer": {
+          "queries": 98369536,
+          "keys_and_values": 590217216,
+          "scores": 7870976,
+          "edge_messages": 125935616,
+          "weighted_aggregation": 3935488,
+          "output": 98369536,
+          "feedforward": 393478144
+        },
+        "all_layers_and_inputs": 2772949976
+      },
+      "tensor_bytes": {
+        "input_graph_tensor_payload": 4969953,
+        "current_node_latents": 3074048,
+        "encoded_edge_rows": 3935488,
+        "one_edge_score_array": 491936,
+        "one_edge_message_array": 15741952,
+        "one_feedforward_hidden_array": 6148096
+      },
+      "finite_gradients": true,
+      "gradient_tensors": 133,
+      "parameter_tensors": 133,
+      "finite_ordered_outputs": true,
+      "output_shapes": {
+        "train_node": [
+          1269,
+          128
+        ],
+        "station_node": [
+          4735,
+          128
+        ]
+      },
+      "available_memory_at_start_bytes": 3497361408,
+      "timings": {
+        "first_snapshot_load": {
+          "median_ms": 705.957,
+          "p95_ms": 705.957,
+          "repetitions": 1
+        },
+        "warm_snapshot_load": {
+          "median_ms": 37.249,
+          "p95_ms": 45.272,
+          "repetitions": 5
+        },
+        "graph_conversion": {
+          "median_ms": 19.723,
+          "p95_ms": 20.735,
+          "repetitions": 5
+        },
+        "input_projection": {
+          "median_ms": 11.509,
+          "p95_ms": 12.644,
+          "repetitions": 5
+        },
+        "edge_encoding": {
+          "median_ms": 3.395,
+          "p95_ms": 4.846,
+          "repetitions": 5
+        },
+        "shgt_layer_1": {
+          "median_ms": 90.302,
+          "p95_ms": 104.839,
+          "repetitions": 5
+        },
+        "shgt_layer_2": {
+          "median_ms": 100.589,
+          "p95_ms": 104.648,
+          "repetitions": 5
+        },
+        "inference_forward": {
+          "median_ms": 208.035,
+          "p95_ms": 216.665,
+          "repetitions": 5
+        },
+        "autograd_forward": {
+          "median_ms": 343.578,
+          "p95_ms": 362.316,
+          "repetitions": 5
+        },
+        "backward_only": {
+          "median_ms": 511.427,
+          "p95_ms": 516.223,
+          "repetitions": 5
+        }
+      },
+      "process_peak_rss_so_far_bytes": 1805832192
+    },
+    {
+      "cutoff": "2024-09-11T07:01:00",
+      "cutoff_minute": 14821,
+      "family": "event_driven",
+      "split": "train",
+      "nodes": {
+        "train_node": [
+          1247,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1247,
+          5
+        ],
+        "scheduled_to_visit": [
+          3438,
+          12
+        ],
+        "observed_train": [
+          1247,
+          5
+        ],
+        "scheduled_train": [
+          3438,
+          12
+        ],
+        "potential_interaction": [
+          2388,
+          12
+        ]
+      },
+      "overlapping_service_count": 74,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 3259780,
+      "forward_macs": {
+        "current_node_projections": 129113496,
+        "edge_encoding": 6943936,
+        "per_layer": {
+          "queries": 98009088,
+          "keys_and_values": 588054528,
+          "scores": 7790080,
+          "edge_messages": 124641280,
+          "weighted_aggregation": 3895040,
+          "output": 98009088,
+          "feedforward": 392036352
+        },
+        "all_layers_and_inputs": 2760928344
+      },
+      "tensor_bytes": {
+        "input_graph_tensor_payload": 4935823,
+        "current_node_latents": 3062784,
+        "encoded_edge_rows": 3895040,
+        "one_edge_score_array": 486880,
+        "one_edge_message_array": 15580160,
+        "one_feedforward_hidden_array": 6125568
+      },
+      "finite_gradients": true,
+      "gradient_tensors": 133,
+      "parameter_tensors": 133,
+      "finite_ordered_outputs": true,
+      "output_shapes": {
+        "train_node": [
+          1247,
+          128
+        ],
+        "station_node": [
+          4735,
+          128
+        ]
+      },
+      "available_memory_at_start_bytes": 3527389184,
+      "timings": {
+        "first_snapshot_load": {
+          "median_ms": 710.679,
+          "p95_ms": 710.679,
+          "repetitions": 1
+        },
+        "warm_snapshot_load": {
+          "median_ms": 35.543,
+          "p95_ms": 38.673,
+          "repetitions": 5
+        },
+        "graph_conversion": {
+          "median_ms": 22.019,
+          "p95_ms": 38.918,
+          "repetitions": 5
+        },
+        "input_projection": {
+          "median_ms": 9.246,
+          "p95_ms": 9.661,
+          "repetitions": 5
+        },
+        "edge_encoding": {
+          "median_ms": 3.121,
+          "p95_ms": 3.278,
+          "repetitions": 5
+        },
+        "shgt_layer_1": {
+          "median_ms": 95.01,
+          "p95_ms": 99.897,
+          "repetitions": 5
+        },
+        "shgt_layer_2": {
+          "median_ms": 94.452,
+          "p95_ms": 103.106,
+          "repetitions": 5
+        },
+        "inference_forward": {
+          "median_ms": 200.98,
+          "p95_ms": 209.379,
+          "repetitions": 5
+        },
+        "autograd_forward": {
+          "median_ms": 340.79,
+          "p95_ms": 346.482,
+          "repetitions": 5
+        },
+        "backward_only": {
+          "median_ms": 489.265,
+          "p95_ms": 534.977,
+          "repetitions": 5
+        }
+      },
+      "process_peak_rss_so_far_bytes": 1786302464
+    }
+  ],
+  "cold_initialization_by_profile": {
+    "0": {
+      "cold_model_construction": {
+        "median_ms": 137.559,
+        "p95_ms": 137.559,
+        "repetitions": 1
+      },
+      "cold_loader_initialization": {
+        "median_ms": 1013.846,
+        "p95_ms": 1013.846,
+        "repetitions": 1
+      },
+      "initially_available_memory_bytes": 2781171712,
+      "process_peak_rss_bytes": 1596764160
+    },
+    "6": {
+      "cold_model_construction": {
+        "median_ms": 86.663,
+        "p95_ms": 86.663,
+        "repetitions": 1
+      },
+      "cold_loader_initialization": {
+        "median_ms": 743.761,
+        "p95_ms": 743.761,
+        "repetitions": 1
+      },
+      "initially_available_memory_bytes": 3910758400,
+      "process_peak_rss_bytes": 1726337024
+    },
+    "11580": {
+      "cold_model_construction": {
+        "median_ms": 95.117,
+        "p95_ms": 95.117,
+        "repetitions": 1
+      },
+      "cold_loader_initialization": {
+        "median_ms": 737.329,
+        "p95_ms": 737.329,
+        "repetitions": 1
+      },
+      "initially_available_memory_bytes": 3892080640,
+      "process_peak_rss_bytes": 1830363136
+    },
+    "11880": {
+      "cold_model_construction": {
+        "median_ms": 98.563,
+        "p95_ms": 98.563,
+        "repetitions": 1
+      },
+      "cold_loader_initialization": {
+        "median_ms": 698.915,
+        "p95_ms": 698.915,
+        "repetitions": 1
+      },
+      "initially_available_memory_bytes": 3893518336,
+      "process_peak_rss_bytes": 1805832192
+    },
+    "14821": {
+      "cold_model_construction": {
+        "median_ms": 93.868,
+        "p95_ms": 93.868,
+        "repetitions": 1
+      },
+      "cold_loader_initialization": {
+        "median_ms": 795.503,
+        "p95_ms": 795.503,
+        "repetitions": 1
+      },
+      "initially_available_memory_bytes": 3920564224,
+      "process_peak_rss_bytes": 1786302464
+    }
+  },
+  "independent_batch": {
+    "status": "passed",
+    "available_memory_at_start_bytes": 3727114240,
+    "cutoff_minutes": [
+      6,
+      11880
+    ],
+    "output_shapes": {
+      "train_node": [
+        1270,
+        128
+      ],
+      "station_node": [
+        9470,
+        128
+      ]
+    },
+    "edge_counts": {
+      "connected_to": 37344,
+      "latest_observed_at": 1270,
+      "scheduled_to_visit": 3447,
+      "observed_train": 1270,
+      "scheduled_train": 3447,
+      "potential_interaction": 2648
+    },
+    "inference_forward": {
+      "median_ms": 385.109,
+      "p95_ms": 425.293,
+      "repetitions": 5
+    },
+    "cold_model_construction": {
+      "median_ms": 100.155,
+      "p95_ms": 100.155,
+      "repetitions": 1
+    },
+    "cold_loader_initialization": {
+      "median_ms": 736.231,
+      "p95_ms": 736.231,
+      "repetitions": 1
+    },
+    "initially_available_memory_bytes": 4118302720,
+    "process_peak_rss_bytes": 1691881472
+  },
+  "peak_rss_across_profile_processes_bytes": 1830363136,
+  "profiling_method": "Five timed samples per repeated stage after an evaluation warm pass. Diagnostic backward uses random initialization and a loss on eight output channels. Measurements exclude dataset training.",
+  "guarded_attempts": {
+    "preimplementation_test_setup": {
+      "available_bytes": 980029440,
+      "required_bytes": 2147483648,
+      "passed_tests": 75,
+      "guarded_setup_errors": 20
+    },
+    "initial_multi_cutoff_profile": "event_driven graph at minute 6 requires 2 GiB available RAM, found 1960116224 bytes",
+    "resolution": "Remaining guarded profiles used separate processes and the full integrated test suite was rerun."
+  },
+  "reference_agreement": {
+    "tested_layers": 2,
+    "dtype": "float32",
+    "atol": 3e-06,
+    "rtol": 3e-05,
+    "status": "passed"
+  },
+  "automated_tests": {
+    "passed": 113,
+    "task8_tests": 18,
+    "existing_tests": 95,
+    "elapsed_seconds": 39.93,
+    "warnings": 1,
+    "pip_check": "No broken requirements found."
+  },
+  "frozen_integrity": {
+    "status": "accepted_and_frozen",
+    "release": "dhstgn-data-rstgcn-v1",
+    "manifest_sha256": "309a5f6234712e2c3269847668cbd2e6398deba58dbed73f34d00df20d3d6f27",
+    "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+    "table_counts": {
+      "task2": 4,
+      "task3": 14,
+      "task4": 17
+    },
+    "raw_files": 5,
+    "validation_reports": 5,
+    "physical_and_logical_verified": true,
+    "task7_and_input_contracts_match_starting_commit": true
+  },
+  "outstanding": [
+    "Task 8 review",
+    "Task 9 authorization",
+    "CUDA",
+    "baseline protocol parity",
+    "full-model runtime and training memory",
+    "retrospective forecast and dwell evidence limitations"
+  ]
+}

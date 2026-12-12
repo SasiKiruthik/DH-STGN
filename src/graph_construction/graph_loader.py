@@ -120,6 +120,8 @@ class GraphLoader:
     def _service_at(self, services, minute):
         columns = self.schema["nodes"]["train_node"]["frozen_service_continuous"]
         allow = {"continuous": columns}
+        if not len(services):
+            return frozen_encode(pa.table({}), allow, self.frozen["train_features"])
         if self._service_table is None:
             stats = (self._feature("train_features").select("train_number", "prediction_cutoff", *columns).collect()
                      .join(self.services.select("train_number", "service_index"), on="train_number", how="inner")
@@ -132,7 +134,7 @@ class GraphLoader:
         arrow = self._service_table.take(pa.array(np.maximum(index, 0), mask=~valid))
         return frozen_encode(arrow, allow, self.frozen["train_features"])
 
-    def get_graph_snapshot(self, cutoff, mode="hourly_joint"):
+    def _snapshot_minute(self, cutoff, mode):
         minute = self.minute(cutoff)
         if mode == "hourly_joint":
             require(minute % 60 == 0, "Hourly graph requires a whole hour")
@@ -141,7 +143,9 @@ class GraphLoader:
             require(pos < len(self.event_cutoffs) and self.event_cutoffs[pos] == minute, "No arrival-event cutoff at this minute")
         else:
             raise ValueError(f"Unknown graph mode {mode}")
-        fields, relations, counts = self.index.view(minute)
+        return minute
+
+    def _train_at(self, fields, minute):
         run_ids = fields["run_index"]
         known_station = self.stations["station_code"].to_numpy()[fields["station_index"]]
         current_vocabulary = self.frozen["train_features"]["categories"]["current_station_code"]
@@ -161,6 +165,25 @@ class GraphLoader:
         )
         train.update(global_index=run_ids, identity=self.runs["candidate_run_id"].to_numpy()[run_ids],
                      presence=np.ones(len(run_ids), dtype=np.bool_), latest_event_minute=fields["event_minute"])
+        return train
+
+    def get_node_snapshot(self, cutoff, mode="hourly_joint", *, train_run_ids=None):
+        """Read frozen node inputs only, optionally gathering a subset of active runs."""
+        minute = self._snapshot_minute(cutoff, mode)
+        rows = self.index.active_rows(minute)
+        active = self.index.updates["run_index"][rows]
+        if train_run_ids is not None:
+            rows = rows[np.isin(active, train_run_ids)]
+        fields = self.index.node_fields(rows, minute)
+        return {"cutoff_minute": minute, "mode": mode, "active_run_indices": active,
+                "train_node": self._train_at(fields, minute),
+                "station_node": self._station_cache(minute // 60)}
+
+    def get_graph_snapshot(self, cutoff, mode="hourly_joint"):
+        minute = self._snapshot_minute(cutoff, mode)
+        fields, relations, counts = self.index.view(minute)
+        train = self._train_at(fields, minute)
+        run_ids = train["global_index"]
         station = self._station_cache(minute // 60)
         return {"cutoff": self.grid.origin + timedelta(minutes=minute), "cutoff_minute": minute, "mode": mode,
                 "train_node": train, "station_node": station,

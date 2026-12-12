@@ -166,12 +166,16 @@ class GraphIndex:
         local = np.flatnonzero(self.updates["active_until"][:size] > cutoff)
         return local[np.argsort(self.updates["run_index"][local], kind="stable")]
 
+    def node_fields(self, selected, cutoff):
+        fields = {col: val[selected] for col, val in self.updates.items()}
+        fields["observation_age_minutes"] = cutoff - fields["event_minute"]
+        return fields
+
     def view(self, cutoff):
         selected = self.active_rows(cutoff)
-        fields = {col: val[selected] for col, val in self.updates.items()}
-        age = cutoff - fields["event_minute"]
+        fields = self.node_fields(selected, cutoff)
+        age = fields["observation_age_minutes"]
         delay = fields["latest_arrival_delay_minutes"]
-        fields["observation_age_minutes"] = age
         local = np.arange(len(selected))
         latest_row = fields["matched_schedule_source_row"] - 1
         observed = Edges(edge_index(local, fields["station_index"]), {
