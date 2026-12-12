@@ -581,5 +581,61 @@ git --no-optional-locks diff --check
 
 `git diff --check` passed. Git remained on `main` at `f2c75e3ecb5c9037d23b57d10dd63216bca8b5f8` with five modified tracked files, five untracked files and an empty index. Task 12 requires separate authorization.
 
+## Task 12 · Forecast queries, four probabilistic heads and unified dwell · 2026-12-12
+
+- Verified formal acceptance of Tasks 1–11 and reconciled the issued-query, observation-model and departure requirements with the accepted Task 7 specifications. Started on `main` at `7be2da8c6d91b969713bfed01dcbf057ed350a02` with a clean working tree.
+- Added `forecast_inputs.py`, `query_representation.py`, `delay_distributions.py`, `prediction_heads.py`, `unified_dwell.py` and `dhstgn.py`, two focused test files, `scripts/profile_prediction_heads.py` and the Task 12 Markdown and JSON reports. Updated this log, `PROJECT_CONTEXT.md` and `DEVELOPMENT_PLAN.md`. Previously accepted production code stayed unchanged.
+- Reconciled **86,967** new parameters and **2,171,943** unique active parameters. The RSTGCN departure head has no parameters and reuses the arrival distribution. The future conditional dwell increment remains a design count of 8,516. The focused tests checked exact scheduled occurrence alignment, the FP64 likelihood kernels at all eight combinations of parameter extremes, rounded and fractional observation scales, bounded offline reported moments, the unified signed timing identities and supervision isolation.
+- All **179 tests** passed in 39.18 seconds, including 22 Task 12 tests and all 157 previous tests. One existing TorchScript deprecation warning was emitted. Full-model forward and backward diagnostics passed at minutes **0**, **26**, **11,580**, **11,880** and **14,821**. The two hourly training cutoffs exercised both query MLPs, the three parameterized heads and the upstream encoders. The training event at 14,821 issued 198 train and zero station forecasts. Parallel visits 18,554 and 18,556 at minute 11,880 remained separate forecasts. Independent real batching at minutes 26 and 11,580 matched separate inference.
+- Reference minute 11,580 issued 3,938 train and 14,205 station forecasts. Separate retrieval aligned 3,037 valid arrivals and 2,246 actual-hour station labels. Full-model median inference was 2,633.201 ms, autograd forward was 2,786.645 ms and backward was 5,743.561 ms. Peak process working set was 3,529.0 MiB. All required checks completed under the 2 GiB pre-load guard. [Task 12 report](reports/learning/task12_prediction_heads_report.md) · [Validation evidence](reports/learning/task12_prediction_heads_report.json)
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m pytest -q tests/test_delay_distributions.py tests/test_prediction_heads.py
+.\.venv\Scripts\python.exe -X utf8 -B -m pytest -q
+.\.venv\Scripts\python.exe -X utf8 -B scripts/profile_prediction_heads.py --cutoff $cutoff --phase $phase --repeats 3 --output $output
+.\.venv\Scripts\python.exe -X utf8 -B scripts/profile_prediction_heads.py --batch --repeats 3 --output $output
+.\.venv\Scripts\python.exe -X utf8 -B -m pip check
+.\.venv\Scripts\python.exe -X utf8 -B -c "import json; from scripts.validate_mathematical_design import frozen_integrity; print(json.dumps(frozen_integrity()))"
+Get-FileHash -ErrorAction Stop -Algorithm SHA256 -LiteralPath $task12InventoryPaths
+git --no-optional-locks status --porcelain=v1 --branch --untracked-files=all
+git rev-parse HEAD
+git --no-optional-locks diff --cached --name-only
+git --no-optional-locks diff --check
+```
+
+Preflight and final frozen verification matched all 35 physical and logical table fingerprints, five raw hashes, architecture and pinned artifacts. All 91 protected starting file hashes matched, including the Task 7 specifications, configurations and previously accepted implementation and evidence. `pip check` and `git diff --check` passed. Git remains on `main` at the starting commit with an empty index. The CPU diagnostics used the existing environment, fixed random initialization and backward evaluations.
+
+The user-approved milestone is to finish model implementation, training and testing before the Pongal 2027 break. Application-layer development is deferred until after Pongal. Task 12 is complete and awaiting review. Task 13, Probability-Aware Hierarchical Consistency Loss and Multi-Task Objectives, requires separate authorization.
+
+## Task 12 formal acceptance · 2026-12-12
+
+- The user formally accepted Task 12, Production Forecast Query Representations, Four Probabilistic Prediction Heads and Permanent Unified Dwell Mechanism, on 12 December 2026 (Asia/Kolkata). Tasks 1–12 are accepted and complete. **100% of the approved active trainable model architecture has been implemented.** The acceptance covers implementation and diagnostic evidence. Training feasibility and predictive accuracy remain unverified.
+- The review accepted the train and station query representations, exact scheduled occurrence resolution and preservation of parallel visits, and all four approved prediction heads. Rounded train and fractional station likelihoods use separate observation models and stable FP64 intermediates. Independent numerical references passed at all eight parameter-bound combinations. Likelihood gradients remained finite through the released **4,336-minute** extreme.
+- The permanent unified dwell mechanism uses a deterministic zero additional-dwell residual in RSTGCN mode and has zero registered future adaptive dwell parameters. The severe-delay latent boundary is **59.5 minutes**. The accepted inventory is **86,967 new parameters** and **2,171,943 unique active parameters**, in exact agreement with Task 7.
+- All **179 tests** passed, including 22 Task 12 tests. Full frozen forward and backward diagnostics passed at minutes **0**, **26**, **11,580**, **11,880** and **14,821**. Independent batch inference equivalence and retrospective supervision isolation passed. Both hourly training cutoffs produced finite, nonzero gradients through the parameterized heads and upstream encoders. Peak measured process working set was **3,529.0 MiB**. All full-size diagnostics completed under the memory guard. [Task 12 report](reports/learning/task12_prediction_heads_report.md) · [Validation evidence](reports/learning/task12_prediction_heads_report.json)
+- Full training feasibility, department CUDA compatibility, baseline protocol parity and strict historical forecasting validity remain open. Independent physical dwell and departure provenance remain unavailable. Nominal prediction intervals still require empirical calibration, and candidate ETA and ETD use an unverified relative schedule clock. CPU measurements used random initialization and bounded diagnostic execution. Task 14 must profile history preparation and supervision retrieval as potential throughput bottlenecks and verify GPU compatibility and performance of FP64 likelihood execution. Previously documented limitations continue to apply.
+
+The user approved the following execution plan.
+
+1. Complete Task 12 formal acceptance and its Git checkpoint. Acceptance is recorded and the checkpoint remains pending.
+2. Complete Task 13 implementation, validation and formal acceptance after separate authorization.
+3. Pause development after Task 13 until departmental GPU access becomes available.
+4. Resume Task 14 only after separate user authorization.
+5. Complete model training and scientific testing before the Pongal 2027 break, subject to GPU availability and experimental feasibility.
+6. Defer Application Layer development until after Pongal.
+
+This administrative update covers `PROGRESS.md`, `PROJECT_CONTEXT.md` and `DEVELOPMENT_PLAN.md`. Frozen-release verification before and after the update matched all 35 physical and logical production table fingerprints, five raw hashes, the architecture and pinned configurations, metadata and validation reports. SHA-256 hashes matched for all 103 protected files checked during acceptance, including the Task 12 implementation, accepted specifications and original validation evidence. This includes the 91 starting files verified during Task 12 implementation.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -c "import json; from scripts.validate_mathematical_design import frozen_integrity; print(json.dumps(frozen_integrity()))"
+Get-FileHash -ErrorAction Stop -Algorithm SHA256 -LiteralPath $task12AcceptancePaths
+git --no-optional-locks status --porcelain=v1 --branch --untracked-files=all
+git rev-parse HEAD
+git --no-optional-locks diff --cached --name-only
+git --no-optional-locks diff --check
+```
+
+`git diff --check` passed. Git remained on `main` at `7be2da8c6d91b969713bfed01dcbf057ed350a02` with three modified tracked files, 11 untracked files and an empty index. Task 13 requires separate authorization.
+
 ## Session log template
 Date / task / files changed / commands executed / observed output and tests / approved decisions / proposed decisions / blockers / next action.
