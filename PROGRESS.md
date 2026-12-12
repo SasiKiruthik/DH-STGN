@@ -637,5 +637,59 @@ git --no-optional-locks diff --check
 
 `git diff --check` passed. Git remained on `main` at `7be2da8c6d91b969713bfed01dcbf057ed350a02` with three modified tracked files, 11 untracked files and an empty index. Task 13 requires separate authorization.
 
+## Task 13 · Production multi-task objectives · complete and awaiting review · 2026-12-12
+
+Tasks 1–12 acceptance and the clean `main` checkpoint `1fa8e62e0836a64a3b63a432c15df4e1f86297fa` were verified before implementation. Task 13 adds the exact Task 7 objective in `src/learning/losses/`. Fixed training-only population normalization supports independent graph microbatches, and the active parameter inventory remains 2,171,943. The additive change in `src/learning/data/supervision_adapter.py` retains both frozen target hours for exact retrospective membership validation. Existing model inputs and prediction interfaces are unchanged.
+
+Files added include seven objective files in `src/learning/losses/`, `tests/test_multitask_objectives.py`, the two Task 13 scripts under `scripts/`, and the Markdown and JSON validation reports. The project context and roadmap record the current review gate. [Task 13 report](reports/learning/task13_multitask_objectives_report.md) · [File inventory and validation evidence](reports/learning/task13_multitask_objectives_report.json)
+
+Validation commands used the existing Windows environment. The preparation and execution commands shown for 11,580 were repeated for minutes 0, 26, 11,880 and 14,821. Minute 11,580 additionally ran at epoch 1, and minute 11,880 ran at epoch 6. The profile and validation scripts received temporary output and prepared-file paths outside the frozen release.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe scripts/profile_multitask_objectives.py --construct-inventory --inventory "$env:TEMP\dhstgn-task13-inventory.npz" --output "$env:TEMP\dhstgn-task13-inventory.json"
+.\.venv\Scripts\python.exe scripts/profile_multitask_objectives.py --cutoff 11580 --prepare-only --prepared "$env:TEMP\dhstgn-task13-11580.pt" --inventory "$env:TEMP\dhstgn-task13-inventory.npz" --output "$env:TEMP\dhstgn-task13-prepare-11580.json"
+.\.venv\Scripts\python.exe scripts/profile_multitask_objectives.py --cutoff 11580 --epoch 8 --horizon-gradients --prepared "$env:TEMP\dhstgn-task13-11580.pt" --inventory "$env:TEMP\dhstgn-task13-inventory.npz" --output "$env:TEMP\dhstgn-task13-final-11580-8.json"
+$prepared = @(0,26,11580,11880,14821 | ForEach-Object { '--prepared'; "$env:TEMP\dhstgn-task13-$_.pt" })
+.\.venv\Scripts\python.exe scripts/validate_multitask_objectives.py --inventory "$env:TEMP\dhstgn-task13-inventory.npz" --output "$env:TEMP\dhstgn-task13-coverage.json" @prepared
+.\.venv\Scripts\python.exe -c "from scripts.validate_learning_environment import verify_frozen; print(verify_frozen())"
+git diff --check
+git status --short --branch -uall
+```
+
+All 204 tests passed, including 25 new cases. Independent reference, gradient-routing, exact lookup, coverage and accumulation checks passed. The guarded execution confirmed full-model backward at five unique frozen minutes with hierarchy weights zero, 0.06 and 0.10. Initial same-process memory blocks were resolved by running preparation and execution separately while retaining the 2 GiB guard. The highest completed execution working set was 2,165.5 MiB. Dependency integrity and final frozen-release verification passed. The protected inventory verified 89 unchanged files plus the one additive metadata change.
+
+The approved sequence is review and formal Task 13 acceptance, a Git checkpoint, and the departmental GPU pause. Task 14 requires separate authorization. Full training feasibility, department CUDA, baseline parity, FP64 GPU likelihood performance, supervision and history throughput, and all previously recorded scientific limitations remain open. The Pongal 2027 training and testing target remains subject to GPU access and feasibility. Application development remains deferred until after Pongal.
+
+## Task 13 formal acceptance and pre-GPU development freeze · 2026-12-12
+
+The user formally accepted Task 13, Probability-Aware Hierarchical Consistency Loss and Multi-Task Objectives, on 12 December 2026 (Asia/Kolkata). **Task 13 is ACCEPTED. Tasks 1–13 are complete and accepted.** Development is `PAUSED_AWAITING_DEPARTMENT_GPU`.
+
+- The review accepted all Task 7 objectives, including rounded arrival and fractional station likelihoods, severe classification and probability agreement, and the permanent unified dwell mechanism with zero independent departure loss in RSTGCN mode.
+- The hierarchy uses complete cohorts with exact membership verification, sparse equicorrelation variance aggregation, a detached mean denominator, differentiable variance consistency and the exact approved warm-up. The accepted additive change to `src/learning/data/supervision_adapter.py` keeps actual and scheduled target-hour fields in retrospective supervision for cohort verification. Cutoff-known prediction inputs exclude both supervision fields.
+- The review accepted training-only inverse multiplicity weighting, independently reconciled fixed global denominators, hourly and event-driven family balancing, sampled-update normalization and deterministic per-graph gradient accumulation equivalence.
+- The accepted evidence records **204 passing tests**, including 25 Task 13 tests, and full forward and backward diagnostics at frozen minutes **0**, **26**, **11,580**, **11,880** and **14,821**. Task 13 added zero trainable parameters. The model has **2,171,943 unique active trainable parameters** and zero registered future adaptive dwell parameters. The diagnostic runs executed zero optimizer steps. `pip check` and `git diff --check` passed during implementation. [Task 13 report](reports/learning/task13_multitask_objectives_report.md) · [Validation evidence](reports/learning/task13_multitask_objectives_report.json)
+- The approved architecture, Task 7 specifications, configurations and pinned validation evidence were preserved. The accepted implementation evidence records 89 of 90 protected starting files unchanged, with the sole difference being the accepted retrospective supervision addition.
+
+Data & Preparation is complete and frozen. The trainable model architecture and learning objectives are complete. The integrated training pipeline is pending Task 14, model training has yet to start, and scientific performance evaluation is pending. The Application Layer is deferred until after Pongal.
+
+Department CUDA and FP64 compatibility and performance, integrated training memory and runtime, history preparation and supervision throughput, convergence, predictive accuracy, baseline parity, empirical uncertainty calibration and controlled regularization and architectural ablations remain open. Complete-cohort coverage decreases across horizons. Realized future membership conditioning and repeated forecast dependence remain limitations. Independent physical dwell and departure provenance, strict historical forecast validity, absolute operational ETA and ETD verification and station-only weekly historical evidence retain their documented limitations.
+
+Task 14 may begin only after departmental GPU access and separate user authorization. The Task 13 Git checkpoint remains pending. Task 15 will cover full model training, validation, testing, baseline comparisons and ablation experiments. Training and scientific testing remain targeted before Pongal 2027, subject to GPU availability and feasibility. [Task 14 resumption sequence](DEVELOPMENT_PLAN.md#n-task-14-resumption-checkpoint)
+
+Administrative changes cover `PROGRESS.md`, `PROJECT_CONTEXT.md` and `DEVELOPMENT_PLAN.md`. Before and after this update, the frozen verifier matched all 35 physical and logical table fingerprints, all five raw hashes, the approved architecture, and pinned metadata, configurations and validation reports. SHA-256 comparison confirmed that all 161 other tracked or untracked project files were unchanged during acceptance.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -c "import json; from scripts.validate_learning_environment import verify_frozen; print(json.dumps(verify_frozen()))"
+git --no-optional-locks ls-files -z --cached --others --exclude-standard
+git --no-optional-locks diff --check
+git --no-optional-locks status --short --branch -uall
+git --no-optional-locks diff --cached --name-only
+git rev-parse HEAD
+```
+
+`git diff --check` passed. Git remains on `main`, aligned with the local `origin/main` reference at `1fa8e62e0836a64a3b63a432c15df4e1f86297fa`. The working tree retains four modified tracked files and twelve untracked files from Task 13, with an empty index.
+
 ## Session log template
 Date / task / files changed / commands executed / observed output and tests / approved decisions / proposed decisions / blockers / next action.

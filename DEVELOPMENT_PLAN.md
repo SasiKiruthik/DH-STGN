@@ -1,5 +1,5 @@
 # Implementation roadmap and gates
-Tasks 1–12 are accepted and complete. The user froze `dhstgn-data-rstgcn-v1` on 11 December 2026 and formally accepted the Task 7 design and Tasks 8–12 on 12 December 2026. Task 13 requires separate authorization. [Release manifest](configs/data_layer_release.json) · [Task 7 acceptance record](PROGRESS.md#task-7-formal-acceptance--2026-12-12) · [Task 8 acceptance record](PROGRESS.md#task-8-formal-acceptance--2026-12-12) · [Task 9 acceptance record](PROGRESS.md#task-9-formal-acceptance--2026-12-12) · [Task 10 acceptance record](PROGRESS.md#task-10-formal-acceptance--2026-12-12) · [Task 11 acceptance record](PROGRESS.md#task-11-formal-acceptance--2026-12-12) · [Task 12 acceptance record](PROGRESS.md#task-12-formal-acceptance--2026-12-12)
+Tasks 1–13 are accepted and complete. The user froze `dhstgn-data-rstgcn-v1` on 11 December 2026 and formally accepted the Task 7 design and Tasks 8–13 on 12 December 2026. Current development status is `PAUSED_AWAITING_DEPARTMENT_GPU`. [Release manifest](configs/data_layer_release.json) · [Task 7 acceptance record](PROGRESS.md#task-7-formal-acceptance--2026-12-12) · [Task 8 acceptance record](PROGRESS.md#task-8-formal-acceptance--2026-12-12) · [Task 9 acceptance record](PROGRESS.md#task-9-formal-acceptance--2026-12-12) · [Task 10 acceptance record](PROGRESS.md#task-10-formal-acceptance--2026-12-12) · [Task 11 acceptance record](PROGRESS.md#task-11-formal-acceptance--2026-12-12) · [Task 12 acceptance record](PROGRESS.md#task-12-formal-acceptance--2026-12-12) · [Task 13 acceptance record](PROGRESS.md#task-13-formal-acceptance-and-pre-gpu-development-freeze--2026-12-12)
 
 ## A. Environment and read-only audit (complete)
 Verify interpreter and `python -m pip check`; inventory raw files and SHA-256 hashes (streamed), sizes and README. Inspect CSV headers and nested JSON schema with bounded memory; detect encoding, malformed records, nulls, duplicate candidates, date ranges, delay units/signs, identifiers, route ordering and topology endpoints. Distinguish train number from dated train run. Report actual counts and discrepancies from paper. Check whether scheduled/actual timestamps are explicit or reconstructible, including overnight/multi-day journeys; do not invent dates. Assess all four targets, station aggregation, topology joins and potential leakage. Output proposed `scripts/audit_dataset.py` and `reports/data_audit/` machine-readable summary plus human-readable findings; no raw edits. If full scans are expensive, disclose sampling vs full counts. Gate: evidence-based feasibility and user approval.
@@ -57,20 +57,28 @@ Task 11 was formally accepted on 12 December 2026. Both directions use the same 
 
 Task 12 was formally accepted on 12 December 2026, completing 100% of the approved active trainable architecture. The integrated model accepts cutoff-known issued forecasts and returns the four approved heads. Its 86,967 new parameters bring the active total to 2,171,943 unique parameters, matching Task 7. The review accepted the exact occurrence join, the separate train and station likelihoods, the permanent RSTGCN departure mechanism, the severe-delay boundary, all 179 passing tests, five full frozen diagnostics, batching and supervision isolation. Predictive accuracy remains unverified. [Task 12 report](reports/learning/task12_prediction_heads_report.md) · [Validation evidence](reports/learning/task12_prediction_heads_report.json)
 
-## M. Task 13 and later phases (awaiting authorization)
+## M. Task 13 production objectives (accepted and complete)
 
-The user approved the following execution plan.
+Task 13 was formally accepted on 12 December 2026. Data & Preparation is complete and frozen. The active trainable model architecture and learning objectives are complete with 2,171,943 unique trainable parameters and zero registered future adaptive dwell parameters. The review accepted all 204 tests, including 25 Task 13 tests, and the full forward and backward diagnostics at five frozen cutoffs. Retrospective actual and scheduled target-hour metadata support exact cohort verification outside the cutoff-known prediction path. The diagnostic runs used zero optimizer steps. Model training has not started, and scientific performance evaluation is pending. [Task 13 report](reports/learning/task13_multitask_objectives_report.md) · [Validation evidence](reports/learning/task13_multitask_objectives_report.json)
 
-1. Complete Task 12 formal acceptance and its Git checkpoint. Acceptance is recorded and the checkpoint remains pending.
-2. Complete Task 13 implementation, validation and formal acceptance after separate authorization.
-3. Pause development after Task 13 until departmental GPU access becomes available.
-4. Resume Task 14 only after separate user authorization.
-5. Complete model training and scientific testing before the Pongal 2027 break, subject to GPU availability and experimental feasibility.
-6. Defer Application Layer development until after Pongal.
+## N. Task 14 resumption checkpoint
 
-Task 13 covers Probability-Aware Hierarchical Consistency Loss and Multi-Task Objectives. Task 14 must profile history preparation and supervision retrieval and verify FP64 likelihood GPU compatibility and performance. Full training feasibility, department CUDA compatibility and baseline protocol parity remain open. Current CPU timings use random initialization and bounded diagnostics.
+The integrated training pipeline is pending Task 14. Development is paused under `PAUSED_AWAITING_DEPARTMENT_GPU`. The Task 13 Git checkpoint remains pending. Begin Task 14 only after departmental GPU access is available and the user provides separate authorization. The approved handoff follows this order.
 
-Independent physical dwell and departure provenance remain unavailable. Strict historical forecasting validity remains unverified, weekly evidence is limited to stations, nominal intervals still require empirical calibration, and candidate ETA and ETD use an unverified relative schedule clock. The approved architecture, four prediction heads and Passenger and Admin application deliverables continue to govern the roadmap.
+1. Inspect the departmental GPU environment.
+2. Verify CUDA and PyTorch/PyG compatibility.
+3. Verify frozen dataset and repository integrity.
+4. Implement the integrated training pipeline.
+5. Verify optimizer-driven learning on a small subset.
+6. Validate gradient accumulation, checkpointing and deterministic resumption.
+7. Complete GPU memory and throughput profiling, including history preparation, supervision retrieval and FP64 likelihood execution.
+8. Complete Task 14 review before full experimental training.
+
+## O. Task 15 and the Application Layer
+
+Task 15 will cover full model training, validation, testing, baseline comparisons and ablation experiments. The target is to complete training and scientific testing before Pongal 2027, subject to GPU availability and experimental feasibility. Application Layer development remains deferred until after Pongal. The approved architecture, four prediction heads, permanent unified dwell mechanism and Passenger and Admin deliverables continue to govern the roadmap.
+
+Department CUDA and FP64 performance, integrated training feasibility, history and supervision throughput, convergence, predictive accuracy, baseline parity, empirical uncertainty calibration and controlled regularization and architectural ablations remain open. Complete-cohort coverage declines across horizons. Realized future membership conditioning, repeated forecast dependence, independent dwell and departure provenance, strict historical forecast validity, absolute operational ETA and ETD verification and station-only weekly historical evidence remain unresolved or limited as documented. [Unresolved limitations](PROJECT_CONTEXT.md#unresolved-decisions)
 
 ## Reproducibility
 Keep raw immutable; use relative paths, configuration, seeds, environment/version manifests, dataset hashes and split manifests. Save experiment outputs separately. Record commands, actual test output and limitations in PROGRESS.md. Avoid committing raw datasets, virtual environments, secrets and large checkpoints; review .gitignore before any commit. Do not push without approval.

@@ -1,5 +1,5 @@
 # DH-STGN — project context
-Status snapshot: 2026-12-12. Final-year B.E. CSE project, College of Engineering Guindy, Anna University.
+Status on 12 December 2026 is `PAUSED_AWAITING_DEPARTMENT_GPU`. Tasks 1–13 are complete and accepted. Final-year B.E. CSE project, College of Engineering Guindy, Anna University.
 
 ## Data & Preparation release
 
@@ -11,7 +11,7 @@ Task 6 is accepted and complete. The user accepted the CPU PyTorch/PyG input int
 
 ## Task 7 mathematical design
 
-Task 7 is complete and was formally accepted on 12 December 2026, including the final review refinements. The accepted design covers type-specific inputs and embeddings, edge-aware SHGT, multiscale GD-TCN and irregular event encoding, both adaptive fusion stages, four probabilistic heads, the permanent unified dwell mechanism, probability-aware hierarchical consistency, globally normalized objectives and the experimental, evaluation and feasibility protocols. The initial design estimates are 2,171,943 trainable parameters for RSTGCN reported-delay mode and 2,180,459 for future adaptive dwell mode. Both estimates await verification against the production model. [Mathematical design](reports/learning/mathematical_design.md) · [Feasibility and review evidence](reports/learning/complexity_and_feasibility.md)
+Task 7 is complete and was formally accepted on 12 December 2026, including the final review refinements. The accepted design covers type-specific inputs and embeddings, edge-aware SHGT, multiscale GD-TCN and irregular event encoding, both adaptive fusion stages, four probabilistic heads, the permanent unified dwell mechanism, probability-aware hierarchical consistency, globally normalized objectives and the experimental, evaluation and feasibility protocols. The production count verifies the design estimate of 2,171,943 trainable parameters for RSTGCN reported-delay mode. The 2,180,459 trainable parameters for future adaptive dwell mode remain a design estimate. [Mathematical design](reports/learning/mathematical_design.md) · [Feasibility and review evidence](reports/learning/complexity_and_feasibility.md)
 
 The accepted mathematical specifications, final refinements and initial configurations are the authoritative implementation contract. This dated acceptance records the current status of artifacts prepared for review. Any scientific or architectural change requires separate review. [Acceptance record](PROGRESS.md#task-7-formal-acceptance--2026-12-12) · [Model configuration](configs/model_design.yaml) · [Training configuration](configs/training_initial.yaml)
 
@@ -45,7 +45,27 @@ Task 12 was formally accepted on 12 December 2026. Tasks 1–12 are accepted and
 
 Predictive accuracy, full training feasibility, department CUDA compatibility, baseline parity and strict historical forecasting validity remain unverified. The nominal intervals still require empirical calibration. Candidate ETA and ETD use an unverified relative schedule clock, and independent physical dwell and departure provenance remain unavailable. Bounded CPU diagnostics used random initialization. Task 14 must profile history preparation and supervision retrieval and verify FP64 likelihood compatibility and performance on the departmental GPU.
 
-The approved plan records the Task 12 acceptance and pending Git checkpoint, then Task 13 implementation, validation and formal acceptance after separate authorization. Development pauses after Task 13 until departmental GPU access is available. Task 14 resumes only after separate user authorization. The milestone is to complete model training and scientific testing before the Pongal 2027 break, subject to GPU availability and experimental feasibility. Application-layer development is deferred until after Pongal.
+Task 12 acceptance and its Git checkpoint are recorded in commit `1fa8e62e0836a64a3b63a432c15df4e1f86297fa`.
+
+## Task 13 production training objectives
+
+Task 13 was formally accepted on 12 December 2026. The completed implementation covers all accepted Task 7 objectives, complete-cohort consistency with exact membership, training-only inverse multiplicity, fixed global denominators, sampled-update family balance and deterministic per-graph gradient accumulation. The review accepted 204 passing tests and full forward and backward diagnostics at five frozen cutoffs. Task 13 introduced zero trainable parameters. The active model retains 2,171,943 unique trainable parameters and zero registered future adaptive dwell parameters. The permanent unified dwell mechanism retains zero independent departure loss in RSTGCN mode. The accepted adapter change keeps the actual and scheduled target-hour fields exclusively in retrospective supervision for cohort membership verification. Cutoff-known prediction inputs exclude both supervision fields. [Acceptance record](PROGRESS.md#task-13-formal-acceptance-and-pre-gpu-development-freeze--2026-12-12) · [Task 13 report](reports/learning/task13_multitask_objectives_report.md) · [Validation evidence](reports/learning/task13_multitask_objectives_report.json)
+
+## Pre-GPU development freeze
+
+| Milestone | Status |
+| --- | --- |
+| Data & Preparation Layer | Complete and frozen |
+| Trainable model architecture | Complete |
+| Learning objectives | Complete |
+| Integrated training pipeline | Pending Task 14 |
+| Model training | Not started. The CPU backward diagnostics executed zero optimizer steps |
+| Scientific performance evaluation | Pending |
+| Application Layer | Deferred until after Pongal |
+
+Task 14 is the next development task. It may begin only after both departmental GPU access and separate user authorization. The Task 13 Git checkpoint remains pending. Task 15 will cover full model training, validation, testing, baseline comparisons and ablation experiments. Training and scientific testing remain targeted before Pongal 2027, subject to GPU availability and feasibility. [Task 14 resumption sequence](DEVELOPMENT_PLAN.md#n-task-14-resumption-checkpoint)
+
+Department CUDA and FP64 compatibility and performance, integrated training memory and runtime, history preparation and supervision throughput, convergence, predictive accuracy, baseline protocol parity, empirical uncertainty calibration and controlled regularization and architectural ablations remain open. Complete-cohort coverage declines at longer horizons. Realized cohort membership conditions on future arrivals, and repeated forecasts remain dependent. Independent physical dwell and departure provenance, strict historical forecast validity and absolute operational ETA and ETD verification remain unresolved. Weekly historical evidence is limited to stations.
 
 ## Approved research direction
 Title: Dynamic Heterogeneous Spatio-Temporal Graph Learning for Joint Train-Level and Station-Level Delay Prediction (DH-STGN).

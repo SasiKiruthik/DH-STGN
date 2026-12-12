@@ -138,7 +138,8 @@ class SupervisionAdapter:
             "departure_delay_minutes": masked_values(labels, "departure_delay_minutes", departure),
             "severe_delay": masked_values(labels, "severe_delay", arrival, np.bool_),
             "arrival_mask": arrival, "departure_mask": departure, "severe_mask": arrival,
-        }, columns(labels, "source_row_number", "source_row_id", "supervision_outcome"))
+        }, columns(labels, "source_row_number", "source_row_id", "supervision_outcome",
+                   "candidate_actual_hour", "candidate_scheduled_hour"))
         if identity.family != "hourly_joint" or not horizons:
             return Supervision(train)
         station = self._stations(identity, horizons)

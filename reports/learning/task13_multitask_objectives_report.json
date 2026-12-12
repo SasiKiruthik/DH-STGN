@@ -1,0 +1,2688 @@
+{
+  "status": "complete_awaiting_review",
+  "date": "2026-12-12",
+  "timezone": "Asia/Kolkata",
+  "authorization": {
+    "tasks_1_to_12_accepted": true,
+    "task12_git_checkpoint_verified": true,
+    "authoritative_design": "Accepted Task 7 designs and initial configurations",
+    "specification_discrepancies": []
+  },
+  "objective": {
+    "arrival": "Negative log mass of the rounded train observation, including the zero atom",
+    "station": "Negative log atom or density of the fractional station observation; actual-hour primary",
+    "departure": "Differentiable zero; the reported-delay head shares the arrival law and sets the dwell residual to zero",
+    "severe": "BCE with logits against 1[Y>=60]",
+    "severe_agreement": "(sigmoid(g) - (1-p)*Phi(-z(59.5)))^2 on the same severe mask and weights",
+    "hierarchy": {
+      "cohort": "Complete positive station-hour cohorts, with exact visit identity, cutoff, split and interval",
+      "aggregate_mean": "sum(m_j)/n",
+      "aggregate_variance": "((1-rho)*sum(v_j)+rho*sum(sqrt(v_j))^2)/n^2",
+      "mean_term": "Huber_1((m_S-m_bar)/sqrt(stop_gradient(v_S+v_agg)+1))",
+      "variance_term": "Huber_1(log(1+v_S)-log(1+v_agg))",
+      "variance_coefficient": 0.1,
+      "rho_reference": 0.1,
+      "rho_domain": [
+        0,
+        1
+      ],
+      "zero_variance_boundary_derivative": 0
+    },
+    "task_coefficients": {
+      "arrival": 1,
+      "station": 1,
+      "independent_departure": 0,
+      "severe_classification": 0.5,
+      "severe_probability_consistency": 0.05
+    },
+    "hierarchy_epoch": {
+      "1-3": 0,
+      "4": 0.02,
+      "5": 0.04,
+      "6": 0.06,
+      "7": 0.08,
+      "8+": 0.1
+    },
+    "sensitivity_switches": {
+      "A9": "hierarchy_mode=off",
+      "A10": "hierarchy_mode=plain_mean",
+      "variance_term_removal": "hierarchy_mode=mean_only",
+      "A11": "severe_agreement=False",
+      "scheduled_hour": "station_view=scheduled"
+    },
+    "normalization": "C_f/(m_f*W_f) times sampled weighted row sums, then equal family weights for train objectives",
+    "added_parameters": 0,
+    "unique_active_trainable_parameters": 2171943,
+    "registered_future_dwell_parameters": 0
+  },
+  "validation": {
+    "tests_passed": 204,
+    "existing_tests": 179,
+    "task13_cases": 25,
+    "elapsed_seconds": 18.9,
+    "warnings": 1,
+    "warning": "Existing PyTorch TorchScript deprecation",
+    "independent_references": [
+      "Scalar rounded likelihood and fractional density",
+      "Explicit BCE and arrival survival",
+      "Dense PSD equicorrelation including singleton and zero-variance cases",
+      "Independent combined loss and gradients, with mean variance-denominator stop-gradient isolated",
+      "Fixed-population and sampled-update objectives with unequal and empty graphs",
+      "Deterministic separate backward accumulation versus independent graph batch"
+    ],
+    "pip_check": "No broken requirements found.",
+    "git_diff_check": "passed"
+  },
+  "training_weight_inventory": {
+    "cutoff": null,
+    "epoch": 8,
+    "memory_guard_bytes": 2147483648,
+    "available_before_inventory": 3425099776,
+    "weight_construction": {
+      "median_ms": 1381.622,
+      "p95_ms": 1450.449,
+      "repetitions": 3
+    },
+    "inventory": {
+      "fingerprint": "74fd8b334bc2fa090efb1ecdc36eccf65fb636d253d569b3ca7c5b8a7f3c4056",
+      "release_manifest_sha256": "309a5f6234712e2c3269847668cbd2e6398deba58dbed73f34d00df20d3d6f27",
+      "cutoffs": {
+        "hourly_joint": 386,
+        "event_driven": 23160
+      },
+      "strata": {
+        "arrival/hourly_joint": {
+          "issues": 1095963,
+          "denominator": 494179.0,
+          "max_multiplicity": 18
+        },
+        "severe/hourly_joint": {
+          "issues": 1095963,
+          "denominator": 494179.0,
+          "max_multiplicity": 18
+        },
+        "arrival/event_driven": {
+          "issues": 1508514,
+          "denominator": 549836.0,
+          "max_multiplicity": 3
+        },
+        "severe/event_driven": {
+          "issues": 1508514,
+          "denominator": 549836.0,
+          "max_multiplicity": 3
+        },
+        "station/actual": {
+          "issues": 1133353,
+          "denominator": 377817.0,
+          "max_multiplicity": 3
+        },
+        "hierarchy/actual": {
+          "issues": 479135,
+          "denominator": 297499.0,
+          "max_multiplicity": 3
+        },
+        "station/scheduled": {
+          "issues": 1134446,
+          "denominator": 378187.0,
+          "max_multiplicity": 3
+        },
+        "hierarchy/scheduled": {
+          "issues": 365463,
+          "denominator": 237630.0,
+          "max_multiplicity": 3
+        }
+      }
+    },
+    "status": "passed",
+    "peak_working_set_bytes": 1747402752
+  },
+  "coverage": {
+    "coverage": [
+      {
+        "split": "test",
+        "horizon_hours": 1,
+        "view": "actual",
+        "available_station": 98669,
+        "complete": 75595,
+        "partial": 8036,
+        "unmatched": 15038,
+        "singleton_available": 70583,
+        "multiple_available": 28086,
+        "singleton_complete": 56255,
+        "multiple_complete": 19340,
+        "singleton_partial": 0,
+        "multiple_partial": 8036,
+        "singleton_unmatched": 14328,
+        "multiple_unmatched": 710,
+        "matched_memberships": 120318,
+        "realized_memberships": 145878,
+        "member_rows": 120318,
+        "unique_matched_visits": 120318
+      },
+      {
+        "split": "test",
+        "horizon_hours": 1,
+        "view": "scheduled",
+        "available_station": 98827,
+        "complete": 62362,
+        "partial": 11601,
+        "unmatched": 24864,
+        "singleton_available": 70665,
+        "multiple_available": 28162,
+        "singleton_complete": 47381,
+        "multiple_complete": 14981,
+        "singleton_partial": 0,
+        "multiple_partial": 11601,
+        "singleton_unmatched": 23284,
+        "multiple_unmatched": 1580,
+        "matched_memberships": 105077,
+        "realized_memberships": 145878,
+        "member_rows": 105077,
+        "unique_matched_visits": 105077
+      },
+      {
+        "split": "test",
+        "horizon_hours": 2,
+        "view": "actual",
+        "available_station": 98574,
+        "complete": 36451,
+        "partial": 13982,
+        "unmatched": 48141,
+        "singleton_available": 70496,
+        "multiple_available": 28078,
+        "singleton_complete": 27734,
+        "multiple_complete": 8717,
+        "singleton_partial": 0,
+        "multiple_partial": 13982,
+        "singleton_unmatched": 42762,
+        "multiple_unmatched": 5379,
+        "matched_memberships": 72521,
+        "realized_memberships": 145773,
+        "member_rows": 72521,
+        "unique_matched_visits": 72521
+      },
+      {
+        "split": "test",
+        "horizon_hours": 2,
+        "view": "scheduled",
+        "available_station": 98708,
+        "complete": 25759,
+        "partial": 14642,
+        "unmatched": 58307,
+        "singleton_available": 70556,
+        "multiple_available": 28152,
+        "singleton_complete": 20341,
+        "multiple_complete": 5418,
+        "singleton_partial": 0,
+        "multiple_partial": 14642,
+        "singleton_unmatched": 50215,
+        "multiple_unmatched": 8092,
+        "matched_memberships": 56629,
+        "realized_memberships": 145745,
+        "member_rows": 56629,
+        "unique_matched_visits": 56629
+      },
+      {
+        "split": "test",
+        "horizon_hours": 3,
+        "view": "actual",
+        "available_station": 98390,
+        "complete": 12925,
+        "partial": 12069,
+        "unmatched": 73396,
+        "singleton_available": 70325,
+        "multiple_available": 28065,
+        "singleton_complete": 10533,
+        "multiple_complete": 2392,
+        "singleton_partial": 0,
+        "multiple_partial": 12069,
+        "singleton_unmatched": 59792,
+        "multiple_unmatched": 13604,
+        "matched_memberships": 34272,
+        "realized_memberships": 145574,
+        "member_rows": 34272,
+        "unique_matched_visits": 34272
+      },
+      {
+        "split": "test",
+        "horizon_hours": 3,
+        "view": "scheduled",
+        "available_station": 98493,
+        "complete": 8982,
+        "partial": 10618,
+        "unmatched": 78893,
+        "singleton_available": 70359,
+        "multiple_available": 28134,
+        "singleton_complete": 7534,
+        "multiple_complete": 1448,
+        "singleton_partial": 0,
+        "multiple_partial": 10618,
+        "singleton_unmatched": 62825,
+        "multiple_unmatched": 16068,
+        "matched_memberships": 26257,
+        "realized_memberships": 145509,
+        "member_rows": 26257,
+        "unique_matched_visits": 26257
+      },
+      {
+        "split": "train",
+        "horizon_hours": 1,
+        "view": "actual",
+        "available_station": 377817,
+        "complete": 288701,
+        "partial": 34279,
+        "unmatched": 54837,
+        "singleton_available": 261975,
+        "multiple_available": 115842,
+        "singleton_complete": 209850,
+        "multiple_complete": 78851,
+        "singleton_partial": 0,
+        "multiple_partial": 34279,
+        "singleton_unmatched": 52125,
+        "multiple_unmatched": 2712,
+        "matched_memberships": 479555,
+        "realized_memberships": 579195,
+        "member_rows": 479555,
+        "unique_matched_visits": 479555
+      },
+      {
+        "split": "train",
+        "horizon_hours": 1,
+        "view": "scheduled",
+        "available_station": 378187,
+        "complete": 233611,
+        "partial": 50416,
+        "unmatched": 94160,
+        "singleton_available": 261763,
+        "multiple_available": 116424,
+        "singleton_complete": 174664,
+        "multiple_complete": 58947,
+        "singleton_partial": 0,
+        "multiple_partial": 50416,
+        "singleton_unmatched": 87099,
+        "multiple_unmatched": 7061,
+        "matched_memberships": 413888,
+        "realized_memberships": 579195,
+        "member_rows": 413888,
+        "unique_matched_visits": 413888
+      },
+      {
+        "split": "train",
+        "horizon_hours": 2,
+        "view": "actual",
+        "available_station": 377789,
+        "complete": 139803,
+        "partial": 58725,
+        "unmatched": 179261,
+        "singleton_available": 261950,
+        "multiple_available": 115839,
+        "singleton_complete": 103809,
+        "multiple_complete": 35994,
+        "singleton_partial": 0,
+        "multiple_partial": 58725,
+        "singleton_unmatched": 158141,
+        "multiple_unmatched": 21120,
+        "matched_memberships": 294510,
+        "realized_memberships": 579164,
+        "member_rows": 294510,
+        "unique_matched_visits": 294510
+      },
+      {
+        "split": "train",
+        "horizon_hours": 2,
+        "view": "scheduled",
+        "available_station": 378151,
+        "complete": 97438,
+        "partial": 61502,
+        "unmatched": 219211,
+        "singleton_available": 261731,
+        "multiple_available": 116420,
+        "singleton_complete": 75930,
+        "multiple_complete": 21508,
+        "singleton_partial": 0,
+        "multiple_partial": 61502,
+        "singleton_unmatched": 185801,
+        "multiple_unmatched": 33410,
+        "matched_memberships": 228192,
+        "realized_memberships": 579151,
+        "member_rows": 228192,
+        "unique_matched_visits": 228192
+      },
+      {
+        "split": "train",
+        "horizon_hours": 3,
+        "view": "actual",
+        "available_station": 377747,
+        "complete": 50631,
+        "partial": 51560,
+        "unmatched": 275556,
+        "singleton_available": 261914,
+        "multiple_available": 115833,
+        "singleton_complete": 40522,
+        "multiple_complete": 10109,
+        "singleton_partial": 0,
+        "multiple_partial": 51560,
+        "singleton_unmatched": 221392,
+        "multiple_unmatched": 54164,
+        "matched_memberships": 144243,
+        "realized_memberships": 579115,
+        "member_rows": 144243,
+        "unique_matched_visits": 144243
+      },
+      {
+        "split": "train",
+        "horizon_hours": 3,
+        "view": "scheduled",
+        "available_station": 378108,
+        "complete": 34414,
+        "partial": 44962,
+        "unmatched": 298732,
+        "singleton_available": 261693,
+        "multiple_available": 116415,
+        "singleton_complete": 28544,
+        "multiple_complete": 5870,
+        "singleton_partial": 0,
+        "multiple_partial": 44962,
+        "singleton_unmatched": 233149,
+        "multiple_unmatched": 65583,
+        "matched_memberships": 108697,
+        "realized_memberships": 579102,
+        "member_rows": 108697,
+        "unique_matched_visits": 108697
+      },
+      {
+        "split": "validation",
+        "horizon_hours": 1,
+        "view": "actual",
+        "available_station": 37321,
+        "complete": 28227,
+        "partial": 2426,
+        "unmatched": 6668,
+        "singleton_available": 28865,
+        "multiple_available": 8456,
+        "singleton_complete": 22529,
+        "multiple_complete": 5698,
+        "singleton_partial": 0,
+        "multiple_partial": 2426,
+        "singleton_unmatched": 6336,
+        "multiple_unmatched": 332,
+        "matched_memberships": 40070,
+        "realized_memberships": 49962,
+        "member_rows": 40070,
+        "unique_matched_visits": 40070
+      },
+      {
+        "split": "validation",
+        "horizon_hours": 1,
+        "view": "scheduled",
+        "available_station": 37335,
+        "complete": 23708,
+        "partial": 3205,
+        "unmatched": 10422,
+        "singleton_available": 28817,
+        "multiple_available": 8518,
+        "singleton_complete": 19047,
+        "multiple_complete": 4661,
+        "singleton_partial": 0,
+        "multiple_partial": 3205,
+        "singleton_unmatched": 9770,
+        "multiple_unmatched": 652,
+        "matched_memberships": 35014,
+        "realized_memberships": 49962,
+        "member_rows": 35014,
+        "unique_matched_visits": 35014
+      },
+      {
+        "split": "validation",
+        "horizon_hours": 2,
+        "view": "actual",
+        "available_station": 37318,
+        "complete": 12911,
+        "partial": 4030,
+        "unmatched": 20377,
+        "singleton_available": 28862,
+        "multiple_available": 8456,
+        "singleton_complete": 10446,
+        "multiple_complete": 2465,
+        "singleton_partial": 0,
+        "multiple_partial": 4030,
+        "singleton_unmatched": 18416,
+        "multiple_unmatched": 1961,
+        "matched_memberships": 22134,
+        "realized_memberships": 49959,
+        "member_rows": 22134,
+        "unique_matched_visits": 22134
+      },
+      {
+        "split": "validation",
+        "horizon_hours": 2,
+        "view": "scheduled",
+        "available_station": 37332,
+        "complete": 9602,
+        "partial": 3971,
+        "unmatched": 23759,
+        "singleton_available": 28814,
+        "multiple_available": 8518,
+        "singleton_complete": 7901,
+        "multiple_complete": 1701,
+        "singleton_partial": 0,
+        "multiple_partial": 3971,
+        "singleton_unmatched": 20913,
+        "multiple_unmatched": 2846,
+        "matched_memberships": 17477,
+        "realized_memberships": 49959,
+        "member_rows": 17477,
+        "unique_matched_visits": 17477
+      },
+      {
+        "split": "validation",
+        "horizon_hours": 3,
+        "view": "actual",
+        "available_station": 37298,
+        "complete": 4560,
+        "partial": 3118,
+        "unmatched": 29620,
+        "singleton_available": 28842,
+        "multiple_available": 8456,
+        "singleton_complete": 3882,
+        "multiple_complete": 678,
+        "singleton_partial": 0,
+        "multiple_partial": 3118,
+        "singleton_unmatched": 24960,
+        "multiple_unmatched": 4660,
+        "matched_memberships": 9663,
+        "realized_memberships": 49939,
+        "member_rows": 9663,
+        "unique_matched_visits": 9663
+      },
+      {
+        "split": "validation",
+        "horizon_hours": 3,
+        "view": "scheduled",
+        "available_station": 37308,
+        "complete": 3295,
+        "partial": 2636,
+        "unmatched": 31377,
+        "singleton_available": 28790,
+        "multiple_available": 8518,
+        "singleton_complete": 2817,
+        "multiple_complete": 478,
+        "singleton_partial": 0,
+        "multiple_partial": 2636,
+        "singleton_unmatched": 25973,
+        "multiple_unmatched": 5404,
+        "matched_memberships": 7407,
+        "realized_memberships": 49935,
+        "member_rows": 7407,
+        "unique_matched_visits": 7407
+      }
+    ],
+    "independent_weight_population_recount": {
+      "station/actual": {
+        "eligible_issues": 1133353,
+        "distinct_eligible_keys": 377817
+      },
+      "hierarchy/actual": {
+        "eligible_issues": 479135,
+        "distinct_eligible_keys": 297499
+      },
+      "station/scheduled": {
+        "eligible_issues": 1134446,
+        "distinct_eligible_keys": 378187
+      },
+      "hierarchy/scheduled": {
+        "eligible_issues": 365463,
+        "distinct_eligible_keys": 237630
+      },
+      "arrival/hourly_joint": {
+        "eligible_issues": 1095963,
+        "distinct_eligible_keys": 494179
+      },
+      "severe/hourly_joint": {
+        "eligible_issues": 1095963,
+        "distinct_eligible_keys": 494179
+      },
+      "arrival/event_driven": {
+        "eligible_issues": 1508514,
+        "distinct_eligible_keys": 549836
+      },
+      "severe/event_driven": {
+        "eligible_issues": 1508514,
+        "distinct_eligible_keys": 549836
+      }
+    },
+    "independent_real_weight_lookups": {
+      "0": {
+        "actual": {
+          "arrival/hourly_joint": {
+            "checked_rows": 0,
+            "sum": 0.0
+          },
+          "hierarchy/actual": {
+            "checked_rows": 0,
+            "sum": 0.0
+          },
+          "severe/hourly_joint": {
+            "checked_rows": 0,
+            "sum": 0.0
+          },
+          "station/actual": {
+            "checked_rows": 0,
+            "sum": 0.0
+          }
+        },
+        "scheduled": {
+          "arrival/hourly_joint": {
+            "checked_rows": 0,
+            "sum": 0.0
+          },
+          "hierarchy/scheduled": {
+            "checked_rows": 0,
+            "sum": 0.0
+          },
+          "severe/hourly_joint": {
+            "checked_rows": 0,
+            "sum": 0.0
+          },
+          "station/scheduled": {
+            "checked_rows": 0,
+            "sum": 0.0
+          }
+        }
+      },
+      "26": {
+        "actual": {
+          "arrival/event_driven": {
+            "checked_rows": 0,
+            "sum": 0.0
+          },
+          "hierarchy/actual": {
+            "checked_rows": 0,
+            "sum": 0.0
+          },
+          "severe/event_driven": {
+            "checked_rows": 0,
+            "sum": 0.0
+          },
+          "station/actual": {
+            "checked_rows": 0,
+            "sum": 0.0
+          }
+        },
+        "scheduled": {
+          "arrival/event_driven": {
+            "checked_rows": 0,
+            "sum": 0.0
+          },
+          "hierarchy/scheduled": {
+            "checked_rows": 0,
+            "sum": 0.0
+          },
+          "severe/event_driven": {
+            "checked_rows": 0,
+            "sum": 0.0
+          },
+          "station/scheduled": {
+            "checked_rows": 0,
+            "sum": 0.0
+          }
+        }
+      },
+      "11580": {
+        "actual": {
+          "arrival/hourly_joint": {
+            "checked_rows": 3037,
+            "sum": 1173.344611189464
+          },
+          "hierarchy/actual": {
+            "checked_rows": 1263,
+            "sum": 680.1666666666666
+          },
+          "severe/hourly_joint": {
+            "checked_rows": 3037,
+            "sum": 1173.344611189464
+          },
+          "station/actual": {
+            "checked_rows": 2246,
+            "sum": 748.6666666666665
+          }
+        },
+        "scheduled": {
+          "arrival/hourly_joint": {
+            "checked_rows": 3037,
+            "sum": 1173.344611189464
+          },
+          "hierarchy/scheduled": {
+            "checked_rows": 1082,
+            "sum": 604.8333333333333
+          },
+          "severe/hourly_joint": {
+            "checked_rows": 3037,
+            "sum": 1173.344611189464
+          },
+          "station/scheduled": {
+            "checked_rows": 2314,
+            "sum": 771.3333333333333
+          }
+        }
+      },
+      "11880": {
+        "actual": {
+          "arrival/hourly_joint": {
+            "checked_rows": 2780,
+            "sum": 1335.9783419195185
+          },
+          "hierarchy/actual": {
+            "checked_rows": 1184,
+            "sum": 767.3333333333334
+          },
+          "severe/hourly_joint": {
+            "checked_rows": 2780,
+            "sum": 1335.9783419195185
+          },
+          "station/actual": {
+            "checked_rows": 3519,
+            "sum": 1173.0
+          }
+        },
+        "scheduled": {
+          "arrival/hourly_joint": {
+            "checked_rows": 2780,
+            "sum": 1335.9783419195185
+          },
+          "hierarchy/scheduled": {
+            "checked_rows": 925,
+            "sum": 625.0
+          },
+          "severe/hourly_joint": {
+            "checked_rows": 2780,
+            "sum": 1335.9783419195185
+          },
+          "station/scheduled": {
+            "checked_rows": 3575,
+            "sum": 1191.6666666666665
+          }
+        }
+      },
+      "14821": {
+        "actual": {
+          "arrival/event_driven": {
+            "checked_rows": 169,
+            "sum": 70.5
+          },
+          "hierarchy/actual": {
+            "checked_rows": 0,
+            "sum": 0.0
+          },
+          "severe/event_driven": {
+            "checked_rows": 169,
+            "sum": 70.5
+          },
+          "station/actual": {
+            "checked_rows": 0,
+            "sum": 0.0
+          }
+        },
+        "scheduled": {
+          "arrival/event_driven": {
+            "checked_rows": 169,
+            "sum": 70.5
+          },
+          "hierarchy/scheduled": {
+            "checked_rows": 0,
+            "sum": 0.0
+          },
+          "severe/event_driven": {
+            "checked_rows": 169,
+            "sum": 70.5
+          },
+          "station/scheduled": {
+            "checked_rows": 0,
+            "sum": 0.0
+          }
+        }
+      }
+    }
+  },
+  "profiling": {
+    "python": "3.12.2",
+    "pytorch": "2.15.0+cpu",
+    "pyg": "2.8.1",
+    "device": "CPU",
+    "model_precision": "FP32",
+    "likelihood_intermediates": "FP64",
+    "mode": "eval",
+    "seed": 2026,
+    "threads": 4,
+    "polars_threads_inventory": 4,
+    "polars_threads_preparation": 2,
+    "loader_workers": 0,
+    "batch_size": 1,
+    "preparation_samples_per_cutoff": 1,
+    "warmup_runs": 1,
+    "measured_runs": 3,
+    "guard_bytes": 2147483648,
+    "initial_same_process_blocks_resolved_by_process_isolation": [
+      {
+        "cutoff": 11580,
+        "epoch": 1,
+        "status": "blocked",
+        "reason": "Task 13 full-model execution requires 2 GiB available RAM, found 2015121408 bytes",
+        "peak_working_set_bytes": 2002403328
+      },
+      {
+        "cutoff": 11580,
+        "epoch": 8,
+        "status": "blocked",
+        "reason": "Task 13 full-model execution requires 2 GiB available RAM, found 2038890496 bytes",
+        "peak_working_set_bytes": 1920933888
+      },
+      {
+        "cutoff": 11880,
+        "epoch": 6,
+        "status": "blocked",
+        "reason": "Task 13 full-model execution requires 2 GiB available RAM, found 2050084864 bytes",
+        "peak_working_set_bytes": 1943977984
+      },
+      {
+        "cutoff": 14821,
+        "epoch": 8,
+        "status": "blocked",
+        "reason": "Task 13 full-model sample requires 2 GiB available RAM, found 2111692800 bytes",
+        "peak_working_set_bytes": 3295645696
+      }
+    ],
+    "preparation_peaks_bytes": {
+      "0": 918167552,
+      "26": 1561587712,
+      "11580": 1843834880,
+      "11880": 1911508992,
+      "14821": 1739264000
+    },
+    "peak_completed_execution_mib": 2165.5,
+    "cases": [
+      {
+        "cutoff": 0,
+        "epoch": 1,
+        "memory_guard_bytes": 2147483648,
+        "available_before_inventory": 3861958656,
+        "available_before_graph_load": 3802664960,
+        "preparation": {
+          "graph_load": {
+            "median_ms": 194.795,
+            "p95_ms": 194.795,
+            "repetitions": 1
+          },
+          "history_preparation": {
+            "median_ms": 0.508,
+            "p95_ms": 0.508,
+            "repetitions": 1
+          },
+          "query_issuance": {
+            "median_ms": 8.798,
+            "p95_ms": 8.798,
+            "repetitions": 1
+          },
+          "supervision_retrieval": {
+            "median_ms": 35.668,
+            "p95_ms": 35.668,
+            "repetitions": 1
+          }
+        },
+        "reconciliation": {
+          "issued_train": 0,
+          "arrival": 0,
+          "severe": 0,
+          "unique_eligible_visits": 0,
+          "issued_station": 0,
+          "reported_departure": 0,
+          "by_view": {
+            "actual": {},
+            "scheduled": {}
+          }
+        },
+        "unique_trainable_parameters": 2171943,
+        "available_before_execution": 3784978432,
+        "loss": 0.0,
+        "normalized": {
+          "arrival": 0.0,
+          "station": 0.0,
+          "independent_departure": 0.0,
+          "severe_classification": 0.0,
+          "hierarchy": 0.0,
+          "severe_probability_consistency": 0.0
+        },
+        "weighted": {
+          "arrival": 0.0,
+          "station": 0.0,
+          "independent_departure": 0.0,
+          "severe_classification": 0.0,
+          "hierarchy": 0.0,
+          "severe_probability_consistency": 0.0
+        },
+        "denominators": {
+          "independent_departure/reported_delay": 0.0,
+          "arrival/hourly_joint": 494179.0,
+          "arrival/event_driven": 549836.0,
+          "station/actual": 377817.0,
+          "severe_classification/hourly_joint": 494179.0,
+          "severe_classification/event_driven": 549836.0,
+          "severe_probability_consistency/hourly_joint": 494179.0,
+          "severe_probability_consistency/event_driven": 549836.0,
+          "hierarchy/actual": 297499.0
+        },
+        "numerators": {
+          "arrival/hourly_joint": 0.0,
+          "arrival/event_driven": 0.0,
+          "station/actual": 0.0,
+          "severe_classification/hourly_joint": 0.0,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 0.0,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 0.0,
+          "independent_departure/reported_delay": 0.0
+        },
+        "counts": {
+          "arrival/hourly_joint": 0.0,
+          "arrival/event_driven": 0.0,
+          "station/actual": 0.0,
+          "severe_classification/hourly_joint": 0.0,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 0.0,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 0.0,
+          "independent_departure/reported_delay": 0.0
+        },
+        "scales": {
+          "independent_departure/reported_delay": 0.0,
+          "arrival/hourly_joint": 0.0,
+          "arrival/event_driven": 0.0,
+          "station/actual": 0.0,
+          "severe_classification/hourly_joint": 0.0,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 0.0,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 0.0
+        },
+        "hierarchy_coefficient": 0.0,
+        "gradient_norms": {
+          "arrival": 0.0,
+          "station": 0.0,
+          "severe": 0.0,
+          "departure": 0.0,
+          "shared_input": 0.0,
+          "edges": 0.0,
+          "spatial": 0.0,
+          "temporal": 0.0,
+          "fusion": 0.0,
+          "bottom_up": 0.0,
+          "top_down": 0.0
+        },
+        "timing": {
+          "model_autograd_forward": {
+            "median_ms": 73.66,
+            "p95_ms": 76.223,
+            "repetitions": 3
+          },
+          "supervision_alignment": {
+            "median_ms": 0.358,
+            "p95_ms": 0.398,
+            "repetitions": 3
+          },
+          "hierarchy_member_gathering": {
+            "median_ms": 0.031,
+            "p95_ms": 0.055,
+            "repetitions": 3
+          },
+          "training_weight_lookup": {
+            "median_ms": 0.342,
+            "p95_ms": 0.375,
+            "repetitions": 3
+          },
+          "arrival_likelihood": {
+            "median_ms": 0.344,
+            "p95_ms": 0.378,
+            "repetitions": 3
+          },
+          "station_likelihood": {
+            "median_ms": 0.273,
+            "p95_ms": 0.273,
+            "repetitions": 3
+          },
+          "severe_bce_and_agreement": {
+            "median_ms": 0.091,
+            "p95_ms": 0.101,
+            "repetitions": 3
+          },
+          "latent_moments_and_sparse_aggregation": {
+            "median_ms": 0.424,
+            "p95_ms": 0.428,
+            "repetitions": 3
+          },
+          "hierarchy_loss": {
+            "median_ms": 0.166,
+            "p95_ms": 0.166,
+            "repetitions": 3
+          },
+          "weighted_reduction_and_global_normalization": {
+            "median_ms": 0.437,
+            "p95_ms": 0.63,
+            "repetitions": 3
+          },
+          "objective_forward": {
+            "median_ms": 2.54,
+            "p95_ms": 2.571,
+            "repetitions": 3
+          },
+          "model_and_objective_backward": {
+            "median_ms": 125.107,
+            "p95_ms": 138.271,
+            "repetitions": 3
+          }
+        },
+        "status": "passed",
+        "peak_working_set_bytes": 655376384
+      },
+      {
+        "cutoff": 26,
+        "epoch": 1,
+        "memory_guard_bytes": 2147483648,
+        "available_before_inventory": 3824791552,
+        "available_before_graph_load": 3757682688,
+        "preparation": {
+          "graph_load": {
+            "median_ms": 558.772,
+            "p95_ms": 558.772,
+            "repetitions": 1
+          },
+          "history_preparation": {
+            "median_ms": 34.368,
+            "p95_ms": 34.368,
+            "repetitions": 1
+          },
+          "query_issuance": {
+            "median_ms": 7.366,
+            "p95_ms": 7.366,
+            "repetitions": 1
+          },
+          "supervision_retrieval": {
+            "median_ms": 21.955,
+            "p95_ms": 21.955,
+            "repetitions": 1
+          }
+        },
+        "reconciliation": {
+          "issued_train": 0,
+          "arrival": 0,
+          "severe": 0,
+          "unique_eligible_visits": 0,
+          "issued_station": 0,
+          "reported_departure": 0,
+          "by_view": {
+            "actual": {},
+            "scheduled": {}
+          }
+        },
+        "unique_trainable_parameters": 2171943,
+        "available_before_execution": 3755134976,
+        "loss": 0.0,
+        "normalized": {
+          "arrival": 0.0,
+          "station": 0.0,
+          "independent_departure": 0.0,
+          "severe_classification": 0.0,
+          "hierarchy": 0.0,
+          "severe_probability_consistency": 0.0
+        },
+        "weighted": {
+          "arrival": 0.0,
+          "station": 0.0,
+          "independent_departure": 0.0,
+          "severe_classification": 0.0,
+          "hierarchy": 0.0,
+          "severe_probability_consistency": 0.0
+        },
+        "denominators": {
+          "independent_departure/reported_delay": 0.0,
+          "arrival/hourly_joint": 494179.0,
+          "arrival/event_driven": 549836.0,
+          "station/actual": 377817.0,
+          "severe_classification/hourly_joint": 494179.0,
+          "severe_classification/event_driven": 549836.0,
+          "severe_probability_consistency/hourly_joint": 494179.0,
+          "severe_probability_consistency/event_driven": 549836.0,
+          "hierarchy/actual": 297499.0
+        },
+        "numerators": {
+          "arrival/hourly_joint": 0.0,
+          "arrival/event_driven": 0.0,
+          "station/actual": 0.0,
+          "severe_classification/hourly_joint": 0.0,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 0.0,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 0.0,
+          "independent_departure/reported_delay": 0.0
+        },
+        "counts": {
+          "arrival/hourly_joint": 0.0,
+          "arrival/event_driven": 0.0,
+          "station/actual": 0.0,
+          "severe_classification/hourly_joint": 0.0,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 0.0,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 0.0,
+          "independent_departure/reported_delay": 0.0
+        },
+        "scales": {
+          "independent_departure/reported_delay": 0.0,
+          "arrival/hourly_joint": 0.0,
+          "arrival/event_driven": 0.0,
+          "station/actual": 0.0,
+          "severe_classification/hourly_joint": 0.0,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 0.0,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 0.0
+        },
+        "hierarchy_coefficient": 0.0,
+        "gradient_norms": {
+          "arrival": 0.0,
+          "station": 0.0,
+          "severe": 0.0,
+          "departure": 0.0,
+          "shared_input": 0.0,
+          "edges": 0.0,
+          "spatial": 0.0,
+          "temporal": 0.0,
+          "fusion": 0.0,
+          "bottom_up": 0.0,
+          "top_down": 0.0
+        },
+        "timing": {
+          "model_autograd_forward": {
+            "median_ms": 301.589,
+            "p95_ms": 307.975,
+            "repetitions": 3
+          },
+          "supervision_alignment": {
+            "median_ms": 0.536,
+            "p95_ms": 0.561,
+            "repetitions": 3
+          },
+          "hierarchy_member_gathering": {
+            "median_ms": 0.037,
+            "p95_ms": 0.048,
+            "repetitions": 3
+          },
+          "training_weight_lookup": {
+            "median_ms": 0.672,
+            "p95_ms": 0.686,
+            "repetitions": 3
+          },
+          "arrival_likelihood": {
+            "median_ms": 0.583,
+            "p95_ms": 0.621,
+            "repetitions": 3
+          },
+          "station_likelihood": {
+            "median_ms": 0.53,
+            "p95_ms": 0.614,
+            "repetitions": 3
+          },
+          "severe_bce_and_agreement": {
+            "median_ms": 0.17,
+            "p95_ms": 0.203,
+            "repetitions": 3
+          },
+          "latent_moments_and_sparse_aggregation": {
+            "median_ms": 0.88,
+            "p95_ms": 1.106,
+            "repetitions": 3
+          },
+          "hierarchy_loss": {
+            "median_ms": 0.367,
+            "p95_ms": 0.391,
+            "repetitions": 3
+          },
+          "weighted_reduction_and_global_normalization": {
+            "median_ms": 0.769,
+            "p95_ms": 1.041,
+            "repetitions": 3
+          },
+          "objective_forward": {
+            "median_ms": 4.8,
+            "p95_ms": 5.123,
+            "repetitions": 3
+          },
+          "model_and_objective_backward": {
+            "median_ms": 552.022,
+            "p95_ms": 580.112,
+            "repetitions": 3
+          }
+        },
+        "status": "passed",
+        "peak_working_set_bytes": 901279744
+      },
+      {
+        "cutoff": 11580,
+        "epoch": 1,
+        "memory_guard_bytes": 2147483648,
+        "available_before_inventory": 3811143680,
+        "available_before_graph_load": 3740172288,
+        "preparation": {
+          "graph_load": {
+            "median_ms": 708.77,
+            "p95_ms": 708.77,
+            "repetitions": 1
+          },
+          "history_preparation": {
+            "median_ms": 4179.796,
+            "p95_ms": 4179.796,
+            "repetitions": 1
+          },
+          "query_issuance": {
+            "median_ms": 79.372,
+            "p95_ms": 79.372,
+            "repetitions": 1
+          },
+          "supervision_retrieval": {
+            "median_ms": 524.079,
+            "p95_ms": 524.079,
+            "repetitions": 1
+          }
+        },
+        "reconciliation": {
+          "issued_train": 3938,
+          "arrival": 3037,
+          "severe": 3037,
+          "unique_eligible_visits": 3037,
+          "issued_station": 14205,
+          "reported_departure": 3037,
+          "by_view": {
+            "actual": {
+              "1": {
+                "available_station": 693,
+                "complete": 610,
+                "partial": 42,
+                "unmatched": 41,
+                "matched_memberships": 1061,
+                "unique_matched_visits": 1061,
+                "singleton_complete": 400,
+                "multi_visit_complete": 210
+              },
+              "2": {
+                "available_station": 731,
+                "complete": 443,
+                "partial": 104,
+                "unmatched": 184,
+                "matched_memberships": 885,
+                "unique_matched_visits": 885,
+                "singleton_complete": 291,
+                "multi_visit_complete": 152
+              },
+              "3": {
+                "available_station": 822,
+                "complete": 210,
+                "partial": 120,
+                "unmatched": 492,
+                "matched_memberships": 470,
+                "unique_matched_visits": 470,
+                "singleton_complete": 161,
+                "multi_visit_complete": 49
+              }
+            },
+            "scheduled": {
+              "1": {
+                "available_station": 703,
+                "complete": 551,
+                "partial": 72,
+                "unmatched": 80,
+                "matched_memberships": 1021,
+                "unique_matched_visits": 1021,
+                "singleton_complete": 358,
+                "multi_visit_complete": 193
+              },
+              "2": {
+                "available_station": 773,
+                "complete": 369,
+                "partial": 124,
+                "unmatched": 280,
+                "matched_memberships": 740,
+                "unique_matched_visits": 740,
+                "singleton_complete": 270,
+                "multi_visit_complete": 99
+              },
+              "3": {
+                "available_station": 838,
+                "complete": 162,
+                "partial": 116,
+                "unmatched": 560,
+                "matched_memberships": 393,
+                "unique_matched_visits": 393,
+                "singleton_complete": 125,
+                "multi_visit_complete": 37
+              }
+            }
+          },
+          "independent_arrival_weight_sum": 1173.3446111894705
+        },
+        "unique_trainable_parameters": 2171943,
+        "available_before_execution": 3603279872,
+        "loss": 5.176112603448398,
+        "normalized": {
+          "arrival": 1.8247966411130154,
+          "station": 3.183530612396854,
+          "independent_departure": 0.0,
+          "severe_classification": 0.32844010536460455,
+          "hierarchy": 0.015961532443548976,
+          "severe_probability_consistency": 0.07130594512452322
+        },
+        "weighted": {
+          "arrival": 1.8247966411130154,
+          "station": 3.183530612396854,
+          "independent_departure": 0.0,
+          "severe_classification": 0.16422005268230228,
+          "hierarchy": 0.0,
+          "severe_probability_consistency": 0.003565297256226161
+        },
+        "denominators": {
+          "independent_departure/reported_delay": 0.0,
+          "arrival/hourly_joint": 494179.0,
+          "arrival/event_driven": 549836.0,
+          "station/actual": 377817.0,
+          "severe_classification/hourly_joint": 494179.0,
+          "severe_classification/event_driven": 549836.0,
+          "severe_probability_consistency/hourly_joint": 494179.0,
+          "severe_probability_consistency/event_driven": 549836.0,
+          "hierarchy/actual": 297499.0
+        },
+        "numerators": {
+          "arrival/hourly_joint": 4672.415436832067,
+          "arrival/event_driven": 0.0,
+          "station/actual": 3116.041412911767,
+          "severe_classification/hourly_joint": 840.9751441915798,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 182.57979614348062,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 12.301916944102011,
+          "independent_departure/reported_delay": 0.0
+        },
+        "counts": {
+          "arrival/hourly_joint": 3037.0,
+          "arrival/event_driven": 0.0,
+          "station/actual": 2246.0,
+          "severe_classification/hourly_joint": 3037.0,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 3037.0,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 1263.0,
+          "independent_departure/reported_delay": 0.0
+        },
+        "scales": {
+          "independent_departure/reported_delay": 0.0,
+          "arrival/hourly_joint": 0.0007810934904154162,
+          "arrival/event_driven": 0.0,
+          "station/actual": 0.0010216586336771506,
+          "severe_classification/hourly_joint": 0.0007810934904154162,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 0.0007810934904154162,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 0.0012974833528852198
+        },
+        "hierarchy_coefficient": 0.0,
+        "hierarchy": {
+          "by_horizon": {
+            "1": {
+              "eligible": 610,
+              "weighted_denominator": 407.83333333333337,
+              "mean_huber": 0.002223362625683417,
+              "log_variance_huber": 0.16242902986822508,
+              "combined": 0.018466265612505924,
+              "mean_discrepancy_minutes": -0.5690845883512167,
+              "absolute_mean_discrepancy_minutes": 2.859867148092167,
+              "absolute_log_variance_discrepancy": 0.4566084144534071,
+              "variance_discrepancy_minutes_squared": 142.39755904145363,
+              "absolute_variance_discrepancy_minutes_squared": 593.3609742105226,
+              "coverage": {
+                "available_station": 693,
+                "complete": 610,
+                "partial": 42,
+                "unmatched": 41,
+                "matched_memberships": 1061,
+                "unique_matched_visits": 1061,
+                "singleton_complete": 400,
+                "multi_visit_complete": 210
+              }
+            },
+            "2": {
+              "eligible": 443,
+              "weighted_denominator": 200.5,
+              "mean_huber": 0.002086437630412626,
+              "log_variance_huber": 0.16092959632078158,
+              "combined": 0.018179397262490782,
+              "mean_discrepancy_minutes": 0.0775306428215207,
+              "absolute_mean_discrepancy_minutes": 2.7711982540995437,
+              "absolute_log_variance_discrepancy": 0.44336877562362953,
+              "variance_discrepancy_minutes_squared": 226.35819868284838,
+              "absolute_variance_discrepancy_minutes_squared": 567.5994341519925,
+              "coverage": {
+                "available_station": 731,
+                "complete": 443,
+                "partial": 104,
+                "unmatched": 184,
+                "matched_memberships": 885,
+                "unique_matched_visits": 885,
+                "singleton_complete": 291,
+                "multi_visit_complete": 152
+              }
+            },
+            "3": {
+              "eligible": 210,
+              "weighted_denominator": 71.83333333333333,
+              "mean_huber": 0.0023452125421652512,
+              "log_variance_huber": 0.13327025982274787,
+              "combined": 0.015672238524440038,
+              "mean_discrepancy_minutes": -0.4321703216031364,
+              "absolute_mean_discrepancy_minutes": 2.9526850642635307,
+              "absolute_log_variance_discrepancy": 0.4055643932437056,
+              "variance_discrepancy_minutes_squared": 95.13239669322387,
+              "absolute_variance_discrepancy_minutes_squared": 544.804061075075,
+              "coverage": {
+                "available_station": 822,
+                "complete": 210,
+                "partial": 120,
+                "unmatched": 492,
+                "matched_memberships": 470,
+                "unique_matched_visits": 470,
+                "singleton_complete": 161,
+                "multi_visit_complete": 49
+              }
+            }
+          },
+          "singleton": {
+            "eligible": 852,
+            "weighted_denominator": 447.66666666666663,
+            "mean_huber": 0.002239389479398579,
+            "log_variance_huber": 0.06076689162667809,
+            "combined": 0.008316078642066389,
+            "mean_discrepancy_minutes": -0.5259501382807503,
+            "absolute_mean_discrepancy_minutes": 3.0204114097157295,
+            "absolute_log_variance_discrepancy": 0.28078803070194736,
+            "variance_discrepancy_minutes_squared": -180.2813031567278,
+            "absolute_variance_discrepancy_minutes_squared": 446.61741024400465
+          },
+          "multi_visit": {
+            "eligible": 411,
+            "weighted_denominator": 232.50000000000003,
+            "mean_huber": 0.002112071167342187,
+            "log_variance_huber": 0.34787222332314977,
+            "combined": 0.03689929349965716,
+            "mean_discrepancy_minutes": -0.05221789359856255,
+            "absolute_mean_discrepancy_minutes": 2.5029595894368586,
+            "absolute_log_variance_discrepancy": 0.7679534267134913,
+            "variance_discrepancy_minutes_squared": 821.5006331495726,
+            "absolute_variance_discrepancy_minutes_squared": 838.6900427139474
+          }
+        },
+        "rho_sensitivity": {
+          "0.0": {
+            "weighted_loss": 0.022498145091964926,
+            "groups": 1263
+          },
+          "0.1": {
+            "weighted_loss": 0.01808662133413675,
+            "groups": 1263
+          },
+          "0.3": {
+            "weighted_loss": 0.012387924599844084,
+            "groups": 1263
+          },
+          "0.5": {
+            "weighted_loss": 0.009381568718892784,
+            "groups": 1263
+          },
+          "1.0": {
+            "weighted_loss": 0.007407627153277284,
+            "groups": 1263
+          }
+        },
+        "gradient_norms": {
+          "arrival": 0.5329358256684227,
+          "station": 1.0450186275933426,
+          "severe": 0.1817103176678817,
+          "departure": 0.0,
+          "shared_input": 1.001282585228265,
+          "edges": 0.010865230567112827,
+          "spatial": 0.3876240071380721,
+          "temporal": 0.32838515014168024,
+          "fusion": 0.13221739349039183,
+          "bottom_up": 0.13178839974949355,
+          "top_down": 0.07514437449328829
+        },
+        "timing": {
+          "model_autograd_forward": {
+            "median_ms": 1322.604,
+            "p95_ms": 1526.918,
+            "repetitions": 3
+          },
+          "supervision_alignment": {
+            "median_ms": 64.814,
+            "p95_ms": 72.602,
+            "repetitions": 3
+          },
+          "hierarchy_member_gathering": {
+            "median_ms": 25.709,
+            "p95_ms": 36.521,
+            "repetitions": 3
+          },
+          "training_weight_lookup": {
+            "median_ms": 1.953,
+            "p95_ms": 2.516,
+            "repetitions": 3
+          },
+          "arrival_likelihood": {
+            "median_ms": 2.061,
+            "p95_ms": 2.72,
+            "repetitions": 3
+          },
+          "station_likelihood": {
+            "median_ms": 0.74,
+            "p95_ms": 0.936,
+            "repetitions": 3
+          },
+          "severe_bce_and_agreement": {
+            "median_ms": 0.238,
+            "p95_ms": 0.27,
+            "repetitions": 3
+          },
+          "latent_moments_and_sparse_aggregation": {
+            "median_ms": 0.98,
+            "p95_ms": 1.101,
+            "repetitions": 3
+          },
+          "hierarchy_loss": {
+            "median_ms": 0.28,
+            "p95_ms": 0.326,
+            "repetitions": 3
+          },
+          "weighted_reduction_and_global_normalization": {
+            "median_ms": 0.596,
+            "p95_ms": 0.66,
+            "repetitions": 3
+          },
+          "objective_forward": {
+            "median_ms": 107.208,
+            "p95_ms": 108.736,
+            "repetitions": 3
+          },
+          "model_and_objective_backward": {
+            "median_ms": 2697.957,
+            "p95_ms": 3085.764,
+            "repetitions": 3
+          }
+        },
+        "status": "passed",
+        "peak_working_set_bytes": 2256023552
+      },
+      {
+        "cutoff": 11580,
+        "epoch": 8,
+        "memory_guard_bytes": 2147483648,
+        "available_before_inventory": 3810811904,
+        "available_before_graph_load": 3776294912,
+        "preparation": {
+          "graph_load": {
+            "median_ms": 708.77,
+            "p95_ms": 708.77,
+            "repetitions": 1
+          },
+          "history_preparation": {
+            "median_ms": 4179.796,
+            "p95_ms": 4179.796,
+            "repetitions": 1
+          },
+          "query_issuance": {
+            "median_ms": 79.372,
+            "p95_ms": 79.372,
+            "repetitions": 1
+          },
+          "supervision_retrieval": {
+            "median_ms": 524.079,
+            "p95_ms": 524.079,
+            "repetitions": 1
+          }
+        },
+        "reconciliation": {
+          "issued_train": 3938,
+          "arrival": 3037,
+          "severe": 3037,
+          "unique_eligible_visits": 3037,
+          "issued_station": 14205,
+          "reported_departure": 3037,
+          "by_view": {
+            "actual": {
+              "1": {
+                "available_station": 693,
+                "complete": 610,
+                "partial": 42,
+                "unmatched": 41,
+                "matched_memberships": 1061,
+                "unique_matched_visits": 1061,
+                "singleton_complete": 400,
+                "multi_visit_complete": 210
+              },
+              "2": {
+                "available_station": 731,
+                "complete": 443,
+                "partial": 104,
+                "unmatched": 184,
+                "matched_memberships": 885,
+                "unique_matched_visits": 885,
+                "singleton_complete": 291,
+                "multi_visit_complete": 152
+              },
+              "3": {
+                "available_station": 822,
+                "complete": 210,
+                "partial": 120,
+                "unmatched": 492,
+                "matched_memberships": 470,
+                "unique_matched_visits": 470,
+                "singleton_complete": 161,
+                "multi_visit_complete": 49
+              }
+            },
+            "scheduled": {
+              "1": {
+                "available_station": 703,
+                "complete": 551,
+                "partial": 72,
+                "unmatched": 80,
+                "matched_memberships": 1021,
+                "unique_matched_visits": 1021,
+                "singleton_complete": 358,
+                "multi_visit_complete": 193
+              },
+              "2": {
+                "available_station": 773,
+                "complete": 369,
+                "partial": 124,
+                "unmatched": 280,
+                "matched_memberships": 740,
+                "unique_matched_visits": 740,
+                "singleton_complete": 270,
+                "multi_visit_complete": 99
+              },
+              "3": {
+                "available_station": 838,
+                "complete": 162,
+                "partial": 116,
+                "unmatched": 560,
+                "matched_memberships": 393,
+                "unique_matched_visits": 393,
+                "singleton_complete": 125,
+                "multi_visit_complete": 37
+              }
+            }
+          },
+          "independent_arrival_weight_sum": 1173.3446111894705
+        },
+        "unique_trainable_parameters": 2171943,
+        "available_before_execution": 3665051648,
+        "loss": 5.177708756692753,
+        "normalized": {
+          "arrival": 1.8247966411130154,
+          "station": 3.183530612396854,
+          "independent_departure": 0.0,
+          "severe_classification": 0.32844010536460455,
+          "hierarchy": 0.015961532443548976,
+          "severe_probability_consistency": 0.07130594512452322
+        },
+        "weighted": {
+          "arrival": 1.8247966411130154,
+          "station": 3.183530612396854,
+          "independent_departure": 0.0,
+          "severe_classification": 0.16422005268230228,
+          "hierarchy": 0.0015961532443548978,
+          "severe_probability_consistency": 0.003565297256226161
+        },
+        "denominators": {
+          "independent_departure/reported_delay": 0.0,
+          "arrival/hourly_joint": 494179.0,
+          "arrival/event_driven": 549836.0,
+          "station/actual": 377817.0,
+          "severe_classification/hourly_joint": 494179.0,
+          "severe_classification/event_driven": 549836.0,
+          "severe_probability_consistency/hourly_joint": 494179.0,
+          "severe_probability_consistency/event_driven": 549836.0,
+          "hierarchy/actual": 297499.0
+        },
+        "numerators": {
+          "arrival/hourly_joint": 4672.415436832067,
+          "arrival/event_driven": 0.0,
+          "station/actual": 3116.041412911767,
+          "severe_classification/hourly_joint": 840.9751441915798,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 182.57979614348062,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 12.301916944102011,
+          "independent_departure/reported_delay": 0.0
+        },
+        "counts": {
+          "arrival/hourly_joint": 3037.0,
+          "arrival/event_driven": 0.0,
+          "station/actual": 2246.0,
+          "severe_classification/hourly_joint": 3037.0,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 3037.0,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 1263.0,
+          "independent_departure/reported_delay": 0.0
+        },
+        "scales": {
+          "independent_departure/reported_delay": 0.0,
+          "arrival/hourly_joint": 0.0007810934904154162,
+          "arrival/event_driven": 0.0,
+          "station/actual": 0.0010216586336771506,
+          "severe_classification/hourly_joint": 0.0007810934904154162,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 0.0007810934904154162,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 0.0012974833528852198
+        },
+        "hierarchy_coefficient": 0.1,
+        "hierarchy": {
+          "by_horizon": {
+            "1": {
+              "eligible": 610,
+              "weighted_denominator": 407.83333333333337,
+              "mean_huber": 0.002223362625683417,
+              "log_variance_huber": 0.16242902986822508,
+              "combined": 0.018466265612505924,
+              "mean_discrepancy_minutes": -0.5690845883512167,
+              "absolute_mean_discrepancy_minutes": 2.859867148092167,
+              "absolute_log_variance_discrepancy": 0.4566084144534071,
+              "variance_discrepancy_minutes_squared": 142.39755904145363,
+              "absolute_variance_discrepancy_minutes_squared": 593.3609742105226,
+              "coverage": {
+                "available_station": 693,
+                "complete": 610,
+                "partial": 42,
+                "unmatched": 41,
+                "matched_memberships": 1061,
+                "unique_matched_visits": 1061,
+                "singleton_complete": 400,
+                "multi_visit_complete": 210
+              }
+            },
+            "2": {
+              "eligible": 443,
+              "weighted_denominator": 200.5,
+              "mean_huber": 0.002086437630412626,
+              "log_variance_huber": 0.16092959632078158,
+              "combined": 0.018179397262490782,
+              "mean_discrepancy_minutes": 0.0775306428215207,
+              "absolute_mean_discrepancy_minutes": 2.7711982540995437,
+              "absolute_log_variance_discrepancy": 0.44336877562362953,
+              "variance_discrepancy_minutes_squared": 226.35819868284838,
+              "absolute_variance_discrepancy_minutes_squared": 567.5994341519925,
+              "coverage": {
+                "available_station": 731,
+                "complete": 443,
+                "partial": 104,
+                "unmatched": 184,
+                "matched_memberships": 885,
+                "unique_matched_visits": 885,
+                "singleton_complete": 291,
+                "multi_visit_complete": 152
+              }
+            },
+            "3": {
+              "eligible": 210,
+              "weighted_denominator": 71.83333333333333,
+              "mean_huber": 0.0023452125421652512,
+              "log_variance_huber": 0.13327025982274787,
+              "combined": 0.015672238524440038,
+              "mean_discrepancy_minutes": -0.4321703216031364,
+              "absolute_mean_discrepancy_minutes": 2.9526850642635307,
+              "absolute_log_variance_discrepancy": 0.4055643932437056,
+              "variance_discrepancy_minutes_squared": 95.13239669322387,
+              "absolute_variance_discrepancy_minutes_squared": 544.804061075075,
+              "coverage": {
+                "available_station": 822,
+                "complete": 210,
+                "partial": 120,
+                "unmatched": 492,
+                "matched_memberships": 470,
+                "unique_matched_visits": 470,
+                "singleton_complete": 161,
+                "multi_visit_complete": 49
+              }
+            }
+          },
+          "singleton": {
+            "eligible": 852,
+            "weighted_denominator": 447.66666666666663,
+            "mean_huber": 0.002239389479398579,
+            "log_variance_huber": 0.06076689162667809,
+            "combined": 0.008316078642066389,
+            "mean_discrepancy_minutes": -0.5259501382807503,
+            "absolute_mean_discrepancy_minutes": 3.0204114097157295,
+            "absolute_log_variance_discrepancy": 0.28078803070194736,
+            "variance_discrepancy_minutes_squared": -180.2813031567278,
+            "absolute_variance_discrepancy_minutes_squared": 446.61741024400465
+          },
+          "multi_visit": {
+            "eligible": 411,
+            "weighted_denominator": 232.50000000000003,
+            "mean_huber": 0.002112071167342187,
+            "log_variance_huber": 0.34787222332314977,
+            "combined": 0.03689929349965716,
+            "mean_discrepancy_minutes": -0.05221789359856255,
+            "absolute_mean_discrepancy_minutes": 2.5029595894368586,
+            "absolute_log_variance_discrepancy": 0.7679534267134913,
+            "variance_discrepancy_minutes_squared": 821.5006331495726,
+            "absolute_variance_discrepancy_minutes_squared": 838.6900427139474
+          }
+        },
+        "rho_sensitivity": {
+          "0.0": {
+            "weighted_loss": 0.022498145091964926,
+            "groups": 1263
+          },
+          "0.1": {
+            "weighted_loss": 0.01808662133413675,
+            "groups": 1263
+          },
+          "0.3": {
+            "weighted_loss": 0.012387924599844084,
+            "groups": 1263
+          },
+          "0.5": {
+            "weighted_loss": 0.009381568718892784,
+            "groups": 1263
+          },
+          "1.0": {
+            "weighted_loss": 0.007407627153277284,
+            "groups": 1263
+          }
+        },
+        "gradient_diagnostics": {
+          "hierarchy_h1": {
+            "unweighted_norm": {
+              "shared_fusion": 0.007803178383701483,
+              "arrival": 0.039652620816162776,
+              "station": 0.04560430807230704
+            },
+            "objective_weighted_norm": {
+              "shared_fusion": 0.0007803178383701484,
+              "arrival": 0.003965262081616278,
+              "station": 0.004560430807230704
+            }
+          },
+          "hierarchy_h2": {
+            "unweighted_norm": {
+              "shared_fusion": 0.004522705478528874,
+              "arrival": 0.02543010464702684,
+              "station": 0.027996024779515336
+            },
+            "objective_weighted_norm": {
+              "shared_fusion": 0.0004522705478528874,
+              "arrival": 0.0025430104647026844,
+              "station": 0.002799602477951534
+            }
+          },
+          "hierarchy_h3": {
+            "unweighted_norm": {
+              "shared_fusion": 0.001422268443970393,
+              "arrival": 0.0061846742416376355,
+              "station": 0.007427906540593917
+            },
+            "objective_weighted_norm": {
+              "shared_fusion": 0.0001422268443970393,
+              "arrival": 0.0006184674241637636,
+              "station": 0.0007427906540593917
+            }
+          },
+          "arrival": {
+            "unweighted_norm": {
+              "shared_fusion": 0.056866083928694494,
+              "arrival": 0.5358495672760024,
+              "station": 0.0
+            },
+            "objective_weighted_norm": {
+              "shared_fusion": 0.056866083928694494,
+              "arrival": 0.5358495672760024,
+              "station": 0.0
+            }
+          },
+          "station": {
+            "unweighted_norm": {
+              "shared_fusion": 0.11875606644375487,
+              "arrival": 0.0,
+              "station": 1.0450186275933426
+            },
+            "objective_weighted_norm": {
+              "shared_fusion": 0.11875606644375487,
+              "arrival": 0.0,
+              "station": 1.0450186275933426
+            }
+          }
+        },
+        "gradient_norms": {
+          "arrival": 0.5319635497906022,
+          "station": 1.0470775516473692,
+          "severe": 0.1817103176678817,
+          "departure": 0.0,
+          "shared_input": 1.0028618649021201,
+          "edges": 0.010851953690274939,
+          "spatial": 0.3878982926572383,
+          "temporal": 0.32854574996460767,
+          "fusion": 0.13249984433245365,
+          "bottom_up": 0.13189368255195633,
+          "top_down": 0.07491897870848174
+        },
+        "timing": {
+          "model_autograd_forward": {
+            "median_ms": 1238.353,
+            "p95_ms": 1419.547,
+            "repetitions": 3
+          },
+          "supervision_alignment": {
+            "median_ms": 62.898,
+            "p95_ms": 68.234,
+            "repetitions": 3
+          },
+          "hierarchy_member_gathering": {
+            "median_ms": 33.58,
+            "p95_ms": 36.513,
+            "repetitions": 3
+          },
+          "training_weight_lookup": {
+            "median_ms": 2.847,
+            "p95_ms": 3.034,
+            "repetitions": 3
+          },
+          "arrival_likelihood": {
+            "median_ms": 2.759,
+            "p95_ms": 3.526,
+            "repetitions": 3
+          },
+          "station_likelihood": {
+            "median_ms": 1.283,
+            "p95_ms": 1.428,
+            "repetitions": 3
+          },
+          "severe_bce_and_agreement": {
+            "median_ms": 0.35,
+            "p95_ms": 0.378,
+            "repetitions": 3
+          },
+          "latent_moments_and_sparse_aggregation": {
+            "median_ms": 1.572,
+            "p95_ms": 1.745,
+            "repetitions": 3
+          },
+          "hierarchy_loss": {
+            "median_ms": 0.653,
+            "p95_ms": 0.883,
+            "repetitions": 3
+          },
+          "weighted_reduction_and_global_normalization": {
+            "median_ms": 1.171,
+            "p95_ms": 1.269,
+            "repetitions": 3
+          },
+          "objective_forward": {
+            "median_ms": 102.653,
+            "p95_ms": 115.997,
+            "repetitions": 3
+          },
+          "model_and_objective_backward": {
+            "median_ms": 2705.446,
+            "p95_ms": 2940.582,
+            "repetitions": 3
+          }
+        },
+        "status": "passed",
+        "peak_working_set_bytes": 2270736384
+      },
+      {
+        "cutoff": 11880,
+        "epoch": 6,
+        "memory_guard_bytes": 2147483648,
+        "available_before_inventory": 3920207872,
+        "available_before_graph_load": 3853799424,
+        "preparation": {
+          "graph_load": {
+            "median_ms": 571.586,
+            "p95_ms": 571.586,
+            "repetitions": 1
+          },
+          "history_preparation": {
+            "median_ms": 3704.316,
+            "p95_ms": 3704.316,
+            "repetitions": 1
+          },
+          "query_issuance": {
+            "median_ms": 72.636,
+            "p95_ms": 72.636,
+            "repetitions": 1
+          },
+          "supervision_retrieval": {
+            "median_ms": 414.599,
+            "p95_ms": 414.599,
+            "repetitions": 1
+          }
+        },
+        "reconciliation": {
+          "issued_train": 3444,
+          "arrival": 2780,
+          "severe": 2780,
+          "unique_eligible_visits": 2780,
+          "issued_station": 14205,
+          "reported_departure": 2780,
+          "by_view": {
+            "actual": {
+              "1": {
+                "available_station": 1135,
+                "complete": 772,
+                "partial": 151,
+                "unmatched": 212,
+                "matched_memberships": 1330,
+                "unique_matched_visits": 1330,
+                "singleton_complete": 599,
+                "multi_visit_complete": 173
+              },
+              "2": {
+                "available_station": 1206,
+                "complete": 311,
+                "partial": 198,
+                "unmatched": 697,
+                "matched_memberships": 736,
+                "unique_matched_visits": 736,
+                "singleton_complete": 249,
+                "multi_visit_complete": 62
+              },
+              "3": {
+                "available_station": 1178,
+                "complete": 101,
+                "partial": 136,
+                "unmatched": 941,
+                "matched_memberships": 318,
+                "unique_matched_visits": 318,
+                "singleton_complete": 83,
+                "multi_visit_complete": 18
+              }
+            },
+            "scheduled": {
+              "1": {
+                "available_station": 1151,
+                "complete": 628,
+                "partial": 200,
+                "unmatched": 323,
+                "matched_memberships": 1167,
+                "unique_matched_visits": 1167,
+                "singleton_complete": 513,
+                "multi_visit_complete": 115
+              },
+              "2": {
+                "available_station": 1220,
+                "complete": 217,
+                "partial": 194,
+                "unmatched": 809,
+                "matched_memberships": 586,
+                "unique_matched_visits": 586,
+                "singleton_complete": 180,
+                "multi_visit_complete": 37
+              },
+              "3": {
+                "available_station": 1204,
+                "complete": 80,
+                "partial": 115,
+                "unmatched": 1009,
+                "matched_memberships": 242,
+                "unique_matched_visits": 242,
+                "singleton_complete": 71,
+                "multi_visit_complete": 9
+              }
+            }
+          },
+          "independent_arrival_weight_sum": 1335.9783419195178
+        },
+        "unique_trainable_parameters": 2171943,
+        "available_before_execution": 3713851392,
+        "loss": 7.528839838644102,
+        "normalized": {
+          "arrival": 2.0983107340844254,
+          "station": 5.238487018432526,
+          "independent_departure": 0.0,
+          "severe_classification": 0.3742676457334202,
+          "hierarchy": 0.014631820211412688,
+          "severe_probability_consistency": 0.08060708095513325
+        },
+        "weighted": {
+          "arrival": 2.0983107340844254,
+          "station": 5.238487018432526,
+          "independent_departure": 0.0,
+          "severe_classification": 0.1871338228667101,
+          "hierarchy": 0.0008779092126847613,
+          "severe_probability_consistency": 0.004030354047756662
+        },
+        "denominators": {
+          "independent_departure/reported_delay": 0.0,
+          "arrival/hourly_joint": 494179.0,
+          "arrival/event_driven": 549836.0,
+          "station/actual": 377817.0,
+          "severe_classification/hourly_joint": 494179.0,
+          "severe_classification/event_driven": 549836.0,
+          "severe_probability_consistency/hourly_joint": 494179.0,
+          "severe_probability_consistency/event_driven": 549836.0,
+          "hierarchy/actual": 297499.0
+        },
+        "numerators": {
+          "arrival/hourly_joint": 5372.751814814028,
+          "arrival/event_driven": 0.0,
+          "station/actual": 5127.4338078837345,
+          "severe_classification/hourly_joint": 958.3171549269216,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 206.39547491879168,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 11.277077412111563,
+          "independent_departure/reported_delay": 0.0
+        },
+        "counts": {
+          "arrival/hourly_joint": 2780.0,
+          "arrival/event_driven": 0.0,
+          "station/actual": 3519.0,
+          "severe_classification/hourly_joint": 2780.0,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 2780.0,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 1184.0,
+          "independent_departure/reported_delay": 0.0
+        },
+        "scales": {
+          "independent_departure/reported_delay": 0.0,
+          "arrival/hourly_joint": 0.0007810934904154162,
+          "arrival/event_driven": 0.0,
+          "station/actual": 0.0010216586336771506,
+          "severe_classification/hourly_joint": 0.0007810934904154162,
+          "severe_classification/event_driven": 0.0,
+          "severe_probability_consistency/hourly_joint": 0.0007810934904154162,
+          "severe_probability_consistency/event_driven": 0.0,
+          "hierarchy/actual": 0.0012974833528852198
+        },
+        "hierarchy_coefficient": 0.06,
+        "hierarchy": {
+          "by_horizon": {
+            "1": {
+              "eligible": 772,
+              "weighted_denominator": 587.5,
+              "mean_huber": 0.0019931232724507276,
+              "log_variance_huber": 0.13346237658859533,
+              "combined": 0.015339360931310261,
+              "mean_discrepancy_minutes": -0.30819481255265796,
+              "absolute_mean_discrepancy_minutes": 2.8425896577054806,
+              "absolute_log_variance_discrepancy": 0.40025169690069395,
+              "variance_discrepancy_minutes_squared": 34.84769021972297,
+              "absolute_variance_discrepancy_minutes_squared": 562.872164656669,
+              "coverage": {
+                "available_station": 1135,
+                "complete": 772,
+                "partial": 151,
+                "unmatched": 212,
+                "matched_memberships": 1330,
+                "unique_matched_visits": 1330,
+                "singleton_complete": 599,
+                "multi_visit_complete": 173
+              }
+            },
+            "2": {
+              "eligible": 311,
+              "weighted_denominator": 144.0,
+              "mean_huber": 0.0018721340331703052,
+              "log_variance_huber": 0.10476371701171544,
+              "combined": 0.01234850573434185,
+              "mean_discrepancy_minutes": 0.7882105828964927,
+              "absolute_mean_discrepancy_minutes": 2.758579357670872,
+              "absolute_log_variance_discrepancy": 0.3538798924017337,
+              "variance_discrepancy_minutes_squared": 161.82516045019517,
+              "absolute_variance_discrepancy_minutes_squared": 501.8541318151288,
+              "coverage": {
+                "available_station": 1206,
+                "complete": 311,
+                "partial": 198,
+                "unmatched": 697,
+                "matched_memberships": 736,
+                "unique_matched_visits": 736,
+                "singleton_complete": 249,
+                "multi_visit_complete": 62
+              }
+            },
+            "3": {
+              "eligible": 101,
+              "weighted_denominator": 35.83333333333333,
+              "mean_huber": 0.002054937638483252,
+              "log_variance_huber": 0.11536263456071902,
+              "combined": 0.013591201094555153,
+              "mean_discrepancy_minutes": 0.5052011356844063,
+              "absolute_mean_discrepancy_minutes": 2.961972386441086,
+              "absolute_log_variance_discrepancy": 0.3710403525994966,
+              "variance_discrepancy_minutes_squared": 122.86392595956171,
+              "absolute_variance_discrepancy_minutes_squared": 523.1286900461174,
+              "coverage": {
+                "available_station": 1178,
+                "complete": 101,
+                "partial": 136,
+                "unmatched": 941,
+                "matched_memberships": 318,
+                "unique_matched_visits": 318,
+                "singleton_complete": 83,
+                "multi_visit_complete": 18
+              }
+            }
+          },
+          "singleton": {
+            "eligible": 931,
+            "weighted_denominator": 588.1666666666666,
+            "mean_huber": 0.0019751560161572427,
+            "log_variance_huber": 0.05726757409520781,
+            "combined": 0.007701913425678026,
+            "mean_discrepancy_minutes": -0.4097129594844769,
+            "absolute_mean_discrepancy_minutes": 2.9127129137773595,
+            "absolute_log_variance_discrepancy": 0.2702999215835198,
+            "variance_discrepancy_minutes_squared": -195.1780617246244,
+            "absolute_variance_discrepancy_minutes_squared": 438.61327299649344
+          },
+          "multi_visit": {
+            "eligible": 253,
+            "weighted_denominator": 179.16666666666669,
+            "mean_huber": 0.0019672273035376254,
+            "log_variance_huber": 0.3569083036478947,
+            "combined": 0.0376580576683271,
+            "mean_discrepancy_minutes": 1.0689511698300618,
+            "absolute_mean_discrepancy_minutes": 2.568745394236265,
+            "absolute_log_variance_discrepancy": 0.7837439173494833,
+            "variance_discrepancy_minutes_squared": 909.6317865683695,
+            "absolute_variance_discrepancy_minutes_squared": 913.7979332635532
+          }
+        },
+        "rho_sensitivity": {
+          "0.0": {
+            "weighted_loss": 0.017343787483210475,
+            "groups": 1184
+          },
+          "0.1": {
+            "weighted_loss": 0.014696451883724884,
+            "groups": 1184
+          },
+          "0.3": {
+            "weighted_loss": 0.011067599380300878,
+            "groups": 1184
+          },
+          "0.5": {
+            "weighted_loss": 0.0089434652074963,
+            "groups": 1184
+          },
+          "1.0": {
+            "weighted_loss": 0.00707542050103226,
+            "groups": 1184
+          }
+        },
+        "gradient_norms": {
+          "arrival": 0.8030799063647501,
+          "station": 2.2870208067103768,
+          "severe": 0.20448532933091038,
+          "departure": 0.0,
+          "shared_input": 1.9415270473122448,
+          "edges": 0.023180408967379922,
+          "spatial": 0.8466097090018077,
+          "temporal": 0.7379469918441475,
+          "fusion": 0.2502128156348883,
+          "bottom_up": 0.23572477602164243,
+          "top_down": 0.09980489739341253
+        },
+        "timing": {
+          "model_autograd_forward": {
+            "median_ms": 1157.916,
+            "p95_ms": 1164.487,
+            "repetitions": 3
+          },
+          "supervision_alignment": {
+            "median_ms": 55.374,
+            "p95_ms": 56.051,
+            "repetitions": 3
+          },
+          "hierarchy_member_gathering": {
+            "median_ms": 31.183,
+            "p95_ms": 31.83,
+            "repetitions": 3
+          },
+          "training_weight_lookup": {
+            "median_ms": 2.013,
+            "p95_ms": 2.018,
+            "repetitions": 3
+          },
+          "arrival_likelihood": {
+            "median_ms": 2.45,
+            "p95_ms": 3.099,
+            "repetitions": 3
+          },
+          "station_likelihood": {
+            "median_ms": 0.991,
+            "p95_ms": 1.109,
+            "repetitions": 3
+          },
+          "severe_bce_and_agreement": {
+            "median_ms": 0.195,
+            "p95_ms": 0.218,
+            "repetitions": 3
+          },
+          "latent_moments_and_sparse_aggregation": {
+            "median_ms": 0.988,
+            "p95_ms": 1.041,
+            "repetitions": 3
+          },
+          "hierarchy_loss": {
+            "median_ms": 0.296,
+            "p95_ms": 0.364,
+            "repetitions": 3
+          },
+          "weighted_reduction_and_global_normalization": {
+            "median_ms": 0.606,
+            "p95_ms": 0.66,
+            "repetitions": 3
+          },
+          "objective_forward": {
+            "median_ms": 94.319,
+            "p95_ms": 96.342,
+            "repetitions": 3
+          },
+          "model_and_objective_backward": {
+            "median_ms": 2475.592,
+            "p95_ms": 2499.428,
+            "repetitions": 3
+          }
+        },
+        "status": "passed",
+        "peak_working_set_bytes": 2228121600
+      },
+      {
+        "cutoff": 14821,
+        "epoch": 8,
+        "memory_guard_bytes": 2147483648,
+        "available_before_inventory": 3751305216,
+        "available_before_graph_load": 3689144320,
+        "preparation": {
+          "graph_load": {
+            "median_ms": 552.435,
+            "p95_ms": 552.435,
+            "repetitions": 1
+          },
+          "history_preparation": {
+            "median_ms": 4407.34,
+            "p95_ms": 4407.34,
+            "repetitions": 1
+          },
+          "query_issuance": {
+            "median_ms": 12.331,
+            "p95_ms": 12.331,
+            "repetitions": 1
+          },
+          "supervision_retrieval": {
+            "median_ms": 218.776,
+            "p95_ms": 218.776,
+            "repetitions": 1
+          }
+        },
+        "reconciliation": {
+          "issued_train": 198,
+          "arrival": 169,
+          "severe": 169,
+          "unique_eligible_visits": 169,
+          "issued_station": 0,
+          "reported_departure": 169,
+          "by_view": {
+            "actual": {},
+            "scheduled": {}
+          },
+          "independent_arrival_weight_sum": 70.50000000000009
+        },
+        "unique_trainable_parameters": 2171943,
+        "available_before_execution": 3580440576,
+        "loss": 5.689725800597232,
+        "normalized": {
+          "arrival": 5.1362414012975695,
+          "station": 0.0,
+          "independent_departure": 0.0,
+          "severe_classification": 1.0833033823224352,
+          "hierarchy": 0.0,
+          "severe_probability_consistency": 0.23665416276889284
+        },
+        "weighted": {
+          "arrival": 5.1362414012975695,
+          "station": 0.0,
+          "independent_departure": 0.0,
+          "severe_classification": 0.5416516911612176,
+          "hierarchy": 0.0,
+          "severe_probability_consistency": 0.011832708138444642
+        },
+        "denominators": {
+          "independent_departure/reported_delay": 0.0,
+          "arrival/hourly_joint": 494179.0,
+          "arrival/event_driven": 549836.0,
+          "station/actual": 377817.0,
+          "severe_classification/hourly_joint": 494179.0,
+          "severe_classification/event_driven": 549836.0,
+          "severe_probability_consistency/hourly_joint": 494179.0,
+          "severe_probability_consistency/event_driven": 549836.0,
+          "hierarchy/actual": 297499.0
+        },
+        "numerators": {
+          "arrival/hourly_joint": 0.0,
+          "arrival/event_driven": 243.87654811086793,
+          "station/actual": 0.0,
+          "severe_classification/hourly_joint": 0.0,
+          "severe_classification/event_driven": 51.43689106413113,
+          "severe_probability_consistency/hourly_joint": 0.0,
+          "severe_probability_consistency/event_driven": 11.236699329896112,
+          "hierarchy/actual": 0.0,
+          "independent_departure/reported_delay": 0.0
+        },
+        "counts": {
+          "arrival/hourly_joint": 0.0,
+          "arrival/event_driven": 169.0,
+          "station/actual": 0.0,
+          "severe_classification/hourly_joint": 0.0,
+          "severe_classification/event_driven": 169.0,
+          "severe_probability_consistency/hourly_joint": 0.0,
+          "severe_probability_consistency/event_driven": 169.0,
+          "hierarchy/actual": 0.0,
+          "independent_departure/reported_delay": 0.0
+        },
+        "scales": {
+          "independent_departure/reported_delay": 0.0,
+          "arrival/hourly_joint": 0.0,
+          "arrival/event_driven": 0.04212165081951709,
+          "station/actual": 0.0,
+          "severe_classification/hourly_joint": 0.0,
+          "severe_classification/event_driven": 0.04212165081951709,
+          "severe_probability_consistency/hourly_joint": 0.0,
+          "severe_probability_consistency/event_driven": 0.04212165081951709,
+          "hierarchy/actual": 0.0
+        },
+        "hierarchy_coefficient": 0.1,
+        "gradient_norms": {
+          "arrival": 2.780590794165079,
+          "station": 0.0,
+          "severe": 0.6235655661480173,
+          "departure": 0.0,
+          "shared_input": 2.311072941687316,
+          "edges": 0.03338736663282768,
+          "spatial": 0.8924513835727629,
+          "temporal": 0.9987271370398991,
+          "fusion": 0.29714233821138103,
+          "bottom_up": 0.320378278287974,
+          "top_down": 0.3402308460729649
+        },
+        "timing": {
+          "model_autograd_forward": {
+            "median_ms": 1224.353,
+            "p95_ms": 1296.499,
+            "repetitions": 3
+          },
+          "supervision_alignment": {
+            "median_ms": 0.673,
+            "p95_ms": 1.083,
+            "repetitions": 3
+          },
+          "hierarchy_member_gathering": {
+            "median_ms": 0.035,
+            "p95_ms": 0.043,
+            "repetitions": 3
+          },
+          "training_weight_lookup": {
+            "median_ms": 0.55,
+            "p95_ms": 1.014,
+            "repetitions": 3
+          },
+          "arrival_likelihood": {
+            "median_ms": 1.019,
+            "p95_ms": 1.918,
+            "repetitions": 3
+          },
+          "station_likelihood": {
+            "median_ms": 0.323,
+            "p95_ms": 0.631,
+            "repetitions": 3
+          },
+          "severe_bce_and_agreement": {
+            "median_ms": 0.161,
+            "p95_ms": 0.234,
+            "repetitions": 3
+          },
+          "latent_moments_and_sparse_aggregation": {
+            "median_ms": 0.542,
+            "p95_ms": 1.016,
+            "repetitions": 3
+          },
+          "hierarchy_loss": {
+            "median_ms": 0.184,
+            "p95_ms": 0.451,
+            "repetitions": 3
+          },
+          "weighted_reduction_and_global_normalization": {
+            "median_ms": 0.477,
+            "p95_ms": 0.965,
+            "repetitions": 3
+          },
+          "objective_forward": {
+            "median_ms": 3.906,
+            "p95_ms": 7.405,
+            "repetitions": 3
+          },
+          "model_and_objective_backward": {
+            "median_ms": 2743.438,
+            "p95_ms": 2846.779,
+            "repetitions": 3
+          }
+        },
+        "status": "passed",
+        "peak_working_set_bytes": 2152329216
+      }
+    ]
+  },
+  "frozen_integrity": {
+    "release": "dhstgn-data-rstgcn-v1",
+    "status": "accepted_and_frozen",
+    "freeze_sha256": "309a5f6234712e2c3269847668cbd2e6398deba58dbed73f34d00df20d3d6f27",
+    "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+    "raw_files": 5,
+    "table_counts": {
+      "task2": 4,
+      "task3": 14,
+      "task4": 17
+    },
+    "validated_report_hashes": 5,
+    "preflight_and_final_passed": true,
+    "logical_and_physical_verified": true,
+    "pinned_metadata_and_architecture_verified": true
+  },
+  "protected_files": {
+    "starting_sha256": {
+      "ARCHITECTURE.md": "a3c103c678487d01a195b78caef5ee73183f70b2aa55b4837da165fd6405567c",
+      "configs/data_layer_release.json": "309a5f6234712e2c3269847668cbd2e6398deba58dbed73f34d00df20d3d6f27",
+      "configs/feature_engineering.yaml": "c1de4bd928d5b7927b4feb74ab5d4c2df161e4956d2a7cf652ae868dfe0c5a56",
+      "configs/feature_schema.json": "8da7731530ace22e2fbf8a3c48b2a04c5f005bf569556941c0015993d740311f",
+      "configs/graph_construction.yaml": "a8e7af52ae75ab312400f9dd5601905891872ab7f96cbe1faf71648d5855df44",
+      "configs/learning_cpu.yaml": "ac4e0a53a760899ff681fa7a33561631948d85db675c4532dfc61557500fe6a9",
+      "configs/model_design.yaml": "45324b4d4fb1dfd26868fe858437e47428ab5d58c90a26437e56efef25f050f2",
+      "configs/preprocessing.yaml": "0105055e4d40a85049462320c1554f7806aeb8d2c3d834138f316567af775bc1",
+      "configs/source_manifest.json": "fd953a070792fb139d7259108e4ec103262d6032ff2e7419f32bda7093807040",
+      "configs/training_initial.yaml": "4257725e269431b6c878e603827f8b381f629f8313da76a2ae53d6d44af5c7a7",
+      "docs/DH-STGN_Architecture.webp": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+      "reports/learning/complexity_and_feasibility.md": "0c072e701c85342b70340464837460d30fdc2cce94f8c0c3912271b35c5c04e1",
+      "reports/learning/experimental_protocol.md": "4b801b5e7192a9fd48c0bd05a076a9dadf8c17aa9c735a298e0213ae7a994e2c",
+      "reports/learning/mathematical_design.json": "d6ce5342fc3434ef74ce5376cf48257f92a4660b506c1802f65ac81b29c03327",
+      "reports/learning/mathematical_design.md": "2cd5dce038edee9096a1ac253e2881c9e50af7f74165f767d70ecee459a0209d",
+      "reports/learning/model_tensor_shapes.md": "916ec854e9bba28701b09825c641dbbcc8bc315d2e6b999578bafd4ce1aaebed",
+      "reports/learning/task10_spatial_temporal_fusion_report.json": "f71be76d19b9024a39dba9811ad9cfb08c131b3ce5c5f2d7aacf2e8f51581edc",
+      "reports/learning/task10_spatial_temporal_fusion_report.md": "82ea0eba3cb1df4a3ff2afa05ea4ba73e6fe0ad293fb03cc245145494f9ac98d",
+      "reports/learning/task11_hierarchical_fusion_report.json": "4391db1d89061342550f765722a4946a27ab0753e5e825423e2d40fe6d4fd791",
+      "reports/learning/task11_hierarchical_fusion_report.md": "29d4bef2808231b4ade8307a7b67d02e423c48e7ec3f16a51b148ebfd08ab4d4",
+      "reports/learning/task12_prediction_heads_report.json": "f54f9d09629b4d7aa99be25a35cd7d20f5aab5831de03f1d4e2dc9486523bddc",
+      "reports/learning/task12_prediction_heads_report.md": "3614e4ab478ad4a3e774090843663ae1cfcdf7b6b86d59a0fa67496611f0243d",
+      "reports/learning/task6_environment_report.json": "b46c09bc8263b8fdcbe7c0d0238977e6a71494316d29ad8fe98b50a3a98c260d",
+      "reports/learning/task6_environment_report.md": "3f27320f28892aad614177f36b8616383f58f6998678c8e5d2d098b432813fda",
+      "reports/learning/task8_spatial_encoder_report.json": "b018200ecced1e827c9a9f1269f2edbdcdbfb5775dc847b3b99eee12cbf5bc70",
+      "reports/learning/task8_spatial_encoder_report.md": "f96c4d70439f44a6568beb43f33e316e567256d242c7f91b1c3a3ade5e41d060",
+      "reports/learning/task9_temporal_encoder_report.json": "b97d601d807b3640a949825f300c7fb014a7c9a0d0a49d94a0d321fc8feb6546",
+      "reports/learning/task9_temporal_encoder_report.md": "001b869cd26afbd593c533a7303569d8eaaadd13ec0de1371402c76ae17f06af",
+      "reports/learning/tensor_input_contract.json": "29167ca493b824541ece14c0196a6462d4d243d193637362688c15f1574ea62a",
+      "reports/learning/tensor_input_contract.md": "4d102a09fc214973f43d28fb65e8eaf345079c4225ed05516d40c10029bee29d",
+      "reports/learning/unified_dwell_specification.md": "2fbd18fe6ad001b092930bb4ebe5879df9e5dd78c0eec80cda2409fb5b672644",
+      "scripts/profile_spatial_encoder.py": "2399ba149428f97a00aec57371ad3f47e9d65062d492635c004bc64be1b71c03",
+      "scripts/profile_spatial_temporal_fusion.py": "aa64e2884ca0620e8297965aa8b81257af85009a8166061443f11de8bd000af6",
+      "scripts/profile_temporal_encoder.py": "5821f54bb79811aec250c7a9e2a67e51e9b0cd060b1a03420499945e90daab54",
+      "scripts/audit_dataset.py": "b7630f69ab09326b0fd7c022b5e92cce2a01cd85b7b53124eb3540cbec79abc4",
+      "scripts/build_features.py": "a7887c5f59201d0efe57f1482ecf9eb694e8ccce8e0398fb612e9e80441d9e6f",
+      "scripts/build_graphs.py": "d10b2fdbc88e2ebe7c4a350b8d3cb5d5ea0b7e767c9855645897670392145eb8",
+      "scripts/investigate_dataset.py": "7dbbc5a9237f0bff82ef828ca04e188ff723bb8f3363c37f41a7efa2e330187d",
+      "scripts/preprocess_dataset.py": "4e6f107a834328fc2da0c2acd27c82ccae09db3690be4f96d864e69dbb3c156e",
+      "scripts/profile_hierarchical_fusion.py": "32236514527c2a1fffb35dcc7f9504108bca0130a6a4707ee30a6ebf9b593ab2",
+      "scripts/profile_prediction_heads.py": "6a53aa066f48001d25df5b8e245b3592eb70ff436a3a3bf5fbce4db40693f7a4",
+      "scripts/validate_data_layer.py": "c5f713e10074bbe615b5e27a68742e05b49591d0401722cdc52eb6f8a747352b",
+      "scripts/validate_learning_environment.py": "ea952b2e3de57b011e53ff6b40c80f2928911e4a633607f955393228dae04fb3",
+      "scripts/validate_mathematical_design.py": "4f77ad588bad677b331755eacca65a5d8065398c341153b9650e91407f727406",
+      "src/graph_construction/__init__.py": "0a4733db73ea029a5285370e86a83326502a4cb7e7de3ca02dd84c6e66ce9ea2",
+      "src/graph_construction/dynamic_graph.py": "0c1eb8003bd8b099b7373a1a64ccc26b11e5c649de835317f6be597efcbd3aad",
+      "src/graph_construction/expiration_diagnostic.py": "d9766f0fb8c2e8f9771a6c90b25972f5d49efa08caad05ffa75c80865dcd48a9",
+      "src/graph_construction/forecast_sampling.py": "7651f35bd3723f8f443b680200e5d4e45935ccac4970d485a3631178e6726103",
+      "src/graph_construction/graph_build.py": "60da7b31a053f0c84db60ec9bfba7741f4bdf660466ff811af1e4eb5943a9b3c",
+      "src/graph_construction/graph_loader.py": "2a1ef3d29f86c5d958948cdf18669125c1e6e6960a23f807633561054516e1be",
+      "src/graph_construction/graph_normalization.py": "d074dbffcdf6eb8838a650c50e2173934be849660c57491418afe29b4a90c94d",
+      "src/graph_construction/graph_reporting.py": "862f2bd0146c1b0cb02b2eda2cd6fa9bf1784709628d2345ff8fff1edbd01902",
+      "src/graph_construction/graph_validation.py": "2104a8ac5e315ad77bdb28b9b4305c47fb6c92fa09fdb5567a7736e3f754d821",
+      "src/graph_construction/hierarchical_alignment.py": "1795c557d0c0a45819be271a988a9d7a25eb6419892a1da7ebea516bd2598bdb",
+      "src/graph_construction/static_graph.py": "8a59e7e3fc919c35ab6b81cc55c4f9c47070d6567e8ff7901aa786ab8d9c8ea4",
+      "src/graph_construction/train_run_state.py": "dc9a4b74dcac059d5983dcfbff0b958780f36e97258387c8e34d8a3796369c7f",
+      "src/learning/data/batching.py": "72da2849eaad7771ba8205235612cd11e92bc83ee643985a733a9a4bf08239d1",
+      "src/learning/data/device_utils.py": "595e7aa10215188fdb85e1e954dca791e11d2caf84c7124c7bcfa28c1916c99b",
+      "src/learning/data/forecast_inputs.py": "bfba4743dd1e2bb8115a43ddffec0be11cfd3fb13d72253b5a3461b70798c309",
+      "src/learning/data/input_validation.py": "4f2b9b18110e9f9f72ab19914e3c045b8a46d8f719d881518bc4b72211fcc8f3",
+      "src/learning/data/supervision_adapter.py": "6f558cf0680db33bbf5eba74aea7326b8099858d67331c932cf943c35affb3d6",
+      "src/learning/data/temporal_adapter.py": "be59872c73c6ade5cc9d5c68a159874301df5af8d16ebbe1ae22c347f8fee854",
+      "src/learning/data/tensor_adapter.py": "e34a5620e0e3896896677769f139ebd674130afbd9181c47d9b8e4e08ed84d78",
+      "src/learning/models/delay_distributions.py": "f3b7580efc79e87412a9db228503a5ff0746665aa94cd6b969a3b4223d91f51e",
+      "src/learning/models/dhstgn.py": "6cea99ce1a28e675210e289d974def0f43574850ac63359854dffd6d9f07ede3",
+      "src/learning/models/edge_encoder.py": "dded2be271bb7ae3ab4834b56a360373fdee3dc8b420b441d315605bf65aba38",
+      "src/learning/models/event_temporal_encoder.py": "34036c6216b603d21e21946f930964574c8ba77b864a4b0b566dac7c5f079687",
+      "src/learning/models/gd_tcn.py": "72a75af67d676a9c8a3806741bac7b1e6666fc4598a0153ece97ac739c4acb89",
+      "src/learning/models/hierarchical_fusion.py": "4ce94917dde2108c364be20638329147947d650e5076f8396680a9985409f91c",
+      "src/learning/models/input_representation.py": "755045524f3821aefe19624b963d43e370fef8cba9052e8bf4ec9dc90fdbe4f7",
+      "src/learning/models/prediction_heads.py": "f3948797ccc3fa9d21f384278c4854a326241400d21d93b8972248af148891a7",
+      "src/learning/models/query_representation.py": "1229d7af39c5dda944701b18e936a9a7a6e03a9ed5bee7f2ff49a7f4312e7af1",
+      "src/learning/models/shgt.py": "e6bf00cece9f97dae77233fbb7002c1f1ac32a495b861e2f2156e3e965782a7d",
+      "src/learning/models/spatial_encoder.py": "37c325885595583666eb34d7227b1e84544adbc85aa07213970d1b1385877389",
+      "src/learning/models/spatial_temporal_fusion.py": "9e9dd0b0310ccff22146221934b9c4f0ffa9cd96f983daa47ec6c323983a92a6",
+      "src/learning/models/temporal_encoder.py": "3b52a5ca166b9418a0d7621fc661d9bdb998f84dc7b887d851f651312d38fbe7",
+      "src/learning/models/temporal_history.py": "28f382e9e66e4fefa57d07a134b98e6b7c4f5f66d35932722793eb1c96518f05",
+      "src/learning/models/unified_dwell.py": "91f84f0514857792d630774602c437d79bafec842982ced6edf1fbc41ccc62de",
+      "tests/test_spatial_encoder.py": "0aa886c2c7ec116c814c1466c6328832d233006b23972889449fe7331946febd",
+      "tests/test_spatial_temporal_fusion.py": "c1598d2ff2850f520dbbe337d8b3524c9abcd897ca4849aa25c943e7cf8b9542",
+      "tests/test_temporal_encoder.py": "f78a08aac82370bbd43ecef292f0ee2a353c543bce6fb05d69f560eb4c2a7875",
+      "tests/test_data_layer_validation.py": "b878c8678ec41934751a8f6512eab47211bcbdcc129cbf6920d95b655063cdd7",
+      "tests/test_dataset_audit.py": "d6660a39a83559cfd7a8d9a49c5f7c369330183b50cf96c956c00b8a39b8a7d4",
+      "tests/test_delay_distributions.py": "dd2c35022906fa54f76212b8a988695ee0ed3654a0291d534ec7fa37fb3360e5",
+      "tests/test_feature_engineering.py": "c1cd1d899d65377b12b2ee70f714e0cdc1a36cf6a1927123b1bf3e45c5bab7b2",
+      "tests/test_graph_construction.py": "e667dd7354c2989d5418dd639bc17b65b00c9010392db8793ddde1fe4c890889",
+      "tests/test_hierarchical_fusion.py": "4ec2f1f38232d5c348af983c972bf47cc30e545068186cd7b278db4ae665f246",
+      "tests/test_learning_adapter.py": "ad8b673b390773f787628c0b063f650d83809cc3643bccadd994ac1575298445",
+      "tests/test_prediction_heads.py": "b0e7a6fbacd77e50faa0ac114b9363094681cda5ff1d1bbaa85b341d64b75816",
+      "tests/test_preprocessing.py": "7417ece4cf99e07118f6dd931c1fc68090cde60f04f1c645aaf3f89a97f7e3e8"
+    },
+    "checked": 90,
+    "unchanged": 89,
+    "intentional_additive_supervision_metadata_change": {
+      "src/learning/data/supervision_adapter.py": {
+        "before": "6f558cf0680db33bbf5eba74aea7326b8099858d67331c932cf943c35affb3d6",
+        "after": "907fdcdc79de53ad68ca560f09fe02443159a1b6e43815e478339f4e20005404"
+      }
+    },
+    "prior_neural_implementations_specs_configs_and_evidence_unchanged": true
+  },
+  "files": {
+    "modified": [
+      "DEVELOPMENT_PLAN.md",
+      "PROGRESS.md",
+      "PROJECT_CONTEXT.md",
+      "src/learning/data/supervision_adapter.py"
+    ],
+    "created": [
+      "reports/learning/task13_multitask_objectives_report.json",
+      "reports/learning/task13_multitask_objectives_report.md",
+      "scripts/profile_multitask_objectives.py",
+      "scripts/validate_multitask_objectives.py",
+      "src/learning/losses/__init__.py",
+      "src/learning/losses/hierarchical_consistency.py",
+      "src/learning/losses/multitask_loss.py",
+      "src/learning/losses/normalization.py",
+      "src/learning/losses/supervision_alignment.py",
+      "src/learning/losses/task_objectives.py",
+      "src/learning/losses/training_weights.py",
+      "tests/test_multitask_objectives.py"
+    ]
+  },
+  "git": {
+    "starting_commit": "1fa8e62e0836a64a3b63a432c15df4e1f86297fa",
+    "ending_commit": "1fa8e62e0836a64a3b63a432c15df4e1f86297fa",
+    "branch": "main",
+    "upstream": "origin/main",
+    "starting_working_tree": "clean",
+    "ending_porcelain": [
+      "## main...origin/main",
+      " M DEVELOPMENT_PLAN.md",
+      " M PROGRESS.md",
+      " M PROJECT_CONTEXT.md",
+      " M src/learning/data/supervision_adapter.py",
+      "?? reports/learning/task13_multitask_objectives_report.json",
+      "?? reports/learning/task13_multitask_objectives_report.md",
+      "?? scripts/profile_multitask_objectives.py",
+      "?? scripts/validate_multitask_objectives.py",
+      "?? src/learning/losses/__init__.py",
+      "?? src/learning/losses/hierarchical_consistency.py",
+      "?? src/learning/losses/multitask_loss.py",
+      "?? src/learning/losses/normalization.py",
+      "?? src/learning/losses/supervision_alignment.py",
+      "?? src/learning/losses/task_objectives.py",
+      "?? src/learning/losses/training_weights.py",
+      "?? tests/test_multitask_objectives.py"
+    ],
+    "staged": [],
+    "committed": false,
+    "pushed": false
+  },
+  "scope": {
+    "optimizer_steps": 0,
+    "training_started": false,
+    "dependencies_installed": false,
+    "new_datasets": false,
+    "task14_started": false,
+    "application_started": false
+  },
+  "remaining": [
+    "Await Task 13 acceptance, record a Git checkpoint and pause until departmental GPU access",
+    "Task 14 needs separate authorization",
+    "Department CUDA, FP64 compatibility and runtime, full training feasibility and baseline parity remain pending",
+    "History preparation and supervision retrieval are potential training bottlenecks",
+    "Independent physical dwell/departure provenance, absolute ETA/ETD and strict historical forecast validity remain unverified",
+    "Empirical calibration, predictive accuracy and regularization ablations remain unevaluated",
+    "Realized cohort selection conditions on future arrivals; repeated forecasts and conditional graph relationships persist",
+    "Weekly evidence is station-only",
+    "Training and scientific testing target Pongal 2027 subject to GPU availability and feasibility",
+    "Application development is deferred until after Pongal"
+  ]
+}
