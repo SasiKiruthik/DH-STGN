@@ -25,7 +25,13 @@ The accepted Task 7 design remains the authoritative implementation contract. Cu
 
 Task 9 was formally accepted and completed on 12 December 2026. Strictly pre-issue histories feed recent, daily and weekly causal gated dilated convolutions and an irregular elapsed-time recurrence. Masked branch weighting returns embeddings in current candidate-run and station order. The temporal encoder shares Task 8's input projection and adds 659,844 parameters, for 1,845,740 unique Tasks 8–9 parameters. Acceptance covers the 129 passing tests, independent FP32 reference agreement, full forward and backward checks at three frozen cutoffs, independent two-graph batching, bounded CPU profiling and frozen release integrity. [Acceptance record](PROGRESS.md#task-9-formal-acceptance--2026-12-12) · [Task 9 review report](reports/learning/task9_temporal_encoder_report.md) · [Validation evidence](reports/learning/task9_temporal_encoder_report.json)
 
-The dense optimization comparison used a subset of 192 runs and 192 stations. The weekly station branch executed at the reference cutoff, while weekly histories for current train runs were entirely masked. Task 10, Adaptive Spatial-Temporal Fusion, awaits separate authorization.
+The dense optimization comparison used a subset of 192 runs and 192 stations. The weekly station branch executed at the reference cutoff, while weekly histories for current train runs were entirely masked.
+
+## Task 10 production adaptive spatial-temporal fusion
+
+Task 10 was formally accepted on 12 December 2026. Tasks 1–10 are accepted and complete. The integrated encoder shares one current-input projection per pass across the spatial and temporal paths. Its 66,304 trainable parameters bring the unique Tasks 8–10 total to 1,912,044, exactly matching Task 7. The accepted evidence includes 140 passing tests, independent FP32 reference agreement, full integrated forward and backward diagnostics at four frozen cutoffs, independent two-graph batching and frozen-release integrity. [Acceptance record](PROGRESS.md#task-10-formal-acceptance--2026-12-12) · [Task 10 report](reports/learning/task10_spatial_temporal_fusion_report.md) · [Validation evidence](reports/learning/task10_spatial_temporal_fusion_report.json)
+
+The CPU timings and process working set describe bounded evaluation-mode diagnostics. Actual full-model runtime and training memory, department CUDA compatibility, baseline parity, supervision throughput and the documented scientific limitations remain open. Task 11 requires separate authorization.
 
 ## Approved research direction
 Title: Dynamic Heterogeneous Spatio-Temporal Graph Learning for Joint Train-Level and Station-Level Delay Prediction (DH-STGN).

@@ -33,6 +33,10 @@ class SpatialEncoder(nn.Module):
     def forward(self, inputs: GraphInput | HeteroData) -> NodeFeatures:
         nodes = self.input_representation(inputs)
         graph = inputs.graph if isinstance(inputs, GraphInput) else inputs
+        return self.encode_projected(graph, nodes)
+
+    def encode_projected(self, graph: HeteroData, nodes: NodeFeatures) -> NodeFeatures:
+        """Apply the spatial layers to ordered rows from the shared input projection."""
         edges = self.edge_encoder(graph)
         for layer in self.layers:
             nodes = layer(nodes, graph, edges)

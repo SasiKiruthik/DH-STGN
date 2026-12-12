@@ -486,5 +486,53 @@ git --no-optional-locks diff --check
 
 Task 10, Adaptive Spatial-Temporal Fusion, requires separate authorization.
 
+## Task 10 · Production adaptive spatial-temporal fusion · 2026-12-12
+
+- Verified the acceptance records for Tasks 1–9 and matched the fusion equations, dimensions and parameter counts to Section 4 of the accepted Task 7 design. Started on `main` at `33f30eff23387c5835bddf7e4dd5d93f548785f4` with a clean working tree.
+- Added `src/learning/models/spatial_temporal_fusion.py`, `tests/test_spatial_temporal_fusion.py`, `scripts/profile_spatial_temporal_fusion.py` and the Task 10 Markdown and JSON review reports. Added projected-input methods to `spatial_encoder.py` and `temporal_encoder.py` so the integrated path computes the current projection once. The original encoder entry points and temporal fallback were verified through regression and integration checks. Updated this log, `PROJECT_CONTEXT.md` and `DEVELOPMENT_PLAN.md`.
+- Reconciled **33,152** train and **33,152** station parameters for **66,304** new and **1,912,044** cumulative unique trainable parameters. Independent FP32 mathematical references passed. All **140 tests** passed in 31.64 seconds, including 11 Task 10 tests and all 129 earlier tests, with one existing TorchScript deprecation warning.
+- Full frozen forward and backward checks passed at minutes **0**, **26**, **11,580** and **11,880**, and the independent batch at minutes 0 and 26 matched separate execution. Both training cutoffs produced finite nonzero gradients in all exercised shared-input, spatial edge, SHGT, temporal and fusion parameter tensors. The early cutoff exercised the exact no-history fallback.
+- Reference minute 11,580 median CPU times were 8.124 ms fusion-only inference, 7.181 ms fusion-only autograd forward, 11.481 ms fusion-only backward, 1,447.149 ms integrated inference, 1,518.934 ms integrated autograd forward and 3,284.980 ms integrated backward. The highest process working set across the runs was 3,143.0 MiB. The 2 GiB pre-load guard remained active and all required full-size checks and the independent batch completed. [Task 10 report](reports/learning/task10_spatial_temporal_fusion_report.md) · [Validation evidence](reports/learning/task10_spatial_temporal_fusion_report.json)
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m pytest -q tests/test_spatial_temporal_fusion.py
+.\.venv\Scripts\python.exe -X utf8 -B -m pytest -q
+.\.venv\Scripts\python.exe -X utf8 -B scripts/profile_spatial_temporal_fusion.py --cutoff $cutoff --phase $phase --repeats 3 --output $output
+.\.venv\Scripts\python.exe -X utf8 -B scripts/profile_spatial_temporal_fusion.py --cutoff $cutoff --phase backward --repeats 1 --output $output
+.\.venv\Scripts\python.exe -X utf8 -B scripts/profile_spatial_temporal_fusion.py --batch --repeats 3 --output $output
+.\.venv\Scripts\python.exe -X utf8 -B -c "import json; from scripts.validate_mathematical_design import frozen_integrity; print(json.dumps(frozen_integrity()))"
+.\.venv\Scripts\python.exe -X utf8 -B -m pip check
+Get-FileHash -ErrorAction Stop -Algorithm SHA256 -LiteralPath $acceptancePaths
+git --no-optional-locks status --short --branch --untracked-files=all
+git rev-parse HEAD
+git --no-optional-locks diff --cached --name-only
+git --no-optional-locks diff --check
+```
+
+Preflight and final verification matched the 35 physical and logical table fingerprints, five raw hashes, architecture and pinned artifacts. SHA-256 checks preserved the Task 7 specifications and accepted review evidence. The only changed hashes among the 57 starting files checked were the two encoder files with additive integration entry points. Dependency integrity and the Git whitespace check passed. The runs used diagnostic objectives in the existing CPU environment.
+
+Task 10 is complete and awaiting review. Full-model training memory, runtime, department CUDA, baseline parity, supervision throughput and the established data limitations remain open. Task 11, Adaptive Bidirectional Hierarchical Fusion, requires separate authorization.
+
+## Task 10 formal acceptance · 2026-12-12
+
+- The user formally accepted Task 10, Production Adaptive Spatial-Temporal Fusion, on 12 December 2026 (Asia/Kolkata). Tasks 1–10 are accepted and complete. The administrative edits cover `PROGRESS.md`, `PROJECT_CONTEXT.md` and `DEVELOPMENT_PLAN.md`.
+- The accepted parameter counts are **66,304** trainable parameters for Task 10 and **1,912,044** cumulative unique parameters for Tasks 8–10, in exact agreement with the Task 7 inventory. The integrated encoder uses one shared current-input projection per forward pass.
+- The accepted validation evidence records **140 passing automated tests**, including 11 new Task 10 tests, and independent FP32 reference agreement. Full integrated forward and backward diagnostics passed at frozen minutes **0**, **26**, **11,580** and **11,880**. Independent two-graph evaluation batching passed at minutes **0** and **26**. Both hourly training cutoffs produced finite, nonzero gradients through the shared input projection, spatial encoder, temporal encoder and fusion. [Task 10 report](reports/learning/task10_spatial_temporal_fusion_report.md) · [Validation evidence](reports/learning/task10_spatial_temporal_fusion_report.json)
+- At reference minute 11,580, integrated median inference was **1,447.149 ms**, median autograd forward was **1,518.934 ms** and median backward was **3,284.980 ms**. The maximum measured process working set was **3,143.0 MiB**. These are bounded evaluation-mode diagnostics with a synthetic objective. Actual training throughput and memory remain unverified.
+- Full-model runtime, training memory, department CUDA compatibility, baseline parity and supervision throughput remain open. Existing scientific limitations continue to apply, including station-only weekly evidence, unverified strict historical forecasting validity, unavailable independent physical dwell supervision and departure provenance, repeated forecast correlation and conditional graph relationships.
+
+The frozen-release checks before and after acceptance matched all 35 physical and logical production table fingerprints, five raw input hashes, the approved architecture and pinned configurations, metadata and validation reports. Before-and-after SHA-256 hashes matched for all 60 checked files, including the accepted Task 10 implementation and reports and the Task 7 specifications. The implementation review reports remain historical evidence. This dated entry records the formal acceptance.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -c "import json; from scripts.validate_mathematical_design import frozen_integrity; print(json.dumps(frozen_integrity()))"
+Get-FileHash -ErrorAction Stop -Algorithm SHA256 -LiteralPath $task10AcceptancePaths
+git --no-optional-locks status --porcelain=v1 --branch --untracked-files=all
+git rev-parse HEAD
+git --no-optional-locks diff --cached --name-only
+git --no-optional-locks diff --check
+```
+
+`git diff --check` passed. Git remained on `main` at `33f30eff23387c5835bddf7e4dd5d93f548785f4` with five modified tracked files, five untracked files and an empty index. Task 11, Adaptive Bidirectional Hierarchical Fusion, requires separate authorization.
+
 ## Session log template
 Date / task / files changed / commands executed / observed output and tests / approved decisions / proposed decisions / blockers / next action.

@@ -90,6 +90,13 @@ class TemporalEncoder(nn.Module):
         The default omits unavailable branches and wholly absent node sequences.
         The optional flags support reference comparisons with dropout disabled.
         """
+        return self.encode_projected(inputs, history, projector, diagnostics=diagnostics,
+                                     compact=compact, skip_empty=skip_empty)
+
+    def encode_projected(self, inputs: GraphInput | GraphBatch, history: PreparedHistory | tuple[PreparedHistory, ...],
+                         projector: InputRepresentation, *, current=None, diagnostics=False,
+                         compact=True, skip_empty=True):
+        """Reuse a current projection, with historical rows still using the same projector."""
         graph = inputs.graph
         if isinstance(inputs, GraphBatch):
             require(isinstance(history, tuple) and len(history) == len(inputs.identities),
@@ -102,7 +109,8 @@ class TemporalEncoder(nn.Module):
             histories = (history,)
             identities = (inputs.identity,)
             boundaries = {kind: (0, graph[kind].num_nodes) for kind in NODE_WIDTHS}
-        current = projector(graph if isinstance(inputs, GraphBatch) else inputs)
+        if current is None:
+            current = projector(graph if isinstance(inputs, GraphBatch) else inputs)
         features, detail = {}, {}
         for kind in NODE_WIDTHS:
             output, info = [], []
