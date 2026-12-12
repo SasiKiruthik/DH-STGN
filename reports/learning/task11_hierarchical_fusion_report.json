@@ -1,0 +1,2045 @@
+{
+  "status": "complete_awaiting_review",
+  "date": "2026-12-12",
+  "timezone": "Asia/Kolkata",
+  "authorization": {
+    "tasks_1_to_10_formally_accepted": true,
+    "implementation_authorized_by_task_11_prompt": true,
+    "specification": "Accepted Task 7 mathematical design Section 4 and refinements",
+    "discrepancies": []
+  },
+  "git": {
+    "branch": "main",
+    "upstream": "origin/main",
+    "starting_commit": "33f30eff23387c5835bddf7e4dd5d93f548785f4",
+    "ending_commit": "f2c75e3ecb5c9037d23b57d10dd63216bca8b5f8",
+    "starting_modified_unstaged": [
+      "DEVELOPMENT_PLAN.md",
+      "PROGRESS.md",
+      "PROJECT_CONTEXT.md",
+      "src/learning/models/spatial_encoder.py",
+      "src/learning/models/temporal_encoder.py"
+    ],
+    "starting_untracked": [
+      "reports/learning/task10_spatial_temporal_fusion_report.json",
+      "reports/learning/task10_spatial_temporal_fusion_report.md",
+      "scripts/profile_spatial_temporal_fusion.py",
+      "src/learning/models/spatial_temporal_fusion.py",
+      "tests/test_spatial_temporal_fusion.py"
+    ],
+    "ending_modified_unstaged": [
+      "DEVELOPMENT_PLAN.md",
+      "PROGRESS.md",
+      "PROJECT_CONTEXT.md",
+      "src/learning/models/spatial_encoder.py",
+      "src/learning/models/spatial_temporal_fusion.py"
+    ],
+    "ending_untracked": [
+      "reports/learning/task11_hierarchical_fusion_report.json",
+      "reports/learning/task11_hierarchical_fusion_report.md",
+      "scripts/profile_hierarchical_fusion.py",
+      "src/learning/models/hierarchical_fusion.py",
+      "tests/test_hierarchical_fusion.py"
+    ],
+    "ending_porcelain": [
+      "## main...origin/main",
+      " M DEVELOPMENT_PLAN.md",
+      " M PROGRESS.md",
+      " M PROJECT_CONTEXT.md",
+      " M src/learning/models/spatial_encoder.py",
+      " M src/learning/models/spatial_temporal_fusion.py",
+      "?? reports/learning/task11_hierarchical_fusion_report.json",
+      "?? reports/learning/task11_hierarchical_fusion_report.md",
+      "?? scripts/profile_hierarchical_fusion.py",
+      "?? src/learning/models/hierarchical_fusion.py",
+      "?? tests/test_hierarchical_fusion.py"
+    ],
+    "staged": [],
+    "committed": false,
+    "pushed": false,
+    "external_commit_observed": {
+      "commit": "f2c75e3ecb5c9037d23b57d10dd63216bca8b5f8",
+      "parent": "33f30eff23387c5835bddf7e4dd5d93f548785f4",
+      "scope": "Accepted Task 10 changes and acceptance records entered Git independently of Task 11."
+    }
+  },
+  "files": {
+    "created": [
+      "src/learning/models/hierarchical_fusion.py",
+      "tests/test_hierarchical_fusion.py",
+      "scripts/profile_hierarchical_fusion.py",
+      "reports/learning/task11_hierarchical_fusion_report.md",
+      "reports/learning/task11_hierarchical_fusion_report.json"
+    ],
+    "modified": [
+      "src/learning/models/spatial_encoder.py",
+      "src/learning/models/spatial_temporal_fusion.py",
+      "PROGRESS.md",
+      "PROJECT_CONTEXT.md",
+      "DEVELOPMENT_PLAN.md"
+    ]
+  },
+  "implementation": {
+    "bottom_up": [
+      "latest_observed_at",
+      "scheduled_to_visit"
+    ],
+    "top_down": [
+      "observed_train",
+      "scheduled_train"
+    ],
+    "updates": "simultaneous from original Task 10 node rows",
+    "attention_logit": "w_d^T tanh(A_d F_j + B_d F_i + C_r g_e) + b_r",
+    "attention_normalization": "sparse segment softmax over all eligible incoming instances in the direction",
+    "aggregation": "sum alpha_e V_r F_j",
+    "updated_row": "LayerNorm(F_i + sigmoid(W_G [F_i, M_i] + b_G) * M_i)",
+    "uncovered_present_row": "exact original F_i",
+    "absent_row": "zero",
+    "shapes": {
+      "node_input_and_output": "N_v, 128",
+      "directional_node_projection": "N_v, 64",
+      "encoded_edges": "E_r, 32",
+      "edge_projection": "E_r, 64",
+      "edge_logits_and_attention_weights": "E_r",
+      "per_relation_unique_source_values": "U_r, 128",
+      "aggregate": "N_dst, 128",
+      "gate_input": "N_covered, 256",
+      "gate_output": "N_covered, 128"
+    },
+    "layer_norm_epsilon": 0.00001,
+    "parallel_visits_preserved": true,
+    "cutoff_known_relations_only": true,
+    "edge_encoding_calls_per_integrated_forward": 1,
+    "current_projection_calls_per_integrated_forward": 1,
+    "gate_statistics_thresholds": [
+      0.01,
+      0.99
+    ],
+    "diagnostics_detached": true,
+    "ablation_flags": {
+      "A6": {
+        "bottom_up": false,
+        "top_down": true
+      },
+      "A7": {
+        "bottom_up": true,
+        "top_down": false
+      },
+      "A8": {
+        "bottom_up": false,
+        "top_down": false
+      },
+      "production_default": {
+        "bottom_up": true,
+        "top_down": true
+      }
+    }
+  },
+  "parameters": {
+    "per_direction": {
+      "source_projection": 8192,
+      "destination_projection": 8192,
+      "relation_edge_projections": 4096,
+      "relation_value_projections": 32768,
+      "relation_score_biases": 2,
+      "scoring_vector": 64,
+      "adaptive_gate": 32896,
+      "affine_layer_norm": 256,
+      "total": 86466
+    },
+    "new_task11_total": 172932,
+    "accepted_tasks_8_to_10": 1912044,
+    "integrated_unique_total": 2084976,
+    "duplicates": false,
+    "exact_task7_match": true
+  },
+  "validation": {
+    "tests_passed": 157,
+    "earlier_tests": 140,
+    "new_task11_tests": 17,
+    "warnings": 1,
+    "elapsed_seconds": 37.13,
+    "independent_reference": {
+      "bottom_up": "passed",
+      "top_down": "passed",
+      "absolute_tolerance": 0.000003,
+      "relative_tolerance": 0.00003,
+      "maximum_absolute_test_logit": 3e+38
+    },
+    "directional_ablation_switches": "passed",
+    "edge_encoder_gradient_reuse": "passed",
+    "accepted_tasks_8_to_10_regressions": "passed",
+    "pip_check": "No broken requirements found.",
+    "git_diff_check": "passed"
+  },
+  "profiling": {
+    "methodology": "Evaluation mode with random initialization, a synthetic objective on eight output features and three warm timing repetitions per phase. Separate forward and backward processes exclude graph and history preparation from timings. Process working set covers the invocation lifetime.",
+    "minimum_available_bytes_before_graph_loading": 2147483648,
+    "blocked_checks": [],
+    "task7_reference_hierarchy_macs": 520000000,
+    "reference_implemented_hierarchy_macs": 284008064,
+    "maximum_process_working_set_bytes": 3142381568,
+    "graphs": [
+      {
+        "cutoff_minute": 0,
+        "forward": {
+          "cutoff_minutes": [
+            0
+          ],
+          "phase": "forward",
+          "environment": {
+            "device": "cpu",
+            "dtype": "float32",
+            "python": "3.12.2",
+            "pytorch": "2.15.0+cpu",
+            "pyg": "2.8.1",
+            "torch_threads": 4,
+            "loader_workers": 0,
+            "guard_minimum_available_bytes": 2147483648,
+            "available_bytes_at_initialization": 4799295488
+          },
+          "available_bytes_before_graph_load": 4798988288,
+          "available_bytes_before_model_execution": 4378816512,
+          "graphs": [
+            {
+              "cutoff": "2024-09-01T00:00:00",
+              "cutoff_minute": 0,
+              "family": "hourly_joint",
+              "split": "context",
+              "nodes": {
+                "train_node": [
+                  0,
+                  96
+                ],
+                "station_node": [
+                  4735,
+                  101
+                ]
+              },
+              "edges": {
+                "connected_to": [
+                  18672,
+                  5
+                ],
+                "latest_observed_at": [
+                  0,
+                  5
+                ],
+                "scheduled_to_visit": [
+                  0,
+                  12
+                ],
+                "observed_train": [
+                  0,
+                  5
+                ],
+                "scheduled_train": [
+                  0,
+                  12
+                ],
+                "potential_interaction": [
+                  0,
+                  12
+                ]
+              },
+              "overlapping_service_count": 0,
+              "parallel_scheduled_edges_beyond_first": 0,
+              "numerical_tensor_bytes": 2286380,
+              "parallel_scheduled_visits": {
+                "scheduled_train": [],
+                "scheduled_to_visit": []
+              },
+              "history_offsets": {
+                "recent": [],
+                "daily": [],
+                "weekly": [],
+                "event": []
+              }
+            }
+          ],
+          "output_shapes": {
+            "train_node": [
+              0,
+              128
+            ],
+            "station_node": [
+              4735,
+              128
+            ]
+          },
+          "directions": {
+            "bottom_up": {
+              "destination_rows": 4735,
+              "covered_destinations": 0,
+              "exact_fallback_rows": 4735,
+              "max_attention_normalization_error": 0,
+              "incoming_count_sum": 0,
+              "maximum_incoming_count": 0,
+              "eligible_edges": {
+                "latest_observed_at": 0,
+                "scheduled_to_visit": 0
+              },
+              "projected_value_rows": {
+                "latest_observed_at": 0,
+                "scheduled_to_visit": 0
+              },
+              "mean_relation_attention_per_covered_destination": {
+                "latest_observed_at": null,
+                "scheduled_to_visit": null
+              },
+              "gate_mean": null,
+              "gate_low_fraction": null,
+              "gate_high_fraction": null,
+              "estimated_macs": {}
+            },
+            "top_down": {
+              "destination_rows": 0,
+              "covered_destinations": 0,
+              "exact_fallback_rows": 0,
+              "max_attention_normalization_error": 0,
+              "incoming_count_sum": 0,
+              "maximum_incoming_count": 0,
+              "eligible_edges": {
+                "observed_train": 0,
+                "scheduled_train": 0
+              },
+              "projected_value_rows": {
+                "observed_train": 0,
+                "scheduled_train": 0
+              },
+              "mean_relation_attention_per_covered_destination": {
+                "observed_train": null,
+                "scheduled_train": null
+              },
+              "gate_mean": null,
+              "gate_low_fraction": null,
+              "gate_high_fraction": null,
+              "estimated_macs": {}
+            }
+          },
+          "edge_encoding_calls": 1,
+          "current_input_projection_calls": 1,
+          "hierarchical_macs": 0,
+          "hierarchy_inference": {
+            "median_ms": 1.525,
+            "p95_ms": 1.711,
+            "repetitions": 3
+          },
+          "hierarchy_autograd": {
+            "autograd_forward": {
+              "median_ms": 3.511,
+              "p95_ms": 4.604,
+              "repetitions": 3
+            },
+            "backward_only": {
+              "median_ms": 2.396,
+              "p95_ms": 2.489,
+              "repetitions": 3
+            },
+            "gradient_evidence": {
+              "node_features": {
+                "train_node": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 0
+                },
+                "station_node": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                }
+              },
+              "encoded_edges": {
+                "latest_observed_at": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 0,
+                  "nonzero_tensors": 0
+                },
+                "scheduled_to_visit": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 0,
+                  "nonzero_tensors": 0
+                },
+                "observed_train": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 0,
+                  "nonzero_tensors": 0
+                },
+                "scheduled_train": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 0,
+                  "nonzero_tensors": 0
+                }
+              },
+              "bottom_up": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 0,
+                "nonzero_tensors": 0
+              },
+              "top_down": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 0,
+                "nonzero_tensors": 0
+              }
+            }
+          },
+          "integrated_inference": {
+            "median_ms": 182.613,
+            "p95_ms": 193.527,
+            "repetitions": 3
+          },
+          "status": "passed",
+          "process_peak_working_set_bytes": 909078528
+        },
+        "backward": {
+          "cutoff_minutes": [
+            0
+          ],
+          "phase": "backward",
+          "environment": {
+            "device": "cpu",
+            "dtype": "float32",
+            "python": "3.12.2",
+            "pytorch": "2.15.0+cpu",
+            "pyg": "2.8.1",
+            "torch_threads": 4,
+            "loader_workers": 0,
+            "guard_minimum_available_bytes": 2147483648,
+            "available_bytes_at_initialization": 4774264832
+          },
+          "available_bytes_before_graph_load": 4771868672,
+          "available_bytes_before_model_execution": 4324151296,
+          "graphs": [
+            {
+              "cutoff": "2024-09-01T00:00:00",
+              "cutoff_minute": 0,
+              "family": "hourly_joint",
+              "split": "context",
+              "nodes": {
+                "train_node": [
+                  0,
+                  96
+                ],
+                "station_node": [
+                  4735,
+                  101
+                ]
+              },
+              "edges": {
+                "connected_to": [
+                  18672,
+                  5
+                ],
+                "latest_observed_at": [
+                  0,
+                  5
+                ],
+                "scheduled_to_visit": [
+                  0,
+                  12
+                ],
+                "observed_train": [
+                  0,
+                  5
+                ],
+                "scheduled_train": [
+                  0,
+                  12
+                ],
+                "potential_interaction": [
+                  0,
+                  12
+                ]
+              },
+              "overlapping_service_count": 0,
+              "parallel_scheduled_edges_beyond_first": 0,
+              "numerical_tensor_bytes": 2286380,
+              "parallel_scheduled_visits": {
+                "scheduled_train": [],
+                "scheduled_to_visit": []
+              },
+              "history_offsets": {
+                "recent": [],
+                "daily": [],
+                "weekly": [],
+                "event": []
+              }
+            }
+          ],
+          "integrated_autograd": {
+            "autograd_forward": {
+              "median_ms": 153.915,
+              "p95_ms": 173.96,
+              "repetitions": 3
+            },
+            "backward_only": {
+              "median_ms": 299.597,
+              "p95_ms": 304.424,
+              "repetitions": 3
+            },
+            "gradient_evidence": {
+              "shared_input": {
+                "parameter_tensors": 17,
+                "exercised_tensors": 17,
+                "nonzero_tensors": 11
+              },
+              "shared_edge_encoder": {
+                "parameter_tensors": 12,
+                "exercised_tensors": 2,
+                "nonzero_tensors": 2
+              },
+              "spatial_layers": {
+                "parameter_tensors": 104,
+                "exercised_tensors": 52,
+                "nonzero_tensors": 32
+              },
+              "temporal": {
+                "parameter_tensors": 51,
+                "exercised_tensors": 0,
+                "nonzero_tensors": 0
+              },
+              "spatial_temporal_fusion": {
+                "parameter_tensors": 8,
+                "exercised_tensors": 8,
+                "nonzero_tensors": 4
+              },
+              "bottom_up": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 0,
+                "nonzero_tensors": 0
+              },
+              "top_down": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 0,
+                "nonzero_tensors": 0
+              }
+            }
+          },
+          "status": "passed",
+          "process_peak_working_set_bytes": 1017143296
+        }
+      },
+      {
+        "cutoff_minute": 26,
+        "forward": {
+          "cutoff_minutes": [
+            26
+          ],
+          "phase": "forward",
+          "environment": {
+            "device": "cpu",
+            "dtype": "float32",
+            "python": "3.12.2",
+            "pytorch": "2.15.0+cpu",
+            "pyg": "2.8.1",
+            "torch_threads": 4,
+            "loader_workers": 0,
+            "guard_minimum_available_bytes": 2147483648,
+            "available_bytes_at_initialization": 4797267968
+          },
+          "available_bytes_before_graph_load": 4803469312,
+          "available_bytes_before_model_execution": 3584794624,
+          "graphs": [
+            {
+              "cutoff": "2024-09-01T00:26:00",
+              "cutoff_minute": 26,
+              "family": "event_driven",
+              "split": "context",
+              "nodes": {
+                "train_node": [
+                  6,
+                  96
+                ],
+                "station_node": [
+                  4735,
+                  101
+                ]
+              },
+              "edges": {
+                "connected_to": [
+                  18672,
+                  5
+                ],
+                "latest_observed_at": [
+                  6,
+                  5
+                ],
+                "scheduled_to_visit": [
+                  18,
+                  12
+                ],
+                "observed_train": [
+                  6,
+                  5
+                ],
+                "scheduled_train": [
+                  18,
+                  12
+                ],
+                "potential_interaction": [
+                  8,
+                  12
+                ]
+              },
+              "overlapping_service_count": 0,
+              "parallel_scheduled_edges_beyond_first": 0,
+              "numerical_tensor_bytes": 2291036,
+              "parallel_scheduled_visits": {
+                "scheduled_train": [],
+                "scheduled_to_visit": []
+              },
+              "history_offsets": {
+                "recent": [
+                  -26
+                ],
+                "daily": [],
+                "weekly": [],
+                "event": [
+                  -20,
+                  -17,
+                  -15,
+                  -5
+                ]
+              }
+            }
+          ],
+          "output_shapes": {
+            "train_node": [
+              6,
+              128
+            ],
+            "station_node": [
+              4735,
+              128
+            ]
+          },
+          "directions": {
+            "bottom_up": {
+              "destination_rows": 4735,
+              "covered_destinations": 17,
+              "exact_fallback_rows": 4718,
+              "max_attention_normalization_error": 0,
+              "incoming_count_sum": 24,
+              "maximum_incoming_count": 3,
+              "eligible_edges": {
+                "latest_observed_at": 6,
+                "scheduled_to_visit": 18
+              },
+              "projected_value_rows": {
+                "latest_observed_at": 6,
+                "scheduled_to_visit": 6
+              },
+              "mean_relation_attention_per_covered_destination": {
+                "latest_observed_at": 0.2640668451786041,
+                "scheduled_to_visit": 0.7359331846237183
+              },
+              "gate_mean": 0.4895467758178711,
+              "gate_low_fraction": 0,
+              "gate_high_fraction": 0,
+              "estimated_macs": {
+                "directional_node_projections": 38838272,
+                "edge_projections_and_scoring": 50688,
+                "value_projections": 196608,
+                "weighted_value_accumulation": 3072,
+                "adaptive_gate": 557056
+              }
+            },
+            "top_down": {
+              "destination_rows": 6,
+              "covered_destinations": 6,
+              "exact_fallback_rows": 0,
+              "max_attention_normalization_error": 1.1920928955078125e-7,
+              "incoming_count_sum": 24,
+              "maximum_incoming_count": 4,
+              "eligible_edges": {
+                "observed_train": 6,
+                "scheduled_train": 18
+              },
+              "projected_value_rows": {
+                "observed_train": 5,
+                "scheduled_train": 13
+              },
+              "mean_relation_attention_per_covered_destination": {
+                "observed_train": 0.24551407992839813,
+                "scheduled_train": 0.7544859051704407
+              },
+              "gate_mean": 0.5009011030197144,
+              "gate_low_fraction": 0,
+              "gate_high_fraction": 0,
+              "estimated_macs": {
+                "directional_node_projections": 38838272,
+                "edge_projections_and_scoring": 50688,
+                "value_projections": 294912,
+                "weighted_value_accumulation": 3072,
+                "adaptive_gate": 196608
+              }
+            }
+          },
+          "edge_encoding_calls": 1,
+          "current_input_projection_calls": 1,
+          "hierarchical_macs": 79029248,
+          "hierarchy_inference": {
+            "median_ms": 7.75,
+            "p95_ms": 10.793,
+            "repetitions": 3
+          },
+          "hierarchy_autograd": {
+            "autograd_forward": {
+              "median_ms": 11.869,
+              "p95_ms": 13.347,
+              "repetitions": 3
+            },
+            "backward_only": {
+              "median_ms": 14.812,
+              "p95_ms": 15.414,
+              "repetitions": 3
+            },
+            "gradient_evidence": {
+              "node_features": {
+                "train_node": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                },
+                "station_node": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                }
+              },
+              "encoded_edges": {
+                "latest_observed_at": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                },
+                "scheduled_to_visit": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                },
+                "observed_train": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                },
+                "scheduled_train": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                }
+              },
+              "bottom_up": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 13,
+                "nonzero_tensors": 13
+              },
+              "top_down": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 13,
+                "nonzero_tensors": 13
+              }
+            }
+          },
+          "integrated_inference": {
+            "median_ms": 555.651,
+            "p95_ms": 585.87,
+            "repetitions": 3
+          },
+          "status": "passed",
+          "process_peak_working_set_bytes": 1702436864
+        },
+        "backward": {
+          "cutoff_minutes": [
+            26
+          ],
+          "phase": "backward",
+          "environment": {
+            "device": "cpu",
+            "dtype": "float32",
+            "python": "3.12.2",
+            "pytorch": "2.15.0+cpu",
+            "pyg": "2.8.1",
+            "torch_threads": 4,
+            "loader_workers": 0,
+            "guard_minimum_available_bytes": 2147483648,
+            "available_bytes_at_initialization": 4785680384
+          },
+          "available_bytes_before_graph_load": 4785405952,
+          "available_bytes_before_model_execution": 3560058880,
+          "graphs": [
+            {
+              "cutoff": "2024-09-01T00:26:00",
+              "cutoff_minute": 26,
+              "family": "event_driven",
+              "split": "context",
+              "nodes": {
+                "train_node": [
+                  6,
+                  96
+                ],
+                "station_node": [
+                  4735,
+                  101
+                ]
+              },
+              "edges": {
+                "connected_to": [
+                  18672,
+                  5
+                ],
+                "latest_observed_at": [
+                  6,
+                  5
+                ],
+                "scheduled_to_visit": [
+                  18,
+                  12
+                ],
+                "observed_train": [
+                  6,
+                  5
+                ],
+                "scheduled_train": [
+                  18,
+                  12
+                ],
+                "potential_interaction": [
+                  8,
+                  12
+                ]
+              },
+              "overlapping_service_count": 0,
+              "parallel_scheduled_edges_beyond_first": 0,
+              "numerical_tensor_bytes": 2291036,
+              "parallel_scheduled_visits": {
+                "scheduled_train": [],
+                "scheduled_to_visit": []
+              },
+              "history_offsets": {
+                "recent": [
+                  -26
+                ],
+                "daily": [],
+                "weekly": [],
+                "event": [
+                  -20,
+                  -17,
+                  -15,
+                  -5
+                ]
+              }
+            }
+          ],
+          "integrated_autograd": {
+            "autograd_forward": {
+              "median_ms": 636.232,
+              "p95_ms": 689.782,
+              "repetitions": 3
+            },
+            "backward_only": {
+              "median_ms": 1256.331,
+              "p95_ms": 1280.82,
+              "repetitions": 3
+            },
+            "gradient_evidence": {
+              "shared_input": {
+                "parameter_tensors": 17,
+                "exercised_tensors": 17,
+                "nonzero_tensors": 17
+              },
+              "shared_edge_encoder": {
+                "parameter_tensors": 12,
+                "exercised_tensors": 12,
+                "nonzero_tensors": 12
+              },
+              "spatial_layers": {
+                "parameter_tensors": 104,
+                "exercised_tensors": 104,
+                "nonzero_tensors": 104
+              },
+              "temporal": {
+                "parameter_tensors": 51,
+                "exercised_tensors": 29,
+                "nonzero_tensors": 29
+              },
+              "spatial_temporal_fusion": {
+                "parameter_tensors": 8,
+                "exercised_tensors": 8,
+                "nonzero_tensors": 8
+              },
+              "bottom_up": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 13,
+                "nonzero_tensors": 13
+              },
+              "top_down": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 13,
+                "nonzero_tensors": 13
+              }
+            }
+          },
+          "status": "passed",
+          "process_peak_working_set_bytes": 2038775808
+        }
+      },
+      {
+        "cutoff_minute": 11580,
+        "forward": {
+          "cutoff_minutes": [
+            11580
+          ],
+          "phase": "forward",
+          "environment": {
+            "device": "cpu",
+            "dtype": "float32",
+            "python": "3.12.2",
+            "pytorch": "2.15.0+cpu",
+            "pyg": "2.8.1",
+            "torch_threads": 4,
+            "loader_workers": 0,
+            "guard_minimum_available_bytes": 2147483648,
+            "available_bytes_at_initialization": 4899475456
+          },
+          "available_bytes_before_graph_load": 4899364864,
+          "available_bytes_before_model_execution": 3655204864,
+          "graphs": [
+            {
+              "cutoff": "2024-09-09T01:00:00",
+              "cutoff_minute": 11580,
+              "family": "hourly_joint",
+              "split": "train",
+              "nodes": {
+                "train_node": [
+                  1341,
+                  96
+                ],
+                "station_node": [
+                  4735,
+                  101
+                ]
+              },
+              "edges": {
+                "connected_to": [
+                  18672,
+                  5
+                ],
+                "latest_observed_at": [
+                  1341,
+                  5
+                ],
+                "scheduled_to_visit": [
+                  3938,
+                  12
+                ],
+                "observed_train": [
+                  1341,
+                  5
+                ],
+                "scheduled_train": [
+                  3938,
+                  12
+                ],
+                "potential_interaction": [
+                  4486,
+                  12
+                ]
+              },
+              "overlapping_service_count": 106,
+              "parallel_scheduled_edges_beyond_first": 0,
+              "numerical_tensor_bytes": 3448340,
+              "parallel_scheduled_visits": {
+                "scheduled_train": [],
+                "scheduled_to_visit": []
+              },
+              "history_offsets": {
+                "recent": [
+                  -720,
+                  -660,
+                  -600,
+                  -540,
+                  -480,
+                  -420,
+                  -360,
+                  -300,
+                  -240,
+                  -180,
+                  -120,
+                  -60
+                ],
+                "daily": [
+                  -10080,
+                  -8640,
+                  -7200,
+                  -5760,
+                  -4320,
+                  -2880,
+                  -1440
+                ],
+                "weekly": [
+                  -10080
+                ],
+                "event": [
+                  -8,
+                  -7,
+                  -6,
+                  -5,
+                  -4,
+                  -3,
+                  -2,
+                  -1
+                ]
+              }
+            }
+          ],
+          "output_shapes": {
+            "train_node": [
+              1341,
+              128
+            ],
+            "station_node": [
+              4735,
+              128
+            ]
+          },
+          "directions": {
+            "bottom_up": {
+              "destination_rows": 4735,
+              "covered_destinations": 1307,
+              "exact_fallback_rows": 3428,
+              "max_attention_normalization_error": 2.384185791015625e-7,
+              "incoming_count_sum": 5279,
+              "maximum_incoming_count": 69,
+              "eligible_edges": {
+                "latest_observed_at": 1341,
+                "scheduled_to_visit": 3938
+              },
+              "projected_value_rows": {
+                "latest_observed_at": 1341,
+                "scheduled_to_visit": 1341
+              },
+              "mean_relation_attention_per_covered_destination": {
+                "latest_observed_at": 0.25248152017593384,
+                "scheduled_to_visit": 0.7475184798240662
+              },
+              "gate_mean": 0.4988819360733032,
+              "gate_low_fraction": 0,
+              "gate_high_fraction": 0,
+              "estimated_macs": {
+                "directional_node_projections": 49774592,
+                "edge_projections_and_scoring": 11149248,
+                "value_projections": 43941888,
+                "weighted_value_accumulation": 675712,
+                "adaptive_gate": 42827776
+              }
+            },
+            "top_down": {
+              "destination_rows": 1341,
+              "covered_destinations": 1341,
+              "exact_fallback_rows": 0,
+              "max_attention_normalization_error": 1.1920928955078125e-7,
+              "incoming_count_sum": 5279,
+              "maximum_incoming_count": 4,
+              "eligible_edges": {
+                "observed_train": 1341,
+                "scheduled_train": 3938
+              },
+              "projected_value_rows": {
+                "observed_train": 669,
+                "scheduled_train": 1168
+              },
+              "mean_relation_attention_per_covered_destination": {
+                "observed_train": 0.2535245418548584,
+                "scheduled_train": 0.7464754581451416
+              },
+              "gate_mean": 0.49879586696624756,
+              "gate_low_fraction": 0,
+              "gate_high_fraction": 0,
+              "estimated_macs": {
+                "directional_node_projections": 49774592,
+                "edge_projections_and_scoring": 11149248,
+                "value_projections": 30097408,
+                "weighted_value_accumulation": 675712,
+                "adaptive_gate": 43941888
+              }
+            }
+          },
+          "edge_encoding_calls": 1,
+          "current_input_projection_calls": 1,
+          "hierarchical_macs": 284008064,
+          "hierarchy_inference": {
+            "median_ms": 29.29,
+            "p95_ms": 31.482,
+            "repetitions": 3
+          },
+          "hierarchy_autograd": {
+            "autograd_forward": {
+              "median_ms": 36.061,
+              "p95_ms": 36.913,
+              "repetitions": 3
+            },
+            "backward_only": {
+              "median_ms": 63.847,
+              "p95_ms": 67.874,
+              "repetitions": 3
+            },
+            "gradient_evidence": {
+              "node_features": {
+                "train_node": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                },
+                "station_node": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                }
+              },
+              "encoded_edges": {
+                "latest_observed_at": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                },
+                "scheduled_to_visit": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                },
+                "observed_train": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                },
+                "scheduled_train": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                }
+              },
+              "bottom_up": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 13,
+                "nonzero_tensors": 13
+              },
+              "top_down": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 13,
+                "nonzero_tensors": 13
+              }
+            }
+          },
+          "integrated_inference": {
+            "median_ms": 2556.793,
+            "p95_ms": 2584.15,
+            "repetitions": 3
+          },
+          "status": "passed",
+          "process_peak_working_set_bytes": 1996754944
+        },
+        "backward": {
+          "cutoff_minutes": [
+            11580
+          ],
+          "phase": "backward",
+          "environment": {
+            "device": "cpu",
+            "dtype": "float32",
+            "python": "3.12.2",
+            "pytorch": "2.15.0+cpu",
+            "pyg": "2.8.1",
+            "torch_threads": 4,
+            "loader_workers": 0,
+            "guard_minimum_available_bytes": 2147483648,
+            "available_bytes_at_initialization": 4076027904
+          },
+          "available_bytes_before_graph_load": 4074602496,
+          "available_bytes_before_model_execution": 3036700672,
+          "graphs": [
+            {
+              "cutoff": "2024-09-09T01:00:00",
+              "cutoff_minute": 11580,
+              "family": "hourly_joint",
+              "split": "train",
+              "nodes": {
+                "train_node": [
+                  1341,
+                  96
+                ],
+                "station_node": [
+                  4735,
+                  101
+                ]
+              },
+              "edges": {
+                "connected_to": [
+                  18672,
+                  5
+                ],
+                "latest_observed_at": [
+                  1341,
+                  5
+                ],
+                "scheduled_to_visit": [
+                  3938,
+                  12
+                ],
+                "observed_train": [
+                  1341,
+                  5
+                ],
+                "scheduled_train": [
+                  3938,
+                  12
+                ],
+                "potential_interaction": [
+                  4486,
+                  12
+                ]
+              },
+              "overlapping_service_count": 106,
+              "parallel_scheduled_edges_beyond_first": 0,
+              "numerical_tensor_bytes": 3448340,
+              "parallel_scheduled_visits": {
+                "scheduled_train": [],
+                "scheduled_to_visit": []
+              },
+              "history_offsets": {
+                "recent": [
+                  -720,
+                  -660,
+                  -600,
+                  -540,
+                  -480,
+                  -420,
+                  -360,
+                  -300,
+                  -240,
+                  -180,
+                  -120,
+                  -60
+                ],
+                "daily": [
+                  -10080,
+                  -8640,
+                  -7200,
+                  -5760,
+                  -4320,
+                  -2880,
+                  -1440
+                ],
+                "weekly": [
+                  -10080
+                ],
+                "event": [
+                  -8,
+                  -7,
+                  -6,
+                  -5,
+                  -4,
+                  -3,
+                  -2,
+                  -1
+                ]
+              }
+            }
+          ],
+          "integrated_autograd": {
+            "autograd_forward": {
+              "median_ms": 2572.181,
+              "p95_ms": 2727.202,
+              "repetitions": 3
+            },
+            "backward_only": {
+              "median_ms": 5884.953,
+              "p95_ms": 5996.829,
+              "repetitions": 3
+            },
+            "gradient_evidence": {
+              "shared_input": {
+                "parameter_tensors": 17,
+                "exercised_tensors": 17,
+                "nonzero_tensors": 17
+              },
+              "shared_edge_encoder": {
+                "parameter_tensors": 12,
+                "exercised_tensors": 12,
+                "nonzero_tensors": 12
+              },
+              "spatial_layers": {
+                "parameter_tensors": 104,
+                "exercised_tensors": 104,
+                "nonzero_tensors": 104
+              },
+              "temporal": {
+                "parameter_tensors": 51,
+                "exercised_tensors": 51,
+                "nonzero_tensors": 51
+              },
+              "spatial_temporal_fusion": {
+                "parameter_tensors": 8,
+                "exercised_tensors": 8,
+                "nonzero_tensors": 8
+              },
+              "bottom_up": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 13,
+                "nonzero_tensors": 13
+              },
+              "top_down": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 13,
+                "nonzero_tensors": 13
+              }
+            }
+          },
+          "status": "passed",
+          "process_peak_working_set_bytes": 3003621376
+        }
+      },
+      {
+        "cutoff_minute": 11880,
+        "forward": {
+          "cutoff_minutes": [
+            11880
+          ],
+          "phase": "forward",
+          "environment": {
+            "device": "cpu",
+            "dtype": "float32",
+            "python": "3.12.2",
+            "pytorch": "2.15.0+cpu",
+            "pyg": "2.8.1",
+            "torch_threads": 4,
+            "loader_workers": 0,
+            "guard_minimum_available_bytes": 2147483648,
+            "available_bytes_at_initialization": 4819107840
+          },
+          "available_bytes_before_graph_load": 4818890752,
+          "available_bytes_before_model_execution": 3690274816,
+          "graphs": [
+            {
+              "cutoff": "2024-09-09T06:00:00",
+              "cutoff_minute": 11880,
+              "family": "hourly_joint",
+              "split": "train",
+              "nodes": {
+                "train_node": [
+                  1269,
+                  96
+                ],
+                "station_node": [
+                  4735,
+                  101
+                ]
+              },
+              "edges": {
+                "connected_to": [
+                  18672,
+                  5
+                ],
+                "latest_observed_at": [
+                  1269,
+                  5
+                ],
+                "scheduled_to_visit": [
+                  3444,
+                  12
+                ],
+                "observed_train": [
+                  1269,
+                  5
+                ],
+                "scheduled_train": [
+                  3444,
+                  12
+                ],
+                "potential_interaction": [
+                  2648,
+                  12
+                ]
+              },
+              "overlapping_service_count": 73,
+              "parallel_scheduled_edges_beyond_first": 1,
+              "numerical_tensor_bytes": 3282164,
+              "parallel_scheduled_visits": {
+                "scheduled_train": [
+                  {
+                    "source_global_id": 1623,
+                    "destination_global_id": 39072,
+                    "scheduled_visit_ids_in_edge_order": [
+                      18554,
+                      18556
+                    ]
+                  }
+                ],
+                "scheduled_to_visit": [
+                  {
+                    "source_global_id": 39072,
+                    "destination_global_id": 1623,
+                    "scheduled_visit_ids_in_edge_order": [
+                      18554,
+                      18556
+                    ]
+                  }
+                ]
+              },
+              "history_offsets": {
+                "recent": [
+                  -720,
+                  -660,
+                  -600,
+                  -540,
+                  -480,
+                  -420,
+                  -360,
+                  -300,
+                  -240,
+                  -180,
+                  -120,
+                  -60
+                ],
+                "daily": [
+                  -10080,
+                  -8640,
+                  -7200,
+                  -5760,
+                  -4320,
+                  -2880,
+                  -1440
+                ],
+                "weekly": [
+                  -10080
+                ],
+                "event": [
+                  -8,
+                  -7,
+                  -6,
+                  -5,
+                  -4,
+                  -3,
+                  -2,
+                  -1
+                ]
+              }
+            }
+          ],
+          "output_shapes": {
+            "train_node": [
+              1269,
+              128
+            ],
+            "station_node": [
+              4735,
+              128
+            ]
+          },
+          "directions": {
+            "bottom_up": {
+              "destination_rows": 4735,
+              "covered_destinations": 1624,
+              "exact_fallback_rows": 3111,
+              "max_attention_normalization_error": 2.384185791015625e-7,
+              "incoming_count_sum": 4713,
+              "maximum_incoming_count": 44,
+              "eligible_edges": {
+                "latest_observed_at": 1269,
+                "scheduled_to_visit": 3444
+              },
+              "projected_value_rows": {
+                "latest_observed_at": 1269,
+                "scheduled_to_visit": 1269
+              },
+              "mean_relation_attention_per_covered_destination": {
+                "latest_observed_at": 0.25839748978614807,
+                "scheduled_to_visit": 0.7416025400161743
+              },
+              "gate_mean": 0.498409241437912,
+              "gate_low_fraction": 0,
+              "gate_high_fraction": 0,
+              "estimated_macs": {
+                "directional_node_projections": 49184768,
+                "edge_projections_and_scoring": 9953856,
+                "value_projections": 41582592,
+                "weighted_value_accumulation": 603264,
+                "adaptive_gate": 53215232
+              }
+            },
+            "top_down": {
+              "destination_rows": 1269,
+              "covered_destinations": 1269,
+              "exact_fallback_rows": 0,
+              "max_attention_normalization_error": 1.1920928955078125e-7,
+              "incoming_count_sum": 4713,
+              "maximum_incoming_count": 4,
+              "eligible_edges": {
+                "observed_train": 1269,
+                "scheduled_train": 3444
+              },
+              "projected_value_rows": {
+                "observed_train": 726,
+                "scheduled_train": 1405
+              },
+              "mean_relation_attention_per_covered_destination": {
+                "observed_train": 0.2818033695220947,
+                "scheduled_train": 0.7181965708732605
+              },
+              "gate_mean": 0.4977056682109833,
+              "gate_low_fraction": 0,
+              "gate_high_fraction": 0,
+              "estimated_macs": {
+                "directional_node_projections": 49184768,
+                "edge_projections_and_scoring": 9953856,
+                "value_projections": 34914304,
+                "weighted_value_accumulation": 603264,
+                "adaptive_gate": 41582592
+              }
+            }
+          },
+          "edge_encoding_calls": 1,
+          "current_input_projection_calls": 1,
+          "hierarchical_macs": 290778496,
+          "hierarchy_inference": {
+            "median_ms": 29.378,
+            "p95_ms": 30.692,
+            "repetitions": 3
+          },
+          "hierarchy_autograd": {
+            "autograd_forward": {
+              "median_ms": 34.02,
+              "p95_ms": 40.232,
+              "repetitions": 3
+            },
+            "backward_only": {
+              "median_ms": 59.931,
+              "p95_ms": 61.278,
+              "repetitions": 3
+            },
+            "gradient_evidence": {
+              "node_features": {
+                "train_node": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                },
+                "station_node": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                }
+              },
+              "encoded_edges": {
+                "latest_observed_at": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                },
+                "scheduled_to_visit": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                },
+                "observed_train": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                },
+                "scheduled_train": {
+                  "parameter_tensors": 1,
+                  "exercised_tensors": 1,
+                  "nonzero_tensors": 1
+                }
+              },
+              "bottom_up": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 13,
+                "nonzero_tensors": 13
+              },
+              "top_down": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 13,
+                "nonzero_tensors": 13
+              }
+            }
+          },
+          "integrated_inference": {
+            "median_ms": 2465.468,
+            "p95_ms": 2567.622,
+            "repetitions": 3
+          },
+          "status": "passed",
+          "process_peak_working_set_bytes": 2019475456
+        },
+        "backward": {
+          "cutoff_minutes": [
+            11880
+          ],
+          "phase": "backward",
+          "environment": {
+            "device": "cpu",
+            "dtype": "float32",
+            "python": "3.12.2",
+            "pytorch": "2.15.0+cpu",
+            "pyg": "2.8.1",
+            "torch_threads": 4,
+            "loader_workers": 0,
+            "guard_minimum_available_bytes": 2147483648,
+            "available_bytes_at_initialization": 4910141440
+          },
+          "available_bytes_before_graph_load": 4909867008,
+          "available_bytes_before_model_execution": 3778392064,
+          "graphs": [
+            {
+              "cutoff": "2024-09-09T06:00:00",
+              "cutoff_minute": 11880,
+              "family": "hourly_joint",
+              "split": "train",
+              "nodes": {
+                "train_node": [
+                  1269,
+                  96
+                ],
+                "station_node": [
+                  4735,
+                  101
+                ]
+              },
+              "edges": {
+                "connected_to": [
+                  18672,
+                  5
+                ],
+                "latest_observed_at": [
+                  1269,
+                  5
+                ],
+                "scheduled_to_visit": [
+                  3444,
+                  12
+                ],
+                "observed_train": [
+                  1269,
+                  5
+                ],
+                "scheduled_train": [
+                  3444,
+                  12
+                ],
+                "potential_interaction": [
+                  2648,
+                  12
+                ]
+              },
+              "overlapping_service_count": 73,
+              "parallel_scheduled_edges_beyond_first": 1,
+              "numerical_tensor_bytes": 3282164,
+              "parallel_scheduled_visits": {
+                "scheduled_train": [
+                  {
+                    "source_global_id": 1623,
+                    "destination_global_id": 39072,
+                    "scheduled_visit_ids_in_edge_order": [
+                      18554,
+                      18556
+                    ]
+                  }
+                ],
+                "scheduled_to_visit": [
+                  {
+                    "source_global_id": 39072,
+                    "destination_global_id": 1623,
+                    "scheduled_visit_ids_in_edge_order": [
+                      18554,
+                      18556
+                    ]
+                  }
+                ]
+              },
+              "history_offsets": {
+                "recent": [
+                  -720,
+                  -660,
+                  -600,
+                  -540,
+                  -480,
+                  -420,
+                  -360,
+                  -300,
+                  -240,
+                  -180,
+                  -120,
+                  -60
+                ],
+                "daily": [
+                  -10080,
+                  -8640,
+                  -7200,
+                  -5760,
+                  -4320,
+                  -2880,
+                  -1440
+                ],
+                "weekly": [
+                  -10080
+                ],
+                "event": [
+                  -8,
+                  -7,
+                  -6,
+                  -5,
+                  -4,
+                  -3,
+                  -2,
+                  -1
+                ]
+              }
+            }
+          ],
+          "integrated_autograd": {
+            "autograd_forward": {
+              "median_ms": 2663.751,
+              "p95_ms": 2673.643,
+              "repetitions": 3
+            },
+            "backward_only": {
+              "median_ms": 5579.615,
+              "p95_ms": 6489.345,
+              "repetitions": 3
+            },
+            "gradient_evidence": {
+              "shared_input": {
+                "parameter_tensors": 17,
+                "exercised_tensors": 17,
+                "nonzero_tensors": 17
+              },
+              "shared_edge_encoder": {
+                "parameter_tensors": 12,
+                "exercised_tensors": 12,
+                "nonzero_tensors": 12
+              },
+              "spatial_layers": {
+                "parameter_tensors": 104,
+                "exercised_tensors": 104,
+                "nonzero_tensors": 104
+              },
+              "temporal": {
+                "parameter_tensors": 51,
+                "exercised_tensors": 51,
+                "nonzero_tensors": 51
+              },
+              "spatial_temporal_fusion": {
+                "parameter_tensors": 8,
+                "exercised_tensors": 8,
+                "nonzero_tensors": 8
+              },
+              "bottom_up": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 13,
+                "nonzero_tensors": 13
+              },
+              "top_down": {
+                "parameter_tensors": 13,
+                "exercised_tensors": 13,
+                "nonzero_tensors": 13
+              }
+            }
+          },
+          "status": "passed",
+          "process_peak_working_set_bytes": 3142381568
+        }
+      }
+    ],
+    "independent_batch": {
+      "cutoff_minutes": [
+        0,
+        26
+      ],
+      "phase": "batch",
+      "environment": {
+        "device": "cpu",
+        "dtype": "float32",
+        "python": "3.12.2",
+        "pytorch": "2.15.0+cpu",
+        "pyg": "2.8.1",
+        "torch_threads": 4,
+        "loader_workers": 0,
+        "guard_minimum_available_bytes": 2147483648,
+        "available_bytes_at_initialization": 4804481024
+      },
+      "available_bytes_before_graph_load": 4807761920,
+      "available_bytes_before_model_execution": 3490557952,
+      "graphs": [
+        {
+          "cutoff": "2024-09-01T00:00:00",
+          "cutoff_minute": 0,
+          "family": "hourly_joint",
+          "split": "context",
+          "nodes": {
+            "train_node": [
+              0,
+              96
+            ],
+            "station_node": [
+              4735,
+              101
+            ]
+          },
+          "edges": {
+            "connected_to": [
+              18672,
+              5
+            ],
+            "latest_observed_at": [
+              0,
+              5
+            ],
+            "scheduled_to_visit": [
+              0,
+              12
+            ],
+            "observed_train": [
+              0,
+              5
+            ],
+            "scheduled_train": [
+              0,
+              12
+            ],
+            "potential_interaction": [
+              0,
+              12
+            ]
+          },
+          "overlapping_service_count": 0,
+          "parallel_scheduled_edges_beyond_first": 0,
+          "numerical_tensor_bytes": 2286380,
+          "parallel_scheduled_visits": {
+            "scheduled_train": [],
+            "scheduled_to_visit": []
+          },
+          "history_offsets": {
+            "recent": [],
+            "daily": [],
+            "weekly": [],
+            "event": []
+          }
+        },
+        {
+          "cutoff": "2024-09-01T00:26:00",
+          "cutoff_minute": 26,
+          "family": "event_driven",
+          "split": "context",
+          "nodes": {
+            "train_node": [
+              6,
+              96
+            ],
+            "station_node": [
+              4735,
+              101
+            ]
+          },
+          "edges": {
+            "connected_to": [
+              18672,
+              5
+            ],
+            "latest_observed_at": [
+              6,
+              5
+            ],
+            "scheduled_to_visit": [
+              18,
+              12
+            ],
+            "observed_train": [
+              6,
+              5
+            ],
+            "scheduled_train": [
+              18,
+              12
+            ],
+            "potential_interaction": [
+              8,
+              12
+            ]
+          },
+          "overlapping_service_count": 0,
+          "parallel_scheduled_edges_beyond_first": 0,
+          "numerical_tensor_bytes": 2291036,
+          "parallel_scheduled_visits": {
+            "scheduled_train": [],
+            "scheduled_to_visit": []
+          },
+          "history_offsets": {
+            "recent": [
+              -26
+            ],
+            "daily": [],
+            "weekly": [],
+            "event": [
+              -20,
+              -17,
+              -15,
+              -5
+            ]
+          }
+        }
+      ],
+      "output_shapes": {
+        "train_node": [
+          6,
+          128
+        ],
+        "station_node": [
+          9470,
+          128
+        ]
+      },
+      "integrated_inference": {
+        "median_ms": 786.435,
+        "p95_ms": 794.949,
+        "repetitions": 3
+      },
+      "isolation": "matched_separate_inference",
+      "status": "passed",
+      "process_peak_working_set_bytes": 1842798592
+    }
+  },
+  "frozen_integrity": {
+    "release": "dhstgn-data-rstgcn-v1",
+    "status": "accepted_and_frozen",
+    "manifest_sha256": "309a5f6234712e2c3269847668cbd2e6398deba58dbed73f34d00df20d3d6f27",
+    "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+    "tables_by_stage": {
+      "task2": 4,
+      "task3": 14,
+      "task4": 17
+    },
+    "raw_files": 5,
+    "validation_reports": 5,
+    "production_tables": 35,
+    "physical_and_logical_verified": true,
+    "raw_hashes_verified": true,
+    "approved_architecture_and_pinned_artifacts_verified": true,
+    "preflight_and_final_passed": true
+  },
+  "specification_and_implementation_integrity": {
+    "starting_sha256": {
+      "ARCHITECTURE.md": "a3c103c678487d01a195b78caef5ee73183f70b2aa55b4837da165fd6405567c",
+      "configs/data_layer_release.json": "309a5f6234712e2c3269847668cbd2e6398deba58dbed73f34d00df20d3d6f27",
+      "configs/feature_engineering.yaml": "c1de4bd928d5b7927b4feb74ab5d4c2df161e4956d2a7cf652ae868dfe0c5a56",
+      "configs/feature_schema.json": "8da7731530ace22e2fbf8a3c48b2a04c5f005bf569556941c0015993d740311f",
+      "configs/graph_construction.yaml": "a8e7af52ae75ab312400f9dd5601905891872ab7f96cbe1faf71648d5855df44",
+      "configs/learning_cpu.yaml": "ac4e0a53a760899ff681fa7a33561631948d85db675c4532dfc61557500fe6a9",
+      "configs/model_design.yaml": "45324b4d4fb1dfd26868fe858437e47428ab5d58c90a26437e56efef25f050f2",
+      "configs/preprocessing.yaml": "0105055e4d40a85049462320c1554f7806aeb8d2c3d834138f316567af775bc1",
+      "configs/source_manifest.json": "fd953a070792fb139d7259108e4ec103262d6032ff2e7419f32bda7093807040",
+      "configs/training_initial.yaml": "4257725e269431b6c878e603827f8b381f629f8313da76a2ae53d6d44af5c7a7",
+      "docs/DH-STGN_Architecture.webp": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+      "reports/learning/complexity_and_feasibility.md": "0c072e701c85342b70340464837460d30fdc2cce94f8c0c3912271b35c5c04e1",
+      "reports/learning/experimental_protocol.md": "4b801b5e7192a9fd48c0bd05a076a9dadf8c17aa9c735a298e0213ae7a994e2c",
+      "reports/learning/mathematical_design.json": "d6ce5342fc3434ef74ce5376cf48257f92a4660b506c1802f65ac81b29c03327",
+      "reports/learning/mathematical_design.md": "2cd5dce038edee9096a1ac253e2881c9e50af7f74165f767d70ecee459a0209d",
+      "reports/learning/model_tensor_shapes.md": "916ec854e9bba28701b09825c641dbbcc8bc315d2e6b999578bafd4ce1aaebed",
+      "reports/learning/task10_spatial_temporal_fusion_report.json": "f71be76d19b9024a39dba9811ad9cfb08c131b3ce5c5f2d7aacf2e8f51581edc",
+      "reports/learning/task10_spatial_temporal_fusion_report.md": "82ea0eba3cb1df4a3ff2afa05ea4ba73e6fe0ad293fb03cc245145494f9ac98d",
+      "reports/learning/task6_environment_report.json": "b46c09bc8263b8fdcbe7c0d0238977e6a71494316d29ad8fe98b50a3a98c260d",
+      "reports/learning/task6_environment_report.md": "3f27320f28892aad614177f36b8616383f58f6998678c8e5d2d098b432813fda",
+      "reports/learning/task8_spatial_encoder_report.json": "b018200ecced1e827c9a9f1269f2edbdcdbfb5775dc847b3b99eee12cbf5bc70",
+      "reports/learning/task8_spatial_encoder_report.md": "f96c4d70439f44a6568beb43f33e316e567256d242c7f91b1c3a3ade5e41d060",
+      "reports/learning/task9_temporal_encoder_report.json": "b97d601d807b3640a949825f300c7fb014a7c9a0d0a49d94a0d321fc8feb6546",
+      "reports/learning/task9_temporal_encoder_report.md": "001b869cd26afbd593c533a7303569d8eaaadd13ec0de1371402c76ae17f06af",
+      "reports/learning/tensor_input_contract.json": "29167ca493b824541ece14c0196a6462d4d243d193637362688c15f1574ea62a",
+      "reports/learning/tensor_input_contract.md": "4d102a09fc214973f43d28fb65e8eaf345079c4225ed05516d40c10029bee29d",
+      "reports/learning/unified_dwell_specification.md": "2fbd18fe6ad001b092930bb4ebe5879df9e5dd78c0eec80cda2409fb5b672644",
+      "scripts/profile_spatial_encoder.py": "2399ba149428f97a00aec57371ad3f47e9d65062d492635c004bc64be1b71c03",
+      "scripts/profile_spatial_temporal_fusion.py": "aa64e2884ca0620e8297965aa8b81257af85009a8166061443f11de8bd000af6",
+      "scripts/profile_temporal_encoder.py": "5821f54bb79811aec250c7a9e2a67e51e9b0cd060b1a03420499945e90daab54",
+      "scripts/audit_dataset.py": "b7630f69ab09326b0fd7c022b5e92cce2a01cd85b7b53124eb3540cbec79abc4",
+      "scripts/build_features.py": "a7887c5f59201d0efe57f1482ecf9eb694e8ccce8e0398fb612e9e80441d9e6f",
+      "scripts/build_graphs.py": "d10b2fdbc88e2ebe7c4a350b8d3cb5d5ea0b7e767c9855645897670392145eb8",
+      "scripts/investigate_dataset.py": "7dbbc5a9237f0bff82ef828ca04e188ff723bb8f3363c37f41a7efa2e330187d",
+      "scripts/preprocess_dataset.py": "4e6f107a834328fc2da0c2acd27c82ccae09db3690be4f96d864e69dbb3c156e",
+      "scripts/validate_data_layer.py": "c5f713e10074bbe615b5e27a68742e05b49591d0401722cdc52eb6f8a747352b",
+      "scripts/validate_learning_environment.py": "ea952b2e3de57b011e53ff6b40c80f2928911e4a633607f955393228dae04fb3",
+      "scripts/validate_mathematical_design.py": "4f77ad588bad677b331755eacca65a5d8065398c341153b9650e91407f727406",
+      "src/graph_construction/__init__.py": "0a4733db73ea029a5285370e86a83326502a4cb7e7de3ca02dd84c6e66ce9ea2",
+      "src/graph_construction/dynamic_graph.py": "0c1eb8003bd8b099b7373a1a64ccc26b11e5c649de835317f6be597efcbd3aad",
+      "src/graph_construction/expiration_diagnostic.py": "d9766f0fb8c2e8f9771a6c90b25972f5d49efa08caad05ffa75c80865dcd48a9",
+      "src/graph_construction/forecast_sampling.py": "7651f35bd3723f8f443b680200e5d4e45935ccac4970d485a3631178e6726103",
+      "src/graph_construction/graph_build.py": "60da7b31a053f0c84db60ec9bfba7741f4bdf660466ff811af1e4eb5943a9b3c",
+      "src/graph_construction/graph_loader.py": "2a1ef3d29f86c5d958948cdf18669125c1e6e6960a23f807633561054516e1be",
+      "src/graph_construction/graph_normalization.py": "d074dbffcdf6eb8838a650c50e2173934be849660c57491418afe29b4a90c94d",
+      "src/graph_construction/graph_reporting.py": "862f2bd0146c1b0cb02b2eda2cd6fa9bf1784709628d2345ff8fff1edbd01902",
+      "src/graph_construction/graph_validation.py": "2104a8ac5e315ad77bdb28b9b4305c47fb6c92fa09fdb5567a7736e3f754d821",
+      "src/graph_construction/hierarchical_alignment.py": "1795c557d0c0a45819be271a988a9d7a25eb6419892a1da7ebea516bd2598bdb",
+      "src/graph_construction/static_graph.py": "8a59e7e3fc919c35ab6b81cc55c4f9c47070d6567e8ff7901aa786ab8d9c8ea4",
+      "src/graph_construction/train_run_state.py": "dc9a4b74dcac059d5983dcfbff0b958780f36e97258387c8e34d8a3796369c7f",
+      "src/learning/data/batching.py": "72da2849eaad7771ba8205235612cd11e92bc83ee643985a733a9a4bf08239d1",
+      "src/learning/data/device_utils.py": "595e7aa10215188fdb85e1e954dca791e11d2caf84c7124c7bcfa28c1916c99b",
+      "src/learning/data/input_validation.py": "4f2b9b18110e9f9f72ab19914e3c045b8a46d8f719d881518bc4b72211fcc8f3",
+      "src/learning/data/supervision_adapter.py": "6f558cf0680db33bbf5eba74aea7326b8099858d67331c932cf943c35affb3d6",
+      "src/learning/data/temporal_adapter.py": "be59872c73c6ade5cc9d5c68a159874301df5af8d16ebbe1ae22c347f8fee854",
+      "src/learning/data/tensor_adapter.py": "e34a5620e0e3896896677769f139ebd674130afbd9181c47d9b8e4e08ed84d78",
+      "src/learning/models/edge_encoder.py": "dded2be271bb7ae3ab4834b56a360373fdee3dc8b420b441d315605bf65aba38",
+      "src/learning/models/event_temporal_encoder.py": "34036c6216b603d21e21946f930964574c8ba77b864a4b0b566dac7c5f079687",
+      "src/learning/models/gd_tcn.py": "72a75af67d676a9c8a3806741bac7b1e6666fc4598a0153ece97ac739c4acb89",
+      "src/learning/models/input_representation.py": "755045524f3821aefe19624b963d43e370fef8cba9052e8bf4ec9dc90fdbe4f7",
+      "src/learning/models/shgt.py": "e6bf00cece9f97dae77233fbb7002c1f1ac32a495b861e2f2156e3e965782a7d",
+      "src/learning/models/spatial_encoder.py": "fb533f66376e67e3d1ce96763dc224b89aa91dbd20181679e468c2ae21f03ac1",
+      "src/learning/models/spatial_temporal_fusion.py": "363f945c0471ffc21b4caa7d1a1ad0f5f62a8fe413f45d4145ffcb8036ccacef",
+      "src/learning/models/temporal_encoder.py": "3b52a5ca166b9418a0d7621fc661d9bdb998f84dc7b887d851f651312d38fbe7",
+      "src/learning/models/temporal_history.py": "28f382e9e66e4fefa57d07a134b98e6b7c4f5f66d35932722793eb1c96518f05",
+      "tests/test_spatial_encoder.py": "0aa886c2c7ec116c814c1466c6328832d233006b23972889449fe7331946febd",
+      "tests/test_spatial_temporal_fusion.py": "c1598d2ff2850f520dbbe337d8b3524c9abcd897ca4849aa25c943e7cf8b9542",
+      "tests/test_temporal_encoder.py": "f78a08aac82370bbd43ecef292f0ee2a353c543bce6fb05d69f560eb4c2a7875",
+      "tests/test_data_layer_validation.py": "b878c8678ec41934751a8f6512eab47211bcbdcc129cbf6920d95b655063cdd7",
+      "tests/test_dataset_audit.py": "d6660a39a83559cfd7a8d9a49c5f7c369330183b50cf96c956c00b8a39b8a7d4",
+      "tests/test_feature_engineering.py": "c1cd1d899d65377b12b2ee70f714e0cdc1a36cf6a1927123b1bf3e45c5bab7b2",
+      "tests/test_graph_construction.py": "e667dd7354c2989d5418dd639bc17b65b00c9010392db8793ddde1fe4c890889",
+      "tests/test_learning_adapter.py": "ad8b673b390773f787628c0b063f650d83809cc3643bccadd994ac1575298445",
+      "tests/test_preprocessing.py": "7417ece4cf99e07118f6dd931c1fc68090cde60f04f1c645aaf3f89a97f7e3e8"
+    },
+    "starting_files_checked": 86,
+    "starting_files_unchanged": 84,
+    "changed_starting_files": [
+      {
+        "path": "src/learning/models/spatial_encoder.py",
+        "before": "fb533f66376e67e3d1ce96763dc224b89aa91dbd20181679e468c2ae21f03ac1",
+        "after": "37c325885595583666eb34d7227b1e84544adbc85aa07213970d1b1385877389",
+        "reason": "Add an optional input for reusing the existing encoded edge tensors while preserving the default path."
+      },
+      {
+        "path": "src/learning/models/spatial_temporal_fusion.py",
+        "before": "363f945c0471ffc21b4caa7d1a1ad0f5f62a8fe413f45d4145ffcb8036ccacef",
+        "after": "9e9dd0b0310ccff22146221934b9c4f0ffa9cd96f983daa47ec6c323983a92a6",
+        "reason": "Add an optional input for reusing the existing encoded edge tensors while preserving the default path."
+      }
+    ],
+    "accepted_specifications_configurations_and_prior_evidence_unchanged": true
+  },
+  "scope_compliance": {
+    "external_dataset_added": false,
+    "dependency_installed": false,
+    "full_scale_training_performed": false,
+    "ablation_experiment_performed": false,
+    "task12_started": false,
+    "production_data_modified": false
+  },
+  "outstanding": [
+    "Task 11 review",
+    "Separate Task 12 authorization",
+    "Full-model runtime and training memory",
+    "Department CUDA compatibility",
+    "Baseline parity",
+    "Supervision throughput",
+    "Strict historical forecasting validity",
+    "Station-only weekly evidence",
+    "Independent departure provenance and physical dwell supervision",
+    "Repeated forecast correlation and conditional graph relationships"
+  ]
+}

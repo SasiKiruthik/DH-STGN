@@ -8,6 +8,7 @@ from torch import Tensor, nn
 from ..data.batching import GraphBatch
 from ..data.input_validation import NODE_WIDTHS, require
 from ..data.tensor_adapter import GraphInput
+from .edge_encoder import EdgeFeatures
 from .input_representation import NodeFeatures
 from .spatial_encoder import SpatialEncoder
 from .temporal_encoder import TemporalEncoder
@@ -95,11 +96,12 @@ class SpatialTemporalEncoder(nn.Module):
         self.temporal = TemporalEncoder(design)
         self.fusion = SpatialTemporalFusion(design)
 
-    def encode(self, inputs: GraphInput | GraphBatch, history: PreparedHistory | tuple[PreparedHistory, ...]):
+    def encode(self, inputs: GraphInput | GraphBatch, history: PreparedHistory | tuple[PreparedHistory, ...],
+               *, encoded: EdgeFeatures | None = None):
         """Produce ordered spatial and temporal rows with one current projection."""
         projector = self.spatial.input_representation
         current = projector(inputs.graph if isinstance(inputs, GraphBatch) else inputs)
-        spatial = self.spatial.encode_projected(inputs.graph, current)
+        spatial = self.spatial.encode_projected(inputs.graph, current, encoded=encoded)
         temporal = self.temporal.encode_projected(inputs, history, projector, current=current)
         return spatial, temporal
 

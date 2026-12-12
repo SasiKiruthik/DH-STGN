@@ -31,7 +31,13 @@ The dense optimization comparison used a subset of 192 runs and 192 stations. Th
 
 Task 10 was formally accepted on 12 December 2026. Tasks 1–10 are accepted and complete. The integrated encoder shares one current-input projection per pass across the spatial and temporal paths. Its 66,304 trainable parameters bring the unique Tasks 8–10 total to 1,912,044, exactly matching Task 7. The accepted evidence includes 140 passing tests, independent FP32 reference agreement, full integrated forward and backward diagnostics at four frozen cutoffs, independent two-graph batching and frozen-release integrity. [Acceptance record](PROGRESS.md#task-10-formal-acceptance--2026-12-12) · [Task 10 report](reports/learning/task10_spatial_temporal_fusion_report.md) · [Validation evidence](reports/learning/task10_spatial_temporal_fusion_report.json)
 
-The CPU timings and process working set describe bounded evaluation-mode diagnostics. Actual full-model runtime and training memory, department CUDA compatibility, baseline parity, supervision throughput and the documented scientific limitations remain open. Task 11 requires separate authorization.
+The CPU timings and process working set describe bounded evaluation-mode diagnostics. Actual full-model runtime and training memory, department CUDA compatibility, baseline parity, supervision throughput and the documented scientific limitations remain open.
+
+## Task 11 production adaptive bidirectional hierarchical fusion
+
+Task 11 was formally accepted on 12 December 2026. Tasks 1–11 are accepted and complete. The hierarchy follows the Task 7 equations, updates both directions simultaneously, and jointly normalizes eligible observed and scheduled edge instances. It preserves parallel scheduled occurrences and exact input rows for uncovered destinations. The accepted integration shares differentiable input and edge encoding and preserves the existing encoder interfaces and behavior. Task 11 adds 172,932 parameters for 2,084,976 unique Tasks 8–11 parameters. All 157 tests, both independent references, the A6–A8 switches and the full frozen diagnostics passed. [Acceptance record](PROGRESS.md#task-11-formal-acceptance--2026-12-12) · [Task 11 report](reports/learning/task11_hierarchical_fusion_report.md) · [Validation evidence](reports/learning/task11_hierarchical_fusion_report.json)
+
+The CPU profile used bounded diagnostic execution and preliminary timing samples. Its attention and gate summaries characterize randomly initialized models. Learned operational importance and causal interpretations remain unestablished. The documented training, compatibility, performance and scientific limitations remain open. Task 12 requires separate authorization.
 
 ## Approved research direction
 Title: Dynamic Heterogeneous Spatio-Temporal Graph Learning for Joint Train-Level and Station-Level Delay Prediction (DH-STGN).

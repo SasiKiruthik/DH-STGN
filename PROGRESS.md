@@ -534,5 +534,52 @@ git --no-optional-locks diff --check
 
 `git diff --check` passed. Git remained on `main` at `33f30eff23387c5835bddf7e4dd5d93f548785f4` with five modified tracked files, five untracked files and an empty index. Task 11, Adaptive Bidirectional Hierarchical Fusion, requires separate authorization.
 
+## Task 11 · Production adaptive bidirectional hierarchical fusion · 2026-12-12
+
+- Verified the formal acceptance records for Tasks 1–10 and matched the hierarchy equations, relation inventory and parameter total to the accepted Task 7 design. Started on `main` at `33f30eff23387c5835bddf7e4dd5d93f548785f4` with five tracked Task 10 paths modified and five Task 10 paths untracked.
+- Added `src/learning/models/hierarchical_fusion.py`, `tests/test_hierarchical_fusion.py`, `scripts/profile_hierarchical_fusion.py` and the Task 11 Markdown and JSON reports. Added optional encoded-edge arguments to `spatial_encoder.py` and `spatial_temporal_fusion.py` so SHGT and hierarchy reuse the same edge encoding. Updated this log, `PROJECT_CONTEXT.md` and `DEVELOPMENT_PLAN.md`.
+- Reconciled **86,466** trainable parameters per direction, **172,932** for Task 11 and **2,084,976** cumulative unique parameters. Each update reads the original Task 10 rows, preserves parallel visits and jointly normalizes incoming observed and scheduled instances. The independent FP32 reference and A6–A8 directional interface tests passed. The full suite passed **157 tests in 37.13 seconds**, including 17 Task 11 tests and all 140 previous tests, with one existing TorchScript deprecation warning.
+- Full frozen forward and backward checks passed at minutes **0**, **26**, **11,580** and **11,880**, and independent batching at 0 and 26 matched separate inference. Reference coverage was **1,307 of 4,735 stations** bottom-up and **1,341 of 1,341 trains** top-down, with a maximum attention sum error of **2.38e-7**. Visits **18,554** and **18,556** remained separate edge rows at minute 11,880. Both training cutoffs exercised finite, nonzero gradients in both hierarchy directions and the upstream components, including the shared edge encoder.
+- At minute 11,580, median hierarchy-only inference was **29.290 ms**. Integrated median inference, autograd forward and backward were **2,556.793 ms**, **2,572.181 ms** and **5,884.953 ms**. The highest process working set was **2,996.8 MiB** at minute 11,880. Reference estimated hierarchy work was **284,008,064 MACs**. All full-size and batch checks completed under the existing 2 GiB guard. [Task 11 report](reports/learning/task11_hierarchical_fusion_report.md) · [Validation evidence](reports/learning/task11_hierarchical_fusion_report.json)
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m pytest -q tests/test_hierarchical_fusion.py
+.\.venv\Scripts\python.exe -X utf8 -B -m pytest -q
+.\.venv\Scripts\python.exe -X utf8 -B scripts/profile_hierarchical_fusion.py --cutoff $cutoff --phase $phase --repeats 3 --output $output
+.\.venv\Scripts\python.exe -X utf8 -B scripts/profile_hierarchical_fusion.py --batch --repeats 3 --output $output
+.\.venv\Scripts\python.exe -X utf8 -B -m pip check
+.\.venv\Scripts\python.exe -X utf8 -B -c "import json; from scripts.validate_mathematical_design import frozen_integrity; print(json.dumps(frozen_integrity()))"
+Get-FileHash -ErrorAction Stop -Algorithm SHA256 -LiteralPath $task11InventoryPaths
+git --no-optional-locks status --short --branch --untracked-files=all
+git rev-parse HEAD
+git --no-optional-locks diff --cached --name-only
+git --no-optional-locks diff --check
+```
+
+Preflight and final frozen verification matched all 35 physical and logical production table fingerprints, five raw hashes, the architecture and pinned artifacts. Among 86 protected starting hashes, only the two additive encoder integration changes differed. Task 7 and previous validation evidence matched. Dependency integrity and the Git whitespace check passed. Git advanced independently to `f2c75e3ecb5c9037d23b57d10dd63216bca8b5f8` with the accepted Task 10 work. The final index is empty, and five modified tracked files and five untracked files contain the Task 11 changes.
+
+Task 11 is complete and awaiting review. Full-model runtime and training memory, department CUDA, baseline parity, supervision throughput and existing scientific limitations remain open. Task 12 requires separate authorization.
+
+## Task 11 formal acceptance · 2026-12-12
+
+- The user formally accepted Task 11, Adaptive Bidirectional Hierarchical Fusion, on 12 December 2026 (Asia/Kolkata). Tasks 1–11 are accepted and complete. This administrative update covers `PROGRESS.md`, `PROJECT_CONTEXT.md` and `DEVELOPMENT_PLAN.md`.
+- The review confirmed exact compliance with the accepted Task 7 equations. It accepted simultaneous bottom-up and top-down updates, joint normalization across eligible incoming relation instances, preserved parallel scheduled occurrences, exact identity fallback for uncovered destinations and shared differentiable input and edge encoding. The additive changes to `spatial_encoder.py` and `spatial_temporal_fusion.py` are accepted with their existing interfaces and behavior preserved.
+- The accepted counts are **172,932** new parameters and **2,084,976** cumulative unique parameters. All **157 automated tests** passed, including 17 Task 11 tests. Both independent mathematical references and A6–A8 directional switches passed. Full frozen forward and backward diagnostics passed at minutes **0**, **26**, **11,580** and **11,880**. Both training cutoffs produced finite, nonzero gradients through both directions and the upstream encoders. [Task 11 report](reports/learning/task11_hierarchical_fusion_report.md) · [Validation evidence](reports/learning/task11_hierarchical_fusion_report.json)
+- The reference hierarchy cost was **284,008,064 estimated MACs** and the maximum measured process working set was **2,996.8 MiB**. The CPU profile used bounded diagnostic execution and preliminary timing samples. Full-model training feasibility, department CUDA compatibility, baseline protocol parity and supervision throughput remain open.
+- Strict historical forecasting validity remains unverified. Independent departure provenance and physical dwell supervision remain unavailable. Weekly evidence remains limited to stations. Repeated forecast correlation and conditional graph relationships remain limitations. Attention and gate summaries describe randomly initialized models. Learned operational importance and causal interpretations remain unestablished.
+
+Frozen-release verification before and after the update matched all 35 physical and logical production table fingerprints, five raw input hashes, the approved architecture and pinned configurations, metadata and validation reports. SHA-256 hashes matched for all 91 protected files checked, including the Task 11 implementation, accepted specifications and prior validation evidence. This entry records the acceptance date while preserving the original review reports.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -c "import json; from scripts.validate_mathematical_design import frozen_integrity; print(json.dumps(frozen_integrity()))"
+Get-FileHash -ErrorAction Stop -Algorithm SHA256 -LiteralPath $task11AcceptancePaths
+git --no-optional-locks status --porcelain=v1 --branch --untracked-files=all
+git rev-parse HEAD
+git --no-optional-locks diff --cached --name-only
+git --no-optional-locks diff --check
+```
+
+`git diff --check` passed. Git remained on `main` at `f2c75e3ecb5c9037d23b57d10dd63216bca8b5f8` with five modified tracked files, five untracked files and an empty index. Task 12 requires separate authorization.
+
 ## Session log template
 Date / task / files changed / commands executed / observed output and tests / approved decisions / proposed decisions / blockers / next action.

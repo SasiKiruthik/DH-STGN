@@ -9,7 +9,7 @@ import yaml
 
 from ..data.input_validation import FrozenContract, require
 from ..data.tensor_adapter import GraphInput
-from .edge_encoder import EdgeEncoder
+from .edge_encoder import EdgeEncoder, EdgeFeatures
 from .input_representation import InputRepresentation, NodeFeatures
 from .shgt import SHGTLayer
 
@@ -35,9 +35,11 @@ class SpatialEncoder(nn.Module):
         graph = inputs.graph if isinstance(inputs, GraphInput) else inputs
         return self.encode_projected(graph, nodes)
 
-    def encode_projected(self, graph: HeteroData, nodes: NodeFeatures) -> NodeFeatures:
+    def encode_projected(
+        self, graph: HeteroData, nodes: NodeFeatures, *, encoded: EdgeFeatures | None = None,
+    ) -> NodeFeatures:
         """Apply the spatial layers to ordered rows from the shared input projection."""
-        edges = self.edge_encoder(graph)
+        edges = self.edge_encoder(graph) if encoded is None else encoded
         for layer in self.layers:
             nodes = layer(nodes, graph, edges)
         return nodes
