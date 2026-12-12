@@ -1,0 +1,1618 @@
+{
+  "validation_kind": "read_only_release_and_standalone_mathematics",
+  "specifications": {
+    "architecture": "reports/learning/mathematical_design.md",
+    "tensor_shapes": "reports/learning/model_tensor_shapes.md",
+    "departure": "reports/learning/unified_dwell_specification.md",
+    "protocol": "reports/learning/experimental_protocol.md",
+    "feasibility": "reports/learning/complexity_and_feasibility.md"
+  },
+  "model_config": {
+    "status": "proposed_for_task7_review",
+    "data_release": "dhstgn-data-rstgcn-v1",
+    "benchmark": "rstgcn_september_2024_retrospective",
+    "hidden_dim": 128,
+    "dropout": 0.1,
+    "activation": "GELU",
+    "normalization": "LayerNorm",
+    "layer_norm_epsilon": 1e-05,
+    "input": {
+      "node_widths": {
+        "train_node": 96,
+        "station_node": 101
+      },
+      "unknown_category_index": 0,
+      "embeddings": {
+        "train_service_category": {
+          "rows": 3494,
+          "width": 32
+        },
+        "current_station_category": {
+          "rows": 4578,
+          "width": 8
+        },
+        "station_code": {
+          "rows": 4736,
+          "width": 32
+        },
+        "station_zone": {
+          "rows": 18,
+          "width": 8
+        },
+        "day_of_week": {
+          "rows": 8,
+          "width": 8
+        },
+        "hour_of_day": {
+          "rows": 25,
+          "width": 8
+        },
+        "node_type": {
+          "rows": 2,
+          "width": 8
+        }
+      },
+      "elapsed_time_embedding": {
+        "input_dim": 3,
+        "output_dim": 8,
+        "period_minutes": 1440,
+        "log_scale_minutes": 43200
+      },
+      "projection_widths": {
+        "train_node": 152,
+        "station_node": 173
+      },
+      "edge_dim": 32,
+      "edge_widths": {
+        "connected_to": 5,
+        "latest_observed_at": 5,
+        "scheduled_to_visit": 12,
+        "observed_train": 5,
+        "scheduled_train": 12,
+        "potential_interaction": 12
+      }
+    },
+    "shgt": {
+      "layers": 2,
+      "heads": 4,
+      "head_dim": 32,
+      "feedforward_dim": 256,
+      "residual": true,
+      "attention_normalization": "all_incoming_edge_instances_per_destination_and_head"
+    },
+    "temporal": {
+      "strict_pre_issue": true,
+      "share_branch_parameters_across_node_types": true,
+      "convolution_kernel_size": 3,
+      "recent": {
+        "length": 12,
+        "stride_minutes": 60,
+        "dilations": [
+          1,
+          2,
+          4
+        ]
+      },
+      "daily": {
+        "length": 7,
+        "stride_minutes": 1440,
+        "dilations": [
+          1,
+          2
+        ]
+      },
+      "weekly": {
+        "length": 3,
+        "stride_minutes": 10080,
+        "dilations": [
+          1
+        ]
+      },
+      "event": {
+        "length": 8,
+        "elapsed_unit_minutes": 60,
+        "method": "gated_decay_recurrence"
+      },
+      "branch_pooling": "last_present",
+      "branch_fallback": "current_input_projection"
+    },
+    "hierarchical_fusion": {
+      "attention_dim": 64,
+      "bottom_up": [
+        "latest_observed_at",
+        "scheduled_to_visit"
+      ],
+      "top_down": [
+        "observed_train",
+        "scheduled_train"
+      ],
+      "update": "simultaneous"
+    },
+    "queries": {
+      "train_stop_steps": [
+        1,
+        2,
+        3
+      ],
+      "station_horizons_hours": [
+        1,
+        2,
+        3
+      ],
+      "horizon_embedding_dim": 8,
+      "train_scheduled_edge_width": 12,
+      "train_input_dim": 276,
+      "station_input_dim": 136,
+      "hidden_dims": [
+        128,
+        128
+      ]
+    },
+    "heads": {
+      "train_arrival": {
+        "distribution": "zero_inflated_lognormal",
+        "observation": "nearest_integer_minute"
+      },
+      "station_delay": {
+        "distribution": "zero_inflated_lognormal",
+        "observation": "continuous_mean_with_zero_atom"
+      },
+      "distribution_bounds": {
+        "zero_logit_abs": 12.0,
+        "log_location": [
+          -2.0,
+          9.0
+        ],
+        "log_scale": [
+          0.15,
+          1.5
+        ]
+      },
+      "interval_quantiles": [
+        0.05,
+        0.95
+      ],
+      "severe_delay": {
+        "threshold_reported_minutes_inclusive": 60,
+        "threshold_latent_minutes": 59.5,
+        "outputs": "explicit_logit_and_arrival_survival"
+      },
+      "train_departure": {
+        "mode": "reported_delay",
+        "fallback_additional_dwell_minutes": 0,
+        "adaptive_dwell": {
+          "hidden_dim": 64,
+          "outputs": [
+            "zero_logit",
+            "log_location",
+            "log_scale_raw",
+            "arrival_dependence_raw"
+          ],
+          "base_log_location": [
+            -3.0,
+            6.0
+          ],
+          "log_scale": [
+            0.1,
+            1.25
+          ],
+          "max_abs_arrival_dependence": 1.0,
+          "arrival_conditioning_scale_minutes": 60
+        }
+      }
+    },
+    "hierarchical_loss": {
+      "cohort_view": "actual",
+      "require_complete_cohort": true,
+      "correlation": 0.1,
+      "correlation_range": [
+        0.0,
+        1.0
+      ],
+      "variance_coefficient": 0.1,
+      "variance_floor_minutes_squared": 1.0,
+      "huber_delta": 1.0,
+      "stop_gradient_mean_denominator": true
+    }
+  },
+  "training_config": {
+    "status": "proposed_for_task7_review",
+    "training_authorized": false,
+    "dataset_release": "dhstgn-data-rstgcn-v1",
+    "partitions": {
+      "context": [
+        "2024-09-01T00:00",
+        "2024-09-08T00:00"
+      ],
+      "train": [
+        "2024-09-08T00:00",
+        "2024-09-24T02:00"
+      ],
+      "validation": [
+        "2024-09-24T02:00",
+        "2024-09-26T08:00"
+      ],
+      "test": [
+        "2024-09-26T08:00",
+        "2024-10-01T00:00"
+      ]
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "learning_rate": 0.0003,
+      "weight_decay": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "epsilon": 1e-08,
+      "clip_global_norm": 1.0
+    },
+    "schedule": {
+      "max_epochs": 50,
+      "early_stopping_patience_epochs": 8,
+      "warmup_epochs": 2,
+      "decay": "cosine",
+      "min_learning_rate": 3e-05
+    },
+    "loss_weights": {
+      "arrival": 1.0,
+      "station": 1.0,
+      "independent_departure": 0.0,
+      "severe_classification": 0.5,
+      "hierarchy": 0.1,
+      "severe_probability_consistency": 0.05
+    },
+    "hierarchy_epoch_weights": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.02,
+      "5": 0.04,
+      "6": 0.06,
+      "7": 0.08,
+      "8": 0.1
+    },
+    "sampling": {
+      "epoch_hourly": "one_pass_over_training_hourly_grid",
+      "epoch_events": "matched_number_from_seeded_rotating_training_event_permutation",
+      "train_family_weights": {
+        "hourly_joint": 0.5,
+        "event_driven": 0.5
+      },
+      "train_visit_weight": "inverse_eligible_training_issue_frequency_within_family",
+      "station_weight": "inverse_training_issue_frequency_per_station_target_hour_and_view",
+      "hierarchy_weight": "inverse_full_group_training_issue_frequency_per_station_target_hour_and_view",
+      "primary_station_view": "actual",
+      "validation_selection": "half_family_balanced_visit_macro_arrival_mae_plus_half_horizon_macro_station_mae"
+    },
+    "resource": {
+      "cpu_batch_size": 1,
+      "cpu_precision": "float32",
+      "cpu_threads": 4,
+      "data_loader_workers": 0,
+      "gradient_accumulation_graphs": 4,
+      "gpu_initial_batch_size": [
+        1,
+        2
+      ],
+      "gpu_mixed_precision": false
+    },
+    "seeds": [
+      42,
+      123,
+      2026
+    ]
+  },
+  "checks": {
+    "sparse_destination_head_normalization": "PASS",
+    "parallel_and_empty_messages": "PASS",
+    "causality_absence_and_receptive_field": "PASS",
+    "irregular_gap_and_fallback": "PASS",
+    "fusion_gradient_paths": "PASS",
+    "continuous_and_rounded_normalization": "PASS",
+    "finite_fp32_likelihood_moments_gradients": "PASS",
+    "quantile_order_and_inclusive_severe_probability": "PASS",
+    "largest_checked_reported_minutes": 4336,
+    "covariance_psd_and_average_variance": "PASS",
+    "empty_supervision_and_detached_floor": "PASS",
+    "complete_cohort_only_gradient": "PASS",
+    "dwell_delta_examples": [
+      23,
+      17,
+      20
+    ],
+    "signed_departure_example": -4,
+    "midnight_multi_day_and_masks": "PASS",
+    "frozen_dwell_gradient_and_paired_uncertainty": "PASS"
+  },
+  "parameters": {
+    "vocabularies": {
+      "current_station_category": {
+        "rows": 4578,
+        "width": 8
+      },
+      "train_service_category": {
+        "rows": 3494,
+        "width": 32
+      },
+      "day_of_week": {
+        "rows": 8,
+        "width": 8
+      },
+      "hour_of_day": {
+        "rows": 25,
+        "width": 8
+      },
+      "station_code": {
+        "rows": 4736,
+        "width": 32
+      },
+      "station_zone": {
+        "rows": 18,
+        "width": 8
+      }
+    },
+    "mask_widths": {
+      "train_node": {
+        "validity": 46,
+        "missing": 46,
+        "binary": 4
+      },
+      "station_node": {
+        "validity": 39,
+        "missing": 43,
+        "binary": 15
+      },
+      "connected_to": {
+        "validity": 2,
+        "missing": 2,
+        "binary": 1
+      },
+      "latest_observed_at": {
+        "validity": 2,
+        "missing": 2,
+        "binary": 1
+      },
+      "scheduled_to_visit": {
+        "validity": 5,
+        "missing": 5,
+        "binary": 2
+      },
+      "observed_train": {
+        "validity": 2,
+        "missing": 2,
+        "binary": 1
+      },
+      "scheduled_train": {
+        "validity": 5,
+        "missing": 5,
+        "binary": 2
+      },
+      "potential_interaction": {
+        "validity": 5,
+        "missing": 5,
+        "binary": 2
+      }
+    },
+    "components": {
+      "categorical_and_type_embeddings": 300408,
+      "elapsed_time_embedding": 32,
+      "node_projections_and_norms": 42368,
+      "edge_projections": 1824,
+      "shgt": 841264,
+      "regular_gated_temporal": 592896,
+      "event_recurrence": 66432,
+      "temporal_branch_weights": 516,
+      "spatial_temporal_fusion": 66304,
+      "bidirectional_hierarchical_fusion": 172932,
+      "query_horizon_embeddings": 48,
+      "train_query_mlp": 51968,
+      "station_query_mlp": 34048,
+      "train_arrival_head": 387,
+      "station_delay_head": 387,
+      "severe_delay_head": 129,
+      "reported_departure_arithmetic": 0
+    },
+    "trainable_reported_delay": 2171943,
+    "adaptive_dwell_increment": 8516,
+    "trainable_future_adaptive_dwell": 2180459
+  },
+  "observed_availability": {
+    "hourly_identity_availability": {
+      "context": {
+        "hourly_cutoffs": 168,
+        "active_run_cutoff_pairs": 182470,
+        "branches": {
+          "recent": {
+            "cutoffs_with_history": 167,
+            "steps": 1938,
+            "max_steps": 12,
+            "current_run_hits": 169623
+          },
+          "daily": {
+            "cutoffs_with_history": 144,
+            "steps": 504,
+            "max_steps": 6,
+            "current_run_hits": 23263
+          },
+          "weekly": {
+            "cutoffs_with_history": 0,
+            "steps": 0,
+            "max_steps": 0,
+            "current_run_hits": 0
+          },
+          "event": {
+            "cutoffs_with_history": 167,
+            "steps": 1336,
+            "max_steps": 8,
+            "current_run_hits": 182360
+          }
+        }
+      },
+      "train": {
+        "hourly_cutoffs": 386,
+        "active_run_cutoff_pairs": 468573,
+        "branches": {
+          "recent": {
+            "cutoffs_with_history": 386,
+            "steps": 4632,
+            "max_steps": 12,
+            "current_run_hits": 438129
+          },
+          "daily": {
+            "cutoffs_with_history": 386,
+            "steps": 2702,
+            "max_steps": 7,
+            "current_run_hits": 68690
+          },
+          "weekly": {
+            "cutoffs_with_history": 386,
+            "steps": 654,
+            "max_steps": 3,
+            "current_run_hits": 0
+          },
+          "event": {
+            "cutoffs_with_history": 386,
+            "steps": 3088,
+            "max_steps": 8,
+            "current_run_hits": 468321
+          }
+        }
+      },
+      "validation": {
+        "hourly_cutoffs": 54,
+        "active_run_cutoff_pairs": 64409,
+        "branches": {
+          "recent": {
+            "cutoffs_with_history": 54,
+            "steps": 648,
+            "max_steps": 12,
+            "current_run_hits": 60382
+          },
+          "daily": {
+            "cutoffs_with_history": 54,
+            "steps": 378,
+            "max_steps": 7,
+            "current_run_hits": 9424
+          },
+          "weekly": {
+            "cutoffs_with_history": 54,
+            "steps": 162,
+            "max_steps": 3,
+            "current_run_hits": 0
+          },
+          "event": {
+            "cutoffs_with_history": 54,
+            "steps": 432,
+            "max_steps": 8,
+            "current_run_hits": 64383
+          }
+        }
+      },
+      "test": {
+        "hourly_cutoffs": 112,
+        "active_run_cutoff_pairs": 134620,
+        "branches": {
+          "recent": {
+            "cutoffs_with_history": 112,
+            "steps": 1344,
+            "max_steps": 12,
+            "current_run_hits": 125661
+          },
+          "daily": {
+            "cutoffs_with_history": 112,
+            "steps": 784,
+            "max_steps": 7,
+            "current_run_hits": 19198
+          },
+          "weekly": {
+            "cutoffs_with_history": 112,
+            "steps": 336,
+            "max_steps": 3,
+            "current_run_hits": 0
+          },
+          "event": {
+            "cutoffs_with_history": 112,
+            "steps": 896,
+            "max_steps": 8,
+            "current_run_hits": 134548
+          }
+        }
+      }
+    },
+    "event_clock_availability": {
+      "context": {
+        "cutoffs": 9969,
+        "cutoffs_with_history": {
+          "recent": 9969,
+          "daily": 8640,
+          "weekly": 0,
+          "event": 9968
+        }
+      },
+      "train": {
+        "cutoffs": 23160,
+        "cutoffs_with_history": {
+          "recent": 23160,
+          "daily": 23160,
+          "weekly": 23160,
+          "event": 23160
+        }
+      },
+      "validation": {
+        "cutoffs": 3240,
+        "cutoffs_with_history": {
+          "recent": 3240,
+          "daily": 3240,
+          "weekly": 3240,
+          "event": 3240
+        }
+      },
+      "test": {
+        "cutoffs": 6720,
+        "cutoffs_with_history": {
+          "recent": 6720,
+          "daily": 6720,
+          "weekly": 6720,
+          "event": 6720
+        }
+      }
+    },
+    "sampled_anchors": {
+      "hourly_joint:0": {
+        "current_runs": 0,
+        "history_run_union": 0,
+        "branches": {
+          "recent": {
+            "steps": 0,
+            "offset_minutes": [],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "daily": {
+            "steps": 0,
+            "offset_minutes": [],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "weekly": {
+            "steps": 0,
+            "offset_minutes": [],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "event": {
+            "steps": 0,
+            "offset_minutes": [],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          }
+        }
+      },
+      "hourly_joint:8460": {
+        "current_runs": 1347,
+        "history_run_union": 7374,
+        "branches": {
+          "recent": {
+            "steps": 12,
+            "offset_minutes": [
+              -720,
+              -660,
+              -600,
+              -540,
+              -480,
+              -420,
+              -360,
+              -300,
+              -240,
+              -180,
+              -120,
+              -60
+            ],
+            "current_runs_with_history": 1253,
+            "current_run_present_cells": 8743
+          },
+          "daily": {
+            "steps": 5,
+            "offset_minutes": [
+              -7200,
+              -5760,
+              -4320,
+              -2880,
+              -1440
+            ],
+            "current_runs_with_history": 167,
+            "current_run_present_cells": 175
+          },
+          "weekly": {
+            "steps": 0,
+            "offset_minutes": [],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "event": {
+            "steps": 8,
+            "offset_minutes": [
+              -8,
+              -7,
+              -6,
+              -5,
+              -4,
+              -3,
+              -2,
+              -1
+            ],
+            "current_runs_with_history": 1347,
+            "current_run_present_cells": 10712
+          }
+        }
+      },
+      "hourly_joint:11580": {
+        "current_runs": 1341,
+        "history_run_union": 9247,
+        "branches": {
+          "recent": {
+            "steps": 12,
+            "offset_minutes": [
+              -720,
+              -660,
+              -600,
+              -540,
+              -480,
+              -420,
+              -360,
+              -300,
+              -240,
+              -180,
+              -120,
+              -60
+            ],
+            "current_runs_with_history": 1296,
+            "current_run_present_cells": 10025
+          },
+          "daily": {
+            "steps": 7,
+            "offset_minutes": [
+              -10080,
+              -8640,
+              -7200,
+              -5760,
+              -4320,
+              -2880,
+              -1440
+            ],
+            "current_runs_with_history": 208,
+            "current_run_present_cells": 222
+          },
+          "weekly": {
+            "steps": 1,
+            "offset_minutes": [
+              -10080
+            ],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "event": {
+            "steps": 8,
+            "offset_minutes": [
+              -8,
+              -7,
+              -6,
+              -5,
+              -4,
+              -3,
+              -2,
+              -1
+            ],
+            "current_runs_with_history": 1341,
+            "current_run_present_cells": 10715
+          }
+        }
+      },
+      "hourly_joint:11640": {
+        "current_runs": 1339,
+        "history_run_union": 9190,
+        "branches": {
+          "recent": {
+            "steps": 12,
+            "offset_minutes": [
+              -720,
+              -660,
+              -600,
+              -540,
+              -480,
+              -420,
+              -360,
+              -300,
+              -240,
+              -180,
+              -120,
+              -60
+            ],
+            "current_runs_with_history": 1328,
+            "current_run_present_cells": 10772
+          },
+          "daily": {
+            "steps": 7,
+            "offset_minutes": [
+              -10080,
+              -8640,
+              -7200,
+              -5760,
+              -4320,
+              -2880,
+              -1440
+            ],
+            "current_runs_with_history": 209,
+            "current_run_present_cells": 223
+          },
+          "weekly": {
+            "steps": 1,
+            "offset_minutes": [
+              -10080
+            ],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "event": {
+            "steps": 8,
+            "offset_minutes": [
+              -8,
+              -7,
+              -6,
+              -5,
+              -4,
+              -3,
+              -2,
+              -1
+            ],
+            "current_runs_with_history": 1339,
+            "current_run_present_cells": 10702
+          }
+        }
+      },
+      "hourly_joint:21660": {
+        "current_runs": 1306,
+        "history_run_union": 10533,
+        "branches": {
+          "recent": {
+            "steps": 12,
+            "offset_minutes": [
+              -720,
+              -660,
+              -600,
+              -540,
+              -480,
+              -420,
+              -360,
+              -300,
+              -240,
+              -180,
+              -120,
+              -60
+            ],
+            "current_runs_with_history": 1272,
+            "current_run_present_cells": 9817
+          },
+          "daily": {
+            "steps": 7,
+            "offset_minutes": [
+              -10080,
+              -8640,
+              -7200,
+              -5760,
+              -4320,
+              -2880,
+              -1440
+            ],
+            "current_runs_with_history": 192,
+            "current_run_present_cells": 207
+          },
+          "weekly": {
+            "steps": 2,
+            "offset_minutes": [
+              -20160,
+              -10080
+            ],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "event": {
+            "steps": 8,
+            "offset_minutes": [
+              -8,
+              -7,
+              -6,
+              -5,
+              -4,
+              -3,
+              -2,
+              -1
+            ],
+            "current_runs_with_history": 1305,
+            "current_run_present_cells": 10436
+          }
+        }
+      },
+      "hourly_joint:33180": {
+        "current_runs": 1284,
+        "history_run_union": 12148,
+        "branches": {
+          "recent": {
+            "steps": 12,
+            "offset_minutes": [
+              -720,
+              -660,
+              -600,
+              -540,
+              -480,
+              -420,
+              -360,
+              -300,
+              -240,
+              -180,
+              -120,
+              -60
+            ],
+            "current_runs_with_history": 1251,
+            "current_run_present_cells": 9858
+          },
+          "daily": {
+            "steps": 7,
+            "offset_minutes": [
+              -10080,
+              -8640,
+              -7200,
+              -5760,
+              -4320,
+              -2880,
+              -1440
+            ],
+            "current_runs_with_history": 198,
+            "current_run_present_cells": 205
+          },
+          "weekly": {
+            "steps": 3,
+            "offset_minutes": [
+              -30240,
+              -20160,
+              -10080
+            ],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "event": {
+            "steps": 8,
+            "offset_minutes": [
+              -8,
+              -7,
+              -6,
+              -5,
+              -4,
+              -3,
+              -2,
+              -1
+            ],
+            "current_runs_with_history": 1284,
+            "current_run_present_cells": 10257
+          }
+        }
+      },
+      "hourly_joint:33240": {
+        "current_runs": 1281,
+        "history_run_union": 12083,
+        "branches": {
+          "recent": {
+            "steps": 12,
+            "offset_minutes": [
+              -720,
+              -660,
+              -600,
+              -540,
+              -480,
+              -420,
+              -360,
+              -300,
+              -240,
+              -180,
+              -120,
+              -60
+            ],
+            "current_runs_with_history": 1273,
+            "current_run_present_cells": 10588
+          },
+          "daily": {
+            "steps": 7,
+            "offset_minutes": [
+              -10080,
+              -8640,
+              -7200,
+              -5760,
+              -4320,
+              -2880,
+              -1440
+            ],
+            "current_runs_with_history": 193,
+            "current_run_present_cells": 200
+          },
+          "weekly": {
+            "steps": 3,
+            "offset_minutes": [
+              -30240,
+              -20160,
+              -10080
+            ],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "event": {
+            "steps": 8,
+            "offset_minutes": [
+              -8,
+              -7,
+              -6,
+              -5,
+              -4,
+              -3,
+              -2,
+              -1
+            ],
+            "current_runs_with_history": 1281,
+            "current_run_present_cells": 10242
+          }
+        }
+      },
+      "hourly_joint:36480": {
+        "current_runs": 1256,
+        "history_run_union": 12138,
+        "branches": {
+          "recent": {
+            "steps": 12,
+            "offset_minutes": [
+              -720,
+              -660,
+              -600,
+              -540,
+              -480,
+              -420,
+              -360,
+              -300,
+              -240,
+              -180,
+              -120,
+              -60
+            ],
+            "current_runs_with_history": 1152,
+            "current_run_present_cells": 9677
+          },
+          "daily": {
+            "steps": 7,
+            "offset_minutes": [
+              -10080,
+              -8640,
+              -7200,
+              -5760,
+              -4320,
+              -2880,
+              -1440
+            ],
+            "current_runs_with_history": 162,
+            "current_run_present_cells": 175
+          },
+          "weekly": {
+            "steps": 3,
+            "offset_minutes": [
+              -30240,
+              -20160,
+              -10080
+            ],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "event": {
+            "steps": 8,
+            "offset_minutes": [
+              -8,
+              -7,
+              -6,
+              -5,
+              -4,
+              -3,
+              -2,
+              -1
+            ],
+            "current_runs_with_history": 1256,
+            "current_run_present_cells": 10021
+          }
+        }
+      },
+      "hourly_joint:43140": {
+        "current_runs": 1273,
+        "history_run_union": 12327,
+        "branches": {
+          "recent": {
+            "steps": 12,
+            "offset_minutes": [
+              -720,
+              -660,
+              -600,
+              -540,
+              -480,
+              -420,
+              -360,
+              -300,
+              -240,
+              -180,
+              -120,
+              -60
+            ],
+            "current_runs_with_history": 1197,
+            "current_run_present_cells": 9006
+          },
+          "daily": {
+            "steps": 7,
+            "offset_minutes": [
+              -10080,
+              -8640,
+              -7200,
+              -5760,
+              -4320,
+              -2880,
+              -1440
+            ],
+            "current_runs_with_history": 178,
+            "current_run_present_cells": 193
+          },
+          "weekly": {
+            "steps": 3,
+            "offset_minutes": [
+              -30240,
+              -20160,
+              -10080
+            ],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "event": {
+            "steps": 8,
+            "offset_minutes": [
+              -8,
+              -7,
+              -6,
+              -5,
+              -4,
+              -3,
+              -2,
+              -1
+            ],
+            "current_runs_with_history": 1273,
+            "current_run_present_cells": 10163
+          }
+        }
+      },
+      "event_driven:6": {
+        "current_runs": 1,
+        "history_run_union": 0,
+        "branches": {
+          "recent": {
+            "steps": 1,
+            "offset_minutes": [
+              -6
+            ],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "daily": {
+            "steps": 0,
+            "offset_minutes": [],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "weekly": {
+            "steps": 0,
+            "offset_minutes": [],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "event": {
+            "steps": 0,
+            "offset_minutes": [],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          }
+        }
+      },
+      "event_driven:14821": {
+        "current_runs": 1247,
+        "history_run_union": 9654,
+        "branches": {
+          "recent": {
+            "steps": 12,
+            "offset_minutes": [
+              -661,
+              -601,
+              -541,
+              -481,
+              -421,
+              -361,
+              -301,
+              -241,
+              -181,
+              -121,
+              -61,
+              -1
+            ],
+            "current_runs_with_history": 1235,
+            "current_run_present_cells": 10664
+          },
+          "daily": {
+            "steps": 7,
+            "offset_minutes": [
+              -10081,
+              -8641,
+              -7201,
+              -5761,
+              -4321,
+              -2881,
+              -1441
+            ],
+            "current_runs_with_history": 160,
+            "current_run_present_cells": 171
+          },
+          "weekly": {
+            "steps": 1,
+            "offset_minutes": [
+              -10081
+            ],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "event": {
+            "steps": 8,
+            "offset_minutes": [
+              -8,
+              -7,
+              -6,
+              -5,
+              -4,
+              -3,
+              -2,
+              -1
+            ],
+            "current_runs_with_history": 1235,
+            "current_run_present_cells": 9847
+          }
+        }
+      },
+      "event_driven:34351": {
+        "current_runs": 1312,
+        "history_run_union": 12649,
+        "branches": {
+          "recent": {
+            "steps": 12,
+            "offset_minutes": [
+              -691,
+              -631,
+              -571,
+              -511,
+              -451,
+              -391,
+              -331,
+              -271,
+              -211,
+              -151,
+              -91,
+              -31
+            ],
+            "current_runs_with_history": 1255,
+            "current_run_present_cells": 8884
+          },
+          "daily": {
+            "steps": 7,
+            "offset_minutes": [
+              -10111,
+              -8671,
+              -7231,
+              -5791,
+              -4351,
+              -2911,
+              -1471
+            ],
+            "current_runs_with_history": 153,
+            "current_run_present_cells": 162
+          },
+          "weekly": {
+            "steps": 3,
+            "offset_minutes": [
+              -30271,
+              -20191,
+              -10111
+            ],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "event": {
+            "steps": 8,
+            "offset_minutes": [
+              -8,
+              -7,
+              -6,
+              -5,
+              -4,
+              -3,
+              -2,
+              -1
+            ],
+            "current_runs_with_history": 1303,
+            "current_run_present_cells": 10389
+          }
+        }
+      },
+      "event_driven:38726": {
+        "current_runs": 1367,
+        "history_run_union": 12830,
+        "branches": {
+          "recent": {
+            "steps": 12,
+            "offset_minutes": [
+              -686,
+              -626,
+              -566,
+              -506,
+              -446,
+              -386,
+              -326,
+              -266,
+              -206,
+              -146,
+              -86,
+              -26
+            ],
+            "current_runs_with_history": 1315,
+            "current_run_present_cells": 9394
+          },
+          "daily": {
+            "steps": 7,
+            "offset_minutes": [
+              -10106,
+              -8666,
+              -7226,
+              -5786,
+              -4346,
+              -2906,
+              -1466
+            ],
+            "current_runs_with_history": 168,
+            "current_run_present_cells": 176
+          },
+          "weekly": {
+            "steps": 3,
+            "offset_minutes": [
+              -30266,
+              -20186,
+              -10106
+            ],
+            "current_runs_with_history": 0,
+            "current_run_present_cells": 0
+          },
+          "event": {
+            "steps": 8,
+            "offset_minutes": [
+              -8,
+              -7,
+              -6,
+              -5,
+              -4,
+              -3,
+              -2,
+              -1
+            ],
+            "current_runs_with_history": 1361,
+            "current_run_present_cells": 10848
+          }
+        }
+      }
+    },
+    "hierarchy_coverage": [
+      {
+        "view": "actual",
+        "split": "test",
+        "horizon_hours": 1,
+        "available": 98669,
+        "full": 75595,
+        "partial": 8036,
+        "full_singleton": 56255
+      },
+      {
+        "view": "actual",
+        "split": "test",
+        "horizon_hours": 2,
+        "available": 98574,
+        "full": 36451,
+        "partial": 13982,
+        "full_singleton": 27734
+      },
+      {
+        "view": "actual",
+        "split": "test",
+        "horizon_hours": 3,
+        "available": 98390,
+        "full": 12925,
+        "partial": 12069,
+        "full_singleton": 10533
+      },
+      {
+        "view": "actual",
+        "split": "train",
+        "horizon_hours": 1,
+        "available": 377817,
+        "full": 288701,
+        "partial": 34279,
+        "full_singleton": 209850
+      },
+      {
+        "view": "actual",
+        "split": "train",
+        "horizon_hours": 2,
+        "available": 377789,
+        "full": 139803,
+        "partial": 58725,
+        "full_singleton": 103809
+      },
+      {
+        "view": "actual",
+        "split": "train",
+        "horizon_hours": 3,
+        "available": 377747,
+        "full": 50631,
+        "partial": 51560,
+        "full_singleton": 40522
+      },
+      {
+        "view": "actual",
+        "split": "validation",
+        "horizon_hours": 1,
+        "available": 37321,
+        "full": 28227,
+        "partial": 2426,
+        "full_singleton": 22529
+      },
+      {
+        "view": "actual",
+        "split": "validation",
+        "horizon_hours": 2,
+        "available": 37318,
+        "full": 12911,
+        "partial": 4030,
+        "full_singleton": 10446
+      },
+      {
+        "view": "actual",
+        "split": "validation",
+        "horizon_hours": 3,
+        "available": 37298,
+        "full": 4560,
+        "partial": 3118,
+        "full_singleton": 3882
+      },
+      {
+        "view": "scheduled",
+        "split": "test",
+        "horizon_hours": 1,
+        "available": 98827,
+        "full": 62362,
+        "partial": 11601,
+        "full_singleton": 47381
+      },
+      {
+        "view": "scheduled",
+        "split": "test",
+        "horizon_hours": 2,
+        "available": 98708,
+        "full": 25759,
+        "partial": 14642,
+        "full_singleton": 20341
+      },
+      {
+        "view": "scheduled",
+        "split": "test",
+        "horizon_hours": 3,
+        "available": 98493,
+        "full": 8982,
+        "partial": 10618,
+        "full_singleton": 7534
+      },
+      {
+        "view": "scheduled",
+        "split": "train",
+        "horizon_hours": 1,
+        "available": 378187,
+        "full": 233611,
+        "partial": 50416,
+        "full_singleton": 174664
+      },
+      {
+        "view": "scheduled",
+        "split": "train",
+        "horizon_hours": 2,
+        "available": 378151,
+        "full": 97438,
+        "partial": 61502,
+        "full_singleton": 75930
+      },
+      {
+        "view": "scheduled",
+        "split": "train",
+        "horizon_hours": 3,
+        "available": 378108,
+        "full": 34414,
+        "partial": 44962,
+        "full_singleton": 28544
+      },
+      {
+        "view": "scheduled",
+        "split": "validation",
+        "horizon_hours": 1,
+        "available": 37335,
+        "full": 23708,
+        "partial": 3205,
+        "full_singleton": 19047
+      },
+      {
+        "view": "scheduled",
+        "split": "validation",
+        "horizon_hours": 2,
+        "available": 37332,
+        "full": 9602,
+        "partial": 3971,
+        "full_singleton": 7901
+      },
+      {
+        "view": "scheduled",
+        "split": "validation",
+        "horizon_hours": 3,
+        "available": 37308,
+        "full": 3295,
+        "partial": 2636,
+        "full_singleton": 2817
+      }
+    ],
+    "run_activity_span_max_minutes": 4901,
+    "same_run_weekly_overlap_possible": false,
+    "irregular_event_example": {
+      "anchor_minutes": 22,
+      "cutoff_minutes": [
+        6,
+        9,
+        11,
+        21
+      ]
+    }
+  },
+  "feasibility": {
+    "reference_cutoff_minute": 11580,
+    "nodes": {
+      "train": 1341,
+      "station": 4735
+    },
+    "edges": {
+      "connected_to": 18672,
+      "latest_observed_at": 1341,
+      "scheduled_to_visit": 3938,
+      "observed_train": 1341,
+      "scheduled_train": 3938,
+      "potential_interaction": 4486
+    },
+    "train_queries": 3938,
+    "station_queries_per_primary_view": 14205,
+    "timeline_steps": 28,
+    "history_run_union": 9247,
+    "fp32_bytes": {
+      "current_x_and_edge_attr": 3448340,
+      "raw_history_full_union": 152986064,
+      "raw_history_current_axis": 67980752,
+      "projected_history_current_axis": 87105536,
+      "one_attention_edge_value_buffer": 17262592,
+      "one_attention_score_buffer": 539456,
+      "one_activation_per_regular_layer_position": 158656512,
+      "parameter_weights": 8687772,
+      "parameter_gradients": 8687772,
+      "adamw_moments": 17375544
+    },
+    "regular_tcn_forward_dense_mac": 30462050304,
+    "supervision_benchmark_ms": {
+      "median_ms": 600.119,
+      "p95_ms": 645.818,
+      "repetitions": 5
+    }
+  },
+  "integrity": {
+    "release": "dhstgn-data-rstgcn-v1",
+    "status": "accepted_and_frozen",
+    "manifest_sha256": "309a5f6234712e2c3269847668cbd2e6398deba58dbed73f34d00df20d3d6f27",
+    "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+    "tables_by_stage": {
+      "task2": 4,
+      "task3": 14,
+      "task4": 17
+    },
+    "raw_files": 5,
+    "validation_reports": 5,
+    "preflight_and_final": "PASS"
+  },
+  "status": "design_complete_awaiting_review",
+  "review_date": "2026-12-11",
+  "timezone": "Asia/Kolkata",
+  "environment": {
+    "python": "3.12.2",
+    "torch": "2.15.0+cpu",
+    "pyg": "2.8.1",
+    "device": "cpu",
+    "torch_threads": 4,
+    "cuda_available": false,
+    "pip_check": "No broken requirements found."
+  },
+  "automated_tests": {
+    "command": ".\\.venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests/test_learning_adapter.py tests/test_data_layer_validation.py tests/test_dataset_audit.py tests/test_feature_engineering.py tests/test_graph_construction.py tests/test_preprocessing.py",
+    "preflight": {
+      "passed": 95,
+      "seconds": 14.92
+    },
+    "final": {
+      "passed": 95,
+      "seconds": 16.27,
+      "warnings": 1
+    }
+  },
+  "known_limitations": [
+    "Independent physical dwell supervision is unavailable.",
+    "Strict historical forecasting eligibility is zero; the release is retrospective.",
+    "Weekly evidence is limited to station histories.",
+    "Predictive distribution suitability requires experimental validation.",
+    "Within-cohort correlation estimation requires validation.",
+    "Realized cohort selection can change the meaning of uncertainty consistency.",
+    "Original baseline protocol parity remains subject to verification.",
+    "Department CUDA compatibility is unverified.",
+    "Full model training memory and runtime remain unverified.",
+    "Research novelty and prediction superiority remain unestablished."
+  ],
+  "task8_gate": "Wait for review and separate user authorization of production input representation and SHGT.",
+  "files_created": [
+    "reports/learning/mathematical_design.md",
+    "reports/learning/mathematical_design.json",
+    "reports/learning/model_tensor_shapes.md",
+    "reports/learning/experimental_protocol.md",
+    "reports/learning/complexity_and_feasibility.md",
+    "reports/learning/unified_dwell_specification.md",
+    "configs/model_design.yaml",
+    "configs/training_initial.yaml",
+    "scripts/validate_mathematical_design.py"
+  ],
+  "files_updated": [
+    "PROGRESS.md",
+    "PROJECT_CONTEXT.md",
+    "DEVELOPMENT_PLAN.md"
+  ],
+  "starting_git_commit": "e8380fc7dcc9afcbf0e5f5fa0825f5ef8975983d"
+}

@@ -1,0 +1,10 @@
+# Bounded local compatibility checks. Production training settings are deferred.
+device: cpu
+dtype: float32
+torch_num_threads: 4
+dataloader_num_workers: 0
+initial_batch_size: 1
+maximum_initial_smoke_test_batch_size: 2
+mixed_precision: false
+pin_memory: false
+full_training_enabled: false

@@ -302,13 +302,85 @@ Before the integrated run, inline commands using `& '.\.venv\Scripts\python.exe'
 
 Hash verification ran as an inline PowerShell here-string piped to `& '.\.venv\Scripts\python.exe' -X utf8 -B -` using `Release.verify(logical=True)` and `sha`. Read-only Git checks used `git --no-optional-locks status --short --branch`, `git rev-parse HEAD`, `git --no-optional-locks ls-files --stage -z` and `git --no-optional-locks diff --check`.
 
-## Blockers and next action
+## Task 5 handoff at release acceptance
 
 The Data & Preparation Layer is accepted and frozen. Await the separately approved mathematical design and implementation prompt before beginning Learning & Prediction. The three deferred checks cover the CPU PyTorch/PyG adapter, baseline protocol parity, and Learning-phase architecture and uncertainty settings.
 
-## Handoff for ChatGPT
+### Frozen release constraints
 
 Tasks 1–5 are accepted. Once Learning & Prediction is separately authorized, use the frozen release manifest, exact model input contract and separate supervision APIs. Keep the RSTGCN-only dataset, six-hour cutoff-local policy, full-cohort consistency mask, separate reported departure provenance and all four prediction heads. [Release manifest](configs/data_layer_release.json) · [Learning-phase handoff](reports/data_audit/learning_phase_handoff.md)
+
+## Task 6 · CPU PyTorch/PyG input compatibility · accepted and complete · 2026-12-11
+
+- The user formally accepted Task 6 on 11 December 2026 (Asia/Kolkata) after reviewing the CPU compatibility report, tensor input contract and progress log. Recorded acceptance in `PROGRESS.md`, `PROJECT_CONTEXT.md` and `DEVELOPMENT_PLAN.md`.
+- Completed the authorized Task 6 interface and reached its review gate. The work began on clean `main` at `e8380fc7dcc9afcbf0e5f5fa0825f5ef8975983d`. The accepted release remains `dhstgn-data-rstgcn-v1` and stays frozen for the RSTGCN September 2024 benchmark.
+- Added `src/learning/data/` modules for exact graph tensors, separate train, station and hierarchical supervision, identity-based temporal history, PyG batching and device transfer. Added `configs/learning_cpu.yaml`, both `requirements-learning*.txt` files, `scripts/validate_learning_environment.py`, `tests/test_learning_adapter.py` and the four reports under `reports/learning/`. Recorded Task 6 state in `PROJECT_CONTEXT.md` and `DEVELOPMENT_PLAN.md`.
+- Verified Windows `.venv` Python 3.12.2, PyTorch 2.15.0+cpu, PyG 2.8.1 and pip 26.3. PyTorch defaulted to 12 CPU threads. The diagnostic entry used four CPU threads, zero data-loader workers and batches of one or two. CPU device transfers and unavailable-CUDA errors passed.
+- Reconciled 13 real snapshots across all chronological splits. Graph tensors had train width 96, station width 101 and relation widths 5/5/12/5/12/12. Source and destination offsets, stable identities, parallel visit preservation, exact target references and cross-sample isolation passed. The four history branches retained candidate-run presence and elapsed offsets, including an irregular event sequence.
+- Synthetic and bounded real training HGTConv forward/backward checks passed with finite values and gradients. Masked real gathers selected 3,037 train arrivals and 4,560 station targets across both views. Median real forward and backward times were 28.847 and 32.422 ms. Peak diagnostic process RSS was 3,084.8 MiB, with 3,448,340 numerical graph tensor bytes at training minute 11,580.
+- The original 63 tests passed before implementation. The final suite passed 95 tests, including 32 for Task 6. An earlier repeat stopped at the fixture guard when available RAM fell below 2 GiB. Available memory recovered to 3,346 MiB and the final run passed with the learning tests first. `pip check` passed before and after. Verified the before and after SHA-256 of the accepted release manifest and all 35 physical and logical Parquet fingerprints, the architecture, five raw files and every metadata and report pin. No dependencies were installed, and no dataset rebuild, model training, commit or push occurred.
+
+```powershell
+git --no-optional-locks status --short --branch
+git rev-parse HEAD
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider tests/test_learning_adapter.py
+.\.venv\Scripts\python.exe scripts/validate_learning_environment.py --output reports/learning/task6_environment_report.json
+.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider tests/test_learning_adapter.py tests/test_data_layer_validation.py tests/test_dataset_audit.py tests/test_feature_engineering.py tests/test_graph_construction.py tests/test_preprocessing.py
+git diff --check
+```
+
+Before implementation, an inline Python check called `Release.verify(logical=True)` and compared its inventory against all accepted freeze pins. The Task 6 validation script repeated the same checks. The freeze manifest SHA-256 matched `309a5f6234712e2c3269847668cbd2e6398deba58dbed73f34d00df20d3d6f27`. The architecture SHA-256 matched `3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112`.
+
+The benchmark remains retrospective and strict historical forecasting eligibility is zero. Independent departure provenance and identifiable physical dwell residuals are unavailable. Repeated forecasts are correlated. Timetable, run state and interactions remain conditional, and direct full-station consistency requires complete membership. The approved architecture, four prediction heads and Passenger and Admin application deliverables remain in force. [Validation report](reports/learning/task6_environment_report.md) · [Tensor contract](reports/learning/tensor_input_contract.md)
+
+The bounded CPU benchmark measured supervision retrieval, validation and tensor conversion at 600.119 ms median and 645.818 ms p95 across five repetitions. The compatibility check passed. The retrieval latency may limit future training throughput. [CPU benchmark](reports/learning/task6_environment_report.md#cpu-timing-and-memory)
+
+For acceptance, `& '.\.venv\Scripts\python.exe' -X utf8 -B -` ran an inline read-only check using `Release.verify(logical=True)`. The physical and logical fingerprints of all 35 Parquet tables matched the accepted inventory. The freeze manifest remained `accepted_and_frozen` and its recorded SHA-256 matched. The architecture, five raw files, upstream manifests, configuration, metadata and pinned validation reports also matched. `.\.venv\Scripts\python.exe -m pip check` reported no broken requirements. `git --no-optional-locks diff --check` passed. The test and HGTConv results above are from the reviewed Task 6 runs.
+
+At Task 6 acceptance, department CUDA validation, baseline protocol parity and production mathematical design were pending.
+
+## Task 7 · Learning & Prediction mathematical design · complete and awaiting review · 2026-12-11
+
+- The user authorized the design and initial experimental hyperparameters. Tasks 1–6 remain accepted. Task 7 is ready for review, with the proposed settings recorded separately from the approved architecture and frozen September 2024 data.
+- Created `reports/learning/mathematical_design.md`, `mathematical_design.json`, `model_tensor_shapes.md`, `experimental_protocol.md`, `complexity_and_feasibility.md` and `unified_dwell_specification.md`. Added `configs/model_design.yaml`, `configs/training_initial.yaml` and the standalone `scripts/validate_mathematical_design.py`. Updated this log, `PROJECT_CONTEXT.md` and `DEVELOPMENT_PLAN.md`.
+- The initial design uses frozen widths 96 and 101, latent width 128, six sparse relations and separate 12/7/3/8-position recent/daily/weekly/event windows. The proposed model counts 2,171,943 trainable parameters on RSTGCN. A verified future adaptive dwell mode would add 8,516 parameters. Synthetic dwell checks produced departures of 23, 17 and 20 minutes for the increased, reduced and unchanged cases, with rollover, signed deviation, missingness and gradient gates verified.
+- All 720 hourly anchors and 43,089 indexed event clocks were inspected. Candidate-run identity coverage on all hourly anchors and bounded event samples confirms sparse daily evidence. No current run can have a weekly presence because the largest frozen activity span is 4,901 minutes. Weekly station evidence is available but limited. At reference train minute 11,580 the history union is 9,247 runs, and the regular dense temporal forward estimate is 30.46B MAC per graph. Supervision retrieval remains a potential training bottleneck at 600.119 ms median and 645.818 ms p95 from Task 6.
+- The mathematical checks passed for shapes and vocabularies, sparse attention, causality and masks, finite rounded/continuous probability math and gradients, severe thresholding, complete-cohort aggregation, and the unified dwell and uncertainty identities. Existing tests passed preflight (95 in 14.92 s) and at the review gate (95 in 16.27 s). The same dependency deprecation warning appeared in both runs. `pip check` found no broken requirements. Python 3.12.2, PyTorch 2.15.0+cpu and PyG 2.8.1 were confirmed.
+- `Release.verify(logical=True)` matched the frozen physical and logical fingerprints for 35 tables, hashes for five raw files, the diagram and all pinned metadata and reports before and after design work. The frozen manifest remains `accepted_and_frozen` with SHA-256 `309a5f6234712e2c3269847668cbd2e6398deba58dbed73f34d00df20d3d6f27`. The architecture SHA-256 is `3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112`. No production neural modules, training runs, external datasets, dependency installations, commits or pushes were introduced.
+
+```powershell
+git --no-optional-locks status --short --branch
+git rev-parse HEAD
+.\.venv\Scripts\python.exe -B -c "import sys,torch,torch_geometric; print(sys.version.split()[0], torch.__version__, torch_geometric.__version__, torch.cuda.is_available())"
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_learning_adapter.py tests/test_data_layer_validation.py tests/test_dataset_audit.py tests/test_feature_engineering.py tests/test_graph_construction.py tests/test_preprocessing.py
+.\.venv\Scripts\python.exe -X utf8 -B scripts/validate_mathematical_design.py --output reports/learning/mathematical_design.json
+.\.venv\Scripts\python.exe -B -m pip check
+git --no-optional-locks diff --check
+```
+
+Preflight also ran an inline read-only `Release.verify(logical=True)` plus freeze-pin comparison through `.\.venv\Scripts\python.exe -X utf8 -B -`. The standalone script repeated the integrity checks at the review gate.
+
+Independent physical dwell supervision is unavailable, the data remains retrospective, repeated forecasts are correlated and graph relations remain conditional proxies. Weekly support, distribution suitability, residual correlation and realized cohort selection limit interpretation. Baseline parity, department CUDA, full training memory/runtime, novelty and predictive superiority remain unresolved. Await Task 7 review and separate authorization for Task 8 production input representation and SHGT. [Review report](reports/learning/complexity_and_feasibility.md) · [Task 7 mathematical design](reports/learning/mathematical_design.md)
+
+## Task 7 final review refinements · 2026-12-12
+
+- Recorded the review refinements in `reports/learning/mathematical_design.md`, `reports/learning/experimental_protocol.md`, `reports/learning/complexity_and_feasibility.md` and this log. The approved architecture, heads, dwell mechanism, dataset, initial width and attention settings, and Passenger and Admin deliverables remain in force.
+- Specified bounded same-run history gathering and equivalent skipping of all-masked temporal branches by sample and node type. Weekly train work is skipped while available weekly station history remains trainable. The recent window stays at 12 positions with 15 as a sensitivity experiment.
+- Recorded 772 training graph executions and 193 optimizer updates per complete epoch, 38,600 graph executions per complete 50-epoch seed and 115,800 across three seeds. Documented the seven-stage future GPU profiling procedure and distinguished planning estimates from Task 6 diagnostic measurements and pending full-model measurements. Supervision retrieval remains a potential bottleneck.
+- Specified per-graph backward with globally normalized update coefficients, extreme-parameter likelihood gradient checks, reported-scale train scoring and separate latent summaries. Added hierarchy diagnostics for per-horizon loss and gradients, complete-cohort coverage, singleton versus multi-train results, individual tasks with and without regularization, and realized cohort selection.
+
+```powershell
+git --no-optional-locks status --short --branch
+git rev-parse HEAD
+.\.venv\Scripts\python.exe -X utf8 -B scripts/validate_mathematical_design.py
+git --no-optional-locks diff --check
+```
+
+The standalone validator passed dimensions, numerical checks and the frozen physical and logical fingerprints for all 35 tables, including checks against raw file, architecture, metadata and report pins. An inline PyTorch fixture passed via `.\.venv\Scripts\python.exe -X utf8 -B -`. It verified the workload counts, 12/15 recent-window specification, full versus bounded same-run gathers, masked weekly train output with available station history, and equality of separate backward passes with the globally normalized update for empty-cutoff and short-update cases.
+
+Formal Task 7 acceptance and separate Task 8 authorization remain pending. Full-model runtime and memory, department CUDA, baseline parity and the stated scientific limitations remain open. [Feasibility and review report](reports/learning/complexity_and_feasibility.md)
 
 ## Session log template
 Date / task / files changed / commands executed / observed output and tests / approved decisions / proposed decisions / blockers / next action.

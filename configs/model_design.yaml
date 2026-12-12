@@ -1,0 +1,87 @@
+status: proposed_for_task7_review
+data_release: dhstgn-data-rstgcn-v1
+benchmark: rstgcn_september_2024_retrospective
+hidden_dim: 128
+dropout: 0.1
+activation: GELU
+normalization: LayerNorm
+layer_norm_epsilon: 0.00001
+input:
+  node_widths: {train_node: 96, station_node: 101}
+  unknown_category_index: 0
+  embeddings:
+    train_service_category: {rows: 3494, width: 32}
+    current_station_category: {rows: 4578, width: 8}
+    station_code: {rows: 4736, width: 32}
+    station_zone: {rows: 18, width: 8}
+    day_of_week: {rows: 8, width: 8}
+    hour_of_day: {rows: 25, width: 8}
+    node_type: {rows: 2, width: 8}
+  elapsed_time_embedding: {input_dim: 3, output_dim: 8, period_minutes: 1440, log_scale_minutes: 43200}
+  projection_widths: {train_node: 152, station_node: 173}
+  edge_dim: 32
+  edge_widths:
+    connected_to: 5
+    latest_observed_at: 5
+    scheduled_to_visit: 12
+    observed_train: 5
+    scheduled_train: 12
+    potential_interaction: 12
+shgt:
+  layers: 2
+  heads: 4
+  head_dim: 32
+  feedforward_dim: 256
+  residual: true
+  attention_normalization: all_incoming_edge_instances_per_destination_and_head
+temporal:
+  strict_pre_issue: true
+  share_branch_parameters_across_node_types: true
+  convolution_kernel_size: 3
+  recent: {length: 12, stride_minutes: 60, dilations: [1, 2, 4]}
+  daily: {length: 7, stride_minutes: 1440, dilations: [1, 2]}
+  weekly: {length: 3, stride_minutes: 10080, dilations: [1]}
+  event: {length: 8, elapsed_unit_minutes: 60, method: gated_decay_recurrence}
+  branch_pooling: last_present
+  branch_fallback: current_input_projection
+hierarchical_fusion:
+  attention_dim: 64
+  bottom_up: [latest_observed_at, scheduled_to_visit]
+  top_down: [observed_train, scheduled_train]
+  update: simultaneous
+queries:
+  train_stop_steps: [1, 2, 3]
+  station_horizons_hours: [1, 2, 3]
+  horizon_embedding_dim: 8
+  train_scheduled_edge_width: 12
+  train_input_dim: 276
+  station_input_dim: 136
+  hidden_dims: [128, 128]
+heads:
+  train_arrival: {distribution: zero_inflated_lognormal, observation: nearest_integer_minute}
+  station_delay: {distribution: zero_inflated_lognormal, observation: continuous_mean_with_zero_atom}
+  distribution_bounds: {zero_logit_abs: 12.0, log_location: [-2.0, 9.0], log_scale: [0.15, 1.5]}
+  interval_quantiles: [0.05, 0.95]
+  severe_delay:
+    threshold_reported_minutes_inclusive: 60
+    threshold_latent_minutes: 59.5
+    outputs: explicit_logit_and_arrival_survival
+  train_departure:
+    mode: reported_delay
+    fallback_additional_dwell_minutes: 0
+    adaptive_dwell:
+      hidden_dim: 64
+      outputs: [zero_logit, log_location, log_scale_raw, arrival_dependence_raw]
+      base_log_location: [-3.0, 6.0]
+      log_scale: [0.1, 1.25]
+      max_abs_arrival_dependence: 1.0
+      arrival_conditioning_scale_minutes: 60
+hierarchical_loss:
+  cohort_view: actual
+  require_complete_cohort: true
+  correlation: 0.1
+  correlation_range: [0.0, 1.0]
+  variance_coefficient: 0.1
+  variance_floor_minutes_squared: 1.0
+  huber_delta: 1.0
+  stop_gradient_mean_denominator: true

@@ -1,0 +1,1313 @@
+{
+  "schema": "dhstgn-task6-tensor-input-v1",
+  "release": "dhstgn-data-rstgcn-v1",
+  "frozen_contract": {
+    "path": "reports/data_audit/model_input_contract.json",
+    "sha256": "00e029e479fe052fc49949cd805c7416d35a0cde8a205d51ac1b6d077956daf0"
+  },
+  "graph_schema": {
+    "path": "data/graphs/rstgcn_v1/graph_schema.json",
+    "sha256": "4d78c3f7369d33bd6cadf551c14758c0121d5a99f6a36d9d2b3ea0e0547d3df0"
+  },
+  "split_boundaries": {
+    "context": [
+      "2024-09-01 00:00",
+      "2024-09-08 00:00"
+    ],
+    "test": [
+      "2024-09-26 08:00",
+      "2024-10-01 00:00"
+    ],
+    "train": [
+      "2024-09-08 00:00",
+      "2024-09-24 02:00"
+    ],
+    "validation": [
+      "2024-09-24 02:00",
+      "2024-09-26 08:00"
+    ]
+  },
+  "nodes": {
+    "train_node": {
+      "x": {
+        "dtype": "float32",
+        "shape": [
+          "node_count",
+          96
+        ],
+        "columns": [
+          "latest_arrival_delay_minutes",
+          "latest_arrival_delay_minutes__missing",
+          "route_position",
+          "route_position__missing",
+          "scheduled_route_stops",
+          "scheduled_route_stops__missing",
+          "scheduled_progress_ratio",
+          "scheduled_progress_ratio__missing",
+          "scheduled_distance_km",
+          "scheduled_distance_km__missing",
+          "remaining_scheduled_distance_km",
+          "remaining_scheduled_distance_km__missing",
+          "remaining_scheduled_stops",
+          "remaining_scheduled_stops__missing",
+          "scheduled_dwell_minutes",
+          "scheduled_dwell_minutes__missing",
+          "scheduled_running_minutes",
+          "scheduled_running_minutes__missing",
+          "station_occurrence",
+          "station_occurrence__missing",
+          "run_delay_change_count",
+          "run_delay_change_count__missing",
+          "run_latest_delay_change_minutes",
+          "run_latest_delay_change_minutes__missing",
+          "run_mean_delay_change_minutes",
+          "run_mean_delay_change_minutes__missing",
+          "observation_age_minutes",
+          "observation_age_minutes__missing",
+          "route_position_valid",
+          "is_origin",
+          "is_destination",
+          "present",
+          "historical_arrival_count",
+          "historical_arrival_count__missing",
+          "historical_mean_minutes",
+          "historical_mean_minutes__missing",
+          "historical_std_minutes",
+          "historical_std_minutes__missing",
+          "historical_max_minutes",
+          "historical_max_minutes__missing",
+          "historical_median_minutes",
+          "historical_median_minutes__missing",
+          "historical_delayed_ratio",
+          "historical_delayed_ratio__missing",
+          "historical_severe_ratio",
+          "historical_severe_ratio__missing",
+          "rolling_1h_mean_minutes",
+          "rolling_1h_mean_minutes__missing",
+          "rolling_1h_std_minutes",
+          "rolling_1h_std_minutes__missing",
+          "rolling_1h_max_minutes",
+          "rolling_1h_max_minutes__missing",
+          "rolling_1h_count",
+          "rolling_1h_count__missing",
+          "rolling_1h_severe_ratio",
+          "rolling_1h_severe_ratio__missing",
+          "rolling_3h_mean_minutes",
+          "rolling_3h_mean_minutes__missing",
+          "rolling_3h_std_minutes",
+          "rolling_3h_std_minutes__missing",
+          "rolling_3h_max_minutes",
+          "rolling_3h_max_minutes__missing",
+          "rolling_3h_count",
+          "rolling_3h_count__missing",
+          "rolling_3h_severe_ratio",
+          "rolling_3h_severe_ratio__missing",
+          "rolling_6h_mean_minutes",
+          "rolling_6h_mean_minutes__missing",
+          "rolling_6h_std_minutes",
+          "rolling_6h_std_minutes__missing",
+          "rolling_6h_max_minutes",
+          "rolling_6h_max_minutes__missing",
+          "rolling_6h_count",
+          "rolling_6h_count__missing",
+          "rolling_6h_severe_ratio",
+          "rolling_6h_severe_ratio__missing",
+          "rolling_24h_mean_minutes",
+          "rolling_24h_mean_minutes__missing",
+          "rolling_24h_std_minutes",
+          "rolling_24h_std_minutes__missing",
+          "rolling_24h_max_minutes",
+          "rolling_24h_max_minutes__missing",
+          "rolling_24h_count",
+          "rolling_24h_count__missing",
+          "rolling_24h_severe_ratio",
+          "rolling_24h_severe_ratio__missing",
+          "rolling_168h_mean_minutes",
+          "rolling_168h_mean_minutes__missing",
+          "rolling_168h_std_minutes",
+          "rolling_168h_std_minutes__missing",
+          "rolling_168h_max_minutes",
+          "rolling_168h_max_minutes__missing",
+          "rolling_168h_count",
+          "rolling_168h_count__missing",
+          "rolling_168h_severe_ratio",
+          "rolling_168h_severe_ratio__missing"
+        ],
+        "contiguous": true
+      },
+      "categories": {
+        "category_current_station_category": {
+          "dtype": "int64",
+          "shape": [
+            "node_count"
+          ],
+          "range_inclusive": [
+            0,
+            4577
+          ],
+          "unknown_index": 0,
+          "frozen_vocab_key": "current_station_category"
+        },
+        "category_train_service_category": {
+          "dtype": "int64",
+          "shape": [
+            "node_count"
+          ],
+          "range_inclusive": [
+            0,
+            3493
+          ],
+          "unknown_index": 0,
+          "frozen_vocab_key": "train_service_category"
+        }
+      },
+      "validity": {
+        "dtype": "bool",
+        "shape": [
+          "node_count",
+          46
+        ],
+        "columns": [
+          "historical_arrival_count",
+          "historical_delayed_ratio",
+          "historical_max_minutes",
+          "historical_mean_minutes",
+          "historical_median_minutes",
+          "historical_severe_ratio",
+          "historical_std_minutes",
+          "latest_arrival_delay_minutes",
+          "observation_age_minutes",
+          "remaining_scheduled_distance_km",
+          "remaining_scheduled_stops",
+          "rolling_168h_count",
+          "rolling_168h_max_minutes",
+          "rolling_168h_mean_minutes",
+          "rolling_168h_severe_ratio",
+          "rolling_168h_std_minutes",
+          "rolling_1h_count",
+          "rolling_1h_max_minutes",
+          "rolling_1h_mean_minutes",
+          "rolling_1h_severe_ratio",
+          "rolling_1h_std_minutes",
+          "rolling_24h_count",
+          "rolling_24h_max_minutes",
+          "rolling_24h_mean_minutes",
+          "rolling_24h_severe_ratio",
+          "rolling_24h_std_minutes",
+          "rolling_3h_count",
+          "rolling_3h_max_minutes",
+          "rolling_3h_mean_minutes",
+          "rolling_3h_severe_ratio",
+          "rolling_3h_std_minutes",
+          "rolling_6h_count",
+          "rolling_6h_max_minutes",
+          "rolling_6h_mean_minutes",
+          "rolling_6h_severe_ratio",
+          "rolling_6h_std_minutes",
+          "route_position",
+          "run_delay_change_count",
+          "run_latest_delay_change_minutes",
+          "run_mean_delay_change_minutes",
+          "scheduled_distance_km",
+          "scheduled_dwell_minutes",
+          "scheduled_progress_ratio",
+          "scheduled_route_stops",
+          "scheduled_running_minutes",
+          "station_occurrence"
+        ]
+      },
+      "missing": {
+        "dtype": "bool",
+        "shape": [
+          "node_count",
+          46
+        ],
+        "columns": [
+          "latest_arrival_delay_minutes__missing",
+          "route_position__missing",
+          "scheduled_route_stops__missing",
+          "scheduled_progress_ratio__missing",
+          "scheduled_distance_km__missing",
+          "remaining_scheduled_distance_km__missing",
+          "remaining_scheduled_stops__missing",
+          "scheduled_dwell_minutes__missing",
+          "scheduled_running_minutes__missing",
+          "station_occurrence__missing",
+          "run_delay_change_count__missing",
+          "run_latest_delay_change_minutes__missing",
+          "run_mean_delay_change_minutes__missing",
+          "observation_age_minutes__missing",
+          "historical_arrival_count__missing",
+          "historical_mean_minutes__missing",
+          "historical_std_minutes__missing",
+          "historical_max_minutes__missing",
+          "historical_median_minutes__missing",
+          "historical_delayed_ratio__missing",
+          "historical_severe_ratio__missing",
+          "rolling_1h_mean_minutes__missing",
+          "rolling_1h_std_minutes__missing",
+          "rolling_1h_max_minutes__missing",
+          "rolling_1h_count__missing",
+          "rolling_1h_severe_ratio__missing",
+          "rolling_3h_mean_minutes__missing",
+          "rolling_3h_std_minutes__missing",
+          "rolling_3h_max_minutes__missing",
+          "rolling_3h_count__missing",
+          "rolling_3h_severe_ratio__missing",
+          "rolling_6h_mean_minutes__missing",
+          "rolling_6h_std_minutes__missing",
+          "rolling_6h_max_minutes__missing",
+          "rolling_6h_count__missing",
+          "rolling_6h_severe_ratio__missing",
+          "rolling_24h_mean_minutes__missing",
+          "rolling_24h_std_minutes__missing",
+          "rolling_24h_max_minutes__missing",
+          "rolling_24h_count__missing",
+          "rolling_24h_severe_ratio__missing",
+          "rolling_168h_mean_minutes__missing",
+          "rolling_168h_std_minutes__missing",
+          "rolling_168h_max_minutes__missing",
+          "rolling_168h_count__missing",
+          "rolling_168h_severe_ratio__missing"
+        ]
+      },
+      "binary": {
+        "dtype": "bool",
+        "shape": [
+          "node_count",
+          4
+        ],
+        "columns": [
+          "route_position_valid",
+          "is_origin",
+          "is_destination",
+          "present"
+        ]
+      },
+      "presence": {
+        "dtype": "bool",
+        "shape": [
+          "node_count"
+        ]
+      },
+      "global_index": {
+        "dtype": "int64",
+        "shape": [
+          "node_count"
+        ],
+        "batch_increment": false
+      },
+      "local_index": {
+        "dtype": "int64",
+        "shape": [
+          "node_count"
+        ],
+        "batch_increment": false
+      },
+      "identity": "CPU string metadata indexed by local row",
+      "service_index": {
+        "dtype": "int64",
+        "shape": [
+          "node_count"
+        ],
+        "batch_increment": false,
+        "source": "Frozen train-run index, through TensorAdapter.from_loader"
+      },
+      "service_identity": "CPU string metadata. Multiple candidate runs can share a service."
+    },
+    "station_node": {
+      "x": {
+        "dtype": "float32",
+        "shape": [
+          "node_count",
+          101
+        ],
+        "columns": [
+          "neighbor_previous_hour_has_history",
+          "lag_1h_has_history",
+          "lag_2h_has_history",
+          "lag_3h_has_history",
+          "lag_6h_has_history",
+          "lag_12h_has_history",
+          "lag_24h_has_history",
+          "lag_48h_has_history",
+          "lag_168h_has_history",
+          "rolling_3h_has_history",
+          "rolling_6h_has_history",
+          "rolling_12h_has_history",
+          "rolling_24h_has_history",
+          "rolling_168h_has_history",
+          "station_degree",
+          "station_degree__missing",
+          "template_departure_slots",
+          "template_departure_slots__missing",
+          "template_headway_minutes",
+          "template_headway_minutes__missing",
+          "previous_hour_delayed_ratio",
+          "previous_hour_delayed_ratio__missing",
+          "previous_hour_severe_ratio",
+          "previous_hour_severe_ratio__missing",
+          "previous_hour_train_run_count",
+          "previous_hour_train_run_count__missing",
+          "neighbor_previous_hour_mean_minutes",
+          "neighbor_previous_hour_mean_minutes__missing",
+          "neighbor_previous_hour_count",
+          "neighbor_previous_hour_count__missing",
+          "lag_1h_mean_minutes",
+          "lag_1h_mean_minutes__missing",
+          "lag_1h_count",
+          "lag_1h_count__missing",
+          "lag_2h_mean_minutes",
+          "lag_2h_mean_minutes__missing",
+          "lag_2h_count",
+          "lag_2h_count__missing",
+          "lag_3h_mean_minutes",
+          "lag_3h_mean_minutes__missing",
+          "lag_3h_count",
+          "lag_3h_count__missing",
+          "lag_6h_mean_minutes",
+          "lag_6h_mean_minutes__missing",
+          "lag_6h_count",
+          "lag_6h_count__missing",
+          "lag_12h_mean_minutes",
+          "lag_12h_mean_minutes__missing",
+          "lag_12h_count",
+          "lag_12h_count__missing",
+          "lag_24h_mean_minutes",
+          "lag_24h_mean_minutes__missing",
+          "lag_24h_count",
+          "lag_24h_count__missing",
+          "lag_48h_mean_minutes",
+          "lag_48h_mean_minutes__missing",
+          "lag_48h_count",
+          "lag_48h_count__missing",
+          "lag_168h_mean_minutes",
+          "lag_168h_mean_minutes__missing",
+          "lag_168h_count",
+          "lag_168h_count__missing",
+          "rolling_3h_mean_minutes",
+          "rolling_3h_mean_minutes__missing",
+          "rolling_3h_count",
+          "rolling_3h_count__missing",
+          "rolling_3h_valid_hours",
+          "rolling_3h_valid_hours__missing",
+          "rolling_6h_mean_minutes",
+          "rolling_6h_mean_minutes__missing",
+          "rolling_6h_count",
+          "rolling_6h_count__missing",
+          "rolling_6h_valid_hours",
+          "rolling_6h_valid_hours__missing",
+          "rolling_12h_mean_minutes",
+          "rolling_12h_mean_minutes__missing",
+          "rolling_12h_count",
+          "rolling_12h_count__missing",
+          "rolling_12h_valid_hours",
+          "rolling_12h_valid_hours__missing",
+          "rolling_24h_mean_minutes",
+          "rolling_24h_mean_minutes__missing",
+          "rolling_24h_count",
+          "rolling_24h_count__missing",
+          "rolling_24h_valid_hours",
+          "rolling_24h_valid_hours__missing",
+          "rolling_168h_mean_minutes",
+          "rolling_168h_mean_minutes__missing",
+          "rolling_168h_count",
+          "rolling_168h_count__missing",
+          "rolling_168h_valid_hours",
+          "rolling_168h_valid_hours__missing",
+          "weekend",
+          "hour_sin",
+          "hour_sin__missing",
+          "hour_cos",
+          "hour_cos__missing",
+          "day_sin",
+          "day_sin__missing",
+          "day_cos",
+          "day_cos__missing"
+        ],
+        "contiguous": true
+      },
+      "categories": {
+        "category_day_of_week": {
+          "dtype": "int64",
+          "shape": [
+            "node_count"
+          ],
+          "range_inclusive": [
+            0,
+            7
+          ],
+          "unknown_index": 0,
+          "frozen_vocab_key": "day_of_week"
+        },
+        "category_hour_of_day": {
+          "dtype": "int64",
+          "shape": [
+            "node_count"
+          ],
+          "range_inclusive": [
+            0,
+            24
+          ],
+          "unknown_index": 0,
+          "frozen_vocab_key": "hour_of_day"
+        },
+        "category_station_code": {
+          "dtype": "int64",
+          "shape": [
+            "node_count"
+          ],
+          "range_inclusive": [
+            0,
+            4735
+          ],
+          "unknown_index": 0,
+          "frozen_vocab_key": "station_code"
+        },
+        "category_station_zone": {
+          "dtype": "int64",
+          "shape": [
+            "node_count"
+          ],
+          "range_inclusive": [
+            0,
+            17
+          ],
+          "unknown_index": 0,
+          "frozen_vocab_key": "station_zone"
+        }
+      },
+      "validity": {
+        "dtype": "bool",
+        "shape": [
+          "node_count",
+          39
+        ],
+        "columns": [
+          "lag_12h_count",
+          "lag_12h_mean_minutes",
+          "lag_168h_count",
+          "lag_168h_mean_minutes",
+          "lag_1h_count",
+          "lag_1h_mean_minutes",
+          "lag_24h_count",
+          "lag_24h_mean_minutes",
+          "lag_2h_count",
+          "lag_2h_mean_minutes",
+          "lag_3h_count",
+          "lag_3h_mean_minutes",
+          "lag_48h_count",
+          "lag_48h_mean_minutes",
+          "lag_6h_count",
+          "lag_6h_mean_minutes",
+          "neighbor_previous_hour_count",
+          "neighbor_previous_hour_mean_minutes",
+          "previous_hour_delayed_ratio",
+          "previous_hour_severe_ratio",
+          "previous_hour_train_run_count",
+          "rolling_12h_count",
+          "rolling_12h_mean_minutes",
+          "rolling_12h_valid_hours",
+          "rolling_168h_count",
+          "rolling_168h_mean_minutes",
+          "rolling_168h_valid_hours",
+          "rolling_24h_count",
+          "rolling_24h_mean_minutes",
+          "rolling_24h_valid_hours",
+          "rolling_3h_count",
+          "rolling_3h_mean_minutes",
+          "rolling_3h_valid_hours",
+          "rolling_6h_count",
+          "rolling_6h_mean_minutes",
+          "rolling_6h_valid_hours",
+          "station_degree",
+          "template_departure_slots",
+          "template_headway_minutes"
+        ]
+      },
+      "missing": {
+        "dtype": "bool",
+        "shape": [
+          "node_count",
+          43
+        ],
+        "columns": [
+          "station_degree__missing",
+          "template_departure_slots__missing",
+          "template_headway_minutes__missing",
+          "previous_hour_delayed_ratio__missing",
+          "previous_hour_severe_ratio__missing",
+          "previous_hour_train_run_count__missing",
+          "neighbor_previous_hour_mean_minutes__missing",
+          "neighbor_previous_hour_count__missing",
+          "lag_1h_mean_minutes__missing",
+          "lag_1h_count__missing",
+          "lag_2h_mean_minutes__missing",
+          "lag_2h_count__missing",
+          "lag_3h_mean_minutes__missing",
+          "lag_3h_count__missing",
+          "lag_6h_mean_minutes__missing",
+          "lag_6h_count__missing",
+          "lag_12h_mean_minutes__missing",
+          "lag_12h_count__missing",
+          "lag_24h_mean_minutes__missing",
+          "lag_24h_count__missing",
+          "lag_48h_mean_minutes__missing",
+          "lag_48h_count__missing",
+          "lag_168h_mean_minutes__missing",
+          "lag_168h_count__missing",
+          "rolling_3h_mean_minutes__missing",
+          "rolling_3h_count__missing",
+          "rolling_3h_valid_hours__missing",
+          "rolling_6h_mean_minutes__missing",
+          "rolling_6h_count__missing",
+          "rolling_6h_valid_hours__missing",
+          "rolling_12h_mean_minutes__missing",
+          "rolling_12h_count__missing",
+          "rolling_12h_valid_hours__missing",
+          "rolling_24h_mean_minutes__missing",
+          "rolling_24h_count__missing",
+          "rolling_24h_valid_hours__missing",
+          "rolling_168h_mean_minutes__missing",
+          "rolling_168h_count__missing",
+          "rolling_168h_valid_hours__missing",
+          "hour_sin__missing",
+          "hour_cos__missing",
+          "day_sin__missing",
+          "day_cos__missing"
+        ]
+      },
+      "binary": {
+        "dtype": "bool",
+        "shape": [
+          "node_count",
+          15
+        ],
+        "columns": [
+          "neighbor_previous_hour_has_history",
+          "lag_1h_has_history",
+          "lag_2h_has_history",
+          "lag_3h_has_history",
+          "lag_6h_has_history",
+          "lag_12h_has_history",
+          "lag_24h_has_history",
+          "lag_48h_has_history",
+          "lag_168h_has_history",
+          "rolling_3h_has_history",
+          "rolling_6h_has_history",
+          "rolling_12h_has_history",
+          "rolling_24h_has_history",
+          "rolling_168h_has_history",
+          "weekend"
+        ]
+      },
+      "presence": {
+        "dtype": "bool",
+        "shape": [
+          "node_count"
+        ]
+      },
+      "global_index": {
+        "dtype": "int64",
+        "shape": [
+          "node_count"
+        ],
+        "batch_increment": false
+      },
+      "local_index": {
+        "dtype": "int64",
+        "shape": [
+          "node_count"
+        ],
+        "batch_increment": false
+      },
+      "identity": "CPU string metadata indexed by local row"
+    }
+  },
+  "relations": {
+    "connected_to": {
+      "type": [
+        "station_node",
+        "connected_to",
+        "station_node"
+      ],
+      "edge_index": {
+        "dtype": "int64",
+        "shape": [
+          2,
+          "edge_count"
+        ],
+        "batch_increment": "separate source and destination node counts"
+      },
+      "edge_attr": {
+        "dtype": "float32",
+        "shape": [
+          "edge_count",
+          5
+        ],
+        "columns": [
+          "usable_distance_km",
+          "usable_distance_km__missing",
+          "ntrains",
+          "ntrains__missing",
+          "valid_topology_distance"
+        ],
+        "contiguous": true
+      },
+      "validity": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          2
+        ],
+        "columns": [
+          "ntrains",
+          "usable_distance_km"
+        ]
+      },
+      "missing": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          2
+        ],
+        "columns": [
+          "usable_distance_km__missing",
+          "ntrains__missing"
+        ]
+      },
+      "binary": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          1
+        ],
+        "columns": [
+          "valid_topology_distance"
+        ]
+      }
+    },
+    "latest_observed_at": {
+      "type": [
+        "train_node",
+        "latest_observed_at",
+        "station_node"
+      ],
+      "edge_index": {
+        "dtype": "int64",
+        "shape": [
+          2,
+          "edge_count"
+        ],
+        "batch_increment": "separate source and destination node counts"
+      },
+      "edge_attr": {
+        "dtype": "float32",
+        "shape": [
+          "edge_count",
+          5
+        ],
+        "columns": [
+          "latest_arrival_delay_minutes",
+          "latest_arrival_delay_minutes__missing",
+          "observation_age_minutes",
+          "observation_age_minutes__missing",
+          "route_position_valid"
+        ],
+        "contiguous": true
+      },
+      "validity": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          2
+        ],
+        "columns": [
+          "latest_arrival_delay_minutes",
+          "observation_age_minutes"
+        ]
+      },
+      "missing": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          2
+        ],
+        "columns": [
+          "latest_arrival_delay_minutes__missing",
+          "observation_age_minutes__missing"
+        ]
+      },
+      "binary": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          1
+        ],
+        "columns": [
+          "route_position_valid"
+        ]
+      }
+    },
+    "scheduled_to_visit": {
+      "type": [
+        "train_node",
+        "scheduled_to_visit",
+        "station_node"
+      ],
+      "edge_index": {
+        "dtype": "int64",
+        "shape": [
+          2,
+          "edge_count"
+        ],
+        "batch_increment": "separate source and destination node counts"
+      },
+      "edge_attr": {
+        "dtype": "float32",
+        "shape": [
+          "edge_count",
+          12
+        ],
+        "columns": [
+          "conditional_arrival_offset_minutes",
+          "conditional_arrival_offset_minutes__missing",
+          "scheduled_lead_minutes",
+          "scheduled_lead_minutes__missing",
+          "scheduled_distance_from_latest_km",
+          "scheduled_distance_from_latest_km__missing",
+          "scheduled_dwell_minutes",
+          "scheduled_dwell_minutes__missing",
+          "scheduled_running_minutes",
+          "scheduled_running_minutes__missing",
+          "scheduled_overdue",
+          "scheduled_time_valid"
+        ],
+        "contiguous": true
+      },
+      "validity": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          5
+        ],
+        "columns": [
+          "conditional_arrival_offset_minutes",
+          "scheduled_distance_from_latest_km",
+          "scheduled_dwell_minutes",
+          "scheduled_lead_minutes",
+          "scheduled_running_minutes"
+        ]
+      },
+      "missing": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          5
+        ],
+        "columns": [
+          "conditional_arrival_offset_minutes__missing",
+          "scheduled_lead_minutes__missing",
+          "scheduled_distance_from_latest_km__missing",
+          "scheduled_dwell_minutes__missing",
+          "scheduled_running_minutes__missing"
+        ]
+      },
+      "binary": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          2
+        ],
+        "columns": [
+          "scheduled_overdue",
+          "scheduled_time_valid"
+        ]
+      },
+      "category_station_step": {
+        "dtype": "int64",
+        "shape": [
+          "edge_count"
+        ],
+        "range_inclusive": [
+          1,
+          3
+        ]
+      },
+      "scheduled_visit_id": {
+        "dtype": "int64",
+        "shape": [
+          "edge_count"
+        ],
+        "batch_increment": false,
+        "role": "Occurrence identity only"
+      }
+    },
+    "potential_interaction": {
+      "type": [
+        "train_node",
+        "potential_interaction",
+        "train_node"
+      ],
+      "edge_index": {
+        "dtype": "int64",
+        "shape": [
+          2,
+          "edge_count"
+        ],
+        "batch_increment": "separate source and destination node counts"
+      },
+      "edge_attr": {
+        "dtype": "float32",
+        "shape": [
+          "edge_count",
+          12
+        ],
+        "columns": [
+          "shared_station_count",
+          "shared_station_count__missing",
+          "minimum_scheduled_gap_minutes",
+          "minimum_scheduled_gap_minutes__missing",
+          "arrival_delay_difference_minutes",
+          "arrival_delay_difference_minutes__missing",
+          "source_observation_age_minutes",
+          "source_observation_age_minutes__missing",
+          "destination_observation_age_minutes",
+          "destination_observation_age_minutes__missing",
+          "source_overdue_at_shared_station",
+          "destination_overdue_at_shared_station"
+        ],
+        "contiguous": true
+      },
+      "validity": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          5
+        ],
+        "columns": [
+          "arrival_delay_difference_minutes",
+          "destination_observation_age_minutes",
+          "minimum_scheduled_gap_minutes",
+          "shared_station_count",
+          "source_observation_age_minutes"
+        ]
+      },
+      "missing": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          5
+        ],
+        "columns": [
+          "shared_station_count__missing",
+          "minimum_scheduled_gap_minutes__missing",
+          "arrival_delay_difference_minutes__missing",
+          "source_observation_age_minutes__missing",
+          "destination_observation_age_minutes__missing"
+        ]
+      },
+      "binary": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          2
+        ],
+        "columns": [
+          "source_overdue_at_shared_station",
+          "destination_overdue_at_shared_station"
+        ]
+      }
+    },
+    "observed_train": {
+      "type": [
+        "station_node",
+        "observed_train",
+        "train_node"
+      ],
+      "edge_index": {
+        "dtype": "int64",
+        "shape": [
+          2,
+          "edge_count"
+        ],
+        "batch_increment": "separate source and destination node counts"
+      },
+      "edge_attr": {
+        "dtype": "float32",
+        "shape": [
+          "edge_count",
+          5
+        ],
+        "columns": [
+          "latest_arrival_delay_minutes",
+          "latest_arrival_delay_minutes__missing",
+          "observation_age_minutes",
+          "observation_age_minutes__missing",
+          "route_position_valid"
+        ],
+        "contiguous": true
+      },
+      "validity": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          2
+        ],
+        "columns": [
+          "latest_arrival_delay_minutes",
+          "observation_age_minutes"
+        ]
+      },
+      "missing": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          2
+        ],
+        "columns": [
+          "latest_arrival_delay_minutes__missing",
+          "observation_age_minutes__missing"
+        ]
+      },
+      "binary": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          1
+        ],
+        "columns": [
+          "route_position_valid"
+        ]
+      }
+    },
+    "scheduled_train": {
+      "type": [
+        "station_node",
+        "scheduled_train",
+        "train_node"
+      ],
+      "edge_index": {
+        "dtype": "int64",
+        "shape": [
+          2,
+          "edge_count"
+        ],
+        "batch_increment": "separate source and destination node counts"
+      },
+      "edge_attr": {
+        "dtype": "float32",
+        "shape": [
+          "edge_count",
+          12
+        ],
+        "columns": [
+          "conditional_arrival_offset_minutes",
+          "conditional_arrival_offset_minutes__missing",
+          "scheduled_lead_minutes",
+          "scheduled_lead_minutes__missing",
+          "scheduled_distance_from_latest_km",
+          "scheduled_distance_from_latest_km__missing",
+          "scheduled_dwell_minutes",
+          "scheduled_dwell_minutes__missing",
+          "scheduled_running_minutes",
+          "scheduled_running_minutes__missing",
+          "scheduled_overdue",
+          "scheduled_time_valid"
+        ],
+        "contiguous": true
+      },
+      "validity": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          5
+        ],
+        "columns": [
+          "conditional_arrival_offset_minutes",
+          "scheduled_distance_from_latest_km",
+          "scheduled_dwell_minutes",
+          "scheduled_lead_minutes",
+          "scheduled_running_minutes"
+        ]
+      },
+      "missing": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          5
+        ],
+        "columns": [
+          "conditional_arrival_offset_minutes__missing",
+          "scheduled_lead_minutes__missing",
+          "scheduled_distance_from_latest_km__missing",
+          "scheduled_dwell_minutes__missing",
+          "scheduled_running_minutes__missing"
+        ]
+      },
+      "binary": {
+        "dtype": "bool",
+        "shape": [
+          "edge_count",
+          2
+        ],
+        "columns": [
+          "scheduled_overdue",
+          "scheduled_time_valid"
+        ]
+      },
+      "category_station_step": {
+        "dtype": "int64",
+        "shape": [
+          "edge_count"
+        ],
+        "range_inclusive": [
+          1,
+          3
+        ]
+      },
+      "scheduled_visit_id": {
+        "dtype": "int64",
+        "shape": [
+          "edge_count"
+        ],
+        "batch_increment": false,
+        "role": "Occurrence identity only"
+      }
+    }
+  },
+  "identity_metadata": [
+    "cutoff",
+    "cutoff_minute",
+    "family",
+    "split",
+    "identities",
+    "global_to_local",
+    "train_services"
+  ],
+  "forecast_queries": {
+    "families": [
+      "hourly_joint",
+      "event_driven"
+    ],
+    "tensors_int64": [
+      "sample_id",
+      "run_index",
+      "service_index",
+      "target_schedule_row",
+      "target_station_index",
+      "station_step",
+      "cutoff_minute",
+      "run_local_index",
+      "station_local_index"
+    ],
+    "metadata": [
+      "family",
+      "split",
+      "prediction_cutoff",
+      "candidate_run_id",
+      "train_number",
+      "target_station_code",
+      "conditional_scheduled_target_time",
+      "scheduled_lead_minutes",
+      "scheduled_dwell_minutes"
+    ],
+    "station_step_horizons": [
+      1,
+      2,
+      3
+    ]
+  },
+  "supervision_only": {
+    "train": {
+      "key": [
+        "sample_id"
+      ],
+      "row_order": "Matches the issued query table",
+      "targets": {
+        "arrival_delay_minutes": [
+          "float32",
+          "arrival_mask"
+        ],
+        "departure_delay_minutes": [
+          "float32",
+          "departure_mask"
+        ],
+        "severe_delay": [
+          "bool",
+          "severe_mask"
+        ]
+      },
+      "other_bool": [
+        "target_available",
+        "valid_reported_departure_label",
+        "independent_departure_provenance"
+      ],
+      "provenance_metadata": [
+        "source_row_number",
+        "source_row_id",
+        "supervision_outcome"
+      ],
+      "independent_departure_provenance_available": false
+    },
+    "station": {
+      "family": "hourly_joint",
+      "views": [
+        "actual",
+        "scheduled"
+      ],
+      "horizon_hours": [
+        1,
+        2,
+        3
+      ],
+      "interval": "[cutoff + (h-1) hours, cutoff + h hours)",
+      "tensors_int64": [
+        "station_index",
+        "station_local_index",
+        "horizon_hours",
+        "target_hour",
+        "eligible_observation_count"
+      ],
+      "metadata": [
+        "view",
+        "split",
+        "station_code",
+        "prediction_cutoff",
+        "target_interval_start",
+        "target_interval_end"
+      ],
+      "targets": {
+        "target_mean_minutes": [
+          "float32",
+          "target_available"
+        ]
+      }
+    },
+    "hierarchy_groups": {
+      "key": [
+        "view",
+        "split",
+        "cutoff_hour",
+        "horizon_hours",
+        "target_hour",
+        "station_code"
+      ],
+      "tensors_int64": [
+        "station_target_index",
+        "full_station_target_member_count",
+        "matched_query_count",
+        "matched_unique_visit_count"
+      ],
+      "tensors_bool": [
+        "full_cohort_alignment",
+        "partial_cohort_alignment"
+      ],
+      "tensors_float32": [
+        "coverage_ratio"
+      ],
+      "direct_full_station_consistency_eligibility_mask": "full_cohort_alignment"
+    },
+    "hierarchy_members": {
+      "tensors_int64": [
+        "sample_id",
+        "source_row_number",
+        "group_index",
+        "train_target_index"
+      ],
+      "requires_corresponding_issued_train_query_and_station_target": true
+    },
+    "unavailable_target_placeholder": {
+      "float32": 0,
+      "bool": false
+    },
+    "loss_selection": "Select available pairs before doing arithmetic or reduction."
+  },
+  "temporal": {
+    "branches": [
+      "recent",
+      "daily",
+      "weekly",
+      "event"
+    ],
+    "time_offsets": {
+      "dtype": "int64",
+      "shape": [
+        "time"
+      ],
+      "unit": "minutes from anchor",
+      "chronology": "strictly increasing, at most zero"
+    },
+    "station_history": {
+      "dtype": "float32",
+      "shape": [
+        "time",
+        "aligned_station",
+        101
+      ]
+    },
+    "train_history": {
+      "dtype": "float32",
+      "shape": [
+        "time",
+        "aligned_candidate_run",
+        96
+      ]
+    },
+    "station_presence": {
+      "dtype": "bool",
+      "shape": [
+        "time",
+        "aligned_station"
+      ]
+    },
+    "train_presence": {
+      "dtype": "bool",
+      "shape": [
+        "time",
+        "aligned_candidate_run"
+      ]
+    },
+    "station_global_index": {
+      "dtype": "int64",
+      "shape": [
+        "aligned_station"
+      ]
+    },
+    "train_run_index": {
+      "dtype": "int64",
+      "shape": [
+        "aligned_candidate_run"
+      ]
+    },
+    "absent_feature_fill": 0,
+    "event_resampling": false,
+    "lengths": "Chosen by the caller"
+  },
+  "batching": {
+    "validated_sizes": [
+      1,
+      2
+    ],
+    "node_membership": [
+      "batch",
+      "ptr"
+    ],
+    "sidecar_membership": "sample_index",
+    "batched_train_query_reference": "query_index",
+    "remapped": {
+      "run_local_index": "preceding train node count",
+      "station_local_index": "preceding station node count",
+      "station_target_index": "preceding station target count",
+      "group_index": "preceding group count",
+      "train_target_index": "preceding train target count"
+    },
+    "supervised_batch_split_policy": "All samples share one chronological split"
+  },
+  "device": {
+    "validated": "cpu",
+    "unavailable_cuda_request": "RuntimeError",
+    "cuda_execution": "deferred"
+  },
+  "strict_historical_forecasting_eligible": 0
+}

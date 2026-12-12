@@ -1,0 +1,1193 @@
+{
+  "environment": {
+    "python_executable": "C:\\DH-STGN\\.venv\\Scripts\\python.exe",
+    "python": "3.12.2",
+    "os": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 16,
+    "default_torch_threads": 12,
+    "physical_memory_bytes": 16831942656,
+    "available_memory_bytes_before_run": 2843054080,
+    "dependencies": {
+      "pip": "26.3",
+      "torch": "2.15.0+cpu",
+      "torch-geometric": "2.8.1",
+      "numpy": "2.5.5",
+      "polars": "2.2.0",
+      "pyarrow": "26.0.1",
+      "PyYAML": "6.0.4",
+      "pytest": "9.2.0"
+    },
+    "cuda_available": false,
+    "torch_cuda_build": null,
+    "optional_extensions": {
+      "pyg_lib": false,
+      "torch_scatter": false,
+      "torch_sparse": false
+    },
+    "configured_torch_threads": 4,
+    "cpu": "12th Gen Intel(R) Core(TM) i5-1240P",
+    "display_adapter": "Intel(R) Iris(R) Xe Graphics"
+  },
+  "resource_profile": {
+    "device": "cpu",
+    "dtype": "float32",
+    "torch_num_threads": 4,
+    "dataloader_num_workers": 0,
+    "initial_batch_size": 1,
+    "maximum_initial_smoke_test_batch_size": 2,
+    "mixed_precision": false,
+    "pin_memory": false,
+    "full_training_enabled": false
+  },
+  "frozen_integrity": {
+    "release": "dhstgn-data-rstgcn-v1",
+    "status": "accepted_and_frozen",
+    "freeze_sha256": "309a5f6234712e2c3269847668cbd2e6398deba58dbed73f34d00df20d3d6f27",
+    "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+    "raw_files": 5,
+    "table_counts": {
+      "task2": 4,
+      "task3": 14,
+      "task4": 17
+    },
+    "validated_report_hashes": 5,
+    "preflight_freeze_sha256": "309a5f6234712e2c3269847668cbd2e6398deba58dbed73f34d00df20d3d6f27",
+    "physical_and_logical_checks": true,
+    "acceptance_date": "2026-12-11",
+    "final_streaming_physical_recheck": "PASS"
+  },
+  "pip_check": "No broken requirements found.",
+  "sampled_cutoffs": [
+    {
+      "cutoff": "2024-09-01T00:00:00",
+      "cutoff_minute": 0,
+      "family": "hourly_joint",
+      "split": "context",
+      "nodes": {
+        "train_node": [
+          0,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          0,
+          5
+        ],
+        "scheduled_to_visit": [
+          0,
+          12
+        ],
+        "observed_train": [
+          0,
+          5
+        ],
+        "scheduled_train": [
+          0,
+          12
+        ],
+        "potential_interaction": [
+          0,
+          12
+        ]
+      },
+      "overlapping_service_count": 0,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 2286380,
+      "supervision": {
+        "train": 0,
+        "station": 0,
+        "groups": 0,
+        "members": 0
+      },
+      "available_train_arrivals": 0
+    },
+    {
+      "cutoff": "2024-09-06T21:00:00",
+      "cutoff_minute": 8460,
+      "family": "hourly_joint",
+      "split": "context",
+      "nodes": {
+        "train_node": [
+          1347,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1347,
+          5
+        ],
+        "scheduled_to_visit": [
+          3784,
+          12
+        ],
+        "observed_train": [
+          1347,
+          5
+        ],
+        "scheduled_train": [
+          3784,
+          12
+        ],
+        "potential_interaction": [
+          3224,
+          12
+        ]
+      },
+      "overlapping_service_count": 75,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 3375524,
+      "supervision": {
+        "train": 0,
+        "station": 0,
+        "groups": 0,
+        "members": 0
+      },
+      "available_train_arrivals": 0
+    },
+    {
+      "cutoff": "2024-09-09T01:00:00",
+      "cutoff_minute": 11580,
+      "family": "hourly_joint",
+      "split": "train",
+      "nodes": {
+        "train_node": [
+          1341,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1341,
+          5
+        ],
+        "scheduled_to_visit": [
+          3938,
+          12
+        ],
+        "observed_train": [
+          1341,
+          5
+        ],
+        "scheduled_train": [
+          3938,
+          12
+        ],
+        "potential_interaction": [
+          4486,
+          12
+        ]
+      },
+      "overlapping_service_count": 106,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 3448340,
+      "supervision": {
+        "train": 3938,
+        "station": 28410,
+        "groups": 4560,
+        "members": 4570
+      },
+      "available_train_arrivals": 3037
+    },
+    {
+      "cutoff": "2024-09-09T02:00:00",
+      "cutoff_minute": 11640,
+      "family": "hourly_joint",
+      "split": "train",
+      "nodes": {
+        "train_node": [
+          1339,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1339,
+          5
+        ],
+        "scheduled_to_visit": [
+          3891,
+          12
+        ],
+        "observed_train": [
+          1339,
+          5
+        ],
+        "scheduled_train": [
+          3891,
+          12
+        ],
+        "potential_interaction": [
+          3866,
+          12
+        ]
+      },
+      "overlapping_service_count": 102,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 3413220,
+      "supervision": {
+        "train": 3891,
+        "station": 28410,
+        "groups": 5029,
+        "members": 4652
+      },
+      "available_train_arrivals": 3047
+    },
+    {
+      "cutoff": "2024-09-16T01:00:00",
+      "cutoff_minute": 21660,
+      "family": "hourly_joint",
+      "split": "train",
+      "nodes": {
+        "train_node": [
+          1306,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1306,
+          5
+        ],
+        "scheduled_to_visit": [
+          3826,
+          12
+        ],
+        "observed_train": [
+          1306,
+          5
+        ],
+        "scheduled_train": [
+          3826,
+          12
+        ],
+        "potential_interaction": [
+          4216,
+          12
+        ]
+      },
+      "overlapping_service_count": 100,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 3409788,
+      "supervision": {
+        "train": 3826,
+        "station": 28410,
+        "groups": 4905,
+        "members": 5111
+      },
+      "available_train_arrivals": 3467
+    },
+    {
+      "cutoff": "2024-09-24T01:00:00",
+      "cutoff_minute": 33180,
+      "family": "hourly_joint",
+      "split": "train",
+      "nodes": {
+        "train_node": [
+          1284,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1284,
+          5
+        ],
+        "scheduled_to_visit": [
+          3756,
+          12
+        ],
+        "observed_train": [
+          1284,
+          5
+        ],
+        "scheduled_train": [
+          3756,
+          12
+        ],
+        "potential_interaction": [
+          4112,
+          12
+        ]
+      },
+      "overlapping_service_count": 108,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 3388748,
+      "supervision": {
+        "train": 3756,
+        "station": 9470,
+        "groups": 21,
+        "members": 21
+      },
+      "available_train_arrivals": 12
+    },
+    {
+      "cutoff": "2024-09-24T02:00:00",
+      "cutoff_minute": 33240,
+      "family": "hourly_joint",
+      "split": "validation",
+      "nodes": {
+        "train_node": [
+          1281,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1281,
+          5
+        ],
+        "scheduled_to_visit": [
+          3717,
+          12
+        ],
+        "observed_train": [
+          1281,
+          5
+        ],
+        "scheduled_train": [
+          3717,
+          12
+        ],
+        "potential_interaction": [
+          3598,
+          12
+        ]
+      },
+      "overlapping_service_count": 102,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 3359060,
+      "supervision": {
+        "train": 3717,
+        "station": 28410,
+        "groups": 224,
+        "members": 0
+      },
+      "available_train_arrivals": 0
+    },
+    {
+      "cutoff": "2024-09-26T08:00:00",
+      "cutoff_minute": 36480,
+      "family": "hourly_joint",
+      "split": "test",
+      "nodes": {
+        "train_node": [
+          1256,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1256,
+          5
+        ],
+        "scheduled_to_visit": [
+          3468,
+          12
+        ],
+        "observed_train": [
+          1256,
+          5
+        ],
+        "scheduled_train": [
+          3468,
+          12
+        ],
+        "potential_interaction": [
+          2234,
+          12
+        ]
+      },
+      "overlapping_service_count": 81,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 3259084,
+      "supervision": {
+        "train": 3468,
+        "station": 28410,
+        "groups": 1129,
+        "members": 0
+      },
+      "available_train_arrivals": 0
+    },
+    {
+      "cutoff": "2024-09-30T23:00:00",
+      "cutoff_minute": 43140,
+      "family": "hourly_joint",
+      "split": "test",
+      "nodes": {
+        "train_node": [
+          1273,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1273,
+          5
+        ],
+        "scheduled_to_visit": [
+          3654,
+          12
+        ],
+        "observed_train": [
+          1273,
+          5
+        ],
+        "scheduled_train": [
+          3654,
+          12
+        ],
+        "potential_interaction": [
+          3848,
+          12
+        ]
+      },
+      "overlapping_service_count": 96,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 3361620,
+      "supervision": {
+        "train": 3654,
+        "station": 9470,
+        "groups": 131,
+        "members": 135
+      },
+      "available_train_arrivals": 76
+    },
+    {
+      "cutoff": "2024-09-01T00:06:00",
+      "cutoff_minute": 6,
+      "family": "event_driven",
+      "split": "context",
+      "nodes": {
+        "train_node": [
+          1,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1,
+          5
+        ],
+        "scheduled_to_visit": [
+          3,
+          12
+        ],
+        "observed_train": [
+          1,
+          5
+        ],
+        "scheduled_train": [
+          3,
+          12
+        ],
+        "potential_interaction": [
+          0,
+          12
+        ]
+      },
+      "overlapping_service_count": 0,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 2287092,
+      "supervision": {
+        "train": 0,
+        "station": 0,
+        "groups": 0,
+        "members": 0
+      },
+      "available_train_arrivals": 0
+    },
+    {
+      "cutoff": "2024-09-11T07:01:00",
+      "cutoff_minute": 14821,
+      "family": "event_driven",
+      "split": "train",
+      "nodes": {
+        "train_node": [
+          1247,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1247,
+          5
+        ],
+        "scheduled_to_visit": [
+          3438,
+          12
+        ],
+        "observed_train": [
+          1247,
+          5
+        ],
+        "scheduled_train": [
+          3438,
+          12
+        ],
+        "potential_interaction": [
+          2388,
+          12
+        ]
+      },
+      "overlapping_service_count": 74,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 3259780,
+      "supervision": {
+        "train": 198,
+        "station": 0,
+        "groups": 0,
+        "members": 0
+      },
+      "available_train_arrivals": 169
+    },
+    {
+      "cutoff": "2024-09-24T20:31:00",
+      "cutoff_minute": 34351,
+      "family": "event_driven",
+      "split": "validation",
+      "nodes": {
+        "train_node": [
+          1312,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1312,
+          5
+        ],
+        "scheduled_to_visit": [
+          3713,
+          12
+        ],
+        "observed_train": [
+          1312,
+          5
+        ],
+        "scheduled_train": [
+          3713,
+          12
+        ],
+        "potential_interaction": [
+          3186,
+          12
+        ]
+      },
+      "overlapping_service_count": 74,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 3352044,
+      "supervision": {
+        "train": 166,
+        "station": 0,
+        "groups": 0,
+        "members": 0
+      },
+      "available_train_arrivals": 132
+    },
+    {
+      "cutoff": "2024-09-27T21:26:00",
+      "cutoff_minute": 38726,
+      "family": "event_driven",
+      "split": "test",
+      "nodes": {
+        "train_node": [
+          1367,
+          96
+        ],
+        "station_node": [
+          4735,
+          101
+        ]
+      },
+      "edges": {
+        "connected_to": [
+          18672,
+          5
+        ],
+        "latest_observed_at": [
+          1367,
+          5
+        ],
+        "scheduled_to_visit": [
+          3830,
+          12
+        ],
+        "observed_train": [
+          1367,
+          5
+        ],
+        "scheduled_train": [
+          3830,
+          12
+        ],
+        "potential_interaction": [
+          3758,
+          12
+        ]
+      },
+      "overlapping_service_count": 90,
+      "parallel_scheduled_edges_beyond_first": 0,
+      "numerical_tensor_bytes": 3414052,
+      "supervision": {
+        "train": 88,
+        "station": 0,
+        "groups": 0,
+        "members": 0
+      },
+      "available_train_arrivals": 69
+    }
+  ],
+  "synthetic": {
+    "cutoff": "2024-09-09T01:00:00",
+    "cutoff_minute": 11580,
+    "family": "hourly_joint",
+    "split": "train",
+    "nodes": {
+      "train_node": [
+        2,
+        96
+      ],
+      "station_node": [
+        3,
+        101
+      ]
+    },
+    "edges": {
+      "connected_to": [
+        1,
+        5
+      ],
+      "latest_observed_at": [
+        1,
+        5
+      ],
+      "scheduled_to_visit": [
+        2,
+        12
+      ],
+      "observed_train": [
+        1,
+        5
+      ],
+      "scheduled_train": [
+        2,
+        12
+      ],
+      "potential_interaction": [
+        1,
+        12
+      ]
+    },
+    "overlapping_service_count": 1,
+    "parallel_scheduled_edges_beyond_first": 1,
+    "numerical_tensor_bytes": 2280
+  },
+  "gradients": {
+    "synthetic": {
+      "forward": {
+        "median_ms": 12.392,
+        "p95_ms": 28.883,
+        "repetitions": 5
+      },
+      "backward": {
+        "median_ms": 12.896,
+        "p95_ms": 15.091,
+        "repetitions": 5
+      }
+    },
+    "real_training_cutoff_11580": {
+      "forward": {
+        "median_ms": 28.847,
+        "p95_ms": 47.271,
+        "repetitions": 5
+      },
+      "backward": {
+        "median_ms": 32.422,
+        "p95_ms": 44.08,
+        "repetitions": 5
+      },
+      "available_train_arrivals": 3037,
+      "available_station_targets": 4560
+    }
+  },
+  "temporal": {
+    "anchor_cutoff_minute": 21661,
+    "specification": {
+      "recent": 2,
+      "daily": 1,
+      "weekly": 1,
+      "event": 2
+    },
+    "irregular_event_example": {
+      "anchor_cutoff_minute": 22,
+      "time_offsets": [
+        -16,
+        -13,
+        -11,
+        -1
+      ]
+    },
+    "runs_in_union": 3767,
+    "branches": {
+      "recent": {
+        "time_offsets": [
+          -61,
+          -1
+        ],
+        "station_shape": [
+          2,
+          4735,
+          101
+        ],
+        "train_shape": [
+          2,
+          3767,
+          96
+        ],
+        "absent_train_cells": 4918
+      },
+      "daily": {
+        "time_offsets": [
+          -1441
+        ],
+        "station_shape": [
+          1,
+          4735,
+          101
+        ],
+        "train_shape": [
+          1,
+          3767,
+          96
+        ],
+        "absent_train_cells": 2483
+      },
+      "weekly": {
+        "time_offsets": [
+          -10081
+        ],
+        "station_shape": [
+          1,
+          4735,
+          101
+        ],
+        "train_shape": [
+          1,
+          3767,
+          96
+        ],
+        "absent_train_cells": 2426
+      },
+      "event": {
+        "time_offsets": [
+          -1,
+          0
+        ],
+        "station_shape": [
+          2,
+          4735,
+          101
+        ],
+        "train_shape": [
+          2,
+          3767,
+          96
+        ],
+        "absent_train_cells": 4922
+      }
+    }
+  },
+  "batch": {
+    "size": 2,
+    "nodes": {
+      "train_node": 2680,
+      "station_node": 9470
+    },
+    "queries": 7829,
+    "edges": {
+      "connected_to": 37344,
+      "latest_observed_at": 2680,
+      "scheduled_to_visit": 7829,
+      "observed_train": 2680,
+      "scheduled_train": 7829,
+      "potential_interaction": 8352
+    }
+  },
+  "runtime": {
+    "graph_loader_init_with_hashes": {
+      "median_ms": 758.225,
+      "p95_ms": 811.75,
+      "repetitions": 3
+    },
+    "graph_to_tensor_packing": {
+      "median_ms": 22.99,
+      "p95_ms": 26.622,
+      "repetitions": 7
+    },
+    "heterodata_construction": {
+      "median_ms": 0.256,
+      "p95_ms": 0.366,
+      "repetitions": 7
+    },
+    "query_tensor_issuance_including_reads": {
+      "median_ms": 38.445,
+      "p95_ms": 63.086,
+      "repetitions": 5
+    },
+    "supervision_retrieval_and_conversion": {
+      "median_ms": 600.119,
+      "p95_ms": 645.818,
+      "repetitions": 5
+    },
+    "temporal_alignment": {
+      "median_ms": 83.281,
+      "p95_ms": 83.827,
+      "repetitions": 5
+    },
+    "two_snapshot_batch": {
+      "median_ms": 69.151,
+      "p95_ms": 78.224,
+      "repetitions": 5
+    },
+    "synthetic_forward": {
+      "median_ms": 12.392,
+      "p95_ms": 28.883,
+      "repetitions": 5
+    },
+    "synthetic_backward": {
+      "median_ms": 12.896,
+      "p95_ms": 15.091,
+      "repetitions": 5
+    },
+    "real_forward": {
+      "median_ms": 28.847,
+      "p95_ms": 47.271,
+      "repetitions": 5
+    },
+    "real_backward": {
+      "median_ms": 32.422,
+      "p95_ms": 44.08,
+      "repetitions": 5
+    }
+  },
+  "peak_process_rss_bytes": 3234693120,
+  "date": "2026-12-11",
+  "timezone": "Asia/Kolkata",
+  "starting_git_commit": "e8380fc7dcc9afcbf0e5f5fa0825f5ef8975983d",
+  "starting_git_status": "clean main, tracking origin/main",
+  "automated_tests": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest -q -p no:cacheprovider",
+    "preimplementation": {
+      "passed": 63,
+      "duration_seconds": 8.95
+    },
+    "latest_completed_full_run": {
+      "command": ".\\.venv\\Scripts\\python.exe -m pytest -q -p no:cacheprovider tests/test_learning_adapter.py tests/test_data_layer_validation.py tests/test_dataset_audit.py tests/test_feature_engineering.py tests/test_graph_construction.py tests/test_preprocessing.py",
+      "passed": 95,
+      "task6": 32,
+      "duration_seconds": 1399.99,
+      "warning_count": 1
+    },
+    "repeat_with_proposed_assertions": {
+      "status": "STOPPED_AT_REAL_DATA_MEMORY_GUARD",
+      "available_memory_bytes": 575496192,
+      "minimum_available_memory_bytes": 2147483648
+    },
+    "available_ram_mib_before_successful_retry": 3346
+  },
+  "dependency_sources": {
+    "torch_cpu": "https://download.pytorch.org/whl/cpu/torch/",
+    "pyg": "https://pypi.org/project/torch-geometric/2.8.1/",
+    "pyg_installation": "https://pytorch-geometric.readthedocs.io/en/stable/install/installation.html",
+    "install_commands_executed": false,
+    "distribution_metadata_records_install_index": false
+  },
+  "leakage_isolation": {
+    "graph_and_history_work_with_supervision_reads_blocked": true,
+    "input_allowlist_order_checked": true,
+    "earlier_graph_temporal_tensors_and_query_metadata_match_after_future_perturbation": true,
+    "perturbed_future_hierarchical_membership_rows": 128,
+    "perturbed_future_train_supervision_rows": 128,
+    "training_only_frozen_parameters": true,
+    "supervised_cross_split_batching_rejected": true
+  },
+  "known_limitations": [
+    "Candidate timing uses an assumed source date, clock and availability proxy. Strict historical forecasting eligibility is zero.",
+    "Original reported labels are preserved. Independent departure provenance and identifiable physical dwell residuals remain unavailable.",
+    "The timetable, run activity and interactions are conditional proxies. Repeated query rows are correlated, and partial cohorts cannot support direct full-station consistency."
+  ],
+  "strict_historical_forecasting_eligible": 0,
+  "archived_task5_deferrals": [
+    "PyTorch/PyG are unavailable locally. Validate HeteroData conversion, batching, edge attributes, targets and presence before modelling.",
+    "Exact original baseline configurations, adapted cohorts and scoring comparability require review before experiments.",
+    "Neural dimensions, temporal sequence lengths, probability-aware aggregation/loss and weighting remain Learning-phase decisions."
+  ],
+  "open_decisions": [
+    "Task 7 mathematical design, neural dimensions, temporal lengths and uncertainty settings",
+    "Probability-aware aggregation and consistency design",
+    "Exact original baseline protocol and comparable scoring cohorts",
+    "Department hardware, drivers and actual CUDA execution"
+  ],
+  "findings": [
+    {
+      "number": 1,
+      "check": "Environment",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Project .venv, Windows 11 x64, Python 3.12.2. CPU operations passed on the Core i5-1240P laptop with Intel Iris Xe and 15.68 GiB of usable physical RAM. The diagnostics started with 2.65 GiB available and used one loader process at a time."
+    },
+    {
+      "number": 2,
+      "check": "Dependency versions",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "PyTorch 2.15.0+cpu, PyG 2.8.1 and pip 26.3. Both preflight and final pip check found no broken requirements. Optional PyG compiled extensions were absent."
+    },
+    {
+      "number": 3,
+      "check": "Synthetic HGTConv",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Both node types and all six relations registered. The fixture exercised distinct relations over the same endpoints, parallel scheduled visits with different IDs, and empty nodes and relations."
+    },
+    {
+      "number": 4,
+      "check": "Node tensors",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Contiguous float32 matrices with exact frozen ordering and widths of 96 for trains and 101 for stations."
+    },
+    {
+      "number": 5,
+      "check": "Edge tensors",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Six ordered float32 attribute matrices with widths 5, 5, 12, 5, 12 and 12 in the documented relation order. All endpoints are int64 and within their respective node bounds."
+    },
+    {
+      "number": 6,
+      "check": "Categories and masks",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Frozen node vocabularies retain unknown index zero. Scheduled relation steps retain values 1–3. Missingness, validity, binary flags and presence use boolean tensors."
+    },
+    {
+      "number": 7,
+      "check": "Train supervision",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Issued sample IDs, local node gathers and reported delay labels reconciled. Separate masks cover arrival, reported departure and severe delay. Independent departure provenance is false."
+    },
+    {
+      "number": 8,
+      "check": "Station supervision",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Both actual-hour and scheduled-hour views retain station, interval, availability and cohort count. Only whole intervals in the same split are returned at horizons 1–3."
+    },
+    {
+      "number": 9,
+      "check": "Hierarchical supervision",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Exact occurrence membership references reconcile to the train and station sidecars. Direct full-station consistency eligibility requires the complete-cohort mask."
+    },
+    {
+      "number": 10,
+      "check": "Temporal alignment",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "The four separate branches align by stable station and candidate-run IDs. Absence remains false with zero-filled tensor cells. The early event example retained offsets −16, −13, −11 and −1 minutes."
+    },
+    {
+      "number": 11,
+      "check": "Heterogeneous batches",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Batch sizes one and two validated, including empty types, parallel visits, repeated global IDs and unequal node counts. Each bipartite endpoint and supervision reference points into its own sample."
+    },
+    {
+      "number": 12,
+      "check": "Devices",
+      "status": [
+        "PASS",
+        "DEFERRED"
+      ],
+      "evidence": "CPU transfer and clear errors for unavailable CUDA passed. Department CUDA execution remains deferred."
+    },
+    {
+      "number": 13,
+      "check": "Released samples",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Exact feature, category, mask, edge and identity reconciliation on nine hourly and four event-driven snapshots. Zero-train, one-train and overlapping-service samples were included. Parallel same-pair scheduled occurrences were exercised in the synthetic fixture."
+    },
+    {
+      "number": 14,
+      "check": "Forward/backward",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Both fixtures produced finite HGTConv outputs and gradients. Masked training gathers selected 3,037 train arrival rows and 4,560 station target rows across the two views."
+    },
+    {
+      "number": 15,
+      "check": "Leakage isolation",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Graph and history reads passed while target and membership reads were blocked. Earlier tensors and query fields matched after isolated future observation, label and membership perturbations. The adapter copies frozen values. Supervised collation rejects mixed splits."
+    },
+    {
+      "number": 16,
+      "check": "CPU benchmarks",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Median and p95 timings and memory measurements below use four PyTorch threads, zero data-loader workers and diagnostic batches of one or two."
+    },
+    {
+      "number": 17,
+      "check": "Automated tests",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "63 pre-existing tests passed before edits. The final suite passed all 95 tests, including 32 for Task 6, after available memory recovered from a temporary shortfall."
+    },
+    {
+      "number": 18,
+      "check": "Frozen integrity",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Reverified 35 physical and logical Parquet fingerprints, five raw file hashes, the architecture, all pinned metadata and five validation report hashes. The freeze digest matched preflight."
+    },
+    {
+      "number": 19,
+      "check": "Dependency reproduction",
+      "status": [
+        "PASS"
+      ],
+      "evidence": "Exact PyTorch CPU and PyG versions are pinned separately from the existing data-layer requirements. The Windows CPU wheel and PyPI release were verified at their published sources."
+    },
+    {
+      "number": 20,
+      "check": "Review gate",
+      "status": [
+        "DEFERRED",
+        "KNOWN LIMITATION"
+      ],
+      "evidence": "Task 7 design, baseline parity review and department GPU validation remain open. The scientific limits below apply to the retrospective benchmark."
+    }
+  ]
+}
