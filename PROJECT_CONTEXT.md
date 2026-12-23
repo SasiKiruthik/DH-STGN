@@ -1,5 +1,5 @@
 # DH-STGN — project context
-Status on 12 December 2026 is `PAUSED_AWAITING_DEPARTMENT_GPU`. Tasks 1–13 are complete and accepted. Final-year B.E. CSE project, College of Engineering Guindy, Anna University.
+Tasks 1–15D are complete and formally accepted as of 16 December 2026. Departmental GPU migration is complete. Final-year B.E. CSE project, College of Engineering Guindy, Anna University.
 
 ## Data & Preparation release
 
@@ -43,7 +43,7 @@ The CPU profile used bounded diagnostic execution and preliminary timing samples
 
 Task 12 was formally accepted on 12 December 2026. Tasks 1–12 are accepted and complete, and 100% of the approved active trainable model architecture is implemented. The model resolves exact scheduled occurrences, preserves parallel visits and returns the four approved heads. Train and station likelihoods preserve their separate observation scales and use FP64 intermediates. RSTGCN departure reuses the arrival distribution with zero additional dwell and zero registered future adaptive dwell parameters. Task 12 adds 86,967 trainable parameters for 2,171,943 unique active parameters, matching Task 7. The accepted evidence includes 179 passing tests, five full frozen forward and backward diagnostics, independent batch equivalence and supervision isolation. [Acceptance record](PROGRESS.md#task-12-formal-acceptance--2026-12-12) · [Task 12 report](reports/learning/task12_prediction_heads_report.md) · [Validation evidence](reports/learning/task12_prediction_heads_report.json)
 
-Predictive accuracy, full training feasibility, department CUDA compatibility, baseline parity and strict historical forecasting validity remain unverified. The nominal intervals still require empirical calibration. Candidate ETA and ETD use an unverified relative schedule clock, and independent physical dwell and departure provenance remain unavailable. Bounded CPU diagnostics used random initialization. Task 14 must profile history preparation and supervision retrieval and verify FP64 likelihood compatibility and performance on the departmental GPU.
+At Task 12 acceptance, training and CUDA feasibility were pending. The nominal intervals still require empirical calibration. Candidate ETA and ETD use an unverified relative schedule clock, and independent physical dwell and departure provenance remain unavailable. See the Task 14G evidence below for subsequent departmental profiling.
 
 Task 12 acceptance and its Git checkpoint are recorded in commit `1fa8e62e0836a64a3b63a432c15df4e1f86297fa`.
 
@@ -51,21 +51,23 @@ Task 12 acceptance and its Git checkpoint are recorded in commit `1fa8e62e0836a6
 
 Task 13 was formally accepted on 12 December 2026. The completed implementation covers all accepted Task 7 objectives, complete-cohort consistency with exact membership, training-only inverse multiplicity, fixed global denominators, sampled-update family balance and deterministic per-graph gradient accumulation. The review accepted 204 passing tests and full forward and backward diagnostics at five frozen cutoffs. Task 13 introduced zero trainable parameters. The active model retains 2,171,943 unique trainable parameters and zero registered future adaptive dwell parameters. The permanent unified dwell mechanism retains zero independent departure loss in RSTGCN mode. The accepted adapter change keeps the actual and scheduled target-hour fields exclusively in retrospective supervision for cohort membership verification. Cutoff-known prediction inputs exclude both supervision fields. [Acceptance record](PROGRESS.md#task-13-formal-acceptance-and-pre-gpu-development-freeze--2026-12-12) · [Task 13 report](reports/learning/task13_multitask_objectives_report.md) · [Validation evidence](reports/learning/task13_multitask_objectives_report.json)
 
-## Pre-GPU development freeze
+## Task 15A acceptance and Task 15B authorization
 
 | Milestone | Status |
 | --- | --- |
 | Data & Preparation Layer | Complete and frozen |
 | Trainable model architecture | Complete |
 | Learning objectives | Complete |
-| Integrated training pipeline | Pending Task 14 |
-| Model training | Not started. The CPU backward diagnostics executed zero optimizer steps |
+| Integrated training pipeline | Tasks 14A–14G accepted, including CUDA validation and recovery within the tested scope |
+| Model training | [Task 15A](reports/learning/task15a.md) accepted. [Task 15B](reports/learning/task15b.md) formally accepted for seed 42 |
 | Scientific performance evaluation | Pending |
 | Application Layer | Deferred until after Pongal |
 
-Task 14 is the next development task. It may begin only after both departmental GPU access and separate user authorization. The Task 13 Git checkpoint remains pending. Task 15 will cover full model training, validation, testing, baseline comparisons and ablation experiments. Training and scientific testing remain targeted before Pongal 2027, subject to GPU availability and feasibility. [Task 14 resumption sequence](DEVELOPMENT_PLAN.md#n-task-14-resumption-checkpoint)
+The accepted [Task 14G evidence](reports/learning/task14g.md) records 229 passing tests, 2,171,943 parameters and all four heads. Task 15A completed 772 training graphs, 193 updates and 3,294 validation graphs in 1,218.085 seconds. Its score was 19.134342172016193 minutes. Task 15B authorizes seed 42 from that checkpoint until eight consecutive non-improvements or epoch 50. Held-out evaluation, baselines and ablations remain unauthorized.
 
-Department CUDA and FP64 compatibility and performance, integrated training memory and runtime, history preparation and supervision throughput, convergence, predictive accuracy, baseline protocol parity, empirical uncertainty calibration and controlled regularization and architectural ablations remain open. Complete-cohort coverage declines at longer horizons. Realized cohort membership conditions on future arrivals, and repeated forecasts remain dependent. Independent physical dwell and departure provenance, strict historical forecast validity and absolute operational ETA and ETD verification remain unresolved. Weekly historical evidence is limited to stations.
+Seed 42 stopped at epoch 28 after eight consecutive non-improvements. Epoch 20 was selected at 13.619717 validation minutes. Preserve best.pt for future authorized evaluation and latest.pt as the terminal state. Task 15C is authorized for fresh seeds 123 then 2026. Never resume seed 42.
+
+Predictive generalization, baseline protocol parity, empirical calibration and controlled ablations remain open. Complete-cohort coverage declines at longer horizons. Realized cohort membership conditions on future arrivals, and repeated forecasts remain dependent. Independent physical dwell and departure provenance, strict historical forecast validity and absolute operational ETA and ETD verification remain unresolved. Weekly historical evidence is limited to stations.
 
 ## Approved research direction
 Title: Dynamic Heterogeneous Spatio-Temporal Graph Learning for Joint Train-Level and Station-Level Delay Prediction (DH-STGN).
@@ -88,3 +90,40 @@ Proposed stack (not mandatory): Pandas/Polars, NumPy, PyArrow, PyYAML, pytest; l
 The benchmark remains retrospective and strict historical forecasting validity remains unverified. Strict historical forecasting eligibility in the frozen release is zero. Candidate event dates and feature and label availability depend on the release's timing assumptions. Independent departure provenance and independent physical dwell supervision remain unavailable. Repeated forecasts are correlated, and timetable, run activity and interactions remain conditional proxies. [Frozen handoff](reports/data_audit/learning_phase_handoff.md)
 
 Tasks 8 and 9 measured the spatial and temporal encoders in isolated CPU profiles. Department CUDA compatibility, baseline protocol parity, full-model runtime, training memory and training feasibility remain unverified. The September release supports up to three weekly station history positions and no weekly history for a current candidate run. Predictive distribution suitability, train delay dependence and realized-cohort selection require experimental validation. The Task 6 CPU benchmark measured supervision retrieval, validation and conversion at 600.119 ms median and 645.818 ms p95. This overhead may limit future training throughput. Simulation constraints and map coordinate availability remain open for their respective phases. [Feasibility evidence](reports/learning/complexity_and_feasibility.md) · [Task 8 CPU profile](reports/learning/task8_spatial_encoder_report.md#real-frozen-graphs-and-cpu-profile) · [Task 9 CPU profile](reports/learning/task9_temporal_encoder_report.md#cpu-profiling-and-complexity)
+
+## Task 15C completed on 15 December 2026
+
+Task 15B is formally accepted. [Task 15C](reports/learning/task15c.md) completed fresh seeds 123 and 2026 sequentially. Selected epochs were 26 of 34 and 14 of 22. The three-seed composite validation MAE averaged 13.937175 minutes with sample SD 0.559790. Preserve all six checkpoints. Review seed 2026 gradient magnitudes before authorizing Task 15D. Task 15C was accepted on 16 December 2026.
+
+## Formal Task 15B and 15C acceptance and gradient review, 16 December 2026
+
+The user accepted the three production runs. Selected epochs and composite validation MAE in minutes were 42 (20, 13.619717), 123 (26, 13.608276) and 2026 (14, 14.583531). Mean 13.937175, sample SD 0.559790. All reached patience eight. Totals were 84 epochs, 16,212 updates, 64,848 training and 276,696 validation graphs. The accepted implementation preserves 2,171,943 trainable parameters and four heads. No reported nonfinite failures. The prior suite passed 229 tests.
+
+The [read-only audit](reports/learning/task15c_gradient_stability_audit.md) reconciled the logs and verified the release and six checkpoints. Seed 2026 showed sustained norm growth from epoch 9. Cause unresolved. Hold Task 15D pending review. Disposable training-only diagnostics are proposed and require separate approval.
+
+## Accepted gradient audit and completed bounded diagnostics, 16 December 2026
+
+The user formally accepted the pre-Task 15D audit. Tasks 15B and 15C remain accepted. [Matched training diagnostics](reports/learning/task15c_gradient_diagnostics.md) used four disposable states and three training groups, with 48 graph forwards, 288 reverse traversals and no optimizer updates. All six production hashes and the frozen release matched before and after. The evidence localizes seed 2026 amplification to the spatial path, particularly the second SHGT attention residual. Its cause during training remains unresolved. Preserve all three selections. No corrective retraining is recommended. Task 15D remains on hold pending separate approval.
+
+## Task 15D held-out evaluation completed on 16 December 2026
+
+The user formally accepted the gradient audit and bounded matched diagnostics. The subsequent Task 15D authorization was limited to the three previously selected states. [Scientific report](reports/learning/task15d_evaluation.md) and [inventory](reports/learning/task15d_inventory.csv) are ready for review. Each seed processed 6,832 graphs. Held-out composite MAE in minutes was 13.856228 for seed 42, 13.913479 for 123 and 14.830200 for 2026. Mean 14.199969, sample SD 0.546546. Keep the SHGT amplification limitation. No causal attribution, independent departure validation, baseline comparison or live accuracy claim. The test outcomes are now observed. Preserve the locked selection and scoring decisions. Stop before subsequent work.
+
+## Task 15D acceptance and Task 15E authorization
+
+Task 15D was formally accepted on 16 December 2026. Preserve the locked test results. Task 15E authorizes only Historical Mean, Persistence and adapted RSTGCN and GAT-LSTM-GRU-MoE comparisons. Standalone LSTM, TCN, HGT and ablations remain deferred.
+
+Task 15E execution is complete and awaits scientific review. The [comparison report](reports/learning/task15e_baseline_comparison.md) documents six sequential fits and two deterministic baselines. DH-STGN had lower mean MAE and RMSE across matched strata. The adapted GAT mixture had lower positive-target MAPE in seven of eight train strata. Exact paper reproduction remains unverified. Task 15F requires separate authorization.
+
+Task 15E is now formally accepted. Task 15F authorizes A1, A3, A8, A9 and A10 only. Option A supersedes the deterministic A10 description. Task 7 A10 uses plain_mean, a fixed one-minute Huber scale without variance matching or uncertainty normalization. All four heads and probabilistic scoring remain active. Reuse locked Task 15D outputs for A0.
+
+
+## Task 15F completed for review on 23 December 2026
+
+All 15 runs completed. [Study report](reports/learning/task15f_ablation.md) records 367 epochs, 70,831 retained updates and 243 passing tests. A3 reduced composite MAE by 1.153% relative to A0. A10 selected two pre-penalty states. Preserve A0 and await scientific review. Task 15G remains on hold.
+
+## Task 15G - Learning and Prediction Layer freeze, 23 December 2026
+
+Task 15F is formally accepted with its documented limitations. [Final scientific report](reports/learning/task15g_final_scientific_report.md) and [release manifest](configs/learning_layer_release.json) preserve A0, the four prediction heads and the three validation-selected production states. The composite MAE was 14.199969 minutes with sample SD 0.546546. A3 improved every seed's composite without establishing a gating advantage. No held-out model selection or application checkpoint selection occurred. [Release integrity](reports/learning/task15g_integrity.json) records verification. The release is frozen for scientific review. Module 3 remains on hold.
+
+The [interface notes](reports/learning/task15g_interface.md) document the legacy fingerprint boundary. Adding release metadata under configs changes the old all-files directory digest. Use the release verifier here and a separate original workspace for legacy replay.

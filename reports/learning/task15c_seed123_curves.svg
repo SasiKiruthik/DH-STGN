@@ -1,0 +1,773 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1650" width="1440" height="1650">
+<title>DH-STGN seed 123 training and validation</title>
+<rect width="100%" height="100%" fill="#f2f5f7"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#16324a">
+<text x="42" y="56" font-size="35" text-anchor="start" font-weight="700">DH-STGN   /   Seed 123</text>
+<text x="42" y="96" font-size="20" text-anchor="start" font-weight="400">34 epochs    •    Best composite MAE 13.6083 min at epoch 26    •    Gold marks the selected epoch</text>
+<text x="42" y="128" font-size="16" text-anchor="start" font-weight="400">Horizontal axis shows epoch. Validation errors in minutes. Training terms show per-update means before weighting, except the weighted total.</text>
+<rect x="32" y="156" width="448" height="278" rx="12" fill="white"/>
+<text x="52" y="190" font-size="20" text-anchor="start" font-weight="600">Composite validation MAE</text>
+<path d="M120 384.0h328" stroke="#dae2e7"/>
+<text x="112" y="389.0" font-size="13" text-anchor="end" font-weight="400">13.17</text>
+<path d="M120 302.0h328" stroke="#dae2e7"/>
+<text x="112" y="307.0" font-size="13" text-anchor="end" font-weight="400">16.03</text>
+<path d="M120 220.0h328" stroke="#dae2e7"/>
+<text x="112" y="225.0" font-size="13" text-anchor="end" font-weight="400">18.88</text>
+<text x="120.0" y="409" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="159.75757575757575" y="409" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="209.45454545454544" y="409" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="259.1515151515151" y="409" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="308.8484848484849" y="409" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="358.5454545454545" y="409" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="408.24242424242425" y="409" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="448.0" y="409" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="120.0,232.5084745762712 129.93939393939394,307.7907572506059 139.87878787878788,293.0605741990794 149.8181818181818,276.09996781792967 159.75757575757575,322.8615165581366 169.6969696969697,322.725569282782 179.63636363636363,329.1839284091773 189.57575757575756,322.8534511901262 199.5151515151515,327.7262253400057 209.45454545454544,353.7741090908413 219.39393939393938,353.68082632906237 229.33333333333331,344.77972291217486 239.27272727272725,340.0997627212934 249.21212121212122,347.76795064570496 259.1515151515151,360.73451218565026 269.0909090909091,344.56624238757837 279.030303030303,355.81821036540975 288.969696969697,350.1689792792763 298.9090909090909,362.09929986504557 308.8484848484849,353.79004614553673 318.78787878787875,353.23616373872926 328.72727272727275,340.50015306979327 338.66666666666663,364.6115979635175 348.6060606060606,356.164831097956 358.5454545454545,364.58079002544116 368.4848484848485,371.4915254237288 378.42424242424244,355.99310683874467 388.3636363636364,363.7535234979189 398.3030303030303,359.1265696006203 408.24242424242425,357.11635650740817 418.1818181818182,370.1848903501159 428.1212121212121,363.46823374104815 438.06060606060606,363.301973801336 448.0,359.43453204418955" fill="none" stroke="#046e73" stroke-width="2.6"/>
+<circle cx="120.0" cy="232.5084745762712" r="2.4" fill="#046e73"><title>Epoch 1 · 18.445152</title></circle>
+<circle cx="129.93939393939394" cy="307.7907572506059" r="2.4" fill="#046e73"><title>Epoch 2 · 15.825185</title></circle>
+<circle cx="139.87878787878788" cy="293.0605741990794" r="2.4" fill="#046e73"><title>Epoch 3 · 16.337823</title></circle>
+<circle cx="149.8181818181818" cy="276.09996781792967" r="2.4" fill="#046e73"><title>Epoch 4 · 16.928084</title></circle>
+<circle cx="159.75757575757575" cy="322.8615165581366" r="2.4" fill="#046e73"><title>Epoch 5 · 15.300693</title></circle>
+<circle cx="169.6969696969697" cy="322.725569282782" r="2.4" fill="#046e73"><title>Epoch 6 · 15.305425</title></circle>
+<circle cx="179.63636363636363" cy="329.1839284091773" r="2.4" fill="#046e73"><title>Epoch 7 · 15.080661</title></circle>
+<circle cx="189.57575757575756" cy="322.8534511901262" r="2.4" fill="#046e73"><title>Epoch 8 · 15.300974</title></circle>
+<circle cx="199.5151515151515" cy="327.7262253400057" r="2.4" fill="#046e73"><title>Epoch 9 · 15.131392</title></circle>
+<circle cx="209.45454545454544" cy="353.7741090908413" r="2.4" fill="#046e73"><title>Epoch 10 · 14.224876</title></circle>
+<circle cx="219.39393939393938" cy="353.68082632906237" r="2.4" fill="#046e73"><title>Epoch 11 · 14.228123</title></circle>
+<circle cx="229.33333333333331" cy="344.77972291217486" r="2.4" fill="#046e73"><title>Epoch 12 · 14.537898</title></circle>
+<circle cx="239.27272727272725" cy="340.0997627212934" r="2.4" fill="#046e73"><title>Epoch 13 · 14.70077</title></circle>
+<circle cx="249.21212121212122" cy="347.76795064570496" r="2.4" fill="#046e73"><title>Epoch 14 · 14.433902</title></circle>
+<circle cx="259.1515151515151" cy="360.73451218565026" r="2.4" fill="#046e73"><title>Epoch 15 · 13.982641</title></circle>
+<circle cx="269.0909090909091" cy="344.56624238757837" r="2.4" fill="#046e73"><title>Epoch 16 · 14.545328</title></circle>
+<circle cx="279.030303030303" cy="355.81821036540975" r="2.4" fill="#046e73"><title>Epoch 17 · 14.153738</title></circle>
+<circle cx="288.969696969697" cy="350.1689792792763" r="2.4" fill="#046e73"><title>Epoch 18 · 14.350342</title></circle>
+<circle cx="298.9090909090909" cy="362.09929986504557" r="2.4" fill="#046e73"><title>Epoch 19 · 13.935144</title></circle>
+<circle cx="308.8484848484849" cy="353.79004614553673" r="2.4" fill="#046e73"><title>Epoch 20 · 14.224322</title></circle>
+<circle cx="318.78787878787875" cy="353.23616373872926" r="2.4" fill="#046e73"><title>Epoch 21 · 14.243598</title></circle>
+<circle cx="328.72727272727275" cy="340.50015306979327" r="2.4" fill="#046e73"><title>Epoch 22 · 14.686835</title></circle>
+<circle cx="338.66666666666663" cy="364.6115979635175" r="2.4" fill="#046e73"><title>Epoch 23 · 13.847711</title></circle>
+<circle cx="348.6060606060606" cy="356.164831097956" r="2.4" fill="#046e73"><title>Epoch 24 · 14.141674</title></circle>
+<circle cx="358.5454545454545" cy="364.58079002544116" r="2.4" fill="#046e73"><title>Epoch 25 · 13.848783</title></circle>
+<circle cx="368.4848484848485" cy="371.4915254237288" r="5" fill="#df9211"><title>Epoch 26 · 13.608276</title></circle>
+<circle cx="378.42424242424244" cy="355.99310683874467" r="2.4" fill="#046e73"><title>Epoch 27 · 14.147651</title></circle>
+<circle cx="388.3636363636364" cy="363.7535234979189" r="2.4" fill="#046e73"><title>Epoch 28 · 13.877574</title></circle>
+<circle cx="398.3030303030303" cy="359.1265696006203" r="2.4" fill="#046e73"><title>Epoch 29 · 14.0386</title></circle>
+<circle cx="408.24242424242425" cy="357.11635650740817" r="2.4" fill="#046e73"><title>Epoch 30 · 14.10856</title></circle>
+<circle cx="418.1818181818182" cy="370.1848903501159" r="2.4" fill="#046e73"><title>Epoch 31 · 13.65375</title></circle>
+<circle cx="428.1212121212121" cy="363.46823374104815" r="2.4" fill="#046e73"><title>Epoch 32 · 13.887502</title></circle>
+<circle cx="438.06060606060606" cy="363.301973801336" r="2.4" fill="#046e73"><title>Epoch 33 · 13.893288</title></circle>
+<circle cx="448.0" cy="359.43453204418955" r="2.4" fill="#046e73"><title>Epoch 34 · 14.027883</title></circle>
+<rect x="494" y="156" width="448" height="278" rx="12" fill="white"/>
+<text x="514" y="190" font-size="20" text-anchor="start" font-weight="600">Hourly visit MAE</text>
+<path d="M582 384.0h328" stroke="#dae2e7"/>
+<text x="574" y="389.0" font-size="13" text-anchor="end" font-weight="400">7.807</text>
+<path d="M582 302.0h328" stroke="#dae2e7"/>
+<text x="574" y="307.0" font-size="13" text-anchor="end" font-weight="400">10.72</text>
+<path d="M582 220.0h328" stroke="#dae2e7"/>
+<text x="574" y="225.0" font-size="13" text-anchor="end" font-weight="400">13.64</text>
+<text x="582.0" y="409" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="621.7575757575758" y="409" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="671.4545454545455" y="409" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="721.1515151515151" y="409" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="770.8484848484849" y="409" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="820.5454545454545" y="409" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="870.2424242424242" y="409" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="910.0" y="409" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="582.0,232.50847457627117 591.939393939394,300.202094829036 601.8787878787879,311.7194931988781 611.8181818181819,310.0942895600605 621.7575757575758,335.3806464015355 631.6969696969697,339.4546648616954 641.6363636363636,338.39215141400047 651.5757575757576,328.7518298818321 661.5151515151515,328.46048792647184 671.4545454545455,349.51468159878084 681.3939393939394,355.10375078058496 691.3333333333334,347.7797369015941 701.2727272727273,344.4152422270945 711.2121212121212,344.1135914284449 721.1515151515151,357.0411452087217 731.0909090909091,349.27163432501374 741.030303030303,358.6081529203998 750.969696969697,345.8578706720653 760.9090909090909,359.2671292235715 770.8484848484849,362.3773416617065 780.7878787878788,345.4325235416665 790.7272727272727,339.034998159696 800.6666666666666,367.13018296816847 810.6060606060606,362.161698897788 820.5454545454545,365.03340007853296 830.4848484848485,370.52237261923995 840.4242424242425,358.16709503179356 850.3636363636364,363.0813994432838 860.3030303030303,364.58812199921647 870.2424242424242,365.1147713851665 880.1818181818182,371.49152542372883 890.1212121212121,365.0641583011459 900.060606060606,367.5706287768917 910.0,365.23490157275603" fill="none" stroke="#046e73" stroke-width="2.6"/>
+<circle cx="582.0" cy="232.50847457627117" r="2.4" fill="#046e73"><title>Epoch 1 · 13.19148</title></circle>
+<circle cx="591.939393939394" cy="300.202094829036" r="2.4" fill="#046e73"><title>Epoch 2 · 10.785267</title></circle>
+<circle cx="601.8787878787879" cy="311.7194931988781" r="2.4" fill="#046e73"><title>Epoch 3 · 10.375874</title></circle>
+<circle cx="611.8181818181819" cy="310.0942895600605" r="2.4" fill="#046e73"><title>Epoch 4 · 10.433643</title></circle>
+<circle cx="621.7575757575758" cy="335.3806464015355" r="2.4" fill="#046e73"><title>Epoch 5 · 9.5348236</title></circle>
+<circle cx="631.6969696969697" cy="339.4546648616954" r="2.4" fill="#046e73"><title>Epoch 6 · 9.39001</title></circle>
+<circle cx="641.6363636363636" cy="338.39215141400047" r="2.4" fill="#046e73"><title>Epoch 7 · 9.4277777</title></circle>
+<circle cx="651.5757575757576" cy="328.7518298818321" r="2.4" fill="#046e73"><title>Epoch 8 · 9.7704491</title></circle>
+<circle cx="661.5151515151515" cy="328.46048792647184" r="2.4" fill="#046e73"><title>Epoch 9 · 9.780805</title></circle>
+<circle cx="671.4545454545455" cy="349.51468159878084" r="2.4" fill="#046e73"><title>Epoch 10 · 9.0324204</title></circle>
+<circle cx="681.3939393939394" cy="355.10375078058496" r="2.4" fill="#046e73"><title>Epoch 11 · 8.8337534</title></circle>
+<circle cx="691.3333333333334" cy="347.7797369015941" r="2.4" fill="#046e73"><title>Epoch 12 · 9.0940901</title></circle>
+<circle cx="701.2727272727273" cy="344.4152422270945" r="2.4" fill="#046e73"><title>Epoch 13 · 9.2136832</title></circle>
+<circle cx="711.2121212121212" cy="344.1135914284449" r="2.4" fill="#046e73"><title>Epoch 14 · 9.2244055</title></circle>
+<circle cx="721.1515151515151" cy="357.0411452087217" r="2.4" fill="#046e73"><title>Epoch 15 · 8.7648875</title></circle>
+<circle cx="731.0909090909091" cy="349.27163432501374" r="2.4" fill="#046e73"><title>Epoch 16 · 9.0410596</title></circle>
+<circle cx="741.030303030303" cy="358.6081529203998" r="2.4" fill="#046e73"><title>Epoch 17 · 8.7091872</title></circle>
+<circle cx="750.969696969697" cy="345.8578706720653" r="2.4" fill="#046e73"><title>Epoch 18 · 9.162404</title></circle>
+<circle cx="760.9090909090909" cy="359.2671292235715" r="2.4" fill="#046e73"><title>Epoch 19 · 8.6857635</title></circle>
+<circle cx="770.8484848484849" cy="362.3773416617065" r="2.4" fill="#046e73"><title>Epoch 20 · 8.575209</title></circle>
+<circle cx="780.7878787878788" cy="345.4325235416665" r="2.4" fill="#046e73"><title>Epoch 21 · 9.1775233</title></circle>
+<circle cx="790.7272727272727" cy="339.034998159696" r="2.4" fill="#046e73"><title>Epoch 22 · 9.4049273</title></circle>
+<circle cx="800.6666666666666" cy="367.13018296816847" r="2.4" fill="#046e73"><title>Epoch 23 · 8.4062662</title></circle>
+<circle cx="810.6060606060606" cy="362.161698897788" r="2.4" fill="#046e73"><title>Epoch 24 · 8.5828741</title></circle>
+<circle cx="820.5454545454545" cy="365.03340007853296" r="2.4" fill="#046e73"><title>Epoch 25 · 8.4807977</title></circle>
+<circle cx="830.4848484848485" cy="370.52237261923995" r="5" fill="#df9211"><title>Epoch 26 · 8.2856887</title></circle>
+<circle cx="840.4242424242425" cy="358.16709503179356" r="2.4" fill="#046e73"><title>Epoch 27 · 8.7248649</title></circle>
+<circle cx="850.3636363636364" cy="363.0813994432838" r="2.4" fill="#046e73"><title>Epoch 28 · 8.5501828</title></circle>
+<circle cx="860.3030303030303" cy="364.58812199921647" r="2.4" fill="#046e73"><title>Epoch 29 · 8.4966254</title></circle>
+<circle cx="870.2424242424242" cy="365.1147713851665" r="2.4" fill="#046e73"><title>Epoch 30 · 8.4779053</title></circle>
+<circle cx="880.1818181818182" cy="371.49152542372883" r="2.4" fill="#046e73"><title>Epoch 31 · 8.2512396</title></circle>
+<circle cx="890.1212121212121" cy="365.0641583011459" r="2.4" fill="#046e73"><title>Epoch 32 · 8.4797044</title></circle>
+<circle cx="900.060606060606" cy="367.5706287768917" r="2.4" fill="#046e73"><title>Epoch 33 · 8.3906103</title></circle>
+<circle cx="910.0" cy="365.23490157275603" r="2.4" fill="#046e73"><title>Epoch 34 · 8.4736352</title></circle>
+<rect x="956" y="156" width="448" height="278" rx="12" fill="white"/>
+<text x="976" y="190" font-size="20" text-anchor="start" font-weight="600">Event visit MAE</text>
+<path d="M1044 384.0h328" stroke="#dae2e7"/>
+<text x="1036" y="389.0" font-size="13" text-anchor="end" font-weight="400">7.659</text>
+<path d="M1044 302.0h328" stroke="#dae2e7"/>
+<text x="1036" y="307.0" font-size="13" text-anchor="end" font-weight="400">10.55</text>
+<path d="M1044 220.0h328" stroke="#dae2e7"/>
+<text x="1036" y="225.0" font-size="13" text-anchor="end" font-weight="400">13.45</text>
+<text x="1044.0" y="409" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="1083.7575757575758" y="409" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="1133.4545454545455" y="409" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="1183.1515151515152" y="409" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="1232.8484848484848" y="409" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="1282.5454545454545" y="409" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="1332.2424242424242" y="409" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="1372.0" y="409" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="1044.0,232.50847457627117 1053.939393939394,299.4564226542575 1063.878787878788,312.71068177620634 1073.8181818181818,315.16284650605945 1083.7575757575758,340.20098299105655 1093.6969696969697,347.74885038236994 1103.6363636363637,348.13163445764496 1113.5757575757575,336.3342634866557 1123.5151515151515,335.7437000597225 1133.4545454545455,352.2045039830125 1143.3939393939395,357.9172691980001 1153.3333333333333,351.6871081080707 1163.2727272727273,351.94588161561944 1173.2121212121212,347.77959386573133 1183.1515151515152,362.4222645889216 1193.090909090909,354.7725837599032 1203.030303030303,360.81952302918273 1212.969696969697,350.85933107456606 1222.909090909091,360.2342057952007 1232.8484848484848,362.95699708707866 1242.7878787878788,348.4558160411667 1252.7272727272727,344.26999216004447 1262.6666666666667,368.79144038217487 1272.6060606060605,362.1148002087233 1282.5454545454545,364.73520687193115 1292.4848484848485,371.11449828431637 1302.4242424242425,359.0897465720543 1312.3636363636365,366.2459091776398 1322.3030303030303,364.4669651993162 1332.2424242424242,365.6056672566959 1342.1818181818182,371.49152542372883 1352.121212121212,366.39701901545664 1362.060606060606,366.9710439977931 1372.0,365.96901401096983" fill="none" stroke="#046e73" stroke-width="2.6"/>
+<circle cx="1044.0" cy="232.50847457627117" r="2.4" fill="#046e73"><title>Epoch 1 · 13.004538</title></circle>
+<circle cx="1053.939393939394" cy="299.4564226542575" r="2.4" fill="#046e73"><title>Epoch 2 · 10.642009</title></circle>
+<circle cx="1063.878787878788" cy="312.71068177620634" r="2.4" fill="#046e73"><title>Epoch 3 · 10.174279</title></circle>
+<circle cx="1073.8181818181818" cy="315.16284650605945" r="2.4" fill="#046e73"><title>Epoch 4 · 10.087744</title></circle>
+<circle cx="1083.7575757575758" cy="340.20098299105655" r="2.4" fill="#046e73"><title>Epoch 5 · 9.2041723</title></circle>
+<circle cx="1093.6969696969697" cy="347.74885038236994" r="2.4" fill="#046e73"><title>Epoch 6 · 8.9378152</title></circle>
+<circle cx="1103.6363636363637" cy="348.13163445764496" r="2.4" fill="#046e73"><title>Epoch 7 · 8.9243072</title></circle>
+<circle cx="1113.5757575757575" cy="336.3342634866557" r="2.4" fill="#046e73"><title>Epoch 8 · 9.3406251</title></circle>
+<circle cx="1123.5151515151515" cy="335.7437000597225" r="2.4" fill="#046e73"><title>Epoch 9 · 9.3614656</title></circle>
+<circle cx="1133.4545454545455" cy="352.2045039830125" r="2.4" fill="#046e73"><title>Epoch 10 · 8.7805795</title></circle>
+<circle cx="1143.3939393939395" cy="357.9172691980001" r="2.4" fill="#046e73"><title>Epoch 11 · 8.5789814</title></circle>
+<circle cx="1153.3333333333333" cy="351.6871081080707" r="2.4" fill="#046e73"><title>Epoch 12 · 8.7988379</title></circle>
+<circle cx="1163.2727272727273" cy="351.94588161561944" r="2.4" fill="#046e73"><title>Epoch 13 · 8.789706</title></circle>
+<circle cx="1173.2121212121212" cy="347.77959386573133" r="2.4" fill="#046e73"><title>Epoch 14 · 8.9367303</title></circle>
+<circle cx="1183.1515151515152" cy="362.4222645889216" r="2.4" fill="#046e73"><title>Epoch 15 · 8.4200044</title></circle>
+<circle cx="1193.090909090909" cy="354.7725837599032" r="2.4" fill="#046e73"><title>Epoch 16 · 8.6899544</title></circle>
+<circle cx="1203.030303030303" cy="360.81952302918273" r="2.4" fill="#046e73"><title>Epoch 17 · 8.4765636</title></circle>
+<circle cx="1212.969696969697" cy="350.85933107456606" r="2.4" fill="#046e73"><title>Epoch 18 · 8.8280493</title></circle>
+<circle cx="1222.909090909091" cy="360.2342057952007" r="2.4" fill="#046e73"><title>Epoch 19 · 8.4972189</title></circle>
+<circle cx="1232.8484848484848" cy="362.95699708707866" r="2.4" fill="#046e73"><title>Epoch 20 · 8.4011342</title></circle>
+<circle cx="1242.7878787878788" cy="348.4558160411667" r="2.4" fill="#046e73"><title>Epoch 21 · 8.9128671</title></circle>
+<circle cx="1252.7272727272727" cy="344.26999216004447" r="2.4" fill="#046e73"><title>Epoch 22 · 9.0605808</title></circle>
+<circle cx="1262.6666666666667" cy="368.79144038217487" r="2.4" fill="#046e73"><title>Epoch 23 · 8.1952423</title></circle>
+<circle cx="1272.6060606060605" cy="362.1148002087233" r="2.4" fill="#046e73"><title>Epoch 24 · 8.4308545</title></circle>
+<circle cx="1282.5454545454545" cy="364.73520687193115" r="2.4" fill="#046e73"><title>Epoch 25 · 8.3383829</title></circle>
+<circle cx="1292.4848484848485" cy="371.11449828431637" r="5" fill="#df9211"><title>Epoch 26 · 8.1132638</title></circle>
+<circle cx="1302.4242424242425" cy="359.0897465720543" r="2.4" fill="#046e73"><title>Epoch 27 · 8.5376058</title></circle>
+<circle cx="1312.3636363636365" cy="366.2459091776398" r="2.4" fill="#046e73"><title>Epoch 28 · 8.2850716</title></circle>
+<circle cx="1322.3030303030303" cy="364.4669651993162" r="2.4" fill="#046e73"><title>Epoch 29 · 8.3478489</title></circle>
+<circle cx="1332.2424242424242" cy="365.6056672566959" r="2.4" fill="#046e73"><title>Epoch 30 · 8.3076652</title></circle>
+<circle cx="1342.1818181818182" cy="371.49152542372883" r="2.4" fill="#046e73"><title>Epoch 31 · 8.0999588</title></circle>
+<circle cx="1352.121212121212" cy="366.39701901545664" r="2.4" fill="#046e73"><title>Epoch 32 · 8.2797391</title></circle>
+<circle cx="1362.060606060606" cy="366.9710439977931" r="2.4" fill="#046e73"><title>Epoch 33 · 8.2594823</title></circle>
+<circle cx="1372.0" cy="365.96901401096983" r="2.4" fill="#046e73"><title>Epoch 34 · 8.294843</title></circle>
+<rect x="32" y="450" width="448" height="278" rx="12" fill="white"/>
+<text x="52" y="484" font-size="20" text-anchor="start" font-weight="600">Station MAE · H1</text>
+<path d="M120 678.0h328" stroke="#dae2e7"/>
+<text x="112" y="683.0" font-size="13" text-anchor="end" font-weight="400">11.77</text>
+<path d="M120 596.0h328" stroke="#dae2e7"/>
+<text x="112" y="601.0" font-size="13" text-anchor="end" font-weight="400">16.23</text>
+<path d="M120 514.0h328" stroke="#dae2e7"/>
+<text x="112" y="519.0" font-size="13" text-anchor="end" font-weight="400">20.68</text>
+<text x="120.0" y="703" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="159.75757575757575" y="703" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="209.45454545454544" y="703" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="259.1515151515151" y="703" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="308.8484848484849" y="703" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="358.5454545454545" y="703" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="408.24242424242425" y="703" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="448.0" y="703" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="120.0,526.5084745762712 129.93939393939394,598.2479735934153 139.87878787878788,592.0156332729881 149.8181818181818,587.4073039164881 159.75757575757575,618.6758798033223 169.6969696969697,625.5172803750324 179.63636363636363,637.8644677474963 189.57575757575756,634.1320201772872 199.5151515151515,641.6197696923682 209.45454545454544,651.5805377811772 219.39393939393938,640.3328828296543 229.33333333333331,639.6799226036464 239.27272727272725,632.3546955047473 249.21212121212122,647.3254166886661 259.1515151515151,652.7363991126884 269.0909090909091,647.2779422806075 279.030303030303,639.7232773637998 288.969696969697,645.423072781775 298.9090909090909,643.7939620669366 308.8484848484849,644.6294299207314 318.78787878787875,656.4552926148533 328.72727272727275,648.8360064063899 338.66666666666663,665.4915254237288 348.6060606060606,656.874071981938 358.5454545454545,662.5943394791001 368.4848484848485,658.5350845480989 378.42424242424244,655.5888687679562 388.3636363636364,643.6852794335117 398.3030303030303,653.5297704051984 408.24242424242425,658.2322044032255 418.1818181818182,664.1630545987264 428.1212121212121,651.5370903213478 438.06060606060606,658.0131746237951 448.0,658.8442022705973" fill="none" stroke="#046e73" stroke-width="2.6"/>
+<circle cx="120.0" cy="526.5084745762712" r="2.4" fill="#046e73"><title>Epoch 1 · 20.002852</title></circle>
+<circle cx="129.93939393939394" cy="598.2479735934153" r="2.4" fill="#046e73"><title>Epoch 2 · 16.103851</title></circle>
+<circle cx="139.87878787878788" cy="592.0156332729881" r="2.4" fill="#046e73"><title>Epoch 3 · 16.442575</title></circle>
+<circle cx="149.8181818181818" cy="587.4073039164881" r="2.4" fill="#046e73"><title>Epoch 4 · 16.693035</title></circle>
+<circle cx="159.75757575757575" cy="618.6758798033223" r="2.4" fill="#046e73"><title>Epoch 5 · 14.993606</title></circle>
+<circle cx="169.6969696969697" cy="625.5172803750324" r="2.4" fill="#046e73"><title>Epoch 6 · 14.621779</title></circle>
+<circle cx="179.63636363636363" cy="637.8644677474963" r="2.4" fill="#046e73"><title>Epoch 7 · 13.950717</title></circle>
+<circle cx="189.57575757575756" cy="634.1320201772872" r="2.4" fill="#046e73"><title>Epoch 8 · 14.153573</title></circle>
+<circle cx="199.5151515151515" cy="641.6197696923682" r="2.4" fill="#046e73"><title>Epoch 9 · 13.746618</title></circle>
+<circle cx="209.45454545454544" cy="651.5805377811772" r="2.4" fill="#046e73"><title>Epoch 10 · 13.205256</title></circle>
+<circle cx="219.39393939393938" cy="640.3328828296543" r="2.4" fill="#046e73"><title>Epoch 11 · 13.81656</title></circle>
+<circle cx="229.33333333333331" cy="639.6799226036464" r="2.4" fill="#046e73"><title>Epoch 12 · 13.852048</title></circle>
+<circle cx="239.27272727272725" cy="632.3546955047473" r="2.4" fill="#046e73"><title>Epoch 13 · 14.25017</title></circle>
+<circle cx="249.21212121212122" cy="647.3254166886661" r="2.4" fill="#046e73"><title>Epoch 14 · 13.436519</title></circle>
+<circle cx="259.1515151515151" cy="652.7363991126884" r="2.4" fill="#046e73"><title>Epoch 15 · 13.142436</title></circle>
+<circle cx="269.0909090909091" cy="647.2779422806075" r="2.4" fill="#046e73"><title>Epoch 16 · 13.4391</title></circle>
+<circle cx="279.030303030303" cy="639.7232773637998" r="2.4" fill="#046e73"><title>Epoch 17 · 13.849691</title></circle>
+<circle cx="288.969696969697" cy="645.423072781775" r="2.4" fill="#046e73"><title>Epoch 18 · 13.539911</title></circle>
+<circle cx="298.9090909090909" cy="643.7939620669366" r="2.4" fill="#046e73"><title>Epoch 19 · 13.628452</title></circle>
+<circle cx="308.8484848484849" cy="644.6294299207314" r="2.4" fill="#046e73"><title>Epoch 20 · 13.583045</title></circle>
+<circle cx="318.78787878787875" cy="656.4552926148533" r="2.4" fill="#046e73"><title>Epoch 21 · 12.940316</title></circle>
+<circle cx="328.72727272727275" cy="648.8360064063899" r="2.4" fill="#046e73"><title>Epoch 22 · 13.35442</title></circle>
+<circle cx="338.66666666666663" cy="665.4915254237288" r="2.4" fill="#046e73"><title>Epoch 23 · 12.449202</title></circle>
+<circle cx="348.6060606060606" cy="656.874071981938" r="2.4" fill="#046e73"><title>Epoch 24 · 12.917555</title></circle>
+<circle cx="358.5454545454545" cy="662.5943394791001" r="2.4" fill="#046e73"><title>Epoch 25 · 12.606662</title></circle>
+<circle cx="368.4848484848485" cy="658.5350845480989" r="5" fill="#df9211"><title>Epoch 26 · 12.82728</title></circle>
+<circle cx="378.42424242424244" cy="655.5888687679562" r="2.4" fill="#046e73"><title>Epoch 27 · 12.987405</title></circle>
+<circle cx="388.3636363636364" cy="643.6852794335117" r="2.4" fill="#046e73"><title>Epoch 28 · 13.634359</title></circle>
+<circle cx="398.3030303030303" cy="653.5297704051984" r="2.4" fill="#046e73"><title>Epoch 29 · 13.099316</title></circle>
+<circle cx="408.24242424242425" cy="658.2322044032255" r="2.4" fill="#046e73"><title>Epoch 30 · 12.843742</title></circle>
+<circle cx="418.1818181818182" cy="664.1630545987264" r="2.4" fill="#046e73"><title>Epoch 31 · 12.521403</title></circle>
+<circle cx="428.1212121212121" cy="651.5370903213478" r="2.4" fill="#046e73"><title>Epoch 32 · 13.207617</title></circle>
+<circle cx="438.06060606060606" cy="658.0131746237951" r="2.4" fill="#046e73"><title>Epoch 33 · 12.855646</title></circle>
+<circle cx="448.0" cy="658.8442022705973" r="2.4" fill="#046e73"><title>Epoch 34 · 12.81048</title></circle>
+<rect x="494" y="450" width="448" height="278" rx="12" fill="white"/>
+<text x="514" y="484" font-size="20" text-anchor="start" font-weight="600">Station MAE · H2</text>
+<path d="M582 678.0h328" stroke="#dae2e7"/>
+<text x="574" y="683.0" font-size="13" text-anchor="end" font-weight="400">19.76</text>
+<path d="M582 596.0h328" stroke="#dae2e7"/>
+<text x="574" y="601.0" font-size="13" text-anchor="end" font-weight="400">22.64</text>
+<path d="M582 514.0h328" stroke="#dae2e7"/>
+<text x="574" y="519.0" font-size="13" text-anchor="end" font-weight="400">25.52</text>
+<text x="582.0" y="703" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="621.7575757575758" y="703" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="671.4545454545455" y="703" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="721.1515151515151" y="703" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="770.8484848484849" y="703" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="820.5454545454545" y="703" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="870.2424242424242" y="703" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="910.0" y="703" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="582.0,539.7443987496392 591.939393939394,613.4836267448668 601.8787878787879,564.2196875184462 611.8181818181819,526.5084745762712 621.7575757575758,592.6869441294881 631.6969696969697,579.9552450773313 641.6363636363636,594.7292992027268 651.5757575757576,592.5964546867615 661.5151515151515,599.1437464744188 671.4545454545455,641.0204181920162 681.3939393939394,641.2104903250018 691.3333333333334,629.1074564413807 701.2727272727273,626.1144265373916 711.2121212121212,641.5080046427187 721.1515151515151,653.9580485036167 731.0909090909091,625.4920228154069 741.030303030303,648.1709792038026 750.969696969697,646.5939625087572 760.9090909090909,659.4677880989083 770.8484848484849,639.3306646697895 780.7878787878788,653.0490894749323 790.7272727272727,627.5671710861017 800.6666666666666,651.58259804164 810.6060606060606,637.1607716832796 820.5454545454545,653.8463825780476 830.4848484848485,665.4915254237288 840.4242424242425,642.0041925852374 850.3636363636364,659.992594616758 860.3030303030303,645.4009246752503 870.2424242424242,633.8528151109317 880.1818181818182,659.0779518296598 890.1212121212121,655.1985609620126 900.060606060606,650.3706674590003 910.0,641.9349422982898" fill="none" stroke="#046e73" stroke-width="2.6"/>
+<circle cx="582.0" cy="539.7443987496392" r="2.4" fill="#046e73"><title>Epoch 1 · 24.615078</title></circle>
+<circle cx="591.939393939394" cy="613.4836267448668" r="2.4" fill="#046e73"><title>Epoch 2 · 22.027428</title></circle>
+<circle cx="601.8787878787879" cy="564.2196875184462" r="2.4" fill="#046e73"><title>Epoch 3 · 23.756193</title></circle>
+<circle cx="611.8181818181819" cy="526.5084745762712" r="2.4" fill="#046e73"><title>Epoch 4 · 25.079552</title></circle>
+<circle cx="621.7575757575758" cy="592.6869441294881" r="2.4" fill="#046e73"><title>Epoch 5 · 22.757223</title></circle>
+<circle cx="631.6969696969697" cy="579.9552450773313" r="2.4" fill="#046e73"><title>Epoch 6 · 23.204003</title></circle>
+<circle cx="641.6363636363636" cy="594.7292992027268" r="2.4" fill="#046e73"><title>Epoch 7 · 22.685553</title></circle>
+<circle cx="651.5757575757576" cy="592.5964546867615" r="2.4" fill="#046e73"><title>Epoch 8 · 22.760399</title></circle>
+<circle cx="661.5151515151515" cy="599.1437464744188" r="2.4" fill="#046e73"><title>Epoch 9 · 22.530642</title></circle>
+<circle cx="671.4545454545455" cy="641.0204181920162" r="2.4" fill="#046e73"><title>Epoch 10 · 21.061109</title></circle>
+<circle cx="681.3939393939394" cy="641.2104903250018" r="2.4" fill="#046e73"><title>Epoch 11 · 21.05444</title></circle>
+<circle cx="691.3333333333334" cy="629.1074564413807" r="2.4" fill="#046e73"><title>Epoch 12 · 21.479158</title></circle>
+<circle cx="701.2727272727273" cy="626.1144265373916" r="2.4" fill="#046e73"><title>Epoch 13 · 21.584189</title></circle>
+<circle cx="711.2121212121212" cy="641.5080046427187" r="2.4" fill="#046e73"><title>Epoch 14 · 21.043999</title></circle>
+<circle cx="721.1515151515151" cy="653.9580485036167" r="2.4" fill="#046e73"><title>Epoch 15 · 20.607103</title></circle>
+<circle cx="731.0909090909091" cy="625.4920228154069" r="2.4" fill="#046e73"><title>Epoch 16 · 21.60603</title></circle>
+<circle cx="741.030303030303" cy="648.1709792038026" r="2.4" fill="#046e73"><title>Epoch 17 · 20.810183</title></circle>
+<circle cx="750.969696969697" cy="646.5939625087572" r="2.4" fill="#046e73"><title>Epoch 18 · 20.865523</title></circle>
+<circle cx="760.9090909090909" cy="659.4677880989083" r="2.4" fill="#046e73"><title>Epoch 19 · 20.413756</title></circle>
+<circle cx="770.8484848484849" cy="639.3306646697895" r="2.4" fill="#046e73"><title>Epoch 20 · 21.120406</title></circle>
+<circle cx="780.7878787878788" cy="653.0490894749323" r="2.4" fill="#046e73"><title>Epoch 21 · 20.639001</title></circle>
+<circle cx="790.7272727272727" cy="627.5671710861017" r="2.4" fill="#046e73"><title>Epoch 22 · 21.53321</title></circle>
+<circle cx="800.6666666666666" cy="651.58259804164" r="2.4" fill="#046e73"><title>Epoch 23 · 20.690462</title></circle>
+<circle cx="810.6060606060606" cy="637.1607716832796" r="2.4" fill="#046e73"><title>Epoch 24 · 21.196552</title></circle>
+<circle cx="820.5454545454545" cy="653.8463825780476" r="2.4" fill="#046e73"><title>Epoch 25 · 20.611022</title></circle>
+<circle cx="830.4848484848485" cy="665.4915254237288" r="5" fill="#df9211"><title>Epoch 26 · 20.202372</title></circle>
+<circle cx="840.4242424242425" cy="642.0041925852374" r="2.4" fill="#046e73"><title>Epoch 27 · 21.026587</title></circle>
+<circle cx="850.3636363636364" cy="659.992594616758" r="2.4" fill="#046e73"><title>Epoch 28 · 20.39534</title></circle>
+<circle cx="860.3030303030303" cy="645.4009246752503" r="2.4" fill="#046e73"><title>Epoch 29 · 20.907389</title></circle>
+<circle cx="870.2424242424242" cy="633.8528151109317" r="2.4" fill="#046e73"><title>Epoch 30 · 21.312634</title></circle>
+<circle cx="880.1818181818182" cy="659.0779518296598" r="2.4" fill="#046e73"><title>Epoch 31 · 20.427436</title></circle>
+<circle cx="890.1212121212121" cy="655.1985609620126" r="2.4" fill="#046e73"><title>Epoch 32 · 20.563571</title></circle>
+<circle cx="900.060606060606" cy="650.3706674590003" r="2.4" fill="#046e73"><title>Epoch 33 · 20.732991</title></circle>
+<circle cx="910.0" cy="641.9349422982898" r="2.4" fill="#046e73"><title>Epoch 34 · 21.029017</title></circle>
+<rect x="956" y="450" width="448" height="278" rx="12" fill="white"/>
+<text x="976" y="484" font-size="20" text-anchor="start" font-weight="600">Station MAE · H3</text>
+<path d="M1044 678.0h328" stroke="#dae2e7"/>
+<text x="1036" y="683.0" font-size="13" text-anchor="end" font-weight="400">23.32</text>
+<path d="M1044 596.0h328" stroke="#dae2e7"/>
+<text x="1036" y="601.0" font-size="13" text-anchor="end" font-weight="400">26.4</text>
+<path d="M1044 514.0h328" stroke="#dae2e7"/>
+<text x="1036" y="519.0" font-size="13" text-anchor="end" font-weight="400">29.48</text>
+<text x="1044.0" y="703" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="1083.7575757575758" y="703" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="1133.4545454545455" y="703" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="1183.1515151515152" y="703" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="1232.8484848484848" y="703" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="1282.5454545454545" y="703" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="1332.2424242424242" y="703" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="1372.0" y="703" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="1044.0,586.5489940541484 1053.939393939394,641.9338564975193 1063.878787878788,580.0523680346291 1073.8181818181818,526.5084745762712 1083.7575757575758,608.2263004995207 1093.6969696969697,593.0439409347848 1103.6363636363637,598.2483283791057 1113.5757575757575,600.7595020270461 1123.5151515151515,612.1444398579565 1133.4545454545455,650.3352160832532 1143.3939393939395,649.9293596326039 1153.3333333333333,631.8722040567856 1163.2727272727273,623.6609013033092 1173.2121212121212,636.5479018686934 1183.1515151515152,650.1867293545721 1193.090909090909,616.6010772265366 1203.030303030303,647.1257980011618 1212.969696969697,641.0812255309975 1222.909090909091,665.4915254237287 1232.8484848484848,628.6457428257945 1242.7878787878788,640.1293451264893 1252.7272727272727,619.1358046607392 1262.6666666666667,632.2037572288624 1272.6060606060605,627.6503466115216 1282.5454545454545,642.8037710386399 1292.4848484848485,659.4366679895143 1302.4242424242425,633.9646415864289 1312.3636363636365,660.4675538634067 1322.3030303030303,634.4977468899529 1332.2424242424242,624.9536027093158 1342.1818181818182,648.112697968827 1352.121212121212,648.9701384051538 1362.060606060606,638.8174600373212 1372.0,628.7224786554498" fill="none" stroke="#046e73" stroke-width="2.6"/>
+<circle cx="1044.0" cy="586.5489940541484" r="2.4" fill="#046e73"><title>Epoch 1 · 26.758952</title></circle>
+<circle cx="1053.939393939394" cy="641.9338564975193" r="2.4" fill="#046e73"><title>Epoch 2 · 24.678914</title></circle>
+<circle cx="1063.878787878788" cy="580.0523680346291" r="2.4" fill="#046e73"><title>Epoch 3 · 27.00294</title></circle>
+<circle cx="1073.8181818181818" cy="526.5084745762712" r="2.4" fill="#046e73"><title>Epoch 4 · 29.013839</title></circle>
+<circle cx="1083.7575757575758" cy="608.2263004995207" r="2.4" fill="#046e73"><title>Epoch 5 · 25.944838</title></circle>
+<circle cx="1093.6969696969697" cy="593.0439409347848" r="2.4" fill="#046e73"><title>Epoch 6 · 26.515028</title></circle>
+<circle cx="1103.6363636363637" cy="598.2483283791057" r="2.4" fill="#046e73"><title>Epoch 7 · 26.319571</title></circle>
+<circle cx="1113.5757575757575" cy="600.7595020270461" r="2.4" fill="#046e73"><title>Epoch 8 · 26.225261</title></circle>
+<circle cx="1123.5151515151515" cy="612.1444398579565" r="2.4" fill="#046e73"><title>Epoch 9 · 25.797688</title></circle>
+<circle cx="1133.4545454545455" cy="650.3352160832532" r="2.4" fill="#046e73"><title>Epoch 10 · 24.363392</title></circle>
+<circle cx="1143.3939393939395" cy="649.9293596326039" r="2.4" fill="#046e73"><title>Epoch 11 · 24.378634</title></circle>
+<circle cx="1153.3333333333333" cy="631.8722040567856" r="2.4" fill="#046e73"><title>Epoch 12 · 25.05679</title></circle>
+<circle cx="1163.2727272727273" cy="623.6609013033092" r="2.4" fill="#046e73"><title>Epoch 13 · 25.365175</title></circle>
+<circle cx="1173.2121212121212" cy="636.5479018686934" r="2.4" fill="#046e73"><title>Epoch 14 · 24.881189</title></circle>
+<circle cx="1183.1515151515152" cy="650.1867293545721" r="2.4" fill="#046e73"><title>Epoch 15 · 24.368968</title></circle>
+<circle cx="1193.090909090909" cy="616.6010772265366" r="2.4" fill="#046e73"><title>Epoch 16 · 25.630314</title></circle>
+<circle cx="1203.030303030303" cy="647.1257980011618" r="2.4" fill="#046e73"><title>Epoch 17 · 24.483925</title></circle>
+<circle cx="1212.969696969697" cy="641.0812255309975" r="2.4" fill="#046e73"><title>Epoch 18 · 24.710935</title></circle>
+<circle cx="1222.909090909091" cy="665.4915254237287" r="2.4" fill="#046e73"><title>Epoch 19 · 23.79418</title></circle>
+<circle cx="1232.8484848484848" cy="628.6457428257945" r="2.4" fill="#046e73"><title>Epoch 20 · 25.177964</title></circle>
+<circle cx="1242.7878787878788" cy="640.1293451264893" r="2.4" fill="#046e73"><title>Epoch 21 · 24.746684</title></circle>
+<circle cx="1252.7272727272727" cy="619.1358046607392" r="2.4" fill="#046e73"><title>Epoch 22 · 25.53512</title></circle>
+<circle cx="1262.6666666666667" cy="632.2037572288624" r="2.4" fill="#046e73"><title>Epoch 23 · 25.044338</title></circle>
+<circle cx="1272.6060606060605" cy="627.6503466115216" r="2.4" fill="#046e73"><title>Epoch 24 · 25.215347</title></circle>
+<circle cx="1282.5454545454545" cy="642.8037710386399" r="2.4" fill="#046e73"><title>Epoch 25 · 24.646243</title></circle>
+<circle cx="1292.4848484848485" cy="659.4366679895143" r="5" fill="#df9211"><title>Epoch 26 · 24.021577</title></circle>
+<circle cx="1302.4242424242425" cy="633.9646415864289" r="2.4" fill="#046e73"><title>Epoch 27 · 24.978207</title></circle>
+<circle cx="1312.3636363636365" cy="660.4675538634067" r="2.4" fill="#046e73"><title>Epoch 28 · 23.982861</title></circle>
+<circle cx="1322.3030303030303" cy="634.4977468899529" r="2.4" fill="#046e73"><title>Epoch 29 · 24.958185</title></circle>
+<circle cx="1332.2424242424242" cy="624.9536027093158" r="2.4" fill="#046e73"><title>Epoch 30 · 25.316626</title></circle>
+<circle cx="1342.1818181818182" cy="648.112697968827" r="2.4" fill="#046e73"><title>Epoch 31 · 24.446861</title></circle>
+<circle cx="1352.121212121212" cy="648.9701384051538" r="2.4" fill="#046e73"><title>Epoch 32 · 24.414659</title></circle>
+<circle cx="1362.060606060606" cy="638.8174600373212" r="2.4" fill="#046e73"><title>Epoch 33 · 24.795954</title></circle>
+<circle cx="1372.0" cy="628.7224786554498" r="2.4" fill="#046e73"><title>Epoch 34 · 25.175082</title></circle>
+<rect x="32" y="744" width="448" height="278" rx="12" fill="white"/>
+<text x="52" y="778" font-size="20" text-anchor="start" font-weight="600">Total training objective</text>
+<path d="M120 972.0h328" stroke="#dae2e7"/>
+<text x="112" y="977.0" font-size="13" text-anchor="end" font-weight="400">6.107</text>
+<path d="M120 890.0h328" stroke="#dae2e7"/>
+<text x="112" y="895.0" font-size="13" text-anchor="end" font-weight="400">7.205</text>
+<path d="M120 808.0h328" stroke="#dae2e7"/>
+<text x="112" y="813.0" font-size="13" text-anchor="end" font-weight="400">8.303</text>
+<text x="120.0" y="997" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="159.75757575757575" y="997" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="209.45454545454544" y="997" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="259.1515151515151" y="997" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="308.8484848484849" y="997" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="358.5454545454545" y="997" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="408.24242424242425" y="997" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="448.0" y="997" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="120.0,820.5084745762713 129.93939393939394,895.2386553069882 139.87878787878788,910.5946375207332 149.8181818181818,918.6918082170863 159.75757575757575,925.6894958052982 169.6969696969697,929.0285639390249 179.63636363636363,932.673188211322 189.57575757575756,934.2423927232861 199.5151515151515,937.1362794686178 209.45454545454544,932.9819687724992 219.39393939393938,940.7516416875067 229.33333333333331,937.6178617105951 239.27272727272725,941.1698272578516 249.21212121212122,942.3039027395905 259.1515151515151,943.5697673721087 269.0909090909091,944.4633604127657 279.030303030303,943.8296723666126 288.969696969697,944.7635784353921 298.9090909090909,942.7872724074647 308.8484848484849,946.9916779358332 318.78787878787875,948.1598176134928 328.72727272727275,949.7815543110246 338.66666666666663,947.7013233846203 348.6060606060606,950.071490539016 358.5454545454545,951.4697202345984 368.4848484848485,954.0910244933461 378.42424242424244,954.5764265240507 388.3636363636364,950.6510256542068 398.3030303030303,953.519720605296 408.24242424242425,950.3442982232046 418.1818181818182,952.3673874241965 428.1212121212121,956.298599595189 438.06060606060606,952.2539319890387 448.0,959.4915254237288" fill="none" stroke="#4057ad" stroke-width="2.6"/>
+<circle cx="120.0" cy="820.5084745762713" r="2.4" fill="#4057ad"><title>Epoch 1 · 8.1357909</title></circle>
+<circle cx="129.93939393939394" cy="895.2386553069882" r="2.4" fill="#4057ad"><title>Epoch 2 · 7.1350649</title></circle>
+<circle cx="139.87878787878788" cy="910.5946375207332" r="2.4" fill="#4057ad"><title>Epoch 3 · 6.92943</title></circle>
+<circle cx="149.8181818181818" cy="918.6918082170863" r="2.4" fill="#4057ad"><title>Epoch 4 · 6.8209993</title></circle>
+<circle cx="159.75757575757575" cy="925.6894958052982" r="2.4" fill="#4057ad"><title>Epoch 5 · 6.7272919</title></circle>
+<circle cx="169.6969696969697" cy="929.0285639390249" r="2.4" fill="#4057ad"><title>Epoch 6 · 6.6825778</title></circle>
+<circle cx="179.63636363636363" cy="932.673188211322" r="2.4" fill="#4057ad"><title>Epoch 7 · 6.6337719</title></circle>
+<circle cx="189.57575757575756" cy="934.2423927232861" r="2.4" fill="#4057ad"><title>Epoch 8 · 6.6127584</title></circle>
+<circle cx="199.5151515151515" cy="937.1362794686178" r="2.4" fill="#4057ad"><title>Epoch 9 · 6.5740058</title></circle>
+<circle cx="209.45454545454544" cy="932.9819687724992" r="2.4" fill="#4057ad"><title>Epoch 10 · 6.629637</title></circle>
+<circle cx="219.39393939393938" cy="940.7516416875067" r="2.4" fill="#4057ad"><title>Epoch 11 · 6.5255918</title></circle>
+<circle cx="229.33333333333331" cy="937.6178617105951" r="2.4" fill="#4057ad"><title>Epoch 12 · 6.5675569</title></circle>
+<circle cx="239.27272727272725" cy="941.1698272578516" r="2.4" fill="#4057ad"><title>Epoch 13 · 6.5199918</title></circle>
+<circle cx="249.21212121212122" cy="942.3039027395905" r="2.4" fill="#4057ad"><title>Epoch 14 · 6.5048052</title></circle>
+<circle cx="259.1515151515151" cy="943.5697673721087" r="2.4" fill="#4057ad"><title>Epoch 15 · 6.4878538</title></circle>
+<circle cx="269.0909090909091" cy="944.4633604127657" r="2.4" fill="#4057ad"><title>Epoch 16 · 6.4758875</title></circle>
+<circle cx="279.030303030303" cy="943.8296723666126" r="2.4" fill="#4057ad"><title>Epoch 17 · 6.4843733</title></circle>
+<circle cx="288.969696969697" cy="944.7635784353921" r="2.4" fill="#4057ad"><title>Epoch 18 · 6.4718672</title></circle>
+<circle cx="298.9090909090909" cy="942.7872724074647" r="2.4" fill="#4057ad"><title>Epoch 19 · 6.4983323</title></circle>
+<circle cx="308.8484848484849" cy="946.9916779358332" r="2.4" fill="#4057ad"><title>Epoch 20 · 6.4420303</title></circle>
+<circle cx="318.78787878787875" cy="948.1598176134928" r="2.4" fill="#4057ad"><title>Epoch 21 · 6.4263875</title></circle>
+<circle cx="328.72727272727275" cy="949.7815543110246" r="2.4" fill="#4057ad"><title>Epoch 22 · 6.4046706</title></circle>
+<circle cx="338.66666666666663" cy="947.7013233846203" r="2.4" fill="#4057ad"><title>Epoch 23 · 6.4325273</title></circle>
+<circle cx="348.6060606060606" cy="950.071490539016" r="2.4" fill="#4057ad"><title>Epoch 24 · 6.400788</title></circle>
+<circle cx="358.5454545454545" cy="951.4697202345984" r="2.4" fill="#4057ad"><title>Epoch 25 · 6.382064</title></circle>
+<circle cx="368.4848484848485" cy="954.0910244933461" r="5" fill="#df9211"><title>Epoch 26 · 6.3469616</title></circle>
+<circle cx="378.42424242424244" cy="954.5764265240507" r="2.4" fill="#4057ad"><title>Epoch 27 · 6.3404615</title></circle>
+<circle cx="388.3636363636364" cy="950.6510256542068" r="2.4" fill="#4057ad"><title>Epoch 28 · 6.3930273</title></circle>
+<circle cx="398.3030303030303" cy="953.519720605296" r="2.4" fill="#4057ad"><title>Epoch 29 · 6.3546121</title></circle>
+<circle cx="408.24242424242425" cy="950.3442982232046" r="2.4" fill="#4057ad"><title>Epoch 30 · 6.3971348</title></circle>
+<circle cx="418.1818181818182" cy="952.3673874241965" r="2.4" fill="#4057ad"><title>Epoch 31 · 6.3700432</title></circle>
+<circle cx="428.1212121212121" cy="956.298599595189" r="2.4" fill="#4057ad"><title>Epoch 32 · 6.3173996</title></circle>
+<circle cx="438.06060606060606" cy="952.2539319890387" r="2.4" fill="#4057ad"><title>Epoch 33 · 6.3715625</title></circle>
+<circle cx="448.0" cy="959.4915254237288" r="2.4" fill="#4057ad"><title>Epoch 34 · 6.2746425</title></circle>
+<rect x="494" y="744" width="448" height="278" rx="12" fill="white"/>
+<text x="514" y="778" font-size="20" text-anchor="start" font-weight="600">Arrival likelihood loss</text>
+<path d="M582 972.0h328" stroke="#dae2e7"/>
+<text x="574" y="977.0" font-size="13" text-anchor="end" font-weight="400">2.677</text>
+<path d="M582 890.0h328" stroke="#dae2e7"/>
+<text x="574" y="895.0" font-size="13" text-anchor="end" font-weight="400">3.321</text>
+<path d="M582 808.0h328" stroke="#dae2e7"/>
+<text x="574" y="813.0" font-size="13" text-anchor="end" font-weight="400">3.964</text>
+<text x="582.0" y="997" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="621.7575757575758" y="997" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="671.4545454545455" y="997" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="721.1515151515151" y="997" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="770.8484848484849" y="997" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="820.5454545454545" y="997" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="870.2424242424242" y="997" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="910.0" y="997" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="582.0,820.5084745762712 591.939393939394,893.4804952961983 601.8787878787879,909.7917080216396 611.8181818181819,918.5004404109343 621.7575757575758,926.2697789108457 631.6969696969697,929.6238063114674 641.6363636363636,933.2287796295878 651.5757575757576,934.3355616362392 661.5151515151515,937.7009036344809 671.4545454545455,929.1693562901777 681.3939393939394,941.179516674189 691.3333333333334,934.3645816589897 701.2727272727273,939.421793339624 711.2121212121212,940.5954036064903 721.1515151515151,941.6882948719507 731.0909090909091,942.6491471256609 741.030303030303,940.6432928087412 750.969696969697,941.8272755409159 760.9090909090909,937.8203582494756 770.8484848484849,944.2360284374273 780.7878787878788,945.6213053916183 790.7272727272727,947.9328082740451 800.6666666666666,943.8836564093776 810.6060606060606,947.5753664012815 820.5454545454545,949.3805087314946 830.4848484848485,953.1027496773137 840.4242424242425,953.5130800279817 850.3636363636364,946.5701409696183 860.3030303030303,951.1458074527716 870.2424242424242,945.5114179224628 880.1818181818182,948.5571665564423 890.1212121212121,954.8439277498128 900.060606060606,947.950745670961 910.0,959.4915254237288" fill="none" stroke="#4057ad" stroke-width="2.6"/>
+<circle cx="582.0" cy="820.5084745762712" r="2.4" fill="#4057ad"><title>Epoch 1 · 3.8658075</title></circle>
+<circle cx="591.939393939394" cy="893.4804952961983" r="2.4" fill="#4057ad"><title>Epoch 2 · 3.2931965</title></circle>
+<circle cx="601.8787878787879" cy="909.7917080216396" r="2.4" fill="#4057ad"><title>Epoch 3 · 3.1652025</title></circle>
+<circle cx="611.8181818181819" cy="918.5004404109343" r="2.4" fill="#4057ad"><title>Epoch 4 · 3.0968651</title></circle>
+<circle cx="621.7575757575758" cy="926.2697789108457" r="2.4" fill="#4057ad"><title>Epoch 5 · 3.0358992</title></circle>
+<circle cx="631.6969696969697" cy="929.6238063114674" r="2.4" fill="#4057ad"><title>Epoch 6 · 3.0095801</title></circle>
+<circle cx="641.6363636363636" cy="933.2287796295878" r="2.4" fill="#4057ad"><title>Epoch 7 · 2.9812919</title></circle>
+<circle cx="651.5757575757576" cy="934.3355616362392" r="2.4" fill="#4057ad"><title>Epoch 8 · 2.972607</title></circle>
+<circle cx="661.5151515151515" cy="937.7009036344809" r="2.4" fill="#4057ad"><title>Epoch 9 · 2.9461992</title></circle>
+<circle cx="671.4545454545455" cy="929.1693562901777" r="2.4" fill="#4057ad"><title>Epoch 10 · 3.0131462</title></circle>
+<circle cx="681.3939393939394" cy="941.179516674189" r="2.4" fill="#4057ad"><title>Epoch 11 · 2.9189025</title></circle>
+<circle cx="691.3333333333334" cy="934.3645816589897" r="2.4" fill="#4057ad"><title>Epoch 12 · 2.9723793</title></circle>
+<circle cx="701.2727272727273" cy="939.421793339624" r="2.4" fill="#4057ad"><title>Epoch 13 · 2.9326954</title></circle>
+<circle cx="711.2121212121212" cy="940.5954036064903" r="2.4" fill="#4057ad"><title>Epoch 14 · 2.9234861</title></circle>
+<circle cx="721.1515151515151" cy="941.6882948719507" r="2.4" fill="#4057ad"><title>Epoch 15 · 2.9149101</title></circle>
+<circle cx="731.0909090909091" cy="942.6491471256609" r="2.4" fill="#4057ad"><title>Epoch 16 · 2.9073703</title></circle>
+<circle cx="741.030303030303" cy="940.6432928087412" r="2.4" fill="#4057ad"><title>Epoch 17 · 2.9231103</title></circle>
+<circle cx="750.969696969697" cy="941.8272755409159" r="2.4" fill="#4057ad"><title>Epoch 18 · 2.9138196</title></circle>
+<circle cx="760.9090909090909" cy="937.8203582494756" r="2.4" fill="#4057ad"><title>Epoch 19 · 2.9452618</title></circle>
+<circle cx="770.8484848484849" cy="944.2360284374273" r="2.4" fill="#4057ad"><title>Epoch 20 · 2.8949181</title></circle>
+<circle cx="780.7878787878788" cy="945.6213053916183" r="2.4" fill="#4057ad"><title>Epoch 21 · 2.8840478</title></circle>
+<circle cx="790.7272727272727" cy="947.9328082740451" r="2.4" fill="#4057ad"><title>Epoch 22 · 2.8659095</title></circle>
+<circle cx="800.6666666666666" cy="943.8836564093776" r="2.4" fill="#4057ad"><title>Epoch 23 · 2.8976832</title></circle>
+<circle cx="810.6060606060606" cy="947.5753664012815" r="2.4" fill="#4057ad"><title>Epoch 24 · 2.8687143</title></circle>
+<circle cx="820.5454545454545" cy="949.3805087314946" r="2.4" fill="#4057ad"><title>Epoch 25 · 2.8545494</title></circle>
+<circle cx="830.4848484848485" cy="953.1027496773137" r="5" fill="#df9211"><title>Epoch 26 · 2.825341</title></circle>
+<circle cx="840.4242424242425" cy="953.5130800279817" r="2.4" fill="#4057ad"><title>Epoch 27 · 2.8221211</title></circle>
+<circle cx="850.3636363636364" cy="946.5701409696183" r="2.4" fill="#4057ad"><title>Epoch 28 · 2.8766023</title></circle>
+<circle cx="860.3030303030303" cy="951.1458074527716" r="2.4" fill="#4057ad"><title>Epoch 29 · 2.8406971</title></circle>
+<circle cx="870.2424242424242" cy="945.5114179224628" r="2.4" fill="#4057ad"><title>Epoch 30 · 2.8849101</title></circle>
+<circle cx="880.1818181818182" cy="948.5571665564423" r="2.4" fill="#4057ad"><title>Epoch 31 · 2.8610101</title></circle>
+<circle cx="890.1212121212121" cy="954.8439277498128" r="2.4" fill="#4057ad"><title>Epoch 32 · 2.811678</title></circle>
+<circle cx="900.060606060606" cy="947.950745670961" r="2.4" fill="#4057ad"><title>Epoch 33 · 2.8657687</title></circle>
+<circle cx="910.0" cy="959.4915254237288" r="2.4" fill="#4057ad"><title>Epoch 34 · 2.7752083</title></circle>
+<rect x="956" y="744" width="448" height="278" rx="12" fill="white"/>
+<text x="976" y="778" font-size="20" text-anchor="start" font-weight="600">Station likelihood loss</text>
+<path d="M1044 972.0h328" stroke="#dae2e7"/>
+<text x="1036" y="977.0" font-size="13" text-anchor="end" font-weight="400">3.381</text>
+<path d="M1044 890.0h328" stroke="#dae2e7"/>
+<text x="1036" y="895.0" font-size="13" text-anchor="end" font-weight="400">3.75</text>
+<path d="M1044 808.0h328" stroke="#dae2e7"/>
+<text x="1036" y="813.0" font-size="13" text-anchor="end" font-weight="400">4.12</text>
+<text x="1044.0" y="997" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="1083.7575757575758" y="997" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="1133.4545454545455" y="997" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="1183.1515151515152" y="997" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="1232.8484848484848" y="997" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="1282.5454545454545" y="997" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="1332.2424242424242" y="997" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="1372.0" y="997" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="1044.0,820.5084745762712 1053.939393939394,885.9605630568824 1063.878787878788,901.6599728273951 1073.8181818181818,910.9226036750249 1083.7575757575758,917.6223125658655 1093.6969696969697,922.247877650819 1103.6363636363637,927.0292431587944 1113.5757575757575,930.2461528302083 1123.5151515151515,933.0159571393568 1133.4545454545455,935.2262751360977 1143.3939393939395,937.1029371373301 1153.3333333333333,939.2613099881492 1163.2727272727273,941.307068977414 1173.2121212121212,942.9617869241274 1183.1515151515152,944.306819520395 1193.090909090909,945.535670187636 1203.030303030303,946.5544443319529 1212.969696969697,947.5323926323193 1222.909090909091,948.826357066014 1232.8484848484848,949.590720586522 1242.7878787878788,950.6925667710946 1252.7272727272727,951.6266359143292 1262.6666666666667,952.3775744824926 1272.6060606060605,953.0188875888455 1282.5454545454545,954.2045130196894 1292.4848484848485,954.9325032176085 1302.4242424242425,955.7183472382619 1312.3636363636365,956.0668540063061 1322.3030303030303,956.6277735371553 1332.2424242424242,957.3507076946868 1342.1818181818182,957.9061894257848 1352.121212121212,958.4656644832974 1362.060606060606,958.8720627440713 1372.0,959.4915254237288" fill="none" stroke="#4057ad" stroke-width="2.6"/>
+<circle cx="1044.0" cy="820.5084745762712" r="2.4" fill="#4057ad"><title>Epoch 1 · 4.0636555</title></circle>
+<circle cx="1053.939393939394" cy="885.9605630568824" r="2.4" fill="#4057ad"><title>Epoch 2 · 3.7685707</title></circle>
+<circle cx="1063.878787878788" cy="901.6599728273951" r="2.4" fill="#4057ad"><title>Epoch 3 · 3.6977914</title></circle>
+<circle cx="1073.8181818181818" cy="910.9226036750249" r="2.4" fill="#4057ad"><title>Epoch 4 · 3.6560316</title></circle>
+<circle cx="1083.7575757575758" cy="917.6223125658655" r="2.4" fill="#4057ad"><title>Epoch 5 · 3.6258266</title></circle>
+<circle cx="1093.6969696969697" cy="922.247877650819" r="2.4" fill="#4057ad"><title>Epoch 6 · 3.6049727</title></circle>
+<circle cx="1103.6363636363637" cy="927.0292431587944" r="2.4" fill="#4057ad"><title>Epoch 7 · 3.5834163</title></circle>
+<circle cx="1113.5757575757575" cy="930.2461528302083" r="2.4" fill="#4057ad"><title>Epoch 8 · 3.5689132</title></circle>
+<circle cx="1123.5151515151515" cy="933.0159571393568" r="2.4" fill="#4057ad"><title>Epoch 9 · 3.5564257</title></circle>
+<circle cx="1133.4545454545455" cy="935.2262751360977" r="2.4" fill="#4057ad"><title>Epoch 10 · 3.5464607</title></circle>
+<circle cx="1143.3939393939395" cy="937.1029371373301" r="2.4" fill="#4057ad"><title>Epoch 11 · 3.538</title></circle>
+<circle cx="1153.3333333333333" cy="939.2613099881492" r="2.4" fill="#4057ad"><title>Epoch 12 · 3.5282691</title></circle>
+<circle cx="1163.2727272727273" cy="941.307068977414" r="2.4" fill="#4057ad"><title>Epoch 13 · 3.519046</title></circle>
+<circle cx="1173.2121212121212" cy="942.9617869241274" r="2.4" fill="#4057ad"><title>Epoch 14 · 3.5115859</title></circle>
+<circle cx="1183.1515151515152" cy="944.306819520395" r="2.4" fill="#4057ad"><title>Epoch 15 · 3.5055219</title></circle>
+<circle cx="1193.090909090909" cy="945.535670187636" r="2.4" fill="#4057ad"><title>Epoch 16 · 3.4999817</title></circle>
+<circle cx="1203.030303030303" cy="946.5544443319529" r="2.4" fill="#4057ad"><title>Epoch 17 · 3.4953887</title></circle>
+<circle cx="1212.969696969697" cy="947.5323926323193" r="2.4" fill="#4057ad"><title>Epoch 18 · 3.4909797</title></circle>
+<circle cx="1222.909090909091" cy="948.826357066014" r="2.4" fill="#4057ad"><title>Epoch 19 · 3.485146</title></circle>
+<circle cx="1232.8484848484848" cy="949.590720586522" r="2.4" fill="#4057ad"><title>Epoch 20 · 3.4816999</title></circle>
+<circle cx="1242.7878787878788" cy="950.6925667710946" r="2.4" fill="#4057ad"><title>Epoch 21 · 3.4767323</title></circle>
+<circle cx="1252.7272727272727" cy="951.6266359143292" r="2.4" fill="#4057ad"><title>Epoch 22 · 3.4725212</title></circle>
+<circle cx="1262.6666666666667" cy="952.3775744824926" r="2.4" fill="#4057ad"><title>Epoch 23 · 3.4691356</title></circle>
+<circle cx="1272.6060606060605" cy="953.0188875888455" r="2.4" fill="#4057ad"><title>Epoch 24 · 3.4662443</title></circle>
+<circle cx="1282.5454545454545" cy="954.2045130196894" r="2.4" fill="#4057ad"><title>Epoch 25 · 3.4608991</title></circle>
+<circle cx="1292.4848484848485" cy="954.9325032176085" r="5" fill="#df9211"><title>Epoch 26 · 3.457617</title></circle>
+<circle cx="1302.4242424242425" cy="955.7183472382619" r="2.4" fill="#4057ad"><title>Epoch 27 · 3.4540741</title></circle>
+<circle cx="1312.3636363636365" cy="956.0668540063061" r="2.4" fill="#4057ad"><title>Epoch 28 · 3.4525029</title></circle>
+<circle cx="1322.3030303030303" cy="956.6277735371553" r="2.4" fill="#4057ad"><title>Epoch 29 · 3.449974</title></circle>
+<circle cx="1332.2424242424242" cy="957.3507076946868" r="2.4" fill="#4057ad"><title>Epoch 30 · 3.4467147</title></circle>
+<circle cx="1342.1818181818182" cy="957.9061894257848" r="2.4" fill="#4057ad"><title>Epoch 31 · 3.4442104</title></circle>
+<circle cx="1352.121212121212" cy="958.4656644832974" r="2.4" fill="#4057ad"><title>Epoch 32 · 3.441688</title></circle>
+<circle cx="1362.060606060606" cy="958.8720627440713" r="2.4" fill="#4057ad"><title>Epoch 33 · 3.4398558</title></circle>
+<circle cx="1372.0" cy="959.4915254237288" r="2.4" fill="#4057ad"><title>Epoch 34 · 3.437063</title></circle>
+<rect x="32" y="1038" width="448" height="278" rx="12" fill="white"/>
+<text x="52" y="1072" font-size="20" text-anchor="start" font-weight="600">Severe classification</text>
+<path d="M120 1266.0h328" stroke="#dae2e7"/>
+<text x="112" y="1271.0" font-size="13" text-anchor="end" font-weight="400">0.06773</text>
+<path d="M120 1184.0h328" stroke="#dae2e7"/>
+<text x="112" y="1189.0" font-size="13" text-anchor="end" font-weight="400">0.2514</text>
+<path d="M120 1102.0h328" stroke="#dae2e7"/>
+<text x="112" y="1107.0" font-size="13" text-anchor="end" font-weight="400">0.4352</text>
+<text x="120.0" y="1291" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="159.75757575757575" y="1291" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="209.45454545454544" y="1291" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="259.1515151515151" y="1291" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="308.8484848484849" y="1291" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="358.5454545454545" y="1291" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="408.24242424242425" y="1291" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="448.0" y="1291" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="120.0,1114.5084745762713 129.93939393939394,1230.9298621936978 139.87878787878788,1237.0278206836533 149.8181818181818,1238.1040762671594 159.75757575757575,1242.9881240325062 169.6969696969697,1243.2947399611405 179.63636363636363,1244.6125421301804 189.57575757575756,1244.9648615889746 199.5151515151515,1244.7174336879623 209.45454545454544,1246.0888386016347 219.39393939393938,1247.193728313306 229.33333333333331,1248.9557863593138 239.27272727272725,1247.6730528956234 249.21212121212122,1246.3476130553863 259.1515151515151,1248.392136892524 269.0909090909091,1247.4066358239163 279.030303030303,1249.9837257472464 288.969696969697,1249.0058608440515 298.9090909090909,1248.1520323044 308.8484848484849,1250.7046080122996 318.78787878787875,1250.2407793642371 328.72727272727275,1249.7473322881024 338.66666666666663,1250.2135235524588 348.6060606060606,1250.1169836653737 358.5454545454545,1249.5892878708942 368.4848484848485,1251.8859013470046 378.42424242424244,1251.5257854167119 388.3636363636364,1251.9126962068926 398.3030303030303,1251.9583697484156 408.24242424242425,1250.534457324801 418.1818181818182,1251.0721334841467 428.1212121212121,1251.853542028309 438.06060606060606,1250.157545961114 448.0,1253.4915254237287" fill="none" stroke="#4057ad" stroke-width="2.6"/>
+<circle cx="120.0" cy="1114.5084745762713" r="2.4" fill="#4057ad"><title>Epoch 1 · 0.40713926</title></circle>
+<circle cx="129.93939393939394" cy="1230.9298621936978" r="2.4" fill="#4057ad"><title>Epoch 2 · 0.14630022</title></circle>
+<circle cx="139.87878787878788" cy="1237.0278206836533" r="2.4" fill="#4057ad"><title>Epoch 3 · 0.13263791</title></circle>
+<circle cx="149.8181818181818" cy="1238.1040762671594" r="2.4" fill="#4057ad"><title>Epoch 4 · 0.13022659</title></circle>
+<circle cx="159.75757575757575" cy="1242.9881240325062" r="2.4" fill="#4057ad"><title>Epoch 5 · 0.11928401</title></circle>
+<circle cx="169.6969696969697" cy="1243.2947399611405" r="2.4" fill="#4057ad"><title>Epoch 6 · 0.11859704</title></circle>
+<circle cx="179.63636363636363" cy="1244.6125421301804" r="2.4" fill="#4057ad"><title>Epoch 7 · 0.11564454</title></circle>
+<circle cx="189.57575757575756" cy="1244.9648615889746" r="2.4" fill="#4057ad"><title>Epoch 8 · 0.11485518</title></circle>
+<circle cx="199.5151515151515" cy="1244.7174336879623" r="2.4" fill="#4057ad"><title>Epoch 9 · 0.11540953</title></circle>
+<circle cx="209.45454545454544" cy="1246.0888386016347" r="2.4" fill="#4057ad"><title>Epoch 10 · 0.11233694</title></circle>
+<circle cx="219.39393939393938" cy="1247.193728313306" r="2.4" fill="#4057ad"><title>Epoch 11 · 0.10986146</title></circle>
+<circle cx="229.33333333333331" cy="1248.9557863593138" r="2.4" fill="#4057ad"><title>Epoch 12 · 0.10591362</title></circle>
+<circle cx="239.27272727272725" cy="1247.6730528956234" r="2.4" fill="#4057ad"><title>Epoch 13 · 0.10878755</title></circle>
+<circle cx="249.21212121212122" cy="1246.3476130553863" r="2.4" fill="#4057ad"><title>Epoch 14 · 0.11175716</title></circle>
+<circle cx="259.1515151515151" cy="1248.392136892524" r="2.4" fill="#4057ad"><title>Epoch 15 · 0.10717646</title></circle>
+<circle cx="269.0909090909091" cy="1247.4066358239163" r="2.4" fill="#4057ad"><title>Epoch 16 · 0.10938445</title></circle>
+<circle cx="279.030303030303" cy="1249.9837257472464" r="2.4" fill="#4057ad"><title>Epoch 17 · 0.10361055</title></circle>
+<circle cx="288.969696969697" cy="1249.0058608440515" r="2.4" fill="#4057ad"><title>Epoch 18 · 0.10580143</title></circle>
+<circle cx="298.9090909090909" cy="1248.1520323044" r="2.4" fill="#4057ad"><title>Epoch 19 · 0.10771441</title></circle>
+<circle cx="308.8484848484849" cy="1250.7046080122996" r="2.4" fill="#4057ad"><title>Epoch 20 · 0.10199543</title></circle>
+<circle cx="318.78787878787875" cy="1250.2407793642371" r="2.4" fill="#4057ad"><title>Epoch 21 · 0.10303462</title></circle>
+<circle cx="328.72727272727275" cy="1249.7473322881024" r="2.4" fill="#4057ad"><title>Epoch 22 · 0.10414018</title></circle>
+<circle cx="338.66666666666663" cy="1250.2135235524588" r="2.4" fill="#4057ad"><title>Epoch 23 · 0.10309569</title></circle>
+<circle cx="348.6060606060606" cy="1250.1169836653737" r="2.4" fill="#4057ad"><title>Epoch 24 · 0.10331199</title></circle>
+<circle cx="358.5454545454545" cy="1249.5892878708942" r="2.4" fill="#4057ad"><title>Epoch 25 · 0.10449427</title></circle>
+<circle cx="368.4848484848485" cy="1251.8859013470046" r="5" fill="#df9211"><title>Epoch 26 · 0.099348772</title></circle>
+<circle cx="378.42424242424244" cy="1251.5257854167119" r="2.4" fill="#4057ad"><title>Epoch 27 · 0.1001556</title></circle>
+<circle cx="388.3636363636364" cy="1251.9126962068926" r="2.4" fill="#4057ad"><title>Epoch 28 · 0.099288739</title></circle>
+<circle cx="398.3030303030303" cy="1251.9583697484156" r="2.4" fill="#4057ad"><title>Epoch 29 · 0.099186408</title></circle>
+<circle cx="408.24242424242425" cy="1250.534457324801" r="2.4" fill="#4057ad"><title>Epoch 30 · 0.10237665</title></circle>
+<circle cx="418.1818181818182" cy="1251.0721334841467" r="2.4" fill="#4057ad"><title>Epoch 31 · 0.101172</title></circle>
+<circle cx="428.1212121212121" cy="1251.853542028309" r="2.4" fill="#4057ad"><title>Epoch 32 · 0.099421272</title></circle>
+<circle cx="438.06060606060606" cy="1250.157545961114" r="2.4" fill="#4057ad"><title>Epoch 33 · 0.10322111</title></circle>
+<circle cx="448.0" cy="1253.4915254237287" r="2.4" fill="#4057ad"><title>Epoch 34 · 0.095751414</title></circle>
+<rect x="494" y="1038" width="448" height="278" rx="12" fill="white"/>
+<text x="514" y="1072" font-size="20" text-anchor="start" font-weight="600">Hierarchical consistency</text>
+<path d="M582 1266.0h328" stroke="#dae2e7"/>
+<text x="574" y="1271.0" font-size="13" text-anchor="end" font-weight="400">0.07603</text>
+<path d="M582 1184.0h328" stroke="#dae2e7"/>
+<text x="574" y="1189.0" font-size="13" text-anchor="end" font-weight="400">0.1138</text>
+<path d="M582 1102.0h328" stroke="#dae2e7"/>
+<text x="574" y="1107.0" font-size="13" text-anchor="end" font-weight="400">0.1515</text>
+<text x="582.0" y="1291" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="621.7575757575758" y="1291" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="671.4545454545455" y="1291" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="721.1515151515151" y="1291" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="770.8484848484849" y="1291" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="820.5454545454545" y="1291" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="870.2424242424242" y="1291" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="910.0" y="1291" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="582.0,1253.491525423729 591.939393939394,1134.0212483439952 601.8787878787879,1120.5736853136566 611.8181818181819,1118.7501613030413 621.7575757575758,1114.5084745762713 631.6969696969697,1118.3459825519917 641.6363636363636,1128.0140242917678 651.5757575757576,1132.8526009935963 661.5151515151515,1135.6442147067658 671.4545454545455,1131.5119429866618 681.3939393939394,1133.6417103360027 691.3333333333334,1129.5115191287823 701.2727272727273,1131.5228247504801 711.2121212121212,1131.5695477339295 721.1515151515151,1131.975518196865 731.0909090909091,1131.751389597684 741.030303030303,1126.8108800116877 750.969696969697,1124.7095505255622 760.9090909090909,1126.9259165160786 770.8484848484849,1119.294123780796 780.7878787878788,1126.3637187065024 790.7272727272727,1124.5391293135895 800.6666666666666,1124.7791601258145 810.6060606060606,1124.5073826429941 820.5454545454545,1120.3047148953199 830.4848484848485,1121.0453758998096 840.4242424242425,1124.0903489359312 850.3636363636364,1122.253061457043 860.3030303030303,1120.7643855444405 870.2424242424242,1121.3422113738404 880.1818181818182,1123.2020231737613 890.1212121212121,1121.2040564796187 900.060606060606,1121.1937954604489 910.0,1117.5093078299337" fill="none" stroke="#4057ad" stroke-width="2.6"/>
+<circle cx="582.0" cy="1253.491525423729" r="2.4" fill="#4057ad"><title>Epoch 1 · 0.081784265</title></circle>
+<circle cx="591.939393939394" cy="1134.0212483439952" r="2.4" fill="#4057ad"><title>Epoch 2 · 0.13677045</title></circle>
+<circle cx="601.8787878787879" cy="1120.5736853136566" r="2.4" fill="#4057ad"><title>Epoch 3 · 0.14295969</title></circle>
+<circle cx="611.8181818181819" cy="1118.7501613030413" r="2.4" fill="#4057ad"><title>Epoch 4 · 0.14379896</title></circle>
+<circle cx="621.7575757575758" cy="1114.5084745762713" r="2.4" fill="#4057ad"><title>Epoch 5 · 0.1457512</title></circle>
+<circle cx="631.6969696969697" cy="1118.3459825519917" r="2.4" fill="#4057ad"><title>Epoch 6 · 0.14398499</title></circle>
+<circle cx="641.6363636363636" cy="1128.0140242917678" r="2.4" fill="#4057ad"><title>Epoch 7 · 0.13953527</title></circle>
+<circle cx="651.5757575757576" cy="1132.8526009935963" r="2.4" fill="#4057ad"><title>Epoch 8 · 0.13730832</title></circle>
+<circle cx="661.5151515151515" cy="1135.6442147067658" r="2.4" fill="#4057ad"><title>Epoch 9 · 0.13602348</title></circle>
+<circle cx="671.4545454545455" cy="1131.5119429866618" r="2.4" fill="#4057ad"><title>Epoch 10 · 0.13792536</title></circle>
+<circle cx="681.3939393939394" cy="1133.6417103360027" r="2.4" fill="#4057ad"><title>Epoch 11 · 0.13694513</title></circle>
+<circle cx="691.3333333333334" cy="1129.5115191287823" r="2.4" fill="#4057ad"><title>Epoch 12 · 0.13884605</title></circle>
+<circle cx="701.2727272727273" cy="1131.5228247504801" r="2.4" fill="#4057ad"><title>Epoch 13 · 0.13792035</title></circle>
+<circle cx="711.2121212121212" cy="1131.5695477339295" r="2.4" fill="#4057ad"><title>Epoch 14 · 0.13789884</title></circle>
+<circle cx="721.1515151515151" cy="1131.975518196865" r="2.4" fill="#4057ad"><title>Epoch 15 · 0.13771199</title></circle>
+<circle cx="731.0909090909091" cy="1131.751389597684" r="2.4" fill="#4057ad"><title>Epoch 16 · 0.13781515</title></circle>
+<circle cx="741.030303030303" cy="1126.8108800116877" r="2.4" fill="#4057ad"><title>Epoch 17 · 0.14008902</title></circle>
+<circle cx="750.969696969697" cy="1124.7095505255622" r="2.4" fill="#4057ad"><title>Epoch 18 · 0.14105616</title></circle>
+<circle cx="760.9090909090909" cy="1126.9259165160786" r="2.4" fill="#4057ad"><title>Epoch 19 · 0.14003607</title></circle>
+<circle cx="770.8484848484849" cy="1119.294123780796" r="2.4" fill="#4057ad"><title>Epoch 20 · 0.14354861</title></circle>
+<circle cx="780.7878787878788" cy="1126.3637187065024" r="2.4" fill="#4057ad"><title>Epoch 21 · 0.14029483</title></circle>
+<circle cx="790.7272727272727" cy="1124.5391293135895" r="2.4" fill="#4057ad"><title>Epoch 22 · 0.14113459</title></circle>
+<circle cx="800.6666666666666" cy="1124.7791601258145" r="2.4" fill="#4057ad"><title>Epoch 23 · 0.14102412</title></circle>
+<circle cx="810.6060606060606" cy="1124.5073826429941" r="2.4" fill="#4057ad"><title>Epoch 24 · 0.1411492</title></circle>
+<circle cx="820.5454545454545" cy="1120.3047148953199" r="2.4" fill="#4057ad"><title>Epoch 25 · 0.14308348</title></circle>
+<circle cx="830.4848484848485" cy="1121.0453758998096" r="5" fill="#df9211"><title>Epoch 26 · 0.14274259</title></circle>
+<circle cx="840.4242424242425" cy="1124.0903489359312" r="2.4" fill="#4057ad"><title>Epoch 27 · 0.14134114</title></circle>
+<circle cx="850.3636363636364" cy="1122.253061457043" r="2.4" fill="#4057ad"><title>Epoch 28 · 0.14218675</title></circle>
+<circle cx="860.3030303030303" cy="1120.7643855444405" r="2.4" fill="#4057ad"><title>Epoch 29 · 0.14287192</title></circle>
+<circle cx="870.2424242424242" cy="1121.3422113738404" r="2.4" fill="#4057ad"><title>Epoch 30 · 0.14260597</title></circle>
+<circle cx="880.1818181818182" cy="1123.2020231737613" r="2.4" fill="#4057ad"><title>Epoch 31 · 0.14175</title></circle>
+<circle cx="890.1212121212121" cy="1121.2040564796187" r="2.4" fill="#4057ad"><title>Epoch 32 · 0.14266956</title></circle>
+<circle cx="900.060606060606" cy="1121.1937954604489" r="2.4" fill="#4057ad"><title>Epoch 33 · 0.14267428</title></circle>
+<circle cx="910.0" cy="1117.5093078299337" r="2.4" fill="#4057ad"><title>Epoch 34 · 0.14437007</title></circle>
+<rect x="956" y="1038" width="448" height="278" rx="12" fill="white"/>
+<text x="976" y="1072" font-size="20" text-anchor="start" font-weight="600">Severe agreement</text>
+<path d="M1044 1266.0h328" stroke="#dae2e7"/>
+<text x="1036" y="1271.0" font-size="13" text-anchor="end" font-weight="400">-0.003779</text>
+<path d="M1044 1184.0h328" stroke="#dae2e7"/>
+<text x="1036" y="1189.0" font-size="13" text-anchor="end" font-weight="400">0.02813</text>
+<path d="M1044 1102.0h328" stroke="#dae2e7"/>
+<text x="1036" y="1107.0" font-size="13" text-anchor="end" font-weight="400">0.06003</text>
+<text x="1044.0" y="1291" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="1083.7575757575758" y="1291" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="1133.4545454545455" y="1291" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="1183.1515151515152" y="1291" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="1232.8484848484848" y="1291" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="1282.5454545454545" y="1291" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="1332.2424242424242" y="1291" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="1372.0" y="1291" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="1044.0,1114.5084745762713 1053.939393939394,1248.7026798791353 1063.878787878788,1250.2630446825144 1073.8181818181818,1250.4667463427265 1083.7575757575758,1251.4514205938237 1093.6969696969697,1251.7952583464594 1103.6363636363637,1252.2460265075265 1113.5757575757575,1252.1836533927221 1123.5151515151515,1252.49460309879 1133.4545454545455,1252.7368153379564 1143.3939393939395,1252.9929541438341 1153.3333333333333,1252.841608636288 1163.2727272727273,1252.9654537292038 1173.2121212121212,1252.9560531501143 1183.1515151515152,1253.08604730028 1193.090909090909,1253.117920098866 1203.030303030303,1253.1937790940779 1212.969696969697,1253.1202883947878 1222.909090909091,1253.0138253931025 1232.8484848484848,1253.2176431190353 1242.7878787878788,1253.1747736193893 1252.7272727272727,1253.3917991137912 1262.6666666666667,1253.2928089 1272.6060606060605,1253.2868924301497 1282.5454545454545,1253.1997566133257 1292.4848484848485,1253.4599367259016 1302.4242424242425,1253.491525423729 1312.3636363636365,1253.2516702522014 1322.3030303030303,1253.174866557232 1332.2424242424242,1253.1533037507288 1342.1818181818182,1253.1192624061039 1352.121212121212,1253.4112286699105 1362.060606060606,1253.207106523315 1372.0,1253.2839400409182" fill="none" stroke="#4057ad" stroke-width="2.6"/>
+<circle cx="1044.0" cy="1114.5084745762713" r="2.4" fill="#4057ad"><title>Epoch 1 · 0.055165128</title></circle>
+<circle cx="1053.939393939394" cy="1248.7026798791353" r="2.4" fill="#4057ad"><title>Epoch 2 · 0.0029515723</title></circle>
+<circle cx="1063.878787878788" cy="1250.2630446825144" r="2.4" fill="#4057ad"><title>Epoch 3 · 0.0023444507</title></circle>
+<circle cx="1073.8181818181818" cy="1250.4667463427265" r="2.4" fill="#4057ad"><title>Epoch 4 · 0.0022651925</title></circle>
+<circle cx="1083.7575757575758" cy="1251.4514205938237" r="2.4" fill="#4057ad"><title>Epoch 5 · 0.0018820661</title></circle>
+<circle cx="1093.6969696969697" cy="1251.7952583464594" r="2.4" fill="#4057ad"><title>Epoch 6 · 0.0017482825</title></circle>
+<circle cx="1103.6363636363637" cy="1252.2460265075265" r="2.4" fill="#4057ad"><title>Epoch 7 · 0.0015728933</title></circle>
+<circle cx="1113.5757575757575" cy="1252.1836533927221" r="2.4" fill="#4057ad"><title>Epoch 8 · 0.001597162</title></circle>
+<circle cx="1123.5151515151515" cy="1252.49460309879" r="2.4" fill="#4057ad"><title>Epoch 9 · 0.0014761748</title></circle>
+<circle cx="1133.4545454545455" cy="1252.7368153379564" r="2.4" fill="#4057ad"><title>Epoch 10 · 0.0013819325</title></circle>
+<circle cx="1143.3939393939395" cy="1252.9929541438341" r="2.4" fill="#4057ad"><title>Epoch 11 · 0.0012822716</title></circle>
+<circle cx="1153.3333333333333" cy="1252.841608636288" r="2.4" fill="#4057ad"><title>Epoch 12 · 0.0013411586</title></circle>
+<circle cx="1163.2727272727273" cy="1252.9654537292038" r="2.4" fill="#4057ad"><title>Epoch 13 · 0.0012929717</title></circle>
+<circle cx="1173.2121212121212" cy="1252.9560531501143" r="2.4" fill="#4057ad"><title>Epoch 14 · 0.0012966294</title></circle>
+<circle cx="1183.1515151515152" cy="1253.08604730028" r="2.4" fill="#4057ad"><title>Epoch 15 · 0.00124605</title></circle>
+<circle cx="1193.090909090909" cy="1253.117920098866" r="2.4" fill="#4057ad"><title>Epoch 16 · 0.0012336487</title></circle>
+<circle cx="1203.030303030303" cy="1253.1937790940779" r="2.4" fill="#4057ad"><title>Epoch 17 · 0.0012041327</title></circle>
+<circle cx="1212.969696969697" cy="1253.1202883947878" r="2.4" fill="#4057ad"><title>Epoch 18 · 0.0012327272</title></circle>
+<circle cx="1222.909090909091" cy="1253.0138253931025" r="2.4" fill="#4057ad"><title>Epoch 19 · 0.0012741508</title></circle>
+<circle cx="1232.8484848484848" cy="1253.2176431190353" r="2.4" fill="#4057ad"><title>Epoch 20 · 0.0011948475</title></circle>
+<circle cx="1242.7878787878788" cy="1253.1747736193893" r="2.4" fill="#4057ad"><title>Epoch 21 · 0.0012115276</title></circle>
+<circle cx="1252.7272727272727" cy="1253.3917991137912" r="2.4" fill="#4057ad"><title>Epoch 22 · 0.0011270852</title></circle>
+<circle cx="1262.6666666666667" cy="1253.2928089" r="2.4" fill="#4057ad"><title>Epoch 23 · 0.0011656013</title></circle>
+<circle cx="1272.6060606060605" cy="1253.2868924301497" r="2.4" fill="#4057ad"><title>Epoch 24 · 0.0011679033</title></circle>
+<circle cx="1282.5454545454545" cy="1253.1997566133257" r="2.4" fill="#4057ad"><title>Epoch 25 · 0.001201807</title></circle>
+<circle cx="1292.4848484848485" cy="1253.4599367259016" r="5" fill="#df9211"><title>Epoch 26 · 0.0011005736</title></circle>
+<circle cx="1302.4242424242425" cy="1253.491525423729" r="2.4" fill="#4057ad"><title>Epoch 27 · 0.0010882828</title></circle>
+<circle cx="1312.3636363636365" cy="1253.2516702522014" r="2.4" fill="#4057ad"><title>Epoch 28 · 0.0011816079</title></circle>
+<circle cx="1322.3030303030303" cy="1253.174866557232" r="2.4" fill="#4057ad"><title>Epoch 29 · 0.0012114914</title></circle>
+<circle cx="1332.2424242424242" cy="1253.1533037507288" r="2.4" fill="#4057ad"><title>Epoch 30 · 0.0012198813</title></circle>
+<circle cx="1342.1818181818182" cy="1253.1192624061039" r="2.4" fill="#4057ad"><title>Epoch 31 · 0.0012331264</title></circle>
+<circle cx="1352.121212121212" cy="1253.4112286699105" r="2.4" fill="#4057ad"><title>Epoch 32 · 0.0011195254</title></circle>
+<circle cx="1362.060606060606" cy="1253.207106523315" r="2.4" fill="#4057ad"><title>Epoch 33 · 0.0011989472</title></circle>
+<circle cx="1372.0" cy="1253.2839400409182" r="2.4" fill="#4057ad"><title>Epoch 34 · 0.0011690521</title></circle>
+<rect x="32" y="1332" width="448" height="278" rx="12" fill="white"/>
+<text x="52" y="1366" font-size="20" text-anchor="start" font-weight="600">Independent departure</text>
+<path d="M120 1560.0h328" stroke="#dae2e7"/>
+<text x="112" y="1565.0" font-size="13" text-anchor="end" font-weight="400">-1</text>
+<path d="M120 1478.0h328" stroke="#dae2e7"/>
+<text x="112" y="1483.0" font-size="13" text-anchor="end" font-weight="400">0</text>
+<path d="M120 1396.0h328" stroke="#dae2e7"/>
+<text x="112" y="1401.0" font-size="13" text-anchor="end" font-weight="400">1</text>
+<text x="120.0" y="1585" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="159.75757575757575" y="1585" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="209.45454545454544" y="1585" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="259.1515151515151" y="1585" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="308.8484848484849" y="1585" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="358.5454545454545" y="1585" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="408.24242424242425" y="1585" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="448.0" y="1585" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="120.0,1478.0 129.93939393939394,1478.0 139.87878787878788,1478.0 149.8181818181818,1478.0 159.75757575757575,1478.0 169.6969696969697,1478.0 179.63636363636363,1478.0 189.57575757575756,1478.0 199.5151515151515,1478.0 209.45454545454544,1478.0 219.39393939393938,1478.0 229.33333333333331,1478.0 239.27272727272725,1478.0 249.21212121212122,1478.0 259.1515151515151,1478.0 269.0909090909091,1478.0 279.030303030303,1478.0 288.969696969697,1478.0 298.9090909090909,1478.0 308.8484848484849,1478.0 318.78787878787875,1478.0 328.72727272727275,1478.0 338.66666666666663,1478.0 348.6060606060606,1478.0 358.5454545454545,1478.0 368.4848484848485,1478.0 378.42424242424244,1478.0 388.3636363636364,1478.0 398.3030303030303,1478.0 408.24242424242425,1478.0 418.1818181818182,1478.0 428.1212121212121,1478.0 438.06060606060606,1478.0 448.0,1478.0" fill="none" stroke="#4057ad" stroke-width="2.6"/>
+<circle cx="120.0" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 1 · 0</title></circle>
+<circle cx="129.93939393939394" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 2 · 0</title></circle>
+<circle cx="139.87878787878788" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 3 · 0</title></circle>
+<circle cx="149.8181818181818" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 4 · 0</title></circle>
+<circle cx="159.75757575757575" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 5 · 0</title></circle>
+<circle cx="169.6969696969697" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 6 · 0</title></circle>
+<circle cx="179.63636363636363" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 7 · 0</title></circle>
+<circle cx="189.57575757575756" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 8 · 0</title></circle>
+<circle cx="199.5151515151515" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 9 · 0</title></circle>
+<circle cx="209.45454545454544" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 10 · 0</title></circle>
+<circle cx="219.39393939393938" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 11 · 0</title></circle>
+<circle cx="229.33333333333331" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 12 · 0</title></circle>
+<circle cx="239.27272727272725" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 13 · 0</title></circle>
+<circle cx="249.21212121212122" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 14 · 0</title></circle>
+<circle cx="259.1515151515151" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 15 · 0</title></circle>
+<circle cx="269.0909090909091" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 16 · 0</title></circle>
+<circle cx="279.030303030303" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 17 · 0</title></circle>
+<circle cx="288.969696969697" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 18 · 0</title></circle>
+<circle cx="298.9090909090909" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 19 · 0</title></circle>
+<circle cx="308.8484848484849" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 20 · 0</title></circle>
+<circle cx="318.78787878787875" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 21 · 0</title></circle>
+<circle cx="328.72727272727275" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 22 · 0</title></circle>
+<circle cx="338.66666666666663" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 23 · 0</title></circle>
+<circle cx="348.6060606060606" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 24 · 0</title></circle>
+<circle cx="358.5454545454545" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 25 · 0</title></circle>
+<circle cx="368.4848484848485" cy="1478.0" r="5" fill="#df9211"><title>Epoch 26 · 0</title></circle>
+<circle cx="378.42424242424244" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 27 · 0</title></circle>
+<circle cx="388.3636363636364" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 28 · 0</title></circle>
+<circle cx="398.3030303030303" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 29 · 0</title></circle>
+<circle cx="408.24242424242425" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 30 · 0</title></circle>
+<circle cx="418.1818181818182" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 31 · 0</title></circle>
+<circle cx="428.1212121212121" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 32 · 0</title></circle>
+<circle cx="438.06060606060606" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 33 · 0</title></circle>
+<circle cx="448.0" cy="1478.0" r="2.4" fill="#4057ad"><title>Epoch 34 · 0</title></circle>
+<rect x="494" y="1332" width="448" height="278" rx="12" fill="white"/>
+<text x="514" y="1366" font-size="20" text-anchor="start" font-weight="600">Mean gradient norm before clipping</text>
+<path d="M582 1560.0h328" stroke="#dae2e7"/>
+<text x="574" y="1565.0" font-size="13" text-anchor="end" font-weight="400">1.548</text>
+<path d="M582 1478.0h328" stroke="#dae2e7"/>
+<text x="574" y="1483.0" font-size="13" text-anchor="end" font-weight="400">5.2</text>
+<path d="M582 1396.0h328" stroke="#dae2e7"/>
+<text x="574" y="1401.0" font-size="13" text-anchor="end" font-weight="400">8.853</text>
+<text x="582.0" y="1585" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="621.7575757575758" y="1585" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="671.4545454545455" y="1585" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="721.1515151515151" y="1585" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="770.8484848484849" y="1585" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="820.5454545454545" y="1585" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="870.2424242424242" y="1585" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="910.0" y="1585" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="582.0,1547.491525423729 591.939393939394,1527.5531941931786 601.8787878787879,1504.9943606505133 611.8181818181819,1504.0934889144517 621.7575757575758,1510.888306911162 631.6969696969697,1507.0605135625906 641.6363636363636,1501.95230336502 651.5757575757576,1499.6418743757708 661.5151515151515,1504.4687502042543 671.4545454545455,1496.8332959685936 681.3939393939394,1492.7383610210386 691.3333333333334,1486.5363472528006 701.2727272727273,1486.362828295674 711.2121212121212,1490.01912530124 721.1515151515151,1480.3715611654018 731.0909090909091,1477.5209079556566 741.030303030303,1473.9060448313405 750.969696969697,1468.2895824339214 760.9090909090909,1461.3394123034675 770.8484848484849,1471.0448293846998 780.7878787878788,1444.7926004020405 790.7272727272727,1446.3627821162781 800.6666666666666,1437.0131789206494 810.6060606060606,1455.7312224805846 820.5454545454545,1450.4283407176724 830.4848484848485,1432.9985099599996 840.4242424242425,1426.481862741866 850.3636363636364,1410.099288099888 860.3030303030303,1412.2276672171804 870.2424242424242,1408.8096623921124 880.1818181818182,1411.2091999526153 890.1212121212121,1414.327423960374 900.060606060606,1416.490837992822 910.0,1408.5084745762713" fill="none" stroke="#4057ad" stroke-width="2.6"/>
+<circle cx="582.0" cy="1547.491525423729" r="2.4" fill="#4057ad"><title>Epoch 1 · 2.1048994</title></circle>
+<circle cx="591.939393939394" cy="1527.5531941931786" r="2.4" fill="#4057ad"><title>Epoch 2 · 2.9930479</title></circle>
+<circle cx="601.8787878787879" cy="1504.9943606505133" r="2.4" fill="#4057ad"><title>Epoch 3 · 3.9979262</title></circle>
+<circle cx="611.8181818181819" cy="1504.0934889144517" r="2.4" fill="#4057ad"><title>Epoch 4 · 4.0380553</title></circle>
+<circle cx="621.7575757575758" cy="1510.888306911162" r="2.4" fill="#4057ad"><title>Epoch 5 · 3.7353817</title></circle>
+<circle cx="631.6969696969697" cy="1507.0605135625906" r="2.4" fill="#4057ad"><title>Epoch 6 · 3.9058899</title></circle>
+<circle cx="641.6363636363636" cy="1501.95230336502" r="2.4" fill="#4057ad"><title>Epoch 7 · 4.133434</title></circle>
+<circle cx="651.5757575757576" cy="1499.6418743757708" r="2.4" fill="#4057ad"><title>Epoch 8 · 4.2363515</title></circle>
+<circle cx="661.5151515151515" cy="1504.4687502042543" r="2.4" fill="#4057ad"><title>Epoch 9 · 4.0213394</title></circle>
+<circle cx="671.4545454545455" cy="1496.8332959685936" r="2.4" fill="#4057ad"><title>Epoch 10 · 4.361459</title></circle>
+<circle cx="681.3939393939394" cy="1492.7383610210386" r="2.4" fill="#4057ad"><title>Epoch 11 · 4.543867</title></circle>
+<circle cx="691.3333333333334" cy="1486.5363472528006" r="2.4" fill="#4057ad"><title>Epoch 12 · 4.8201343</title></circle>
+<circle cx="701.2727272727273" cy="1486.362828295674" r="2.4" fill="#4057ad"><title>Epoch 13 · 4.8278637</title></circle>
+<circle cx="711.2121212121212" cy="1490.01912530124" r="2.4" fill="#4057ad"><title>Epoch 14 · 4.6649947</title></circle>
+<circle cx="721.1515151515151" cy="1480.3715611654018" r="2.4" fill="#4057ad"><title>Epoch 15 · 5.0947433</title></circle>
+<circle cx="731.0909090909091" cy="1477.5209079556566" r="2.4" fill="#4057ad"><title>Epoch 16 · 5.2217251</title></circle>
+<circle cx="741.030303030303" cy="1473.9060448313405" r="2.4" fill="#4057ad"><title>Epoch 17 · 5.3827483</title></circle>
+<circle cx="750.969696969697" cy="1468.2895824339214" r="2.4" fill="#4057ad"><title>Epoch 18 · 5.6329324</title></circle>
+<circle cx="760.9090909090909" cy="1461.3394123034675" r="2.4" fill="#4057ad"><title>Epoch 19 · 5.9425262</title></circle>
+<circle cx="770.8484848484849" cy="1471.0448293846998" r="2.4" fill="#4057ad"><title>Epoch 20 · 5.5102006</title></circle>
+<circle cx="780.7878787878788" cy="1444.7926004020405" r="2.4" fill="#4057ad"><title>Epoch 21 · 6.6796003</title></circle>
+<circle cx="790.7272727272727" cy="1446.3627821162781" r="2.4" fill="#4057ad"><title>Epoch 22 · 6.6096569</title></circle>
+<circle cx="800.6666666666666" cy="1437.0131789206494" r="2.4" fill="#4057ad"><title>Epoch 23 · 7.0261329</title></circle>
+<circle cx="810.6060606060606" cy="1455.7312224805846" r="2.4" fill="#4057ad"><title>Epoch 24 · 6.1923418</title></circle>
+<circle cx="820.5454545454545" cy="1450.4283407176724" r="2.4" fill="#4057ad"><title>Epoch 25 · 6.4285575</title></circle>
+<circle cx="830.4848484848485" cy="1432.9985099599996" r="5" fill="#df9211"><title>Epoch 26 · 7.2049654</title></circle>
+<circle cx="840.4242424242425" cy="1426.481862741866" r="2.4" fill="#4057ad"><title>Epoch 27 · 7.495248</title></circle>
+<circle cx="850.3636363636364" cy="1410.099288099888" r="2.4" fill="#4057ad"><title>Epoch 28 · 8.2250062</title></circle>
+<circle cx="860.3030303030303" cy="1412.2276672171804" r="2.4" fill="#4057ad"><title>Epoch 29 · 8.130198</title></circle>
+<circle cx="870.2424242424242" cy="1408.8096623921124" r="2.4" fill="#4057ad"><title>Epoch 30 · 8.2824523</title></circle>
+<circle cx="880.1818181818182" cy="1411.2091999526153" r="2.4" fill="#4057ad"><title>Epoch 31 · 8.1755654</title></circle>
+<circle cx="890.1212121212121" cy="1414.327423960374" r="2.4" fill="#4057ad"><title>Epoch 32 · 8.0366648</title></circle>
+<circle cx="900.060606060606" cy="1416.490837992822" r="2.4" fill="#4057ad"><title>Epoch 33 · 7.940296</title></circle>
+<circle cx="910.0" cy="1408.5084745762713" r="2.4" fill="#4057ad"><title>Epoch 34 · 8.2958686</title></circle>
+<rect x="956" y="1332" width="448" height="278" rx="12" fill="white"/>
+<text x="976" y="1366" font-size="20" text-anchor="start" font-weight="600">End learning rate</text>
+<path d="M1044 1560.0h328" stroke="#dae2e7"/>
+<text x="1036" y="1565.0" font-size="13" text-anchor="end" font-weight="400">7.928e-05</text>
+<path d="M1044 1478.0h328" stroke="#dae2e7"/>
+<text x="1036" y="1483.0" font-size="13" text-anchor="end" font-weight="400">0.0001988</text>
+<path d="M1044 1396.0h328" stroke="#dae2e7"/>
+<text x="1036" y="1401.0" font-size="13" text-anchor="end" font-weight="400">0.0003182</text>
+<text x="1044.0" y="1585" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="1083.7575757575758" y="1585" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="1133.4545454545455" y="1585" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="1183.1515151515152" y="1585" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="1232.8484848484848" y="1585" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<text x="1282.5454545454545" y="1585" font-size="13" text-anchor="middle" font-weight="400">25</text>
+<text x="1332.2424242424242" y="1585" font-size="13" text-anchor="middle" font-weight="400">30</text>
+<text x="1372.0" y="1585" font-size="13" text-anchor="middle" font-weight="400">34</text>
+<polyline points="1044.0,1511.458882611425 1053.939393939394,1408.5084745762713 1063.878787878788,1408.7068568298696 1073.8181818181818,1409.3011540873983 1083.7575757575758,1410.288821476763 1093.6969696969697,1411.6656296545723 1103.6363636363637,1413.4256829168376 1113.5757575757575,1415.561444445282 1123.5151515151515,1418.063768581152 1133.4545454545455,1420.9219399883345 1143.3939393939395,1424.1237195380693 1153.3333333333333,1427.6553967187783 1163.2727272727273,1431.5018483465806 1173.2121212121212,1435.6466033250883 1183.1515151515152,1440.0719131771689 1193.090909090909,1444.7588280466496 1203.030303030303,1449.6872778445115 1212.969696969697,1454.8361581920904 1222.909090909091,1460.1834207932677 1232.8484848484848,1465.7061678486584 1242.7878787878788,1471.3807501075037 1252.7272727272727,1477.1828681373936 1262.6666666666667,1483.0876763781666 1272.6060606060605,1489.0698895344133 1282.5454545454545,1495.1038908509925 1292.4848484848485,1501.1638418079096 1302.4242424242425,1507.2237927648268 1312.3636363636365,1513.2577940814058 1322.3030303030303,1519.2400072376527 1332.2424242424242,1525.1448154784257 1342.1818181818182,1530.9469335083154 1352.121212121212,1536.6215157671609 1362.060606060606,1542.1442628225516 1372.0,1547.491525423729" fill="none" stroke="#4057ad" stroke-width="2.6"/>
+<circle cx="1044.0" cy="1511.458882611425" r="2.4" fill="#4057ad"><title>Epoch 1 · 0.00015</title></circle>
+<circle cx="1053.939393939394" cy="1408.5084745762713" r="2.4" fill="#4057ad"><title>Epoch 2 · 0.0003</title></circle>
+<circle cx="1063.878787878788" cy="1408.7068568298696" r="2.4" fill="#4057ad"><title>Epoch 3 · 0.00029971095</title></circle>
+<circle cx="1073.8181818181818" cy="1409.3011540873983" r="2.4" fill="#4057ad"><title>Epoch 4 · 0.00029884506</title></circle>
+<circle cx="1083.7575757575758" cy="1410.288821476763" r="2.4" fill="#4057ad"><title>Epoch 5 · 0.00029740601</title></circle>
+<circle cx="1093.6969696969697" cy="1411.6656296545723" r="2.4" fill="#4057ad"><title>Epoch 6 · 0.00029539999</title></circle>
+<circle cx="1103.6363636363637" cy="1413.4256829168376" r="2.4" fill="#4057ad"><title>Epoch 7 · 0.00029283557</title></circle>
+<circle cx="1113.5757575757575" cy="1415.561444445282" r="2.4" fill="#4057ad"><title>Epoch 8 · 0.00028972374</title></circle>
+<circle cx="1123.5151515151515" cy="1418.063768581152" r="2.4" fill="#4057ad"><title>Epoch 9 · 0.00028607782</title></circle>
+<circle cx="1133.4545454545455" cy="1420.9219399883345" r="2.4" fill="#4057ad"><title>Epoch 10 · 0.00028191343</title></circle>
+<circle cx="1143.3939393939395" cy="1424.1237195380693" r="2.4" fill="#4057ad"><title>Epoch 11 · 0.0002772484</title></circle>
+<circle cx="1153.3333333333333" cy="1427.6553967187783" r="2.4" fill="#4057ad"><title>Epoch 12 · 0.0002721027</title></circle>
+<circle cx="1163.2727272727273" cy="1431.5018483465806" r="2.4" fill="#4057ad"><title>Epoch 13 · 0.00026649837</title></circle>
+<circle cx="1173.2121212121212" cy="1435.6466033250883" r="2.4" fill="#4057ad"><title>Epoch 14 · 0.00026045942</title></circle>
+<circle cx="1183.1515151515152" cy="1440.0719131771689" r="2.4" fill="#4057ad"><title>Epoch 15 · 0.00025401169</title></circle>
+<circle cx="1193.090909090909" cy="1444.7588280466496" r="2.4" fill="#4057ad"><title>Epoch 16 · 0.00024718279</title></circle>
+<circle cx="1203.030303030303" cy="1449.6872778445115" r="2.4" fill="#4057ad"><title>Epoch 17 · 0.00024000198</title></circle>
+<circle cx="1212.969696969697" cy="1454.8361581920904" r="2.4" fill="#4057ad"><title>Epoch 18 · 0.0002325</title></circle>
+<circle cx="1222.909090909091" cy="1460.1834207932677" r="2.4" fill="#4057ad"><title>Epoch 19 · 0.00022470897</title></circle>
+<circle cx="1232.8484848484848" cy="1465.7061678486584" r="2.4" fill="#4057ad"><title>Epoch 20 · 0.00021666226</title></circle>
+<circle cx="1242.7878787878788" cy="1471.3807501075037" r="2.4" fill="#4057ad"><title>Epoch 21 · 0.00020839433</title></circle>
+<circle cx="1252.7272727272727" cy="1477.1828681373936" r="2.4" fill="#4057ad"><title>Epoch 22 · 0.00019994057</title></circle>
+<circle cx="1262.6666666666667" cy="1483.0876763781666" r="2.4" fill="#4057ad"><title>Epoch 23 · 0.00019133719</title></circle>
+<circle cx="1272.6060606060605" cy="1489.0698895344133" r="2.4" fill="#4057ad"><title>Epoch 24 · 0.00018262104</title></circle>
+<circle cx="1282.5454545454545" cy="1495.1038908509925" r="2.4" fill="#4057ad"><title>Epoch 25 · 0.00017382942</title></circle>
+<circle cx="1292.4848484848485" cy="1501.1638418079096" r="5" fill="#df9211"><title>Epoch 26 · 0.000165</title></circle>
+<circle cx="1302.4242424242425" cy="1507.2237927648268" r="2.4" fill="#4057ad"><title>Epoch 27 · 0.00015617058</title></circle>
+<circle cx="1312.3636363636365" cy="1513.2577940814058" r="2.4" fill="#4057ad"><title>Epoch 28 · 0.00014737896</title></circle>
+<circle cx="1322.3030303030303" cy="1519.2400072376527" r="2.4" fill="#4057ad"><title>Epoch 29 · 0.00013866281</title></circle>
+<circle cx="1332.2424242424242" cy="1525.1448154784257" r="2.4" fill="#4057ad"><title>Epoch 30 · 0.00013005943</title></circle>
+<circle cx="1342.1818181818182" cy="1530.9469335083154" r="2.4" fill="#4057ad"><title>Epoch 31 · 0.00012160567</title></circle>
+<circle cx="1352.121212121212" cy="1536.6215157671609" r="2.4" fill="#4057ad"><title>Epoch 32 · 0.00011333774</title></circle>
+<circle cx="1362.060606060606" cy="1542.1442628225516" r="2.4" fill="#4057ad"><title>Epoch 33 · 0.00010529103</title></circle>
+<circle cx="1372.0" cy="1547.491525423729" r="2.4" fill="#4057ad"><title>Epoch 34 · 9.75e-05</title></circle>
+</g></svg>

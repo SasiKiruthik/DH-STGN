@@ -1,0 +1,3375 @@
+{
+  "compare": [
+    {
+      "key": [
+        13800,
+        "hourly_joint"
+      ],
+      "split": "train",
+      "original": {
+        "graph": 323.9035000442527,
+        "history": 2242.023800034076,
+        "issue": 140.9438000409864,
+        "labels": 349.80330005055293
+      },
+      "optimized": {
+        "graph": 329.7475000144914,
+        "history": 2143.223699997179,
+        "issue": 181.9847000297159,
+        "labels": 168.12620003474876
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          89.831
+        ],
+        "graph_loader.py:get_hierarchical_alignment": [
+          3,
+          20.343
+        ],
+        "engine.py:collect": [
+          83,
+          1817.996
+        ],
+        "graph_loader.py:get_node_snapshot": [
+          27,
+          2186.272
+        ],
+        "graph_loader.py:_train_at": [
+          28,
+          379.397
+        ],
+        "graph_loader.py:_service_at": [
+          28,
+          241.053
+        ],
+        "graph_loader.py:_station_at": [
+          20,
+          2015.111
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          312.902
+        ],
+        "frame.py:collect": [
+          54,
+          1654.047
+        ],
+        "dynamic_graph.py:node_fields": [
+          28,
+          3.312
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          23.473
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          58.219
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          10.257
+        ],
+        "temporal_history.py:_categories": [
+          56,
+          3.865
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          349.671
+        ],
+        "temporal_history.py:prepare": [
+          1,
+          2241.638
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          140.911
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          10.814
+        ],
+        "temporal_history.py:_alignment": [
+          56,
+          7.828
+        ]
+      }
+    },
+    {
+      "key": [
+        17220,
+        "hourly_joint"
+      ],
+      "split": "train",
+      "original": {
+        "graph": 157.53979998407885,
+        "history": 2212.8284000209533,
+        "issue": 155.74980003293604,
+        "labels": 359.538699965924
+      },
+      "optimized": {
+        "graph": 126.00469996687025,
+        "history": 2036.1783999833278,
+        "issue": 91.48820000700653,
+        "labels": 182.3073000414297
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          92.317
+        ],
+        "graph_loader.py:get_hierarchical_alignment": [
+          3,
+          19.902
+        ],
+        "engine.py:collect": [
+          77,
+          1577.963
+        ],
+        "graph_loader.py:get_node_snapshot": [
+          27,
+          2155.939
+        ],
+        "graph_loader.py:_train_at": [
+          28,
+          216.709
+        ],
+        "graph_loader.py:_service_at": [
+          28,
+          49.114
+        ],
+        "graph_loader.py:_station_at": [
+          20,
+          1957.129
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          138.173
+        ],
+        "frame.py:collect": [
+          53,
+          1526.914
+        ],
+        "dynamic_graph.py:node_fields": [
+          28,
+          3.703
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          33.275
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          67.985
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          18.567
+        ],
+        "temporal_history.py:_categories": [
+          56,
+          3.798
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          359.381
+        ],
+        "temporal_history.py:prepare": [
+          1,
+          2212.45
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          155.714
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          19.118
+        ],
+        "temporal_history.py:_alignment": [
+          56,
+          8.323
+        ]
+      }
+    },
+    {
+      "key": [
+        24300,
+        "hourly_joint"
+      ],
+      "split": "train",
+      "original": {
+        "graph": 160.0122000090778,
+        "history": 2460.285500041209,
+        "issue": 163.7199999531731,
+        "labels": 373.25140001485124
+      },
+      "optimized": {
+        "graph": 132.7676000073552,
+        "history": 2170.642899989616,
+        "issue": 116.26490001799539,
+        "labels": 182.7591999899596
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          93.824
+        ],
+        "graph_loader.py:get_hierarchical_alignment": [
+          3,
+          20.658
+        ],
+        "engine.py:collect": [
+          77,
+          1727.44
+        ],
+        "graph_loader.py:get_node_snapshot": [
+          28,
+          2396.124
+        ],
+        "graph_loader.py:_train_at": [
+          29,
+          267.337
+        ],
+        "graph_loader.py:_service_at": [
+          29,
+          55.011
+        ],
+        "graph_loader.py:_station_at": [
+          20,
+          2146.325
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          147.239
+        ],
+        "frame.py:collect": [
+          53,
+          1677.649
+        ],
+        "dynamic_graph.py:node_fields": [
+          29,
+          4.345
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          34.221
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          75.785
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          11.842
+        ],
+        "temporal_history.py:_categories": [
+          58,
+          4.598
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          372.977
+        ],
+        "temporal_history.py:prepare": [
+          1,
+          2459.896
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          163.684
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          12.511
+        ],
+        "temporal_history.py:_alignment": [
+          58,
+          9.731
+        ]
+      }
+    },
+    {
+      "key": [
+        13800,
+        "event_driven"
+      ],
+      "split": "train",
+      "original": {
+        "graph": 45.334900030866265,
+        "history": 396.3990999618545,
+        "issue": 24.211200012359768,
+        "labels": 101.0608000215143
+      },
+      "optimized": {
+        "graph": 34.508599957916886,
+        "history": 51.4347999705933,
+        "issue": 8.709700021427125,
+        "labels": 2.083500032313168
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          96.797
+        ],
+        "engine.py:collect": [
+          9,
+          115.585
+        ],
+        "graph_loader.py:get_node_snapshot": [
+          27,
+          335.514
+        ],
+        "graph_loader.py:_train_at": [
+          28,
+          254.403
+        ],
+        "graph_loader.py:_service_at": [
+          28,
+          48.909
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          32.023
+        ],
+        "frame.py:collect": [
+          3,
+          114.388
+        ],
+        "dynamic_graph.py:node_fields": [
+          28,
+          3.546
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          17.364
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          4.871
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          12.515
+        ],
+        "temporal_history.py:_categories": [
+          56,
+          4.402
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          100.972
+        ],
+        "temporal_history.py:prepare": [
+          1,
+          396.006
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          24.179
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          13.053
+        ],
+        "temporal_history.py:_alignment": [
+          56,
+          9.064
+        ]
+      }
+    },
+    {
+      "key": [
+        12115,
+        "event_driven"
+      ],
+      "split": "train",
+      "original": {
+        "graph": 150.6723000202328,
+        "history": 2138.038199977018,
+        "issue": 17.50519999768585,
+        "labels": 105.68849998526275
+      },
+      "optimized": {
+        "graph": 146.29609999246895,
+        "history": 2036.0089000314474,
+        "issue": 11.164199968334287,
+        "labels": 4.038299957755953
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          100.662
+        ],
+        "engine.py:collect": [
+          45,
+          1438.856
+        ],
+        "graph_loader.py:get_node_snapshot": [
+          27,
+          2078.937
+        ],
+        "graph_loader.py:_train_at": [
+          28,
+          249.2
+        ],
+        "graph_loader.py:_service_at": [
+          28,
+          51.791
+        ],
+        "graph_loader.py:_station_at": [
+          18,
+          1853.215
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          137.836
+        ],
+        "frame.py:collect": [
+          39,
+          1438.144
+        ],
+        "dynamic_graph.py:node_fields": [
+          28,
+          4.15
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          7.951
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          5.98
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          11.658
+        ],
+        "temporal_history.py:_categories": [
+          56,
+          4.224
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          105.618
+        ],
+        "temporal_history.py:prepare": [
+          1,
+          2137.521
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          17.463
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          12.488
+        ],
+        "temporal_history.py:_alignment": [
+          56,
+          8.981
+        ]
+      }
+    },
+    {
+      "key": [
+        24268,
+        "event_driven"
+      ],
+      "split": "train",
+      "original": {
+        "graph": 40.568500000517815,
+        "history": 1153.1688999966718,
+        "issue": 12.883600022178143,
+        "labels": 98.76310004619882
+      },
+      "optimized": {
+        "graph": 36.52589995181188,
+        "history": 896.4522999594919,
+        "issue": 8.70750000467524,
+        "labels": 2.971899986732751
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          95.019
+        ],
+        "engine.py:collect": [
+          23,
+          622.642
+        ],
+        "graph_loader.py:get_node_snapshot": [
+          28,
+          1094.6
+        ],
+        "graph_loader.py:_train_at": [
+          29,
+          280.11
+        ],
+        "graph_loader.py:_service_at": [
+          29,
+          51.144
+        ],
+        "graph_loader.py:_station_at": [
+          7,
+          720.18
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          27.111
+        ],
+        "frame.py:collect": [
+          17,
+          621.849
+        ],
+        "dynamic_graph.py:node_fields": [
+          29,
+          4.148
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          5.77
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          5.147
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          12.569
+        ],
+        "temporal_history.py:_categories": [
+          58,
+          3.937
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          98.71
+        ],
+        "temporal_history.py:prepare": [
+          1,
+          1152.765
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          12.855
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          13.186
+        ],
+        "temporal_history.py:_alignment": [
+          58,
+          8.402
+        ]
+      }
+    },
+    {
+      "key": [
+        24268,
+        "event_driven"
+      ],
+      "split": "train",
+      "original": {
+        "graph": 39.87030003918335,
+        "history": 0.2614999539218843,
+        "issue": 36.86669998569414,
+        "labels": 96.22830001171678
+      },
+      "optimized": {
+        "graph": 31.110099982470274,
+        "history": 64.01830003596842,
+        "issue": 10.433199990075082,
+        "labels": 2.940800040960312
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          92.493
+        ],
+        "engine.py:collect": [
+          9,
+          118.221
+        ],
+        "graph_loader.py:_train_at": [
+          1,
+          14.601
+        ],
+        "graph_loader.py:_service_at": [
+          1,
+          2.423
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          27.374
+        ],
+        "frame.py:collect": [
+          3,
+          117.145
+        ],
+        "dynamic_graph.py:node_fields": [
+          1,
+          0.196
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          25.745
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          6.58
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          11.696
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          96.175
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          36.838
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          12.241
+        ]
+      }
+    },
+    {
+      "key": [
+        24268,
+        "event_driven"
+      ],
+      "split": "train",
+      "original": {
+        "graph": 37.02859999611974,
+        "history": 0.3025000332854688,
+        "issue": 14.215899980627,
+        "labels": 94.31330004008487
+      },
+      "optimized": {
+        "graph": 42.488900013267994,
+        "history": 60.68080000113696,
+        "issue": 8.818899979814887,
+        "labels": 2.8559999773278832
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          90.058
+        ],
+        "engine.py:collect": [
+          9,
+          96.55
+        ],
+        "graph_loader.py:_train_at": [
+          1,
+          11.887
+        ],
+        "graph_loader.py:_service_at": [
+          1,
+          2.653
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          24.438
+        ],
+        "frame.py:collect": [
+          3,
+          95.364
+        ],
+        "dynamic_graph.py:node_fields": [
+          1,
+          0.204
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          6.969
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          5.234
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          11.785
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          94.237
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          14.186
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          12.326
+        ]
+      }
+    },
+    {
+      "key": [
+        33240,
+        "hourly_joint"
+      ],
+      "split": "validation",
+      "original": {
+        "graph": 152.7555999928154,
+        "history": 2538.7415000004694,
+        "issue": 161.4743999671191,
+        "labels": 310.70750002982095
+      },
+      "optimized": {
+        "graph": 143.9136000117287,
+        "history": 2776.321600016672,
+        "issue": 151.6092999954708,
+        "labels": 130.45290001900867
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          101.148
+        ],
+        "engine.py:collect": [
+          69,
+          1723.487
+        ],
+        "graph_loader.py:get_node_snapshot": [
+          29,
+          2473.086
+        ],
+        "graph_loader.py:_train_at": [
+          30,
+          298.352
+        ],
+        "graph_loader.py:_service_at": [
+          30,
+          51.741
+        ],
+        "graph_loader.py:_station_at": [
+          21,
+          2182.344
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          138.65
+        ],
+        "frame.py:collect": [
+          49,
+          1672.688
+        ],
+        "dynamic_graph.py:node_fields": [
+          30,
+          3.73
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          30.984
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          70.029
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          13.292
+        ],
+        "temporal_history.py:_categories": [
+          60,
+          4.432
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          310.536
+        ],
+        "temporal_history.py:prepare": [
+          1,
+          2538.338
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          161.433
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          13.835
+        ],
+        "temporal_history.py:_alignment": [
+          60,
+          9.255
+        ]
+      }
+    },
+    {
+      "key": [
+        33240,
+        "event_driven"
+      ],
+      "split": "validation",
+      "original": {
+        "graph": 34.05910002766177,
+        "history": 402.2003999562003,
+        "issue": 22.861399978864938,
+        "labels": 103.96669997135177
+      },
+      "optimized": {
+        "graph": 47.79969999799505,
+        "history": 74.20090003870428,
+        "issue": 8.42129997909069,
+        "labels": 2.7098999707959592
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          99.788
+        ],
+        "engine.py:collect": [
+          9,
+          113.724
+        ],
+        "graph_loader.py:get_node_snapshot": [
+          29,
+          338.234
+        ],
+        "graph_loader.py:_train_at": [
+          30,
+          231.469
+        ],
+        "graph_loader.py:_service_at": [
+          30,
+          53.023
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          21.925
+        ],
+        "frame.py:collect": [
+          3,
+          112.532
+        ],
+        "dynamic_graph.py:node_fields": [
+          30,
+          4.055
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          12.863
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          6.415
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          11.328
+        ],
+        "temporal_history.py:_categories": [
+          60,
+          4.473
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          103.871
+        ],
+        "temporal_history.py:prepare": [
+          1,
+          401.77
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          22.822
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          11.877
+        ],
+        "temporal_history.py:_alignment": [
+          60,
+          9.394
+        ]
+      }
+    },
+    {
+      "key": [
+        33241,
+        "event_driven"
+      ],
+      "split": "validation",
+      "original": {
+        "graph": 35.24160000961274,
+        "history": 430.87560002459213,
+        "issue": 21.37520001269877,
+        "labels": 103.25489996466786
+      },
+      "optimized": {
+        "graph": 35.060200025327504,
+        "history": 85.14649997232482,
+        "issue": 19.077700038906187,
+        "labels": 2.756799978669733
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          99.568
+        ],
+        "engine.py:collect": [
+          9,
+          105.866
+        ],
+        "graph_loader.py:get_node_snapshot": [
+          29,
+          360.375
+        ],
+        "graph_loader.py:_train_at": [
+          30,
+          256.359
+        ],
+        "graph_loader.py:_service_at": [
+          30,
+          54.837
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          22.802
+        ],
+        "frame.py:collect": [
+          3,
+          104.848
+        ],
+        "dynamic_graph.py:node_fields": [
+          30,
+          3.749
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          7.665
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          10.012
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          11.575
+        ],
+        "temporal_history.py:_categories": [
+          60,
+          4.762
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          103.192
+        ],
+        "temporal_history.py:prepare": [
+          1,
+          425.932
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          21.328
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          12.184
+        ],
+        "temporal_history.py:_alignment": [
+          60,
+          9.901
+        ]
+      }
+    },
+    {
+      "key": [
+        33242,
+        "event_driven"
+      ],
+      "split": "validation",
+      "original": {
+        "graph": 39.73120002774522,
+        "history": 455.46520000789315,
+        "issue": 17.831599980127066,
+        "labels": 102.70290001062676
+      },
+      "optimized": {
+        "graph": 30.93000000808388,
+        "history": 81.2166000250727,
+        "issue": 11.483499954920262,
+        "labels": 2.8668000013567507
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          99.358
+        ],
+        "engine.py:collect": [
+          9,
+          109.065
+        ],
+        "graph_loader.py:get_node_snapshot": [
+          29,
+          385.41
+        ],
+        "graph_loader.py:_train_at": [
+          30,
+          275.418
+        ],
+        "graph_loader.py:_service_at": [
+          30,
+          55.494
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          23.217
+        ],
+        "frame.py:collect": [
+          3,
+          108.017
+        ],
+        "dynamic_graph.py:node_fields": [
+          30,
+          4.22
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          10.84
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          4.872
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          15.239
+        ],
+        "temporal_history.py:_categories": [
+          60,
+          4.706
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          102.644
+        ],
+        "temporal_history.py:prepare": [
+          1,
+          450.889
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          17.788
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          16.111
+        ],
+        "temporal_history.py:_alignment": [
+          60,
+          9.711
+        ]
+      }
+    },
+    {
+      "key": [
+        34860,
+        "hourly_joint"
+      ],
+      "split": "validation",
+      "original": {
+        "graph": 157.5042000040412,
+        "history": 3083.410399965942,
+        "issue": 174.39649999141693,
+        "labels": 299.24670001491904
+      },
+      "optimized": {
+        "graph": 139.1229000291787,
+        "history": 2523.9029999938793,
+        "issue": 95.24310001870617,
+        "labels": 127.41890002507716
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          94.816
+        ],
+        "engine.py:collect": [
+          71,
+          2108.147
+        ],
+        "graph_loader.py:get_node_snapshot": [
+          29,
+          3004.722
+        ],
+        "graph_loader.py:_train_at": [
+          30,
+          295.38
+        ],
+        "graph_loader.py:_service_at": [
+          30,
+          56.755
+        ],
+        "graph_loader.py:_station_at": [
+          22,
+          2707.367
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          141.877
+        ],
+        "frame.py:collect": [
+          51,
+          2056.83
+        ],
+        "dynamic_graph.py:node_fields": [
+          30,
+          4.406
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          37.098
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          72.809
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          14.746
+        ],
+        "temporal_history.py:_categories": [
+          60,
+          5.396
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          299.062
+        ],
+        "temporal_history.py:prepare": [
+          1,
+          3076.746
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          174.345
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          15.359
+        ],
+        "temporal_history.py:_alignment": [
+          60,
+          11.078
+        ]
+      }
+    },
+    {
+      "key": [
+        34860,
+        "event_driven"
+      ],
+      "split": "validation",
+      "original": {
+        "graph": 31.690299976617098,
+        "history": 384.9416999728419,
+        "issue": 28.897800017148256,
+        "labels": 98.32760004792362
+      },
+      "optimized": {
+        "graph": 28.280300030019134,
+        "history": 63.678699953015894,
+        "issue": 9.191300021484494,
+        "labels": 2.395799965597689
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          94.572
+        ],
+        "engine.py:collect": [
+          9,
+          113.852
+        ],
+        "graph_loader.py:get_node_snapshot": [
+          29,
+          320.94
+        ],
+        "graph_loader.py:_train_at": [
+          30,
+          219.444
+        ],
+        "graph_loader.py:_service_at": [
+          30,
+          50.684
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          19.895
+        ],
+        "frame.py:collect": [
+          3,
+          112.783
+        ],
+        "dynamic_graph.py:node_fields": [
+          30,
+          3.599
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          19.869
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          6.668
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          11.013
+        ],
+        "temporal_history.py:_categories": [
+          60,
+          4.086
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          98.262
+        ],
+        "temporal_history.py:prepare": [
+          1,
+          380.373
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          28.856
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          11.556
+        ],
+        "temporal_history.py:_alignment": [
+          60,
+          8.579
+        ]
+      }
+    },
+    {
+      "key": [
+        36478,
+        "event_driven"
+      ],
+      "split": "validation",
+      "original": {
+        "graph": 142.09870004560798,
+        "history": 3011.80530001875,
+        "issue": 16.366700001526624,
+        "labels": 105.53539998363703
+      },
+      "optimized": {
+        "graph": 138.5961000341922,
+        "history": 2611.4826999837533,
+        "issue": 12.14330003131181,
+        "labels": 2.706300001591444
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          101.182
+        ],
+        "engine.py:collect": [
+          51,
+          1867.257
+        ],
+        "graph_loader.py:get_node_snapshot": [
+          29,
+          2932.73
+        ],
+        "graph_loader.py:_train_at": [
+          30,
+          342.081
+        ],
+        "graph_loader.py:_service_at": [
+          30,
+          61.525
+        ],
+        "graph_loader.py:_station_at": [
+          21,
+          2559.161
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          128.621
+        ],
+        "frame.py:collect": [
+          45,
+          1866.964
+        ],
+        "dynamic_graph.py:node_fields": [
+          30,
+          4.716
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          6.41
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          6.052
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          12.63
+        ],
+        "temporal_history.py:_categories": [
+          60,
+          5.938
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          105.462
+        ],
+        "temporal_history.py:prepare": [
+          1,
+          3007.211
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          16.33
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          13.187
+        ],
+        "temporal_history.py:_alignment": [
+          60,
+          11.893
+        ]
+      }
+    },
+    {
+      "key": [
+        36479,
+        "event_driven"
+      ],
+      "split": "validation",
+      "original": {
+        "graph": 43.88199996901676,
+        "history": 515.7292999792844,
+        "issue": 21.27290004864335,
+        "labels": 110.50230002729222
+      },
+      "optimized": {
+        "graph": 30.41760000633076,
+        "history": 82.70750002702698,
+        "issue": 11.160399997606874,
+        "labels": 2.5252000195905566
+      },
+      "profile": {
+        "graph_loader.py:get_train_supervision": [
+          1,
+          106.456
+        ],
+        "engine.py:collect": [
+          9,
+          116.802
+        ],
+        "graph_loader.py:get_node_snapshot": [
+          29,
+          444.641
+        ],
+        "graph_loader.py:_train_at": [
+          30,
+          337.091
+        ],
+        "graph_loader.py:_service_at": [
+          30,
+          55.92
+        ],
+        "graph_loader.py:get_graph_snapshot": [
+          1,
+          29.88
+        ],
+        "frame.py:collect": [
+          3,
+          115.637
+        ],
+        "dynamic_graph.py:node_fields": [
+          30,
+          4.334
+        ],
+        "supervision_adapter.py:issue": [
+          1,
+          9.692
+        ],
+        "forecast_inputs.py:_timing": [
+          1,
+          7.422
+        ],
+        "tensor_adapter.py:prepare": [
+          1,
+          12.52
+        ],
+        "temporal_history.py:_categories": [
+          60,
+          5.256
+        ],
+        "supervision_adapter.py:retrieve": [
+          1,
+          110.443
+        ],
+        "temporal_history.py:prepare": [
+          1,
+          510.493
+        ],
+        "forecast_inputs.py:issue": [
+          1,
+          21.235
+        ],
+        "tensor_adapter.py:convert": [
+          1,
+          13.497
+        ],
+        "temporal_history.py:_alignment": [
+          60,
+          9.929
+        ]
+      }
+    },
+    {
+      "source": "original",
+      "loss": 10.438304350231085,
+      "profile": {
+        "multitask_loss.py:align": [
+          4,
+          238.395
+        ],
+        "multitask_loss.py:cohorts": [
+          4,
+          80.038
+        ],
+        "multitask_loss.py:weights": [
+          4,
+          10.929
+        ]
+      },
+      "stats": {
+        "transfer": 106.27590003423393,
+        "forward": 1656.9485000218265,
+        "objective": 417.82939998665825,
+        "backward": 1479.5262000407092
+      }
+    },
+    {
+      "source": "optimized",
+      "loss": 10.438304332098665,
+      "profile": {
+        "multitask_loss.py:align": [
+          4,
+          236.21
+        ],
+        "multitask_loss.py:cohorts": [
+          4,
+          79.495
+        ],
+        "multitask_loss.py:weights": [
+          4,
+          11.261
+        ]
+      },
+      "stats": {
+        "transfer": 70.3627000330016,
+        "forward": 492.7005999488756,
+        "objective": 376.7057000659406,
+        "backward": 1454.8797999159433
+      }
+    },
+    {
+      "gradient_max": 2.9802322387695312e-08
+    },
+    {
+      "reference": {
+        "score": 34.174247367350375,
+        "visit": {
+          "hourly_joint": 42.0249263691563,
+          "event_driven": 43.598766919518454
+        },
+        "issue": {
+          "hourly_joint": 42.02492636915629,
+          "event_driven": 43.59876691951847
+        },
+        "station": {
+          "1": 28.13011283742139,
+          "2": 25.050850805831896,
+          "3": 23.42898062783681
+        },
+        "issues": {
+          "hourly_joint": 2278,
+          "event_driven": 50
+        },
+        "visits": {
+          "hourly_joint": 2278,
+          "event_driven": 50
+        },
+        "station_counts": {
+          "1": 946,
+          "2": 1078,
+          "3": 1199
+        }
+      },
+      "paired": {
+        "score": 34.17424731760357,
+        "visit": {
+          "hourly_joint": 42.02492649944068,
+          "event_driven": 43.598766770008325
+        },
+        "issue": {
+          "hourly_joint": 42.02492649944068,
+          "event_driven": 43.59876677000833
+        },
+        "station": {
+          "1": 28.130112626212714,
+          "2": 25.050850747355415,
+          "3": 23.428980627879795
+        },
+        "issues": {
+          "hourly_joint": 2278,
+          "event_driven": 50
+        },
+        "visits": {
+          "hourly_joint": 2278,
+          "event_driven": 50
+        },
+        "station_counts": {
+          "1": 946,
+          "2": 1078,
+          "3": 1199
+        }
+      },
+      "max_error_delta": 1.1952490616806699e-05,
+      "store": {
+        "build": 1.4123709000414237,
+        "version": [
+          "447950984ab2a3d7499e678afb8af55c7db61093c12d86dc5412f8f2c574b99f",
+          "00e029e479fe052fc49949cd805c7416d35a0cde8a205d51ac1b6d077956daf0"
+        ],
+        "low_GiB": 38.165618896484375,
+        "peak_GiB": 8.614253997802734,
+        "nodes": {
+          "hits": 582,
+          "misses": 212,
+          "maxsize": 1536,
+          "currsize": 212
+        },
+        "station": {
+          "hits": 91,
+          "misses": 149,
+          "maxsize": 640,
+          "currsize": 149
+        },
+        "index_MiB": 840.4246444702148
+      }
+    }
+  ],
+  "validation": [
+    {
+      "graphs": 100,
+      "elapsed": 22.50310149998404
+    },
+    {
+      "graphs": 200,
+      "elapsed": 43.030993499967735
+    },
+    {
+      "graphs": 300,
+      "elapsed": 60.70375009998679
+    },
+    {
+      "graphs": 400,
+      "elapsed": 81.62551939999685
+    },
+    {
+      "graphs": 500,
+      "elapsed": 101.14284310000949
+    },
+    {
+      "graphs": 600,
+      "elapsed": 120.16353809996508
+    },
+    {
+      "graphs": 700,
+      "elapsed": 139.53658359998371
+    },
+    {
+      "graphs": 800,
+      "elapsed": 158.17008969996823
+    },
+    {
+      "graphs": 900,
+      "elapsed": 177.07612819998758
+    },
+    {
+      "graphs": 1000,
+      "elapsed": 195.95735689997673
+    },
+    {
+      "graphs": 1100,
+      "elapsed": 215.56669040000997
+    },
+    {
+      "graphs": 1200,
+      "elapsed": 234.47919420001563
+    },
+    {
+      "graphs": 1300,
+      "elapsed": 254.2408622999792
+    },
+    {
+      "graphs": 1400,
+      "elapsed": 273.0705085999798
+    },
+    {
+      "graphs": 1500,
+      "elapsed": 292.85949130001245
+    },
+    {
+      "graphs": 1600,
+      "elapsed": 311.92908119998174
+    },
+    {
+      "graphs": 1700,
+      "elapsed": 336.82368669996504
+    },
+    {
+      "graphs": 1800,
+      "elapsed": 357.201875299972
+    },
+    {
+      "graphs": 1900,
+      "elapsed": 377.83374749997165
+    },
+    {
+      "graphs": 2000,
+      "elapsed": 396.7754200999625
+    },
+    {
+      "graphs": 2100,
+      "elapsed": 416.2265032000141
+    },
+    {
+      "graphs": 2200,
+      "elapsed": 435.6721326999832
+    },
+    {
+      "graphs": 2300,
+      "elapsed": 453.9681582999765
+    },
+    {
+      "graphs": 2400,
+      "elapsed": 472.055560000008
+    },
+    {
+      "graphs": 2500,
+      "elapsed": 489.9101763999788
+    },
+    {
+      "graphs": 2600,
+      "elapsed": 508.3484489999828
+    },
+    {
+      "graphs": 2700,
+      "elapsed": 527.0900726999971
+    },
+    {
+      "graphs": 2800,
+      "elapsed": 544.8720892000129
+    },
+    {
+      "graphs": 2900,
+      "elapsed": 563.2395564999897
+    },
+    {
+      "graphs": 3000,
+      "elapsed": 581.7091510999599
+    },
+    {
+      "graphs": 3100,
+      "elapsed": 599.7240540999919
+    },
+    {
+      "graphs": 3200,
+      "elapsed": 618.0682580000139
+    },
+    {
+      "score": 26.212387113776813,
+      "visit": {
+        "hourly_joint": 27.73985350447995,
+        "event_driven": 27.093020769016622
+      },
+      "issue": {
+        "hourly_joint": 34.84832545327219,
+        "event_driven": 27.816003249617385
+      },
+      "station": {
+        "1": 24.952061658952662,
+        "2": 24.962122039145633,
+        "3": 25.11082757431774
+      },
+      "issues": {
+        "hourly_joint": 82099,
+        "event_driven": 128136
+      },
+      "visits": {
+        "hourly_joint": 41181,
+        "event_driven": 47109
+      },
+      "station_counts": {
+        "1": 37321,
+        "2": 37318,
+        "3": 37298
+      },
+      "independent_score": 26.212387113776813,
+      "graphs": 3294,
+      "seconds": 634.8206594999647,
+      "preparation_ms": {
+        "graph": 143259.23319975846,
+        "history": 323052.1539002075,
+        "issue": 43627.39740026882,
+        "labels": 17179.874602123164
+      },
+      "partial": false
+    },
+    {
+      "gpu_samples": 303,
+      "utilization": 41.617161716171616,
+      "allocated": 469.32763671875,
+      "reserved": 604.0,
+      "ram": 6308.19921875,
+      "free": 14732.0
+    },
+    {
+      "build": 1.4045598999946378,
+      "version": [
+        "8b44fb96083c2c14bffc86b1cbaf8b509762255c3280cbbf0b415bdc6a03a7a6",
+        "00e029e479fe052fc49949cd805c7416d35a0cde8a205d51ac1b6d077956daf0"
+      ],
+      "low_GiB": 40.55421829223633,
+      "peak_GiB": 6.160350799560547,
+      "nodes": {
+        "hits": 91769,
+        "misses": 3757,
+        "maxsize": 1536,
+        "currsize": 1536
+      },
+      "station": {
+        "hits": 6721,
+        "misses": 330,
+        "maxsize": 640,
+        "currsize": 330
+      },
+      "index_MiB": 840.4246444702148
+    }
+  ],
+  "baseline": [
+    {
+      "batch": 1,
+      "optimized": false,
+      "plan": [
+        [
+          [
+            22800,
+            "hourly_joint"
+          ],
+          [
+            28194,
+            "event_driven"
+          ],
+          [
+            22620,
+            "hourly_joint"
+          ],
+          [
+            32348,
+            "event_driven"
+          ]
+        ],
+        [
+          [
+            30300,
+            "hourly_joint"
+          ],
+          [
+            20700,
+            "event_driven"
+          ],
+          [
+            12240,
+            "hourly_joint"
+          ],
+          [
+            26900,
+            "event_driven"
+          ]
+        ],
+        [
+          [
+            17100,
+            "hourly_joint"
+          ],
+          [
+            15600,
+            "event_driven"
+          ],
+          [
+            28500,
+            "hourly_joint"
+          ],
+          [
+            23992,
+            "event_driven"
+          ]
+        ],
+        [
+          [
+            23880,
+            "hourly_joint"
+          ],
+          [
+            23157,
+            "event_driven"
+          ],
+          [
+            33180,
+            "hourly_joint"
+          ],
+          [
+            31317,
+            "event_driven"
+          ]
+        ]
+      ]
+    },
+    {
+      "graph": 619.2527000675909,
+      "history": 7130.174299934879,
+      "issue": 259.8256000201218,
+      "labels": 700.5120000685565,
+      "keys": [
+        [
+          22800,
+          "hourly_joint"
+        ],
+        [
+          28194,
+          "event_driven"
+        ],
+        [
+          22620,
+          "hourly_joint"
+        ],
+        [
+          32348,
+          "event_driven"
+        ]
+      ],
+      "ms": 8710.51790000638,
+      "transfer": 87.86859997780994,
+      "forward": 1717.4372999579646,
+      "objective": 307.0807000622153,
+      "backward": 1417.0241000247188,
+      "optimizer": 99.63889996288344,
+      "loss": 10.136419141256768,
+      "norm": 3.2458384037017822,
+      "clipped": 0.9999997019767761,
+      "lr": 7.772020725388601e-07,
+      "step": 1
+    },
+    {
+      "graph": 496.45120004424825,
+      "history": 7638.151499966625,
+      "issue": 240.3508000425063,
+      "labels": 694.245399965439,
+      "keys": [
+        [
+          30300,
+          "hourly_joint"
+        ],
+        [
+          20700,
+          "event_driven"
+        ],
+        [
+          12240,
+          "hourly_joint"
+        ],
+        [
+          26900,
+          "event_driven"
+        ]
+      ],
+      "ms": 9070.274300000165,
+      "transfer": 66.95159996161237,
+      "forward": 483.8462999323383,
+      "objective": 245.079199958127,
+      "backward": 1381.0210999217816,
+      "optimizer": 13.143000018317252,
+      "loss": 8.390923760357161,
+      "norm": 2.832418918609619,
+      "clipped": 0.9999995827674866,
+      "lr": 1.5544041450777201e-06,
+      "step": 2
+    },
+    {
+      "graph": 489.45589998038486,
+      "history": 7368.631399993319,
+      "issue": 215.83160001318902,
+      "labels": 687.2575000161305,
+      "keys": [
+        [
+          17100,
+          "hourly_joint"
+        ],
+        [
+          15600,
+          "event_driven"
+        ],
+        [
+          28500,
+          "hourly_joint"
+        ],
+        [
+          23992,
+          "event_driven"
+        ]
+      ],
+      "ms": 8761.809599993285,
+      "transfer": 69.46929998230189,
+      "forward": 478.99680002592504,
+      "objective": 275.62670002225786,
+      "backward": 1403.0957999639213,
+      "optimizer": 19.872299977578223,
+      "loss": 10.128607900640832,
+      "norm": 3.2206618785858154,
+      "clipped": 0.9999996423721313,
+      "lr": 2.33160621761658e-06,
+      "step": 3
+    },
+    {
+      "graph": 375.98960008472204,
+      "history": 6486.465199966915,
+      "issue": 220.85390001302585,
+      "labels": 612.6062000403181,
+      "keys": [
+        [
+          23880,
+          "hourly_joint"
+        ],
+        [
+          23157,
+          "event_driven"
+        ],
+        [
+          33180,
+          "hourly_joint"
+        ],
+        [
+          31317,
+          "event_driven"
+        ]
+      ],
+      "ms": 7696.617599984165,
+      "transfer": 66.81160000152886,
+      "forward": 481.5920000546612,
+      "objective": 183.05030005285516,
+      "backward": 1356.7216000519693,
+      "optimizer": 13.895099982619286,
+      "loss": 5.313839235810271,
+      "norm": 1.7979066371917725,
+      "clipped": 0.9999994039535522,
+      "lr": 3.1088082901554403e-06,
+      "step": 4
+    },
+    {
+      "seconds": 44.495320500049274,
+      "gps": 0.35958837514120795
+    },
+    {
+      "gpu_samples": 21,
+      "utilization": 14.238095238095237,
+      "allocated": 1686.41162109375,
+      "reserved": 1888.0,
+      "ram": 5909.23828125,
+      "free": 13436.0
+    }
+  ],
+  "subset": [
+    {
+      "before": {
+        "score": 44.56294157084837,
+        "visit": {
+          "hourly_joint": 46.21496916075916,
+          "event_driven": 71.10107960686433
+        },
+        "issue": {
+          "hourly_joint": 46.21496916075916,
+          "event_driven": 71.10107960686433
+        },
+        "station": {
+          "1": 31.228216627296856,
+          "2": 29.9281944813363,
+          "3": 30.247165165021833
+        },
+        "issues": {
+          "hourly_joint": 5782,
+          "event_driven": 158
+        },
+        "visits": {
+          "hourly_joint": 5782,
+          "event_driven": 158
+        },
+        "station_counts": {
+          "1": 2089,
+          "2": 2064,
+          "3": 2035
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "original": 10.444161151518209,
+      "staged": 10.44416114868861,
+      "grad_max": 2.9802322387695312e-08,
+      "relative": 9.980355741845415e-08
+    },
+    {
+      "batch": 2,
+      "original": 10.443295405940846,
+      "staged": 10.44329542119872,
+      "grad_max": 1.1920928955078125e-07,
+      "relative": 1.1903819086001022e-07
+    },
+    {
+      "pin": false,
+      "transfer_and_total_ms": [
+        [
+          10.112800053320825,
+          10.114200005773455
+        ],
+        [
+          9.592300048097968,
+          9.5932999975048
+        ],
+        [
+          9.893200010992587,
+          9.893800015561283
+        ],
+        [
+          12.24700000602752,
+          12.248000013642013
+        ],
+        [
+          9.858999983407557,
+          9.859799989499152
+        ],
+        [
+          9.362599987071007,
+          9.363099990878254
+        ]
+      ]
+    },
+    {
+      "pin": true,
+      "transfer_and_total_ms": [
+        [
+          5.88339997921139,
+          26.959999988321215
+        ],
+        [
+          5.915899993851781,
+          21.303699992131442
+        ],
+        [
+          5.9621999971568584,
+          14.272600004915148
+        ],
+        [
+          5.8932999963872135,
+          13.694000022951514
+        ],
+        [
+          5.860699980985373,
+          12.520299991592765
+        ],
+        [
+          5.86859998293221,
+          13.004300009924918
+        ]
+      ]
+    },
+    {
+      "optimizer": 95.14150000177324,
+      "loss": 10.44416116798567,
+      "norm": 3.208651542663574,
+      "clipped": 0.9999996423721313,
+      "lr": 7.772020725388601e-07,
+      "step": 1
+    },
+    {
+      "optimizer": 12.690300005488098,
+      "loss": 10.441446488638768,
+      "norm": 3.213813066482544,
+      "clipped": 0.9999997019767761,
+      "lr": 1.5544041450777201e-06,
+      "step": 2
+    },
+    {
+      "optimizer": 13.804299989715219,
+      "loss": 10.433398193459785,
+      "norm": 3.178410530090332,
+      "clipped": 0.9999997019767761,
+      "lr": 2.33160621761658e-06,
+      "step": 3
+    },
+    {
+      "optimizer": 12.986399990040809,
+      "loss": 10.438942009274722,
+      "norm": 3.1792404651641846,
+      "clipped": 0.9999998211860657,
+      "lr": 3.1088082901554403e-06,
+      "step": 4
+    },
+    {
+      "optimizer": 20.381900016218424,
+      "loss": 10.436366793892468,
+      "norm": 3.209486961364746,
+      "clipped": 0.9999996423721313,
+      "lr": 3.8860103626943e-06,
+      "step": 5
+    },
+    {
+      "optimizer": 12.889999954495579,
+      "loss": 10.430384939697646,
+      "norm": 3.1792237758636475,
+      "clipped": 0.9999997019767761,
+      "lr": 4.66321243523316e-06,
+      "step": 6
+    },
+    {
+      "optimizer": 14.69169999472797,
+      "loss": 10.420559115645293,
+      "norm": 3.1817808151245117,
+      "clipped": 0.9999997019767761,
+      "lr": 5.44041450777202e-06,
+      "step": 7
+    },
+    {
+      "optimizer": 12.613200000487268,
+      "loss": 10.416898953863491,
+      "norm": 3.164537191390991,
+      "clipped": 0.9999997615814209,
+      "lr": 6.2176165803108806e-06,
+      "step": 8
+    },
+    {
+      "optimizer": 13.902299979235977,
+      "loss": 10.410153525973062,
+      "norm": 3.0976343154907227,
+      "clipped": 0.9999997019767761,
+      "lr": 6.99481865284974e-06,
+      "step": 9
+    },
+    {
+      "optimizer": 13.516300008632243,
+      "loss": 10.418124178588835,
+      "norm": 3.155154228210449,
+      "clipped": 0.9999996423721313,
+      "lr": 7.7720207253886e-06,
+      "step": 10
+    },
+    {
+      "optimizer": 13.97590001579374,
+      "loss": 10.389994949999988,
+      "norm": 3.0944266319274902,
+      "clipped": 0.9999996423721313,
+      "lr": 8.54922279792746e-06,
+      "step": 11
+    },
+    {
+      "optimizer": 13.914300012402236,
+      "loss": 10.392061729949262,
+      "norm": 3.1083130836486816,
+      "clipped": 0.9999997615814209,
+      "lr": 9.32642487046632e-06,
+      "step": 12
+    },
+    {
+      "optimizer": 14.060100016649812,
+      "loss": 10.372773418277534,
+      "norm": 3.047445774078369,
+      "clipped": 0.9999998211860657,
+      "lr": 1.010362694300518e-05,
+      "step": 13
+    },
+    {
+      "optimizer": 13.91370000783354,
+      "loss": 10.375672035351199,
+      "norm": 3.0576956272125244,
+      "clipped": 0.9999996423721313,
+      "lr": 1.088082901554404e-05,
+      "step": 14
+    },
+    {
+      "optimizer": 13.611900038085878,
+      "loss": 10.356841312676364,
+      "norm": 3.0056304931640625,
+      "clipped": 0.9999996423721313,
+      "lr": 1.1658031088082901e-05,
+      "step": 15
+    },
+    {
+      "optimizer": 12.932499987073243,
+      "loss": 10.339668219306414,
+      "norm": 2.9515037536621094,
+      "clipped": 0.9999996423721313,
+      "lr": 1.2435233160621761e-05,
+      "step": 16
+    },
+    {
+      "optimizer": 20.008599967695773,
+      "loss": 10.339886261793065,
+      "norm": 2.944125175476074,
+      "clipped": 0.9999997019767761,
+      "lr": 1.3212435233160621e-05,
+      "step": 17
+    },
+    {
+      "optimizer": 13.95520003279671,
+      "loss": 10.328151049085982,
+      "norm": 2.9072861671447754,
+      "clipped": 0.9999996423721313,
+      "lr": 1.398963730569948e-05,
+      "step": 18
+    },
+    {
+      "optimizer": 13.975700014270842,
+      "loss": 10.31298191927081,
+      "norm": 2.899766683578491,
+      "clipped": 0.9999996423721313,
+      "lr": 1.476683937823834e-05,
+      "step": 19
+    },
+    {
+      "optimizer": 13.942999998107553,
+      "loss": 10.301557448631513,
+      "norm": 2.8756775856018066,
+      "clipped": 0.9999997019767761,
+      "lr": 1.55440414507772e-05,
+      "step": 20
+    },
+    {
+      "optimizer": 13.382800039835274,
+      "loss": 10.287458313820725,
+      "norm": 2.837789535522461,
+      "clipped": 0.9999996423721313,
+      "lr": 1.632124352331606e-05,
+      "step": 21
+    },
+    {
+      "optimizer": 14.895699976477772,
+      "loss": 10.275167944380383,
+      "norm": 2.8073296546936035,
+      "clipped": 0.9999995827674866,
+      "lr": 1.709844559585492e-05,
+      "step": 22
+    },
+    {
+      "optimizer": 13.87359999353066,
+      "loss": 10.260812065805442,
+      "norm": 2.7970802783966064,
+      "clipped": 0.9999996423721313,
+      "lr": 1.787564766839378e-05,
+      "step": 23
+    },
+    {
+      "optimizer": 14.175699965562671,
+      "loss": 10.244975167204803,
+      "norm": 2.738266706466675,
+      "clipped": 0.9999996423721313,
+      "lr": 1.865284974093264e-05,
+      "step": 24
+    },
+    {
+      "after": {
+        "score": 44.11578863505125,
+        "visit": {
+          "hourly_joint": 45.908465419367516,
+          "event_driven": 70.49195381528926
+        },
+        "issue": {
+          "hourly_joint": 45.908465419367516,
+          "event_driven": 70.49195381528925
+        },
+        "station": {
+          "1": 30.774366394665062,
+          "2": 29.5104172985625,
+          "3": 29.809319265094775
+        },
+        "issues": {
+          "hourly_joint": 5782,
+          "event_driven": 158
+        },
+        "visits": {
+          "hourly_joint": 5782,
+          "event_driven": 158
+        },
+        "station_counts": {
+          "1": 2089,
+          "2": 2064,
+          "3": 2035
+        }
+      },
+      "elapsed": 48.2336026999983
+    },
+    {
+      "gpu_samples": 23,
+      "utilization": 75.8695652173913,
+      "allocated": 1677.529296875,
+      "reserved": 3478.0,
+      "ram": 5751.265625,
+      "free": 11846.0
+    }
+  ],
+  "optimized": [
+    {
+      "build": 1.3771552999969572,
+      "version": [
+        "b088769ec9f9143ce3b756d53b4343d69d4201b31f9d85b9d46cf56d051d9a65",
+        "00e029e479fe052fc49949cd805c7416d35a0cde8a205d51ac1b6d077956daf0"
+      ],
+      "low_GiB": 43.88347625732422,
+      "peak_GiB": 3.058300018310547,
+      "nodes": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 1536,
+        "currsize": 0
+      },
+      "station": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 640,
+        "currsize": 0
+      },
+      "index_MiB": 840.4246444702148
+    },
+    {
+      "prime_seconds": 47.114632899989374,
+      "cache": {
+        "build": 1.3771552999969572,
+        "version": [
+          "b088769ec9f9143ce3b756d53b4343d69d4201b31f9d85b9d46cf56d051d9a65",
+          "00e029e479fe052fc49949cd805c7416d35a0cde8a205d51ac1b6d077956daf0"
+        ],
+        "low_GiB": 42.438961029052734,
+        "peak_GiB": 4.535388946533203,
+        "nodes": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 1536,
+          "currsize": 0
+        },
+        "station": {
+          "hits": 0,
+          "misses": 554,
+          "maxsize": 640,
+          "currsize": 554
+        },
+        "index_MiB": 840.4246444702148
+      }
+    },
+    {
+      "batch": 1,
+      "optimized": true,
+      "plan": [
+        [
+          [
+            22800,
+            "hourly_joint"
+          ],
+          [
+            28194,
+            "event_driven"
+          ],
+          [
+            22620,
+            "hourly_joint"
+          ],
+          [
+            32348,
+            "event_driven"
+          ]
+        ],
+        [
+          [
+            30300,
+            "hourly_joint"
+          ],
+          [
+            20700,
+            "event_driven"
+          ],
+          [
+            12240,
+            "hourly_joint"
+          ],
+          [
+            26900,
+            "event_driven"
+          ]
+        ],
+        [
+          [
+            17100,
+            "hourly_joint"
+          ],
+          [
+            15600,
+            "event_driven"
+          ],
+          [
+            28500,
+            "hourly_joint"
+          ],
+          [
+            23992,
+            "event_driven"
+          ]
+        ],
+        [
+          [
+            23880,
+            "hourly_joint"
+          ],
+          [
+            23157,
+            "event_driven"
+          ],
+          [
+            33180,
+            "hourly_joint"
+          ],
+          [
+            31317,
+            "event_driven"
+          ]
+        ]
+      ]
+    },
+    {
+      "graph": 320.20070002181455,
+      "history": 1256.5505001111887,
+      "issue": 293.9604999264702,
+      "labels": 368.3369000791572,
+      "keys": [
+        [
+          22800,
+          "hourly_joint"
+        ],
+        [
+          28194,
+          "event_driven"
+        ],
+        [
+          22620,
+          "hourly_joint"
+        ],
+        [
+          32348,
+          "event_driven"
+        ]
+      ],
+      "ms": 2239.996499964036,
+      "stage_ms": 233.9323999476619,
+      "overlap": true,
+      "loss": 10.136419140524037,
+      "norm": 3.2458384037017822,
+      "clipped": 0.9999997019767761,
+      "lr": 7.772020725388601e-07,
+      "step": 1
+    },
+    {
+      "graph": 114.22519996995106,
+      "history": 1456.0752999968827,
+      "issue": 301.32400000002235,
+      "labels": 367.9328999714926,
+      "keys": [
+        [
+          30300,
+          "hourly_joint"
+        ],
+        [
+          20700,
+          "event_driven"
+        ],
+        [
+          12240,
+          "hourly_joint"
+        ],
+        [
+          26900,
+          "event_driven"
+        ]
+      ],
+      "ms": 2240.2217999915592,
+      "stage_ms": 222.33809996396303,
+      "overlap": true,
+      "loss": 8.390923751771345,
+      "norm": 2.832418918609619,
+      "clipped": 0.9999995827674866,
+      "lr": 1.5544041450777201e-06,
+      "step": 2
+    },
+    {
+      "graph": 157.0168999605812,
+      "history": 1323.0666000163183,
+      "issue": 290.4190000263043,
+      "labels": 374.5785001083277,
+      "keys": [
+        [
+          17100,
+          "hourly_joint"
+        ],
+        [
+          15600,
+          "event_driven"
+        ],
+        [
+          28500,
+          "hourly_joint"
+        ],
+        [
+          23992,
+          "event_driven"
+        ]
+      ],
+      "ms": 2145.7211000379175,
+      "stage_ms": 242.36420000670478,
+      "overlap": true,
+      "loss": 10.128607911686485,
+      "norm": 3.2206618785858154,
+      "clipped": 0.9999997019767761,
+      "lr": 2.33160621761658e-06,
+      "step": 3
+    },
+    {
+      "graph": 132.48760002898052,
+      "history": 1275.735299976077,
+      "issue": 226.7497000284493,
+      "labels": 292.8474000073038,
+      "keys": [
+        [
+          23880,
+          "hourly_joint"
+        ],
+        [
+          23157,
+          "event_driven"
+        ],
+        [
+          33180,
+          "hourly_joint"
+        ],
+        [
+          31317,
+          "event_driven"
+        ]
+      ],
+      "ms": 1928.3109999960288,
+      "stage_ms": 141.0728999762796,
+      "overlap": true,
+      "loss": 5.313839236012158,
+      "norm": 1.7979066371917725,
+      "clipped": 0.9999994039535522,
+      "lr": 3.1088082901554403e-06,
+      "step": 4
+    },
+    {
+      "seconds": 13.833732799976133,
+      "gps": 1.1565931069615285
+    },
+    {
+      "gpu_samples": 6,
+      "utilization": 35.5,
+      "allocated": 1685.1162109375,
+      "reserved": 1886.0,
+      "ram": 7895.5859375,
+      "free": 13438.0
+    },
+    {
+      "build": 1.3771552999969572,
+      "version": [
+        "b088769ec9f9143ce3b756d53b4343d69d4201b31f9d85b9d46cf56d051d9a65",
+        "00e029e479fe052fc49949cd805c7416d35a0cde8a205d51ac1b6d077956daf0"
+      ],
+      "low_GiB": 39.34673309326172,
+      "peak_GiB": 7.710533142089844,
+      "nodes": {
+        "hits": 74,
+        "misses": 375,
+        "maxsize": 1536,
+        "currsize": 375
+      },
+      "station": {
+        "hits": 391,
+        "misses": 554,
+        "maxsize": 640,
+        "currsize": 554
+      },
+      "index_MiB": 840.4246444702148
+    },
+    {
+      "batch": 2,
+      "optimized": true,
+      "plan": [
+        [
+          [
+            22800,
+            "hourly_joint"
+          ],
+          [
+            28194,
+            "event_driven"
+          ],
+          [
+            22620,
+            "hourly_joint"
+          ],
+          [
+            32348,
+            "event_driven"
+          ]
+        ],
+        [
+          [
+            30300,
+            "hourly_joint"
+          ],
+          [
+            20700,
+            "event_driven"
+          ],
+          [
+            12240,
+            "hourly_joint"
+          ],
+          [
+            26900,
+            "event_driven"
+          ]
+        ],
+        [
+          [
+            17100,
+            "hourly_joint"
+          ],
+          [
+            15600,
+            "event_driven"
+          ],
+          [
+            28500,
+            "hourly_joint"
+          ],
+          [
+            23992,
+            "event_driven"
+          ]
+        ],
+        [
+          [
+            23880,
+            "hourly_joint"
+          ],
+          [
+            23157,
+            "event_driven"
+          ],
+          [
+            33180,
+            "hourly_joint"
+          ],
+          [
+            31317,
+            "event_driven"
+          ]
+        ]
+      ]
+    },
+    {
+      "graph": 102.23099996801466,
+      "history": 1293.4749000123702,
+      "issue": 253.3739999635145,
+      "labels": 365.41230004513636,
+      "keys": [
+        [
+          22800,
+          "hourly_joint"
+        ],
+        [
+          28194,
+          "event_driven"
+        ],
+        [
+          22620,
+          "hourly_joint"
+        ],
+        [
+          32348,
+          "event_driven"
+        ]
+      ],
+      "ms": 2015.1933000306599,
+      "stage_ms": 316.7890000040643,
+      "overlap": true,
+      "loss": 10.13399324517891,
+      "norm": 3.262591600418091,
+      "clipped": 0.9999997019767761,
+      "lr": 7.772020725388601e-07,
+      "step": 1
+    },
+    {
+      "graph": 123.65200003841892,
+      "history": 1548.8969000289217,
+      "issue": 314.10140002844855,
+      "labels": 383.3339000120759,
+      "keys": [
+        [
+          30300,
+          "hourly_joint"
+        ],
+        [
+          20700,
+          "event_driven"
+        ],
+        [
+          12240,
+          "hourly_joint"
+        ],
+        [
+          26900,
+          "event_driven"
+        ]
+      ],
+      "ms": 2370.6033999915235,
+      "stage_ms": 302.5033000158146,
+      "overlap": true,
+      "loss": 8.38655996283848,
+      "norm": 2.8178024291992188,
+      "clipped": 0.9999996423721313,
+      "lr": 1.5544041450777201e-06,
+      "step": 2
+    },
+    {
+      "graph": 135.78250008868054,
+      "history": 1339.276399987284,
+      "issue": 293.1401999667287,
+      "labels": 380.67720003891736,
+      "keys": [
+        [
+          17100,
+          "hourly_joint"
+        ],
+        [
+          15600,
+          "event_driven"
+        ],
+        [
+          28500,
+          "hourly_joint"
+        ],
+        [
+          23992,
+          "event_driven"
+        ]
+      ],
+      "ms": 2149.502400017809,
+      "stage_ms": 339.61320004891604,
+      "overlap": true,
+      "loss": 10.12365182420949,
+      "norm": 3.159184694290161,
+      "clipped": 0.9999997019767761,
+      "lr": 2.33160621761658e-06,
+      "step": 3
+    },
+    {
+      "graph": 147.1019999589771,
+      "history": 1288.3913000114262,
+      "issue": 256.44319999264553,
+      "labels": 323.15000001108274,
+      "keys": [
+        [
+          23880,
+          "hourly_joint"
+        ],
+        [
+          23157,
+          "event_driven"
+        ],
+        [
+          33180,
+          "hourly_joint"
+        ],
+        [
+          31317,
+          "event_driven"
+        ]
+      ],
+      "ms": 2015.6181000056677,
+      "stage_ms": 193.15459998324513,
+      "overlap": true,
+      "loss": 5.303291745551637,
+      "norm": 1.786553978919983,
+      "clipped": 0.999999463558197,
+      "lr": 3.1088082901554403e-06,
+      "step": 4
+    },
+    {
+      "seconds": 11.835764100018423,
+      "gps": 1.351834986300132
+    },
+    {
+      "gpu_samples": 5,
+      "utilization": 53.0,
+      "allocated": 3240.6396484375,
+      "reserved": 3398.0,
+      "ram": 8205.984375,
+      "free": 11926.0
+    },
+    {
+      "build": 1.3771552999969572,
+      "version": [
+        "b088769ec9f9143ce3b756d53b4343d69d4201b31f9d85b9d46cf56d051d9a65",
+        "00e029e479fe052fc49949cd805c7416d35a0cde8a205d51ac1b6d077956daf0"
+      ],
+      "low_GiB": 39.03152084350586,
+      "peak_GiB": 8.013656616210938,
+      "nodes": {
+        "hits": 74,
+        "misses": 375,
+        "maxsize": 1536,
+        "currsize": 375
+      },
+      "station": {
+        "hits": 782,
+        "misses": 554,
+        "maxsize": 640,
+        "currsize": 554
+      },
+      "index_MiB": 840.4246444702148
+    }
+  ],
+  "cpu": [
+    {
+      "source": "Inputs",
+      "warm": false,
+      "graph": 414.72260002046824,
+      "history": 2383.9136000024155,
+      "issue": 132.38619995536283,
+      "labels": 326.15020003868267,
+      "keys": [
+        [
+          13800,
+          "hourly_joint"
+        ]
+      ],
+      "ms": 3257.4973999871872
+    },
+    {
+      "source": "Inputs",
+      "warm": false,
+      "graph": 130.82049996592104,
+      "history": 2129.935499979183,
+      "issue": 100.01490003196523,
+      "labels": 271.6062999679707,
+      "keys": [
+        [
+          17220,
+          "hourly_joint"
+        ]
+      ],
+      "ms": 2632.719499990344
+    },
+    {
+      "source": "Inputs",
+      "warm": false,
+      "graph": 137.31540000298992,
+      "history": 2110.4625000152737,
+      "issue": 96.67400002945215,
+      "labels": 267.29960000375286,
+      "keys": [
+        [
+          24300,
+          "hourly_joint"
+        ]
+      ],
+      "ms": 2612.0576999965124
+    },
+    {
+      "source": "Inputs",
+      "warm": false,
+      "graph": 24.41409998573363,
+      "history": 325.24420000845566,
+      "issue": 22.79730001464486,
+      "labels": 86.21039998251945,
+      "keys": [
+        [
+          13800,
+          "event_driven"
+        ]
+      ],
+      "ms": 458.7349999928847
+    },
+    {
+      "source": "Inputs",
+      "warm": false,
+      "graph": 124.50669996906072,
+      "history": 1786.3525000284426,
+      "issue": 9.067200007848442,
+      "labels": 88.53070001350716,
+      "keys": [
+        [
+          12115,
+          "event_driven"
+        ]
+      ],
+      "ms": 2008.5041000274941
+    },
+    {
+      "source": "Inputs",
+      "warm": false,
+      "graph": 26.401499984785914,
+      "history": 930.5317000253126,
+      "issue": 26.346799975726753,
+      "labels": 88.69940001750365,
+      "keys": [
+        [
+          24268,
+          "event_driven"
+        ]
+      ],
+      "ms": 1072.0302000408992
+    },
+    {
+      "source": "Inputs",
+      "warm": false,
+      "graph": 34.13520002504811,
+      "history": 345.789999992121,
+      "issue": 11.462699971161783,
+      "labels": 88.44259998295456,
+      "keys": [
+        [
+          24269,
+          "event_driven"
+        ]
+      ],
+      "ms": 479.87459995783865
+    },
+    {
+      "source": "Inputs",
+      "warm": false,
+      "graph": 29.896599997300655,
+      "history": 335.25030000600964,
+      "issue": 12.510400032624602,
+      "labels": 93.3159000123851,
+      "keys": [
+        [
+          24270,
+          "event_driven"
+        ]
+      ],
+      "ms": 471.0312000242993
+    },
+    {
+      "source": "Inputs",
+      "warm": true,
+      "graph": 34.89820001414046,
+      "history": 0.20849995780736208,
+      "issue": 111.79419996915385,
+      "labels": 257.3551000095904,
+      "keys": [
+        [
+          13800,
+          "hourly_joint"
+        ]
+      ],
+      "ms": 404.7545999637805
+    },
+    {
+      "source": "Inputs",
+      "warm": true,
+      "graph": 26.08360000886023,
+      "history": 0.19210000755265355,
+      "issue": 108.5935999872163,
+      "labels": 254.62309998692945,
+      "keys": [
+        [
+          17220,
+          "hourly_joint"
+        ]
+      ],
+      "ms": 389.774999988731
+    },
+    {
+      "source": "Inputs",
+      "warm": true,
+      "graph": 27.125600026920438,
+      "history": 0.19779999274760485,
+      "issue": 116.82880000444129,
+      "labels": 274.2077999864705,
+      "keys": [
+        [
+          24300,
+          "hourly_joint"
+        ]
+      ],
+      "ms": 418.8628999982029
+    },
+    {
+      "source": "Inputs",
+      "warm": true,
+      "graph": 26.002499973401427,
+      "history": 0.19400002202019095,
+      "issue": 8.740700024645776,
+      "labels": 86.49709995370358,
+      "keys": [
+        [
+          13800,
+          "event_driven"
+        ]
+      ],
+      "ms": 121.48520001210272
+    },
+    {
+      "source": "Inputs",
+      "warm": true,
+      "graph": 24.864699982572347,
+      "history": 0.19270001212134957,
+      "issue": 8.408900001086295,
+      "labels": 88.00599997630343,
+      "keys": [
+        [
+          12115,
+          "event_driven"
+        ]
+      ],
+      "ms": 121.51520000770688
+    },
+    {
+      "source": "Inputs",
+      "warm": true,
+      "graph": 32.70550002343953,
+      "history": 0.2077000099234283,
+      "issue": 10.618900007102638,
+      "labels": 85.62070003245026,
+      "keys": [
+        [
+          24268,
+          "event_driven"
+        ]
+      ],
+      "ms": 129.19619999593124
+    },
+    {
+      "source": "Inputs",
+      "warm": true,
+      "graph": 26.622499979566783,
+      "history": 0.19230000907555223,
+      "issue": 9.084499964956194,
+      "labels": 86.88550000078976,
+      "keys": [
+        [
+          24269,
+          "event_driven"
+        ]
+      ],
+      "ms": 122.82910000067204
+    },
+    {
+      "source": "Inputs",
+      "warm": true,
+      "graph": 32.773700018879026,
+      "history": 0.19529997371137142,
+      "issue": 10.2630999754183,
+      "labels": 85.99180000601336,
+      "keys": [
+        [
+          24270,
+          "event_driven"
+        ]
+      ],
+      "ms": 129.27360000321642
+    },
+    {
+      "source": "Store",
+      "warm": false,
+      "graph": 294.16510002920404,
+      "history": 1958.1269000191242,
+      "issue": 87.55009999731556,
+      "labels": 169.06939999898896,
+      "keys": [
+        [
+          13800,
+          "hourly_joint"
+        ]
+      ],
+      "ms": 2509.198200015817
+    },
+    {
+      "source": "Store",
+      "warm": false,
+      "graph": 119.38910000026226,
+      "history": 1921.998400008306,
+      "issue": 104.36230001505464,
+      "labels": 176.50719999801368,
+      "keys": [
+        [
+          17220,
+          "hourly_joint"
+        ]
+      ],
+      "ms": 2322.558299987577
+    },
+    {
+      "source": "Store",
+      "warm": false,
+      "graph": 119.93000004440546,
+      "history": 1961.0544000170194,
+      "issue": 104.85449997941032,
+      "labels": 170.16510001849383,
+      "keys": [
+        [
+          24300,
+          "hourly_joint"
+        ]
+      ],
+      "ms": 2356.3036000123248
+    },
+    {
+      "source": "Store",
+      "warm": false,
+      "graph": 24.694199964869767,
+      "history": 63.4435000247322,
+      "issue": 10.55639999685809,
+      "labels": 2.2956000175327063,
+      "keys": [
+        [
+          13800,
+          "event_driven"
+        ]
+      ],
+      "ms": 101.06159996939823
+    },
+    {
+      "source": "Store",
+      "warm": false,
+      "graph": 126.34439999237657,
+      "history": 1785.2623999933712,
+      "issue": 10.128099995199591,
+      "labels": 2.508200006559491,
+      "keys": [
+        [
+          12115,
+          "event_driven"
+        ]
+      ],
+      "ms": 1924.2936999653466
+    },
+    {
+      "source": "Store",
+      "warm": false,
+      "graph": 31.51370002888143,
+      "history": 818.2390999863856,
+      "issue": 9.285500040277839,
+      "labels": 2.3845999967306852,
+      "keys": [
+        [
+          24268,
+          "event_driven"
+        ]
+      ],
+      "ms": 861.472100019455
+    },
+    {
+      "source": "Store",
+      "warm": false,
+      "graph": 27.28239999851212,
+      "history": 63.10000002849847,
+      "issue": 8.752699999604374,
+      "labels": 2.4409000179730356,
+      "keys": [
+        [
+          24269,
+          "event_driven"
+        ]
+      ],
+      "ms": 101.62429994670674
+    },
+    {
+      "source": "Store",
+      "warm": false,
+      "graph": 36.41479997895658,
+      "history": 62.768900010269135,
+      "issue": 9.368999977596104,
+      "labels": 2.297299972269684,
+      "keys": [
+        [
+          24270,
+          "event_driven"
+        ]
+      ],
+      "ms": 110.90520001016557
+    },
+    {
+      "source": "Store",
+      "warm": true,
+      "graph": 23.414900002535433,
+      "history": 55.76479999581352,
+      "issue": 91.06750000501052,
+      "labels": 163.63289998844266,
+      "keys": [
+        [
+          13800,
+          "hourly_joint"
+        ]
+      ],
+      "ms": 334.1667000204325
+    },
+    {
+      "source": "Store",
+      "warm": true,
+      "graph": 33.69620000012219,
+      "history": 53.640800004359335,
+      "issue": 107.49870003201067,
+      "labels": 171.99370003072545,
+      "keys": [
+        [
+          17220,
+          "hourly_joint"
+        ]
+      ],
+      "ms": 367.12180002359673
+    },
+    {
+      "source": "Store",
+      "warm": true,
+      "graph": 28.086300007998943,
+      "history": 51.52380000799894,
+      "issue": 95.9780000266619,
+      "labels": 177.4644999532029,
+      "keys": [
+        [
+          24300,
+          "hourly_joint"
+        ]
+      ],
+      "ms": 353.34219998912886
+    },
+    {
+      "source": "Store",
+      "warm": true,
+      "graph": 27.525899989996105,
+      "history": 53.858800034504384,
+      "issue": 8.791100000962615,
+      "labels": 2.590100048109889,
+      "keys": [
+        [
+          13800,
+          "event_driven"
+        ]
+      ],
+      "ms": 92.82989997882396
+    },
+    {
+      "source": "Store",
+      "warm": true,
+      "graph": 26.829699985682964,
+      "history": 50.31550000421703,
+      "issue": 8.030500030145049,
+      "labels": 2.178700000513345,
+      "keys": [
+        [
+          12115,
+          "event_driven"
+        ]
+      ],
+      "ms": 87.41700003156438
+    },
+    {
+      "source": "Store",
+      "warm": true,
+      "graph": 35.181400016881526,
+      "history": 52.31429997365922,
+      "issue": 11.774100014008582,
+      "labels": 2.4286999832838774,
+      "keys": [
+        [
+          24268,
+          "event_driven"
+        ]
+      ],
+      "ms": 101.75969998817891
+    },
+    {
+      "source": "Store",
+      "warm": true,
+      "graph": 28.254500008188188,
+      "history": 58.666400029323995,
+      "issue": 11.260400002356619,
+      "labels": 2.5095000164583325,
+      "keys": [
+        [
+          24269,
+          "event_driven"
+        ]
+      ],
+      "ms": 100.7382000098005
+    },
+    {
+      "source": "Store",
+      "warm": true,
+      "graph": 30.672800028696656,
+      "history": 56.92319996887818,
+      "issue": 8.58160003554076,
+      "labels": 2.3131000343710184,
+      "keys": [
+        [
+          24270,
+          "event_driven"
+        ]
+      ],
+      "ms": 98.53999997721985
+    },
+    {
+      "build": 1.2488669999875128,
+      "version": [
+        "b088769ec9f9143ce3b756d53b4343d69d4201b31f9d85b9d46cf56d051d9a65",
+        "00e029e479fe052fc49949cd805c7416d35a0cde8a205d51ac1b6d077956daf0"
+      ],
+      "low_GiB": 41.50613021850586,
+      "peak_GiB": 5.2963714599609375,
+      "nodes": {
+        "hits": 316,
+        "misses": 124,
+        "maxsize": 1536,
+        "currsize": 124
+      },
+      "station": {
+        "hits": 55,
+        "misses": 85,
+        "maxsize": 640,
+        "currsize": 85
+      },
+      "index_MiB": 840.4246444702148
+    }
+  ]
+}

@@ -1,0 +1,4344 @@
+{
+  "seed_order": [
+    "42",
+    "123",
+    "2026"
+  ],
+  "results": [
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_mae",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 9.188081163995701,
+        "123": 9.083169482384791,
+        "2026": 10.104950269521748
+      },
+      "mean": 9.45873363863408,
+      "sample_sd": 0.5620930223383521,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_rmse",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 23.804620990875282,
+        "123": 23.47342006306056,
+        "2026": 24.638678909760237
+      },
+      "mean": 23.972239987898693,
+      "sample_sd": 0.6004407889836575,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_mape_pct",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 54.99479154714613,
+        "123": 52.555109662839904,
+        "2026": 64.91203430039411
+      },
+      "mean": 57.48731183679338,
+      "sample_sd": 6.544684077193946,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "mean_mae",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {
+        "42": 7.7020652719148925,
+        "123": 7.563126108580355,
+        "2026": 8.518971027910908
+      },
+      "mean": 7.928054136135385,
+      "sample_sd": 0.5164427388551988,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "mean_rmse",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {
+        "42": 21.562543770395774,
+        "123": 21.190011835234642,
+        "2026": 22.31939302339533
+      },
+      "mean": 21.690649543008583,
+      "sample_sd": 0.5754856938059851,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "mean_mape_pct",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {
+        "42": 44.746543272682004,
+        "123": 42.212277718399015,
+        "2026": 52.240010336377395
+      },
+      "mean": 46.399610442486136,
+      "sample_sd": 5.214242865971058,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "mean_mae",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {
+        "42": 10.672609929717254,
+        "123": 10.528794874653212,
+        "2026": 11.52193428138716
+      },
+      "mean": 10.907779695252541,
+      "sample_sd": 0.5367122918924131,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "mean_rmse",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {
+        "42": 27.788684676618242,
+        "123": 27.39964726268114,
+        "2026": 28.413521877682705
+      },
+      "mean": 27.867284605660696,
+      "sample_sd": 0.5114869454543803,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "mean_mape_pct",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {
+        "42": 57.17762036216857,
+        "123": 55.631244075908306,
+        "2026": 67.0243999124243
+      },
+      "mean": 59.944421450167056,
+      "sample_sd": 6.179999285938214,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "mean_mae",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {
+        "42": 13.089797375684089,
+        "123": 12.988030553714264,
+        "2026": 14.10736955508212
+      },
+      "mean": 13.395065828160158,
+      "sample_sd": 0.6189681502740243,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "mean_rmse",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {
+        "42": 30.97402595206047,
+        "123": 30.55009517714425,
+        "2026": 31.815746824472935
+      },
+      "mean": 31.11328931789255,
+      "sample_sd": 0.6442159862139513,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "mean_mape_pct",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {
+        "42": 66.54416950660797,
+        "123": 64.9503231235138,
+        "2026": 78.90493724136401
+      },
+      "mean": 70.13314329049525,
+      "sample_sd": 7.638282752726479,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "departure/hourly_joint/visit",
+      "metric": "mean_mae",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 9.188081163995701,
+        "123": 9.083169482384791,
+        "2026": 10.104950269521748
+      },
+      "mean": 9.45873363863408,
+      "sample_sd": 0.5620930223383521,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "departure/hourly_joint/visit",
+      "metric": "mean_rmse",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 23.804620990875282,
+        "123": 23.47342006306056,
+        "2026": 24.638678909760237
+      },
+      "mean": 23.972239987898693,
+      "sample_sd": 0.6004407889836575,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "departure/hourly_joint/visit",
+      "metric": "mean_mape_pct",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 54.99479154714613,
+        "123": 52.555109662839904,
+        "2026": 64.91203430039411
+      },
+      "mean": 57.48731183679338,
+      "sample_sd": 6.544684077193946,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_mae",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 8.883574063869803,
+        "123": 8.88857988226917,
+        "2026": 9.778322399149078
+      },
+      "mean": 9.183492115096017,
+      "sample_sd": 0.5151442173551457,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_rmse",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 23.38311135551379,
+        "123": 23.228390450104225,
+        "2026": 23.951990250480023
+      },
+      "mean": 23.521164018699345,
+      "sample_sd": 0.3810420857798282,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_mape_pct",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 52.74787832288003,
+        "123": 51.74835345225932,
+        "2026": 62.63958382143628
+      },
+      "mean": 55.71193853219188,
+      "sample_sd": 6.020296041885314,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "mean_mae",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {
+        "42": 6.731437953537432,
+        "123": 6.710854196358865,
+        "2026": 7.622746484330558
+      },
+      "mean": 7.021679544742285,
+      "sample_sd": 0.5206409724218852,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "mean_rmse",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {
+        "42": 18.944625577362004,
+        "123": 18.833677759446722,
+        "2026": 19.437501874435267
+      },
+      "mean": 19.071935070414664,
+      "sample_sd": 0.321413550937758,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "mean_mape_pct",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {
+        "42": 41.097160163380295,
+        "123": 39.71580366761502,
+        "2026": 49.23929183806878
+      },
+      "mean": 43.350751889688034,
+      "sample_sd": 5.146184361724247,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "mean_mae",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {
+        "42": 9.219127678152768,
+        "123": 9.194258826023137,
+        "2026": 10.095435426223169
+      },
+      "mean": 9.502940643466358,
+      "sample_sd": 0.5132661742673986,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "mean_rmse",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {
+        "42": 24.05697160071121,
+        "123": 23.82868420531604,
+        "2026": 24.63607392680789
+      },
+      "mean": 24.173909910945046,
+      "sample_sd": 0.41620363632833585,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "mean_mape_pct",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {
+        "42": 51.892955011620224,
+        "123": 51.15607982851537,
+        "2026": 61.07270733148991
+      },
+      "mean": 54.70724739054183,
+      "sample_sd": 5.524948547609286,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "mean_mae",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {
+        "42": 11.503271972882283,
+        "123": 11.543769044546714,
+        "2026": 12.46393228565021
+      },
+      "mean": 11.836991101026403,
+      "sample_sd": 0.5433244334064836,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "mean_rmse",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {
+        "42": 28.477906136079085,
+        "123": 28.259470854497685,
+        "2026": 29.14124320238715
+      },
+      "mean": 28.626206730987974,
+      "sample_sd": 0.4592117357095454,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "mean_mape_pct",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {
+        "42": 61.22102987789955,
+        "123": 60.68420295811813,
+        "2026": 71.80459264527737
+      },
+      "mean": 64.56994182709835,
+      "sample_sd": 6.271138264397004,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "departure/event_driven/visit",
+      "metric": "mean_mae",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 8.883574063869803,
+        "123": 8.88857988226917,
+        "2026": 9.778322399149078
+      },
+      "mean": 9.183492115096017,
+      "sample_sd": 0.5151442173551457,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "departure/event_driven/visit",
+      "metric": "mean_rmse",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 23.38311135551379,
+        "123": 23.228390450104225,
+        "2026": 23.951990250480023
+      },
+      "mean": 23.521164018699345,
+      "sample_sd": 0.3810420857798282,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "departure/event_driven/visit",
+      "metric": "mean_mape_pct",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 52.74787832288003,
+        "123": 51.74835345225932,
+        "2026": 62.63958382143628
+      },
+      "mean": 55.71193853219188,
+      "sample_sd": 6.020296041885314,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H1",
+      "metric": "mean_mae",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 11.863131260687064,
+        "123": 11.914788524151719,
+        "2026": 13.152994437249413
+      },
+      "mean": 12.310304740696065,
+      "sample_sd": 0.7302476030258807,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H1",
+      "metric": "mean_rmse",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 32.82302183885401,
+        "123": 34.47448552081781,
+        "2026": 33.40063310110785
+      },
+      "mean": 33.56604682025989,
+      "sample_sd": 0.8380658369568216,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H1",
+      "metric": "mean_mape_pct",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 85.66578916504406,
+        "123": 82.4951423224308,
+        "2026": 94.36451444935635
+      },
+      "mean": 87.50848197894373,
+      "sample_sd": 6.145497235916508,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H2",
+      "metric": "mean_mae",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 20.186919433740652,
+        "123": 20.193718273427603,
+        "2026": 21.44014079430468
+      },
+      "mean": 20.606926167157646,
+      "sample_sd": 0.7215930412802638,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H2",
+      "metric": "mean_rmse",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 43.4178495956384,
+        "123": 43.71244085678322,
+        "2026": 44.613134393146126
+      },
+      "mean": 43.91447494852258,
+      "sample_sd": 0.6227276832267721,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H2",
+      "metric": "mean_mape_pct",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 147.9469588867544,
+        "123": 145.2462849480293,
+        "2026": 157.9625563654086
+      },
+      "mean": 150.38526673339743,
+      "sample_sd": 6.6996192844343865,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H3",
+      "metric": "mean_mae",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 23.979832528325883,
+        "123": 24.4147423776099,
+        "2026": 24.563154277661976
+      },
+      "mean": 24.319243061199252,
+      "sample_sd": 0.30316028003072204,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H3",
+      "metric": "mean_rmse",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 47.368630740421565,
+        "123": 48.20802588856839,
+        "2026": 47.78080455893564
+      },
+      "mean": 47.7858203959752,
+      "sample_sd": 0.4197200527125364,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H3",
+      "metric": "mean_mape_pct",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 184.62683815432104,
+        "123": 188.7361082990102,
+        "2026": 190.6224947937226
+      },
+      "mean": 187.99514708235128,
+      "sample_sd": 3.0657368246221885,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "composite",
+      "metric": "mae",
+      "rows": null,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 13.85622767742531,
+        "123": 13.913478870361693,
+        "2026": 14.83019975203705
+      },
+      "mean": 14.199968766608018,
+      "sample_sd": 0.5465461975160898,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "crps",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 6.817872134741259,
+        "123": 6.712323316275725,
+        "2026": 7.135753762797414
+      },
+      "mean": 6.888649737938133,
+      "sample_sd": 0.22040970395177642,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "nll",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 2.9596115302706654,
+        "123": 2.943835061206674,
+        "2026": 3.017070698127192
+      },
+      "mean": 2.9735057632015103,
+      "sample_sd": 0.03854415533308417,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "covered",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 0.9450619914301751,
+        "123": 0.94081741308908,
+        "2026": 0.9494801744265072
+      },
+      "mean": 0.9451198596485875,
+      "sample_sd": 0.004331670583658555,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "width",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 39.802863117650105,
+        "123": 39.20815047921745,
+        "2026": 44.35808123687431
+      },
+      "mean": 41.12303161124729,
+      "sample_sd": 2.8173711755429096,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "crps",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {
+        "42": 5.866854787909119,
+        "123": 5.743297723281527,
+        "2026": 6.1648180110361634
+      },
+      "mean": 5.924990174075603,
+      "sample_sd": 0.2166901718831117,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "nll",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {
+        "42": 2.8380965502054445,
+        "123": 2.8148820748175774,
+        "2026": 2.8919039876306596
+      },
+      "mean": 2.848294204217894,
+      "sample_sd": 0.03951060457478129,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "covered",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {
+        "42": 0.9451790006848401,
+        "123": 0.940792346336105,
+        "2026": 0.949305967302327
+      },
+      "mean": 0.9450924381077573,
+      "sample_sd": 0.004257470528252318,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "width",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {
+        "42": 34.996909945810295,
+        "123": 33.81297243633054,
+        "2026": 38.55642256019929
+      },
+      "mean": 35.788768314113376,
+      "sample_sd": 2.4688781918102642,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "crps",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {
+        "42": 8.062826203729854,
+        "123": 7.915400923224692,
+        "2026": 8.300772046007483
+      },
+      "mean": 8.092999724320677,
+      "sample_sd": 0.19444936764451226,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "nll",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {
+        "42": 3.0721692831053917,
+        "123": 3.0559823619679998,
+        "2026": 3.1141200181807154
+      },
+      "mean": 3.0807572210847023,
+      "sample_sd": 0.030005187493654176,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "covered",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {
+        "42": 0.9376274107121781,
+        "123": 0.9352208294974388,
+        "2026": 0.9438930198522295
+      },
+      "mean": 0.9389137533539488,
+      "sample_sd": 0.004476910701751762,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "width",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {
+        "42": 43.73704081391781,
+        "123": 43.652368812407055,
+        "2026": 48.760024313669945
+      },
+      "mean": 45.38314464666494,
+      "sample_sd": 2.9247699996809757,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "crps",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {
+        "42": 9.79189801334426,
+        "123": 9.643461807649611,
+        "2026": 10.050475248953424
+      },
+      "mean": 9.828611689982433,
+      "sample_sd": 0.20597549827518832,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "nll",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {
+        "42": 3.1964631622439583,
+        "123": 3.180581695766187,
+        "2026": 3.232285452268187
+      },
+      "mean": 3.203110103426111,
+      "sample_sd": 0.026485014242279954,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "covered",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {
+        "42": 0.9386571052802656,
+        "123": 0.9375914507603601,
+        "2026": 0.9476154042336138
+      },
+      "mean": 0.9412879867580798,
+      "sample_sd": 0.005505548457803111,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "width",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {
+        "42": 53.130374654324875,
+        "123": 53.50041981087258,
+        "2026": 59.84420741007445
+      },
+      "mean": 55.4916672917573,
+      "sample_sd": 3.7739485245086892,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit",
+      "metric": "crps",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 6.6851514555439095,
+        "123": 6.59745374502643,
+        "2026": 6.989822043953053
+      },
+      "mean": 6.757475748174464,
+      "sample_sd": 0.20594009560798393,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit",
+      "metric": "nll",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 2.9278687995876425,
+        "123": 2.9112353901047143,
+        "2026": 2.9891293076699075
+      },
+      "mean": 2.9427444991207548,
+      "sample_sd": 0.04102231619329721,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit",
+      "metric": "covered",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 0.9434156973940552,
+        "123": 0.9402691780954034,
+        "2026": 0.9486779796693865
+      },
+      "mean": 0.9441209517196151,
+      "sample_sd": 0.004248531949443904,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit",
+      "metric": "width",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 37.964052523966586,
+        "123": 37.684664515942366,
+        "2026": 41.90668339988041
+      },
+      "mean": 39.18513347992979,
+      "sample_sd": 2.3610675318263046,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "crps",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {
+        "42": 5.163750350717535,
+        "123": 5.087075023895426,
+        "2026": 5.487716581634909
+      },
+      "mean": 5.246180652082623,
+      "sample_sd": 0.21266048148241917,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "nll",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {
+        "42": 2.750528606140993,
+        "123": 2.731326067968699,
+        "2026": 2.8224888260241046
+      },
+      "mean": 2.768114500044599,
+      "sample_sd": 0.04805840053891484,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "covered",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {
+        "42": 0.9478523932187144,
+        "123": 0.9440184508476607,
+        "2026": 0.9511771401186125
+      },
+      "mean": 0.9476826613949959,
+      "sample_sd": 0.0035823616077243596,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "width",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {
+        "42": 30.91438027915893,
+        "123": 30.054918229197867,
+        "2026": 34.09396154076559
+      },
+      "mean": 31.687753349707464,
+      "sample_sd": 2.1276858668203915,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "crps",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {
+        "42": 6.9672467526541215,
+        "123": 6.866978501862248,
+        "2026": 7.26570249697521
+      },
+      "mean": 7.033309250497194,
+      "sample_sd": 0.20740876617361134,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "nll",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {
+        "42": 2.9634480115254087,
+        "123": 2.94846560540907,
+        "2026": 3.02312318933029
+      },
+      "mean": 2.978345602088256,
+      "sample_sd": 0.039495472685767245,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "covered",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {
+        "42": 0.9410037457939179,
+        "123": 0.9390038727699829,
+        "2026": 0.9459716843375023
+      },
+      "mean": 0.9419931009671344,
+      "sample_sd": 0.003587717554963348,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "width",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {
+        "42": 38.906815440289506,
+        "123": 38.95219351152308,
+        "2026": 42.9593121071678
+      },
+      "mean": 40.27277368632679,
+      "sample_sd": 2.3267211494565423,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "crps",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {
+        "42": 8.618028484025363,
+        "123": 8.503818705552074,
+        "2026": 8.918263568733712
+      },
+      "mean": 8.68003691943705,
+      "sample_sd": 0.21406756106674743,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "nll",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {
+        "42": 3.1028851151662105,
+        "123": 3.0879300484417564,
+        "2026": 3.154217410582336
+      },
+      "mean": 3.1150108580634344,
+      "sample_sd": 0.034767496681473525,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "covered",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {
+        "42": 0.9400194350433938,
+        "123": 0.9388885165700499,
+        "2026": 0.9474751197935865
+      },
+      "mean": 0.94212769046901,
+      "sample_sd": 0.0046654039947621176,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "width",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {
+        "42": 47.21333310994203,
+        "123": 47.667627249271185,
+        "2026": 52.30787789431358
+      },
+      "mean": 49.06294608450893,
+      "sample_sd": 2.819358549203835,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H1",
+      "metric": "crps",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 8.482613871376346,
+        "123": 8.49556079656943,
+        "2026": 9.399048048169647
+      },
+      "mean": 8.792407572038474,
+      "sample_sd": 0.525405944178861,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H1",
+      "metric": "nll",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 3.179064979800664,
+        "123": 3.179898101166689,
+        "2026": 3.2621921993150784
+      },
+      "mean": 3.207051760094144,
+      "sample_sd": 0.047754837984342706,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H1",
+      "metric": "covered",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 0.9390588736077188,
+        "123": 0.9301705702905675,
+        "2026": 0.9443087494552493
+      },
+      "mean": 0.9378460644511786,
+      "sample_sd": 0.0071466920362361986,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H1",
+      "metric": "width",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 58.03516934092471,
+        "123": 56.63178356675816,
+        "2026": 61.82387780445742
+      },
+      "mean": 58.83027690404676,
+      "sample_sd": 2.6858160158484194,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H2",
+      "metric": "crps",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 13.80818363608807,
+        "123": 13.799241089390778,
+        "2026": 14.622724502026
+      },
+      "mean": 14.076716409168283,
+      "sample_sd": 0.47287801850471867,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H2",
+      "metric": "nll",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 3.593845624149179,
+        "123": 3.597059302277199,
+        "2026": 3.6566700395142417
+      },
+      "mean": 3.6158583219802067,
+      "sample_sd": 0.03538049106267511,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H2",
+      "metric": "covered",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 0.9567634467506645,
+        "123": 0.9481912066062045,
+        "2026": 0.9580721082638424
+      },
+      "mean": 0.9543422538735704,
+      "sample_sd": 0.005366999683533247,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H2",
+      "metric": "width",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 91.440701654937,
+        "123": 90.12580990120391,
+        "2026": 94.37081021074262
+      },
+      "mean": 91.97910725562784,
+      "sample_sd": 2.173112364820877,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H3",
+      "metric": "crps",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 15.766609042371242,
+        "123": 15.809547162500033,
+        "2026": 16.130105358258916
+      },
+      "mean": 15.902087187710064,
+      "sample_sd": 0.1986331672087591,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H3",
+      "metric": "nll",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 3.7314108518719773,
+        "123": 3.7294151212361766,
+        "2026": 3.760136044847964
+      },
+      "mean": 3.7403206726520395,
+      "sample_sd": 0.017189603446267774,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H3",
+      "metric": "covered",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 0.9566927533285903,
+        "123": 0.9524240268319951,
+        "2026": 0.957729444049192
+      },
+      "mean": 0.9556154080699258,
+      "sample_sd": 0.002812004190414276,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "station/actual/H3",
+      "metric": "width",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 105.16975734503694,
+        "123": 106.74957896166175,
+        "2026": 105.33560065768036
+      },
+      "mean": 105.75164565479302,
+      "sample_sd": 0.8682045639165998,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/hourly_joint/visit/prob",
+      "metric": "prevalence",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 0.12394181712335965,
+        "123": 0.12394181712335965,
+        "2026": 0.12394181712335965
+      },
+      "mean": 0.12394181712335965,
+      "sample_sd": 0.0,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/hourly_joint/visit/prob",
+      "metric": "f1",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 0.8363708342418426,
+        "123": 0.8369611753171666,
+        "2026": 0.8289191055021999
+      },
+      "mean": 0.8340837050204031,
+      "sample_sd": 0.004482403572177708,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/hourly_joint/visit/prob",
+      "metric": "pr_auc",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 0.9149087994422759,
+        "123": 0.9170461375146866,
+        "2026": 0.9048737936972896
+      },
+      "mean": 0.9122762435514173,
+      "sample_sd": 0.00649917313133763,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/hourly_joint/visit/prob",
+      "metric": "roc_auc",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 0.9750482746726039,
+        "123": 0.9757887971737165,
+        "2026": 0.9714170005731588
+      },
+      "mean": 0.9740846908064931,
+      "sample_sd": 0.0023397695996472973,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/hourly_joint/visit/prob",
+      "metric": "brier",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 0.02917859419348793,
+        "123": 0.028797153905233477,
+        "2026": 0.031211725897732242
+      },
+      "mean": 0.02972915799881788,
+      "sample_sd": 0.0012980292194493977,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/hourly_joint/visit/prob",
+      "metric": "ece",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 0.0055491748791468435,
+        "123": 0.005625895102568549,
+        "2026": 0.005134320373782806
+      },
+      "mean": 0.005436463451832733,
+      "sample_sd": 0.00026446044672234466,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/hourly_joint/visit/derived",
+      "metric": "prevalence",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 0.12394181712335965,
+        "123": 0.12394181712335965,
+        "2026": 0.12394181712335965
+      },
+      "mean": 0.12394181712335965,
+      "sample_sd": 0.0,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/hourly_joint/visit/derived",
+      "metric": "f1",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 0.830313132130658,
+        "123": 0.834922258731209,
+        "2026": 0.8240296764211082
+      },
+      "mean": 0.8297550224276584,
+      "sample_sd": 0.005467696240284062,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/hourly_joint/visit/derived",
+      "metric": "pr_auc",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 0.9149494593506975,
+        "123": 0.9173368934591496,
+        "2026": 0.9064738824884622
+      },
+      "mean": 0.9129200784327698,
+      "sample_sd": 0.005708768870768528,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/hourly_joint/visit/derived",
+      "metric": "roc_auc",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 0.9738861088054043,
+        "123": 0.9748900035646064,
+        "2026": 0.9705441612510614
+      },
+      "mean": 0.9731067578736907,
+      "sample_sd": 0.0022753301429950367,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/hourly_joint/visit/derived",
+      "metric": "brier",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 0.029401106605697037,
+        "123": 0.028803042753192266,
+        "2026": 0.030788241718667966
+      },
+      "mean": 0.029664130359185758,
+      "sample_sd": 0.001018400635460288,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/hourly_joint/visit/derived",
+      "metric": "ece",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 0.0065784045716023596,
+        "123": 0.004505706802942417,
+        "2026": 0.00666001336478149
+      },
+      "mean": 0.005914708246442089,
+      "sample_sd": 0.0012209131007648159,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/event_driven/visit/prob",
+      "metric": "prevalence",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 0.117607487992593,
+        "123": 0.117607487992593,
+        "2026": 0.117607487992593
+      },
+      "mean": 0.117607487992593,
+      "sample_sd": 0.0,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/event_driven/visit/prob",
+      "metric": "f1",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 0.8337987730336897,
+        "123": 0.8354901011315737,
+        "2026": 0.8277420095945471
+      },
+      "mean": 0.8323436279199369,
+      "sample_sd": 0.0040738576427134555,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/event_driven/visit/prob",
+      "metric": "pr_auc",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 0.9100131441186574,
+        "123": 0.9115176100463765,
+        "2026": 0.899867186061907
+      },
+      "mean": 0.9071326467423136,
+      "sample_sd": 0.0063368796426805,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/event_driven/visit/prob",
+      "metric": "roc_auc",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 0.9734026245081215,
+        "123": 0.9743044207330324,
+        "2026": 0.9693505993956726
+      },
+      "mean": 0.9723525482122755,
+      "sample_sd": 0.0026385756822466856,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/event_driven/visit/prob",
+      "metric": "brier",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 0.028293278595872478,
+        "123": 0.028060320466563284,
+        "2026": 0.030035835204443716
+      },
+      "mean": 0.028796478088959826,
+      "sample_sd": 0.001079616560301953,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/event_driven/visit/prob",
+      "metric": "ece",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 0.007025120903238508,
+        "123": 0.006445392792596617,
+        "2026": 0.004704882863846326
+      },
+      "mean": 0.006058465519893817,
+      "sample_sd": 0.001207543239652949,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/event_driven/visit/derived",
+      "metric": "prevalence",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 0.117607487992593,
+        "123": 0.117607487992593,
+        "2026": 0.117607487992593
+      },
+      "mean": 0.117607487992593,
+      "sample_sd": 0.0,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/event_driven/visit/derived",
+      "metric": "f1",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 0.8252202560567111,
+        "123": 0.8314315293689619,
+        "2026": 0.8226201460319922
+      },
+      "mean": 0.8264239771525551,
+      "sample_sd": 0.004527342204339297,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/event_driven/visit/derived",
+      "metric": "pr_auc",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 0.9109476520895505,
+        "123": 0.9126343714455435,
+        "2026": 0.9022248082809782
+      },
+      "mean": 0.908602277272024,
+      "sample_sd": 0.005587068873325641,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/event_driven/visit/derived",
+      "metric": "roc_auc",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 0.9727090342392517,
+        "123": 0.9737896510670399,
+        "2026": 0.9694531299522351
+      },
+      "mean": 0.9719839384195089,
+      "sample_sd": 0.0022573605838773878,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/event_driven/visit/derived",
+      "metric": "brier",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 0.0284692767547055,
+        "123": 0.027996169374340733,
+        "2026": 0.029631075632719165
+      },
+      "mean": 0.028698840587255133,
+      "sample_sd": 0.0008412813342351044,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "severe/event_driven/visit/derived",
+      "metric": "ece",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 0.00629944083837076,
+        "123": 0.005370931128461013,
+        "2026": 0.00510867423512744
+      },
+      "mean": 0.005593015400653071,
+      "sample_sd": 0.0006256775078394744,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "hierarchy/actual/H1/complete",
+      "metric": "fraction",
+      "rows": 75595,
+      "units": 75595,
+      "positive_units": 58300,
+      "seeds": {
+        "42": 0.7661474221893401,
+        "123": 0.7661474221893401,
+        "2026": 0.7661474221893401
+      },
+      "mean": 0.7661474221893401,
+      "sample_sd": 0.0,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "hierarchy/actual/H1/complete",
+      "metric": "abs_mean_difference",
+      "rows": 75595,
+      "units": 75595,
+      "positive_units": 58300,
+      "seeds": {
+        "42": 8.800572652961392,
+        "123": 8.781438429505135,
+        "2026": 9.785843730278136
+      },
+      "mean": 9.122618270914888,
+      "sample_sd": 0.5744497689855158,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "hierarchy/actual/H1/complete",
+      "metric": "abs_variance_difference",
+      "rows": 75595,
+      "units": 75595,
+      "positive_units": 58300,
+      "seeds": {
+        "42": 5272.514244230061,
+        "123": 5924.958957220125,
+        "2026": 4203.718687101498
+      },
+      "mean": 5133.730629517228,
+      "sample_sd": 868.9722007372162,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "hierarchy/actual/H1/complete",
+      "metric": "abs_log_variance_difference",
+      "rows": 75595,
+      "units": 75595,
+      "positive_units": 58300,
+      "seeds": {
+        "42": 0.8891961352912113,
+        "123": 0.9014938101113478,
+        "2026": 0.9137205141979087
+      },
+      "mean": 0.9014701532001559,
+      "sample_sd": 0.012262206568432157,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "hierarchy/actual/H2/complete",
+      "metric": "fraction",
+      "rows": 36451,
+      "units": 36451,
+      "positive_units": 27120,
+      "seeds": {
+        "42": 0.36978310710735085,
+        "123": 0.36978310710735085,
+        "2026": 0.36978310710735085
+      },
+      "mean": 0.36978310710735085,
+      "sample_sd": 0.0,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "hierarchy/actual/H2/complete",
+      "metric": "abs_mean_difference",
+      "rows": 36451,
+      "units": 36451,
+      "positive_units": 27120,
+      "seeds": {
+        "42": 17.802484066688894,
+        "123": 17.9561615496855,
+        "2026": 19.561532654685102
+      },
+      "mean": 18.4400594236865,
+      "sample_sd": 0.9742591277888435,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "hierarchy/actual/H2/complete",
+      "metric": "abs_variance_difference",
+      "rows": 36451,
+      "units": 36451,
+      "positive_units": 27120,
+      "seeds": {
+        "42": 8618.92536769817,
+        "123": 9314.80027291346,
+        "2026": 8400.697456647951
+      },
+      "mean": 8778.14103241986,
+      "sample_sd": 477.39732990006473,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "hierarchy/actual/H2/complete",
+      "metric": "abs_log_variance_difference",
+      "rows": 36451,
+      "units": 36451,
+      "positive_units": 27120,
+      "seeds": {
+        "42": 1.5621550364810666,
+        "123": 1.6111643399292404,
+        "2026": 1.5895356007044263
+      },
+      "mean": 1.587618325704911,
+      "sample_sd": 0.024560841062280812,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "hierarchy/actual/H3/complete",
+      "metric": "fraction",
+      "rows": 12925,
+      "units": 12925,
+      "positive_units": 9001,
+      "seeds": {
+        "42": 0.1313649761154589,
+        "123": 0.1313649761154589,
+        "2026": 0.1313649761154589
+      },
+      "mean": 0.1313649761154589,
+      "sample_sd": 0.0,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "hierarchy/actual/H3/complete",
+      "metric": "abs_mean_difference",
+      "rows": 12925,
+      "units": 12925,
+      "positive_units": 9001,
+      "seeds": {
+        "42": 24.57796840125426,
+        "123": 25.28711614739691,
+        "2026": 26.760189264053434
+      },
+      "mean": 25.541757937568203,
+      "sample_sd": 1.1131728547198867,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "hierarchy/actual/H3/complete",
+      "metric": "abs_variance_difference",
+      "rows": 12925,
+      "units": 12925,
+      "positive_units": 9001,
+      "seeds": {
+        "42": 12056.490103890555,
+        "123": 14783.505965537366,
+        "2026": 11270.908291639638
+      },
+      "mean": 12703.63478702252,
+      "sample_sd": 1843.5516768855193,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "hierarchy/actual/H3/complete",
+      "metric": "abs_log_variance_difference",
+      "rows": 12925,
+      "units": 12925,
+      "positive_units": 9001,
+      "seeds": {
+        "42": 1.791566353672244,
+        "123": 1.8791534749406646,
+        "2026": 1.8119982639683674
+      },
+      "mean": 1.827572697527092,
+      "sample_sd": 0.04582355495297811,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_mae",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {},
+      "mean": 30.186539342926057,
+      "sample_sd": null,
+      "reference_a0": 9.458733638634081,
+      "relative_pct": 68.66572371486282
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_rmse",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {},
+      "mean": 64.84204546894273,
+      "sample_sd": null,
+      "reference_a0": 23.97223998789869,
+      "relative_pct": 63.02979060187016
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_mape_pct",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {},
+      "mean": 167.38584319962675,
+      "sample_sd": null,
+      "reference_a0": 57.48731183679339,
+      "relative_pct": 65.65581011039673
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_mae",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {},
+      "mean": 11.889266850432305,
+      "sample_sd": null,
+      "reference_a0": 9.458733638634081,
+      "relative_pct": 20.443087386080894
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_rmse",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {},
+      "mean": 28.57339233958156,
+      "sample_sd": null,
+      "reference_a0": 23.97223998789869,
+      "relative_pct": 16.10292644639566
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_mape_pct",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {},
+      "mean": 76.41808241067856,
+      "sample_sd": null,
+      "reference_a0": 57.48731183679339,
+      "relative_pct": 24.772632309914933
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_mae",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 10.130742042816411,
+        "123": 10.174381019682446,
+        "2026": 10.133043606257065
+      },
+      "mean": 10.146055556251975,
+      "sample_sd": 0.02455754888992581,
+      "reference_a0": 9.458733638634081,
+      "relative_pct": 6.77427709524385
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_rmse",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 25.893400339753498,
+        "123": 26.04578334840355,
+        "2026": 25.89525432995391
+      },
+      "mean": 25.94481267270365,
+      "sample_sd": 0.08744808364616181,
+      "reference_a0": 23.97223998789869,
+      "relative_pct": 7.602955973084715
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_mape_pct",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 56.573076761849784,
+        "123": 56.105503492311314,
+        "2026": 56.47179732529324
+      },
+      "mean": 56.383459193151445,
+      "sample_sd": 0.24598558858081346,
+      "reference_a0": 57.48731183679339,
+      "relative_pct": -1.9577597037111576
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "mean_mae",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {},
+      "mean": 32.8940865345089,
+      "sample_sd": null,
+      "reference_a0": 7.928054136135384,
+      "relative_pct": 75.89823894997622
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "mean_rmse",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {},
+      "mean": 71.14689533118622,
+      "sample_sd": null,
+      "reference_a0": 21.690649543008586,
+      "relative_pct": 69.51286568157414
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "mean_mape_pct",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {},
+      "mean": 168.22644427871768,
+      "sample_sd": null,
+      "reference_a0": 46.399610442486136,
+      "relative_pct": 72.41836107193039
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "mean_mae",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {},
+      "mean": 10.087075824221282,
+      "sample_sd": null,
+      "reference_a0": 7.928054136135384,
+      "relative_pct": 21.40384116972347
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "mean_rmse",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {},
+      "mean": 25.788486856641477,
+      "sample_sd": null,
+      "reference_a0": 21.690649543008586,
+      "relative_pct": 15.890181290638802
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "mean_mape_pct",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {},
+      "mean": 66.57137295864806,
+      "sample_sd": null,
+      "reference_a0": 46.399610442486136,
+      "relative_pct": 30.300956131236703
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "mean_mae",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {
+        "42": 8.407087233711337,
+        "123": 8.443041855695814,
+        "2026": 8.36834947998553
+      },
+      "mean": 8.406159523130894,
+      "sample_sd": 0.03735482877088746,
+      "reference_a0": 7.928054136135384,
+      "relative_pct": 5.687560242937647
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "mean_rmse",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {
+        "42": 22.70392126760463,
+        "123": 22.832870300755292,
+        "2026": 22.61249891337565
+      },
+      "mean": 22.716430160578525,
+      "sample_sd": 0.11071694268033876,
+      "reference_a0": 21.690649543008586,
+      "relative_pct": 4.515588982594858
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/hourly_joint/visit/horizon/1",
+      "metric": "mean_mape_pct",
+      "rows": 91123,
+      "units": 72523,
+      "positive_units": 51154,
+      "seeds": {
+        "42": 48.03802126739833,
+        "123": 48.16562420730523,
+        "2026": 48.32692812196612
+      },
+      "mean": 48.176857865556556,
+      "sample_sd": 0.1447806581085489,
+      "reference_a0": 46.399610442486136,
+      "relative_pct": 3.6890065102004947
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "mean_mae",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {},
+      "mean": 34.36511447264917,
+      "sample_sd": null,
+      "reference_a0": 10.907779695252543,
+      "relative_pct": 68.25914924877108
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "mean_rmse",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {},
+      "mean": 72.41063354841111,
+      "sample_sd": null,
+      "reference_a0": 27.867284605660696,
+      "relative_pct": 61.51492779436926
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "mean_mape_pct",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {},
+      "mean": 179.42057532319095,
+      "sample_sd": null,
+      "reference_a0": 59.944421450167056,
+      "relative_pct": 66.58999596774844
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "mean_mae",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {},
+      "mean": 13.532540188371929,
+      "sample_sd": null,
+      "reference_a0": 10.907779695252543,
+      "relative_pct": 19.395918701019315
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "mean_rmse",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {},
+      "mean": 32.0665105754997,
+      "sample_sd": null,
+      "reference_a0": 27.867284605660696,
+      "relative_pct": 13.095363026644396
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "mean_mape_pct",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {},
+      "mean": 81.73760648429052,
+      "sample_sd": null,
+      "reference_a0": 59.944421450167056,
+      "relative_pct": 26.66237240297951
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "mean_mae",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {
+        "42": 11.996784864545848,
+        "123": 12.09618749078096,
+        "2026": 12.034654394748946
+      },
+      "mean": 12.042542250025251,
+      "sample_sd": 0.0501685580942313,
+      "reference_a0": 10.907779695252543,
+      "relative_pct": 9.422948503837125
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "mean_rmse",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {
+        "42": 30.44349592455531,
+        "123": 30.701850793124095,
+        "2026": 30.47923714518458
+      },
+      "mean": 30.541527954287996,
+      "sample_sd": 0.1399889931472005,
+      "reference_a0": 27.867284605660696,
+      "relative_pct": 8.7560889312083
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/hourly_joint/visit/horizon/2",
+      "metric": "mean_mape_pct",
+      "rows": 90213,
+      "units": 70605,
+      "positive_units": 49808,
+      "seeds": {
+        "42": 59.54268059753559,
+        "123": 59.01454562274618,
+        "2026": 59.27450707841876
+      },
+      "mean": 59.277244432900176,
+      "sample_sd": 0.2640781280816727,
+      "reference_a0": 59.944421450167056,
+      "relative_pct": -1.1255196216519507
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "mean_mae",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {},
+      "mean": 35.32784776766702,
+      "sample_sd": null,
+      "reference_a0": 13.395065828160156,
+      "relative_pct": 62.08354973602532
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "mean_rmse",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {},
+      "mean": 73.25897134911143,
+      "sample_sd": null,
+      "reference_a0": 31.11328931789255,
+      "relative_pct": 57.52972128202026
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "mean_mape_pct",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {},
+      "mean": 181.9686335275918,
+      "sample_sd": null,
+      "reference_a0": 70.13314329049525,
+      "relative_pct": 61.45866354496694
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "mean_mae",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {},
+      "mean": 16.147036320266437,
+      "sample_sd": null,
+      "reference_a0": 13.395065828160156,
+      "relative_pct": 17.0431925557276
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "mean_rmse",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {},
+      "mean": 35.74623623605332,
+      "sample_sd": null,
+      "reference_a0": 31.11328931789255,
+      "relative_pct": 12.96065657812674
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "mean_mape_pct",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {},
+      "mean": 90.43409748862844,
+      "sample_sd": null,
+      "reference_a0": 70.13314329049525,
+      "relative_pct": 22.44834057274239
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "mean_mae",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {
+        "42": 14.487895481798601,
+        "123": 14.61119006173341,
+        "2026": 14.544845932851768
+      },
+      "mean": 14.547977158794593,
+      "sample_sd": 0.061706902306419675,
+      "reference_a0": 13.395065828160156,
+      "relative_pct": 7.924890986905866
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "mean_rmse",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {
+        "42": 34.22740067187045,
+        "123": 34.54482917597997,
+        "2026": 34.375811824858815
+      },
+      "mean": 34.38268055756974,
+      "sample_sd": 0.1588256856496858,
+      "reference_a0": 31.11328931789255,
+      "relative_pct": 9.508831733474011
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/hourly_joint/visit/horizon/3",
+      "metric": "mean_mape_pct",
+      "rows": 85287,
+      "units": 66657,
+      "positive_units": 46440,
+      "seeds": {
+        "42": 65.40667715726127,
+        "123": 63.63832892516018,
+        "2026": 64.77710793575824
+      },
+      "mean": 64.60737133939323,
+      "sample_sd": 0.8963100755893274,
+      "reference_a0": 70.13314329049525,
+      "relative_pct": -8.552850605969146
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_mae",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {},
+      "mean": 28.541078641519576,
+      "sample_sd": null,
+      "reference_a0": 9.183492115096016,
+      "relative_pct": 67.82359829338577
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_rmse",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {},
+      "mean": 62.75961156433182,
+      "sample_sd": null,
+      "reference_a0": 23.52116401869935,
+      "relative_pct": 62.521813898435376
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_mape_pct",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {},
+      "mean": 159.32933914705302,
+      "sample_sd": null,
+      "reference_a0": 55.71193853219188,
+      "relative_pct": 65.033471656609
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_mae",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {},
+      "mean": 10.755007908492948,
+      "sample_sd": null,
+      "reference_a0": 9.183492115096016,
+      "relative_pct": 14.61194456357347
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_rmse",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {},
+      "mean": 26.304338368805627,
+      "sample_sd": null,
+      "reference_a0": 23.52116401869935,
+      "relative_pct": 10.580666622684763
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_mape_pct",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {},
+      "mean": 72.39976197032584,
+      "sample_sd": null,
+      "reference_a0": 55.71193853219188,
+      "relative_pct": 23.04955566701134
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_mae",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 9.70045091706506,
+        "123": 9.737918546374253,
+        "2026": 9.738431133758437
+      },
+      "mean": 9.725600199065918,
+      "sample_sd": 0.02178142500677042,
+      "reference_a0": 9.183492115096016,
+      "relative_pct": 5.574032171525702
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_rmse",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 25.19773971397314,
+        "123": 25.213476242577418,
+        "2026": 25.26335455427691
+      },
+      "mean": 25.22485683694249,
+      "sample_sd": 0.03425587924866341,
+      "reference_a0": 23.52116401869935,
+      "relative_pct": 6.754023736412397
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_mape_pct",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 52.85432339062497,
+        "123": 53.29915914260185,
+        "2026": 53.73890242875359
+      },
+      "mean": 53.29746165399347,
+      "sample_sd": 0.44229196214132205,
+      "reference_a0": 55.71193853219188,
+      "relative_pct": -4.530191125936098
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "mean_mae",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {},
+      "mean": 28.770624700302445,
+      "sample_sd": null,
+      "reference_a0": 7.021679544742285,
+      "relative_pct": 75.59427500137502
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "mean_rmse",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {},
+      "mean": 63.26474998136733,
+      "sample_sd": null,
+      "reference_a0": 19.071935070414664,
+      "relative_pct": 69.85377311056834
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "mean_mape_pct",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {},
+      "mean": 151.68028240753642,
+      "sample_sd": null,
+      "reference_a0": 43.350751889688034,
+      "relative_pct": 71.41965244156606
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "mean_mae",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {},
+      "mean": 7.96513508656323,
+      "sample_sd": null,
+      "reference_a0": 7.021679544742285,
+      "relative_pct": 11.84481533040797
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "mean_rmse",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {},
+      "mean": 21.360315408311244,
+      "sample_sd": null,
+      "reference_a0": 19.071935070414664,
+      "relative_pct": 10.713232900138625
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "mean_mape_pct",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {},
+      "mean": 56.48381432035314,
+      "sample_sd": null,
+      "reference_a0": 43.350751889688034,
+      "relative_pct": 23.251019055086715
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "mean_mae",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {
+        "42": 7.457550248247089,
+        "123": 7.451671987179325,
+        "2026": 7.460249846503335
+      },
+      "mean": 7.456490693976583,
+      "sample_sd": 0.004385990091728078,
+      "reference_a0": 7.021679544742285,
+      "relative_pct": 5.831310828102323
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "mean_rmse",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {
+        "42": 20.58316431005284,
+        "123": 20.543323044579456,
+        "2026": 20.567667261476423
+      },
+      "mean": 20.564718205369573,
+      "sample_sd": 0.020083682619758486,
+      "reference_a0": 19.071935070414664,
+      "relative_pct": 7.258952542151216
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/event_driven/visit/horizon/1",
+      "metric": "mean_mape_pct",
+      "rows": 133544,
+      "units": 133544,
+      "positive_units": 95000,
+      "seeds": {
+        "42": 41.98429119727196,
+        "123": 42.75210273519762,
+        "2026": 42.81547953397984
+      },
+      "mean": 42.517291155483136,
+      "sample_sd": 0.4626779346865493,
+      "reference_a0": 43.350751889688034,
+      "relative_pct": -1.9602865364987232
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "mean_mae",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {},
+      "mean": 29.64141623627198,
+      "sample_sd": null,
+      "reference_a0": 9.502940643466358,
+      "relative_pct": 67.94032860063655
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "mean_rmse",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {},
+      "mean": 64.47827670877028,
+      "sample_sd": null,
+      "reference_a0": 24.173909910945046,
+      "relative_pct": 62.50844292856709
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "mean_mape_pct",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {},
+      "mean": 153.55237605181645,
+      "sample_sd": null,
+      "reference_a0": 54.70724739054183,
+      "relative_pct": 64.37225603589437
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "mean_mae",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {},
+      "mean": 11.33848644530506,
+      "sample_sd": null,
+      "reference_a0": 9.502940643466358,
+      "relative_pct": 16.1886316193353
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "mean_rmse",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {},
+      "mean": 27.145366910431026,
+      "sample_sd": null,
+      "reference_a0": 24.173909910945046,
+      "relative_pct": 10.946460990159437
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "mean_mape_pct",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {},
+      "mean": 74.29225359615369,
+      "sample_sd": null,
+      "reference_a0": 54.70724739054183,
+      "relative_pct": 26.362110795661508
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "mean_mae",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {
+        "42": 10.096060602446416,
+        "123": 10.141902100677772,
+        "2026": 10.161745295717125
+      },
+      "mean": 10.13323599961377,
+      "sample_sd": 0.033688955360108755,
+      "reference_a0": 9.502940643466358,
+      "relative_pct": 6.220079707720575
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "mean_rmse",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {
+        "42": 25.948430246281532,
+        "123": 25.9673918170918,
+        "2026": 26.054909106935877
+      },
+      "mean": 25.990243723436404,
+      "sample_sd": 0.056798716176060866,
+      "reference_a0": 24.173909910945046,
+      "relative_pct": 6.9885216615090835
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/event_driven/visit/horizon/2",
+      "metric": "mean_mape_pct",
+      "rows": 126008,
+      "units": 126008,
+      "positive_units": 89078,
+      "seeds": {
+        "42": 53.452837453801,
+        "123": 53.88688707007309,
+        "2026": 54.21588027623216
+      },
+      "mean": 53.851868266702084,
+      "sample_sd": 0.3827248680946672,
+      "reference_a0": 54.70724739054183,
+      "relative_pct": -1.5883926618914506
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "mean_mae",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {},
+      "mean": 30.35921681106734,
+      "sample_sd": null,
+      "reference_a0": 11.8369911010264,
+      "relative_pct": 61.01022244845504
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "mean_rmse",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {},
+      "mean": 65.54075749300766,
+      "sample_sd": null,
+      "reference_a0": 28.626206730987974,
+      "relative_pct": 56.32304564981261
+    },
+    {
+      "model": "Historical Mean",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "mean_mape_pct",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {},
+      "mean": 154.991112409139,
+      "sample_sd": null,
+      "reference_a0": 64.56994182709835,
+      "relative_pct": 58.33958423586939
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "mean_mae",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {},
+      "mean": 14.035954830278458,
+      "sample_sd": null,
+      "reference_a0": 11.8369911010264,
+      "relative_pct": 15.666648659401762
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "mean_rmse",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {},
+      "mean": 31.936357628548706,
+      "sample_sd": null,
+      "reference_a0": 28.626206730987974,
+      "relative_pct": 10.3648353893736
+    },
+    {
+      "model": "Persistence",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "mean_mape_pct",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {},
+      "mean": 85.50246702773921,
+      "sample_sd": null,
+      "reference_a0": 64.56994182709835,
+      "relative_pct": 24.481779214452153
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "mean_mae",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {
+        "42": 12.424347693324671,
+        "123": 12.498218301011644,
+        "2026": 12.460449729298157
+      },
+      "mean": 12.46100524121149,
+      "sample_sd": 0.03693843682568376,
+      "reference_a0": 11.8369911010264,
+      "relative_pct": 5.007735155437756
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "mean_rmse",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {
+        "42": 30.534021197908302,
+        "123": 30.60290982785142,
+        "2026": 30.615019423889432
+      },
+      "mean": 30.583983483216386,
+      "sample_sd": 0.043690193910712244,
+      "reference_a0": 28.626206730987974,
+      "relative_pct": 6.401313789954091
+    },
+    {
+      "model": "GAT-LSTM-GRU-MoE",
+      "task": "arrival/event_driven/visit/horizon/3",
+      "metric": "mean_mape_pct",
+      "rows": 119372,
+      "units": 119372,
+      "positive_units": 83344,
+      "seeds": {
+        "42": 61.243358820383634,
+        "123": 60.66965851879807,
+        "2026": 61.56938566945751
+      },
+      "mean": 61.16080100287974,
+      "sample_sd": 0.4555096940040818,
+      "reference_a0": 64.56994182709835,
+      "relative_pct": -5.574061765571207
+    },
+    {
+      "model": "Historical Mean",
+      "task": "station/actual/H1",
+      "metric": "mean_mae",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {},
+      "mean": 27.194234881914678,
+      "sample_sd": null,
+      "reference_a0": 12.310304740696063,
+      "relative_pct": 54.73193199164821
+    },
+    {
+      "model": "Historical Mean",
+      "task": "station/actual/H1",
+      "metric": "mean_rmse",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {},
+      "mean": 49.93843448276877,
+      "sample_sd": null,
+      "reference_a0": 33.566046820259885,
+      "relative_pct": 32.78514401198974
+    },
+    {
+      "model": "Historical Mean",
+      "task": "station/actual/H1",
+      "metric": "mean_mape_pct",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {},
+      "mean": 230.14587583208876,
+      "sample_sd": null,
+      "reference_a0": 87.50848197894373,
+      "relative_pct": 61.97694976607414
+    },
+    {
+      "model": "Persistence",
+      "task": "station/actual/H1",
+      "metric": "mean_mae",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {},
+      "mean": 34.00196930640699,
+      "sample_sd": null,
+      "reference_a0": 12.310304740696063,
+      "relative_pct": 63.79531835417418
+    },
+    {
+      "model": "Persistence",
+      "task": "station/actual/H1",
+      "metric": "mean_rmse",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {},
+      "mean": 72.33263344743037,
+      "sample_sd": null,
+      "reference_a0": 33.566046820259885,
+      "relative_pct": 53.594877967971556
+    },
+    {
+      "model": "Persistence",
+      "task": "station/actual/H1",
+      "metric": "mean_mape_pct",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {},
+      "mean": 259.8485773126025,
+      "sample_sd": null,
+      "reference_a0": 87.50848197894373,
+      "relative_pct": 66.32327839391269
+    },
+    {
+      "model": "RSTGCN",
+      "task": "station/actual/H1",
+      "metric": "mean_mae",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 22.543085845732108,
+        "123": 22.945927954844358,
+        "2026": 22.471565954116105
+      },
+      "mean": 22.653526584897524,
+      "sample_sd": 0.2557395053257907,
+      "reference_a0": 12.310304740696063,
+      "relative_pct": 45.65832964434331
+    },
+    {
+      "model": "RSTGCN",
+      "task": "station/actual/H1",
+      "metric": "mean_rmse",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 44.709123687459005,
+        "123": 44.77179380324044,
+        "2026": 44.778966971211126
+      },
+      "mean": 44.75329482063686,
+      "sample_sd": 0.038421092375745945,
+      "reference_a0": 33.566046820259885,
+      "relative_pct": 24.997596367403673
+    },
+    {
+      "model": "RSTGCN",
+      "task": "station/actual/H1",
+      "metric": "mean_mape_pct",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 152.5321987530022,
+        "123": 162.13129063249696,
+        "2026": 148.216530680955
+      },
+      "mean": 154.2933400221514,
+      "sample_sd": 7.122594334558459,
+      "reference_a0": 87.50848197894373,
+      "relative_pct": 43.28434269011195
+    },
+    {
+      "model": "Historical Mean",
+      "task": "station/actual/H2",
+      "metric": "mean_mae",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {},
+      "mean": 27.200277609181523,
+      "sample_sd": null,
+      "reference_a0": 20.606926167157642,
+      "relative_pct": 24.240015255573265
+    },
+    {
+      "model": "Historical Mean",
+      "task": "station/actual/H2",
+      "metric": "mean_rmse",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {},
+      "mean": 49.952790673994116,
+      "sample_sd": null,
+      "reference_a0": 43.91447494852258,
+      "relative_pct": 12.088044819916613
+    },
+    {
+      "model": "Historical Mean",
+      "task": "station/actual/H2",
+      "metric": "mean_mape_pct",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {},
+      "mean": 229.93868906769697,
+      "sample_sd": null,
+      "reference_a0": 150.38526673339743,
+      "relative_pct": 34.59766716808495
+    },
+    {
+      "model": "Persistence",
+      "task": "station/actual/H2",
+      "metric": "mean_mae",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {},
+      "mean": 34.44748179305449,
+      "sample_sd": null,
+      "reference_a0": 20.606926167157642,
+      "relative_pct": 40.17871526587893
+    },
+    {
+      "model": "Persistence",
+      "task": "station/actual/H2",
+      "metric": "mean_rmse",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {},
+      "mean": 72.37174653519394,
+      "sample_sd": null,
+      "reference_a0": 43.91447494852258,
+      "relative_pct": 39.320968401436545
+    },
+    {
+      "model": "Persistence",
+      "task": "station/actual/H2",
+      "metric": "mean_mape_pct",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {},
+      "mean": 263.2003165121684,
+      "sample_sd": null,
+      "reference_a0": 150.38526673339743,
+      "relative_pct": 42.862809313360096
+    },
+    {
+      "model": "RSTGCN",
+      "task": "station/actual/H2",
+      "metric": "mean_mae",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 25.642537833249825,
+        "123": 25.36554455381294,
+        "2026": 25.322255764366172
+      },
+      "mean": 25.44344605047631,
+      "sample_sd": 0.17377178510590693,
+      "reference_a0": 20.606926167157642,
+      "relative_pct": 19.008902621616883
+    },
+    {
+      "model": "RSTGCN",
+      "task": "station/actual/H2",
+      "metric": "mean_rmse",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 48.67552633187965,
+        "123": 48.63167772663138,
+        "2026": 48.7043145583622
+      },
+      "mean": 48.67050620562441,
+      "sample_sd": 0.036577706074694426,
+      "reference_a0": 43.91447494852258,
+      "relative_pct": 9.771896016467196
+    },
+    {
+      "model": "RSTGCN",
+      "task": "station/actual/H2",
+      "metric": "mean_mape_pct",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 200.60571641066258,
+        "123": 199.10339450036162,
+        "2026": 198.23350124939802
+      },
+      "mean": 199.31420405347407,
+      "sample_sd": 1.2000757032770761,
+      "reference_a0": 150.38526673339743,
+      "relative_pct": 24.548645467810953
+    },
+    {
+      "model": "Historical Mean",
+      "task": "station/actual/H3",
+      "metric": "mean_mae",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {},
+      "mean": 27.21123986151219,
+      "sample_sd": null,
+      "reference_a0": 24.31924306119925,
+      "relative_pct": 10.627949387941733
+    },
+    {
+      "model": "Historical Mean",
+      "task": "station/actual/H3",
+      "metric": "mean_rmse",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {},
+      "mean": 49.98120610219872,
+      "sample_sd": null,
+      "reference_a0": 47.7858203959752,
+      "relative_pct": 4.392422427210978
+    },
+    {
+      "model": "Historical Mean",
+      "task": "station/actual/H3",
+      "metric": "mean_mape_pct",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {},
+      "mean": 229.6161153150881,
+      "sample_sd": null,
+      "reference_a0": 187.99514708235128,
+      "relative_pct": 18.126327141987804
+    },
+    {
+      "model": "Persistence",
+      "task": "station/actual/H3",
+      "metric": "mean_mae",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {},
+      "mean": 34.80803726250983,
+      "sample_sd": null,
+      "reference_a0": 24.31924306119925,
+      "relative_pct": 30.133253771845354
+    },
+    {
+      "model": "Persistence",
+      "task": "station/actual/H3",
+      "metric": "mean_rmse",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {},
+      "mean": 72.99305052813219,
+      "sample_sd": null,
+      "reference_a0": 47.7858203959752,
+      "relative_pct": 34.53373978724439
+    },
+    {
+      "model": "Persistence",
+      "task": "station/actual/H3",
+      "metric": "mean_mape_pct",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {},
+      "mean": 276.189547922494,
+      "sample_sd": null,
+      "reference_a0": 187.99514708235128,
+      "relative_pct": 31.932562800997946
+    },
+    {
+      "model": "RSTGCN",
+      "task": "station/actual/H3",
+      "metric": "mean_mae",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 26.34035195602472,
+        "123": 26.114038908133868,
+        "2026": 25.88966986467525
+      },
+      "mean": 26.11468690961128,
+      "sample_sd": 0.22534174445765526,
+      "reference_a0": 24.31924306119925,
+      "relative_pct": 6.875226398947306
+    },
+    {
+      "model": "RSTGCN",
+      "task": "station/actual/H3",
+      "metric": "mean_rmse",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 49.25616462555073,
+        "123": 49.26344234749201,
+        "2026": 49.24616694714439
+      },
+      "mean": 49.25525797339571,
+      "sample_sd": 0.008673314123811235,
+      "reference_a0": 47.7858203959752,
+      "relative_pct": 2.9833110979018644
+    },
+    {
+      "model": "RSTGCN",
+      "task": "station/actual/H3",
+      "metric": "mean_mape_pct",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 215.1387623693204,
+        "123": 210.79869975319215,
+        "2026": 205.86300728515502
+      },
+      "mean": 210.60015646922253,
+      "sample_sd": 4.6410637435896165,
+      "reference_a0": 187.99514708235128,
+      "relative_pct": 10.733614716081552
+    },
+    {
+      "model": "A1",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_mae",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 9.69771789001046,
+        "123": 9.51890176829309,
+        "2026": 9.578890922931672
+      },
+      "mean": 9.598503527078407,
+      "sample_sd": 0.09100709877571568,
+      "reference_a0": 9.45873363863408,
+      "relative_pct": 1.4776807740249591
+    },
+    {
+      "model": "A1",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_mae",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 9.321967895688028,
+        "123": 9.090642932114719,
+        "2026": 9.226035990430873
+      },
+      "mean": 9.21288227274454,
+      "sample_sd": 0.11622209303646618,
+      "reference_a0": 9.183492115096017,
+      "relative_pct": 0.3200324808926527
+    },
+    {
+      "model": "A1",
+      "task": "station/actual/H1",
+      "metric": "mean_mae",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 14.383467567518865,
+        "123": 14.14488271118005,
+        "2026": 14.40301509871062
+      },
+      "mean": 14.310455125803179,
+      "sample_sd": 0.14372263167999286,
+      "reference_a0": 12.310304740696065,
+      "relative_pct": 16.24777312372219
+    },
+    {
+      "model": "A1",
+      "task": "station/actual/H2",
+      "metric": "mean_mae",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 20.7754648337705,
+        "123": 20.775850265607072,
+        "2026": 20.564836539488283
+      },
+      "mean": 20.70538387962195,
+      "sample_sd": 0.12171771955394169,
+      "reference_a0": 20.606926167157646,
+      "relative_pct": 0.47778941733300967
+    },
+    {
+      "model": "A1",
+      "task": "station/actual/H3",
+      "metric": "mean_mae",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 24.118830151847053,
+        "123": 24.035295870739972,
+        "2026": 23.7118552320228
+      },
+      "mean": 23.955327084869943,
+      "sample_sd": 0.21494976477455058,
+      "reference_a0": 24.319243061199252,
+      "relative_pct": -1.4964116087557358
+    },
+    {
+      "model": "A1",
+      "task": "composite",
+      "metric": "mae",
+      "rows": null,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 14.634548538614023,
+        "123": 14.478390983023136,
+        "2026": 14.481182873377586
+      },
+      "mean": 14.531374131671582,
+      "sample_sd": 0.08936256122605947,
+      "reference_a0": 14.199968766608018,
+      "relative_pct": 2.333845732413728
+    },
+    {
+      "model": "A3",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_mae",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 9.099981431895914,
+        "123": 8.971746601804353,
+        "2026": 9.968638543609664
+      },
+      "mean": 9.346788859103311,
+      "sample_sd": 0.5423410509104409,
+      "reference_a0": 9.45873363863408,
+      "relative_pct": -1.1835070508120786
+    },
+    {
+      "model": "A3",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_mae",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 8.85966290942693,
+        "123": 8.789766864803802,
+        "2026": 9.59154713494694
+      },
+      "mean": 9.080325636392557,
+      "sample_sd": 0.444108015804298,
+      "reference_a0": 9.183492115096017,
+      "relative_pct": -1.1233905077772486
+    },
+    {
+      "model": "A3",
+      "task": "station/actual/H1",
+      "metric": "mean_mae",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 11.668949124032322,
+        "123": 11.561820365346414,
+        "2026": 12.918076297725252
+      },
+      "mean": 12.049615262367995,
+      "sample_sd": 0.7540143037003633,
+      "reference_a0": 12.310304740696065,
+      "relative_pct": -2.1176525181076022
+    },
+    {
+      "model": "A3",
+      "task": "station/actual/H2",
+      "metric": "mean_mae",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 19.873303118971013,
+        "123": 20.058019208618717,
+        "2026": 21.34044555696537
+      },
+      "mean": 20.423922628185032,
+      "sample_sd": 0.7990874280569994,
+      "reference_a0": 20.606926167157646,
+      "relative_pct": -0.8880681062674739
+    },
+    {
+      "model": "A3",
+      "task": "station/actual/H3",
+      "metric": "mean_mae",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 23.664754852425176,
+        "123": 23.939907351101297,
+        "2026": 24.70547208021869
+      },
+      "mean": 24.10337809458172,
+      "sample_sd": 0.5392727510611736,
+      "reference_a0": 24.319243061199252,
+      "relative_pct": -0.887630285508096
+    },
+    {
+      "model": "A3",
+      "task": "composite",
+      "metric": "mae",
+      "rows": null,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 13.691078934568797,
+        "123": 13.700336187496443,
+        "2026": 14.717378742124037
+      },
+      "mean": 14.036264621396425,
+      "sample_sd": 0.5898802914777301,
+      "reference_a0": 14.199968766608018,
+      "relative_pct": -1.152848628769889
+    },
+    {
+      "model": "A8",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_mae",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 9.150255086082696,
+        "123": 9.909337984096165,
+        "2026": 10.101685091652026
+      },
+      "mean": 9.72042605394363,
+      "sample_sd": 0.5030611810603969,
+      "reference_a0": 9.45873363863408,
+      "relative_pct": 2.7666749620760114
+    },
+    {
+      "model": "A8",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_mae",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 8.823976332140477,
+        "123": 9.569159100569737,
+        "2026": 9.79769886615981
+      },
+      "mean": 9.396944766290007,
+      "sample_sd": 0.5091927199134088,
+      "reference_a0": 9.183492115096017,
+      "relative_pct": 2.324308101088383
+    },
+    {
+      "model": "A8",
+      "task": "station/actual/H1",
+      "metric": "mean_mae",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 11.60359352156725,
+        "123": 12.700436532015571,
+        "2026": 13.890400010513988
+      },
+      "mean": 12.73147668803227,
+      "sample_sd": 1.1437191954043537,
+      "reference_a0": 12.310304740696065,
+      "relative_pct": 3.421295867224736
+    },
+    {
+      "model": "A8",
+      "task": "station/actual/H2",
+      "metric": "mean_mae",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 19.003738994710822,
+        "123": 21.29637284375491,
+        "2026": 21.71084300500568
+      },
+      "mean": 20.670318281157137,
+      "sample_sd": 1.4581019399036348,
+      "reference_a0": 20.606926167157646,
+      "relative_pct": 0.30762527843925824
+    },
+    {
+      "model": "A8",
+      "task": "station/actual/H3",
+      "metric": "mean_mae",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 22.97052860721819,
+        "123": 25.133575416678877,
+        "2026": 25.35674512174319
+      },
+      "mean": 24.48694971521342,
+      "sample_sd": 1.3179912412056216,
+      "reference_a0": 24.319243061199252,
+      "relative_pct": 0.6896047446548197
+    },
+    {
+      "model": "A8",
+      "task": "composite",
+      "metric": "mae",
+      "rows": null,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 13.423201375138502,
+        "123": 14.72468840324137,
+        "2026": 15.134510678996769
+      },
+      "mean": 14.427466819125547,
+      "sample_sd": 0.8935325320972961,
+      "reference_a0": 14.199968766608018,
+      "relative_pct": 1.6021024852709713
+    },
+    {
+      "model": "A9",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_mae",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 9.107139568984309,
+        "123": 9.423411897378257,
+        "2026": 10.5297170653611
+      },
+      "mean": 9.686756177241222,
+      "sample_sd": 0.7469567193631919,
+      "reference_a0": 9.45873363863408,
+      "relative_pct": 2.410708952367439
+    },
+    {
+      "model": "A9",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_mae",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 8.837463213510746,
+        "123": 9.161566569781515,
+        "2026": 10.069683910612639
+      },
+      "mean": 9.3562378979683,
+      "sample_sd": 0.6387602493150883,
+      "reference_a0": 9.183492115096017,
+      "relative_pct": 1.8810467816302714
+    },
+    {
+      "model": "A9",
+      "task": "station/actual/H1",
+      "metric": "mean_mae",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 12.21405705677795,
+        "123": 12.504887069030083,
+        "2026": 13.560450180632772
+      },
+      "mean": 12.759798102146934,
+      "sample_sd": 0.7084690092688687,
+      "reference_a0": 12.310304740696065,
+      "relative_pct": 3.6513585237651376
+    },
+    {
+      "model": "A9",
+      "task": "station/actual/H2",
+      "metric": "mean_mae",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 20.834534224890977,
+        "123": 20.758961191747275,
+        "2026": 21.76299735513027
+      },
+      "mean": 21.11883092392284,
+      "sample_sd": 0.5591427493543325,
+      "reference_a0": 20.606926167157646,
+      "relative_pct": 2.484139325840085
+    },
+    {
+      "model": "A9",
+      "task": "station/actual/H3",
+      "metric": "mean_mae",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 24.383564985465238,
+        "123": 24.485667719146615,
+        "2026": 24.5460671615921
+      },
+      "mean": 24.471766622067985,
+      "sample_sd": 0.08213811348261812,
+      "reference_a0": 24.319243061199252,
+      "relative_pct": 0.6271723198164861
+    },
+    {
+      "model": "A9",
+      "task": "composite",
+      "metric": "mae",
+      "rows": null,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 14.058176740146125,
+        "123": 14.271163946777271,
+        "2026": 15.128102693552623
+      },
+      "mean": 14.485814460158673,
+      "sample_sd": 0.5663404617492693,
+      "reference_a0": 14.199968766608018,
+      "relative_pct": 2.0130022695742587
+    },
+    {
+      "model": "A10",
+      "task": "arrival/hourly_joint/visit",
+      "metric": "mean_mae",
+      "rows": 266623,
+      "units": 123679,
+      "positive_units": 88284,
+      "seeds": {
+        "42": 15.528247886511103,
+        "123": 11.730430479752943,
+        "2026": 10.961354105933431
+      },
+      "mean": 12.740010824065825,
+      "sample_sd": 2.4451112560550174,
+      "reference_a0": 9.45873363863408,
+      "relative_pct": 34.69044917418343
+    },
+    {
+      "model": "A10",
+      "task": "arrival/event_driven/visit",
+      "metric": "mean_mae",
+      "rows": 378924,
+      "units": 138248,
+      "positive_units": 98113,
+      "seeds": {
+        "42": 14.16867666015097,
+        "123": 11.683036371408114,
+        "2026": 10.76328830159316
+      },
+      "mean": 12.205000444384082,
+      "sample_sd": 1.7616760026345675,
+      "reference_a0": 9.183492115096017,
+      "relative_pct": 32.90151819612547
+    },
+    {
+      "model": "A10",
+      "task": "station/actual/H1",
+      "metric": "mean_mae",
+      "rows": 98669,
+      "units": 98669,
+      "positive_units": 74786,
+      "seeds": {
+        "42": 14.198498993393425,
+        "123": 15.943394548913401,
+        "2026": 15.759020711567782
+      },
+      "mean": 15.300304751291536,
+      "sample_sd": 0.9586346405578408,
+      "reference_a0": 12.310304740696065,
+      "relative_pct": 24.288594584591955
+    },
+    {
+      "model": "A10",
+      "task": "station/actual/H2",
+      "metric": "mean_mae",
+      "rows": 98574,
+      "units": 98574,
+      "positive_units": 74735,
+      "seeds": {
+        "42": 21.225700499896085,
+        "123": 21.776765929580026,
+        "2026": 23.827000107045077
+      },
+      "mean": 22.276488845507064,
+      "sample_sd": 1.3707597003360361,
+      "reference_a0": 20.606926167157646,
+      "relative_pct": 8.101949144702083
+    },
+    {
+      "model": "A10",
+      "task": "station/actual/H3",
+      "metric": "mean_mae",
+      "rows": 98390,
+      "units": 98390,
+      "positive_units": 74588,
+      "seeds": {
+        "42": 24.837387355521553,
+        "123": 24.952593582737297,
+        "2026": 28.001618892904155
+      },
+      "mean": 25.930533277054334,
+      "sample_sd": 1.7945375002580308,
+      "reference_a0": 24.319243061199252,
+      "relative_pct": 6.62557716866548
+    },
+    {
+      "model": "A10",
+      "task": "composite",
+      "metric": "mae",
+      "rows": null,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 17.467828944800694,
+        "123": 16.298825722995385,
+        "2026": 16.695767220467815
+      },
+      "mean": 16.820807296087963,
+      "sample_sd": 0.594447977985557,
+      "reference_a0": 14.199968766608018,
+      "relative_pct": 18.45664995857587
+    },
+    {
+      "model": "A0",
+      "task": "timing/all",
+      "metric": "model_median",
+      "rows": 6832,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 113.24060001061298,
+        "123": 109.66765001649037,
+        "2026": 107.99434999353252
+      },
+      "mean": 110.30086667354529,
+      "sample_sd": 2.6798334484642936,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "timing/all",
+      "metric": "end_to_end_median",
+      "rows": 6832,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 262.0281999697909,
+        "123": 258.1571000337135,
+        "2026": 256.12519998685457
+      },
+      "mean": 258.770166663453,
+      "sample_sd": 2.9988731582065293,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "timing/all",
+      "metric": "end_to_end_p95",
+      "rows": 6832,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 289.2837299819803,
+        "123": 283.9088000182528,
+        "2026": 280.61437999713235
+      },
+      "mean": 284.60230333245516,
+      "sample_sd": 4.376084714108374,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "timing/all",
+      "metric": "graphs_s",
+      "rows": 6832,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 3.667146195951524,
+        "123": 3.7223983569305372,
+        "2026": 3.7497168692053213
+      },
+      "mean": 3.7130871406957944,
+      "sample_sd": 0.042065461856776766,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "timing/hourly_joint",
+      "metric": "model_median",
+      "rows": 112,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 113.70684998109937,
+        "123": 108.38800002238713,
+        "2026": 109.33395000756718
+      },
+      "mean": 110.47626667035122,
+      "sample_sd": 2.8374648437256176,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "timing/hourly_joint",
+      "metric": "end_to_end_median",
+      "rows": 112,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 729.5427500212099,
+        "123": 725.9553500043694,
+        "2026": 724.5426499575842
+      },
+      "mean": 726.6802499943879,
+      "sample_sd": 2.577665641275854,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "timing/hourly_joint",
+      "metric": "end_to_end_p95",
+      "rows": 112,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 1310.2250150259351,
+        "123": 1303.689710079925,
+        "2026": 1297.3307250329526
+      },
+      "mean": 1303.7484833796043,
+      "sample_sd": 6.4473459137344795,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "timing/hourly_joint",
+      "metric": "graphs_s",
+      "rows": 112,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 1.1399318590270913,
+        "123": 1.1603769966680935,
+        "2026": 1.1591087619760068
+      },
+      "mean": 1.153139205890397,
+      "sample_sd": 0.011455462154985725,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "timing/event_driven",
+      "metric": "model_median",
+      "rows": 6720,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 113.22379999910481,
+        "123": 109.69939999631606,
+        "2026": 107.97029998502694
+      },
+      "mean": 110.29783332681593,
+      "sample_sd": 2.677388174652479,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "timing/event_driven",
+      "metric": "end_to_end_median",
+      "rows": 6720,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 261.72174999373965,
+        "123": 257.89934999193065,
+        "2026": 255.87014999473467
+      },
+      "mean": 258.49708332680166,
+      "sample_sd": 2.971240396164667,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "timing/event_driven",
+      "metric": "end_to_end_p95",
+      "rows": 6720,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 285.99975501419976,
+        "123": 280.34629004250746,
+        "2026": 277.8447499556932
+      },
+      "mean": 281.39693167080014,
+      "sample_sd": 4.177788021117517,
+      "reference_a0": null,
+      "relative_pct": null
+    },
+    {
+      "model": "A0",
+      "task": "timing/event_driven",
+      "metric": "graphs_s",
+      "rows": 6720,
+      "units": null,
+      "positive_units": null,
+      "seeds": {
+        "42": 3.8078452660000077,
+        "123": 3.864610987353449,
+        "2026": 3.894798099778045
+      },
+      "mean": 3.855751451043834,
+      "sample_sd": 0.044148243036657674,
+      "reference_a0": null,
+      "relative_pct": null
+    }
+  ],
+  "limitations": [
+    "This September 2024 retrospective RSTGCN benchmark covers 26 September 08:00 to 1 October 00:00 exclusive. Strictly verified historical as-of eligibility was zero. Reconstructed dates, candidate clocks, retrospective cohorts and incomplete linkage constrain interpretation.",
+    "Reported departure labels duplicate eligible arrivals. Unified dwell fixes extra dwell at zero on this dataset. No independent physical departure or dwell accuracy is established.",
+    "Both research baselines are documented adaptations. Author-equivalent implementation and direct comparisons with published scores were unavailable.",
+    "Matched diagnostics localized stronger seed-2026 backward amplification around the second SHGT attention residual. Its origin and any causal connection with error remain unresolved.",
+    "Run resampling conditions on the fitted states. Five daily and three 48-hour blocks support station sensitivity summaries only. Neither three seeds nor more resamples establish temporal independence or statistical significance.",
+    "A1 and A8 group mechanisms. A10 jointly removes variance matching and uncertainty scaling from consistency. Two selected states precede its nonzero weight. All four prediction heads remain active.",
+    "No live deployment accuracy, external generalization or novelty claim follows. Preserve A0. No application checkpoint or ensemble has been selected."
+  ],
+  "sign": "Baselines use (baseline-A0)/baseline. Ablations use (variant-A0)/A0. Both in percent.",
+  "a0": "validation-selected per seed",
+  "application_selection": null,
+  "report": [
+    "# DH-STGN \u00b7 Final learning and prediction results",
+    "",
+    "**PASS for scientific review and release freeze.** Task 15F is accepted with its limitations. A0 remains the original production architecture. No application state was selected.",
+    "",
+    "All tables summarize the same three fixed seeds (42, 123, 2026) with sample SD using divisor two. Historical Mean and Persistence are deterministic. The [long table](task15g_tables.csv) includes individual scores, paired references and denominators. [Figures](task15g_figures.md) \u00b7 [Interface and reproduction](task15g_interface.md) \u00b7 [Integrity](task15g_integrity.json).",
+    "",
+    "## Delay prediction",
+    "",
+    "Use the predictive mean. Times are minutes. Each eligible visit has unit weight within its family and step, split over eligible issues. Pooled scores recompute weights. Station targets are actual-hour station means. RMSE takes the root after pooling squared errors. MAPE includes positive targets only. Counts show issued observations, scoring units and positive units.",
+    "",
+    "| Target | Rows / units / positive | MAE | RMSE | MAPE % |",
+    "|---|---|---|---|---|",
+    "| Hourly | 266,623 / 123,679 / 88,284 | 9.4587 \u00b1 0.5621 | 23.9722 \u00b1 0.6004 | 57.4873 \u00b1 6.5447 |",
+    "| Hourly visit 1 | 91,123 / 72,523 / 51,154 | 7.9281 \u00b1 0.5164 | 21.6906 \u00b1 0.5755 | 46.3996 \u00b1 5.2142 |",
+    "| Hourly visit 2 | 90,213 / 70,605 / 49,808 | 10.9078 \u00b1 0.5367 | 27.8673 \u00b1 0.5115 | 59.9444 \u00b1 6.1800 |",
+    "| Hourly visit 3 | 85,287 / 66,657 / 46,440 | 13.3951 \u00b1 0.6190 | 31.1133 \u00b1 0.6442 | 70.1331 \u00b1 7.6383 |",
+    "| Hourly departure | 266,623 / 123,679 / 88,284 | 9.4587 \u00b1 0.5621 | 23.9722 \u00b1 0.6004 | 57.4873 \u00b1 6.5447 |",
+    "| Event | 378,924 / 138,248 / 98,113 | 9.1835 \u00b1 0.5151 | 23.5212 \u00b1 0.3810 | 55.7119 \u00b1 6.0203 |",
+    "| Event visit 1 | 133,544 / 133,544 / 95,000 | 7.0217 \u00b1 0.5206 | 19.0719 \u00b1 0.3214 | 43.3508 \u00b1 5.1462 |",
+    "| Event visit 2 | 126,008 / 126,008 / 89,078 | 9.5029 \u00b1 0.5133 | 24.1739 \u00b1 0.4162 | 54.7072 \u00b1 5.5249 |",
+    "| Event visit 3 | 119,372 / 119,372 / 83,344 | 11.8370 \u00b1 0.5433 | 28.6262 \u00b1 0.4592 | 64.5699 \u00b1 6.2711 |",
+    "| Event departure | 378,924 / 138,248 / 98,113 | 9.1835 \u00b1 0.5151 | 23.5212 \u00b1 0.3810 | 55.7119 \u00b1 6.0203 |",
+    "| H1 | 98,669 / 98,669 / 74,786 | 12.3103 \u00b1 0.7302 | 33.5660 \u00b1 0.8381 | 87.5085 \u00b1 6.1455 |",
+    "| H2 | 98,574 / 98,574 / 74,735 | 20.6069 \u00b1 0.7216 | 43.9145 \u00b1 0.6227 | 150.3853 \u00b1 6.6996 |",
+    "| H3 | 98,390 / 98,390 / 74,588 | 24.3192 \u00b1 0.3032 | 47.7858 \u00b1 0.4197 | 187.9951 \u00b1 3.0657 |",
+    "",
+    "**Composite MAE 14.199969 \u00b1 0.546546 minutes.** Each train family contributes 1/4 and each station horizon 1/6. The Task 15D opening SD of 0.5466 differs from the seed calculation, which rounds to 0.5465 at four decimals as in its table. Departure duplicates eligible arrival observations and adds no independent support.",
+    "",
+    "## Distribution and calibration",
+    "",
+    "Central 90% intervals use reported train quantiles and continuous station quantiles. PICP is a fraction. MPIW and CRPS are in minutes. NLL uses natural logs and distinct discrete and continuous observation models. Compare within target type.",
+    "",
+    "| Target | CRPS | NLL | PICP | MPIW |",
+    "|---|---|---|---|---|",
+    "| Hourly | 6.8886 \u00b1 0.2204 | 2.9735 \u00b1 0.0385 | 0.9451 \u00b1 0.0043 | 41.1230 \u00b1 2.8174 |",
+    "| Hourly visit 1 | 5.9250 \u00b1 0.2167 | 2.8483 \u00b1 0.0395 | 0.9451 \u00b1 0.0043 | 35.7888 \u00b1 2.4689 |",
+    "| Hourly visit 2 | 8.0930 \u00b1 0.1944 | 3.0808 \u00b1 0.0300 | 0.9389 \u00b1 0.0045 | 45.3831 \u00b1 2.9248 |",
+    "| Hourly visit 3 | 9.8286 \u00b1 0.2060 | 3.2031 \u00b1 0.0265 | 0.9413 \u00b1 0.0055 | 55.4917 \u00b1 3.7739 |",
+    "| Event | 6.7575 \u00b1 0.2059 | 2.9427 \u00b1 0.0410 | 0.9441 \u00b1 0.0042 | 39.1851 \u00b1 2.3611 |",
+    "| Event visit 1 | 5.2462 \u00b1 0.2127 | 2.7681 \u00b1 0.0481 | 0.9477 \u00b1 0.0036 | 31.6878 \u00b1 2.1277 |",
+    "| Event visit 2 | 7.0333 \u00b1 0.2074 | 2.9783 \u00b1 0.0395 | 0.9420 \u00b1 0.0036 | 40.2728 \u00b1 2.3267 |",
+    "| Event visit 3 | 8.6800 \u00b1 0.2141 | 3.1150 \u00b1 0.0348 | 0.9421 \u00b1 0.0047 | 49.0629 \u00b1 2.8194 |",
+    "| H1 | 8.7924 \u00b1 0.5254 | 3.2071 \u00b1 0.0478 | 0.9378 \u00b1 0.0071 | 58.8303 \u00b1 2.6858 |",
+    "| H2 | 14.0767 \u00b1 0.4729 | 3.6159 \u00b1 0.0354 | 0.9543 \u00b1 0.0054 | 91.9791 \u00b1 2.1731 |",
+    "| H3 | 15.9021 \u00b1 0.1986 | 3.7403 \u00b1 0.0172 | 0.9556 \u00b1 0.0028 | 105.7516 \u00b1 0.8682 |",
+    "",
+    "## Severe arrival delay",
+    "",
+    "Positive at 60 minutes or above. Decisions use 0.5. PR-AUC is average precision. ECE uses ten probability bins. Counts and visit weights match the pooled train rows. [Reliability bins](task15d_reliability.csv).",
+    "",
+    "| Family / score | Prevalence | F1 | PR-AUC | ROC-AUC | Brier | ECE |",
+    "|---|---|---|---|---|---|---|",
+    "| hourly_joint / direct | 0.1239 \u00b1 0.0000 | 0.8341 \u00b1 0.0045 | 0.9123 \u00b1 0.0065 | 0.9741 \u00b1 0.0023 | 0.0297 \u00b1 0.0013 | 0.0054 \u00b1 0.0003 |",
+    "| hourly_joint / distribution | 0.1239 \u00b1 0.0000 | 0.8298 \u00b1 0.0055 | 0.9129 \u00b1 0.0057 | 0.9731 \u00b1 0.0023 | 0.0297 \u00b1 0.0010 | 0.0059 \u00b1 0.0012 |",
+    "| event_driven / direct | 0.1176 \u00b1 0.0000 | 0.8323 \u00b1 0.0041 | 0.9071 \u00b1 0.0063 | 0.9724 \u00b1 0.0026 | 0.0288 \u00b1 0.0011 | 0.0061 \u00b1 0.0012 |",
+    "| event_driven / distribution | 0.1176 \u00b1 0.0000 | 0.8264 \u00b1 0.0045 | 0.9086 \u00b1 0.0056 | 0.9720 \u00b1 0.0023 | 0.0287 \u00b1 0.0008 | 0.0056 \u00b1 0.0006 |",
+    "",
+    "## Hierarchical agreement",
+    "",
+    "Absolute discrepancies compare station and aggregate train moments for complete realized cohorts only. Fractions use all eligible station targets at the same horizon. These are internal discrepancies, not target errors.",
+    "",
+    "| Horizon | Complete | Fraction | Mean gap (min) | Variance gap (min\u00b2) | Log variance gap |",
+    "|---|---|---|---|---|---|",
+    "| 1 | 75595 | 0.7661 \u00b1 0.0000 | 9.1226 \u00b1 0.5744 | 5133.7306 \u00b1 868.9722 | 0.9015 \u00b1 0.0123 |",
+    "| 2 | 36451 | 0.3698 \u00b1 0.0000 | 18.4401 \u00b1 0.9743 | 8778.1410 \u00b1 477.3973 | 1.5876 \u00b1 0.0246 |",
+    "| 3 | 12925 | 0.1314 \u00b1 0.0000 | 25.5418 \u00b1 1.1132 | 12703.6348 \u00b1 1843.5517 | 1.8276 \u00b1 0.0458 |",
+    "",
+    "## Matched baselines",
+    "",
+    "Each bracket gives 100 \u00d7 (baseline \u2212 A0) / baseline using seed means. Positive favors A0. Same counts as above. GAT-LSTM-GRU-MoE covers trains and RSTGCN covers stations. Unsupported heads are N/A. [Adaptation details](task15e_baseline_comparison.md).",
+    "",
+    "| Task | Baseline | MAE [\u0394%] | RMSE [\u0394%] | MAPE % [\u0394%] |",
+    "|---|---|---|---|---|",
+    "| Hourly | Historical Mean | 30.1865 [+68.67%] | 64.8420 [+63.03%] | 167.3858 [+65.66%] |",
+    "| Hourly | Persistence | 11.8893 [+20.44%] | 28.5734 [+16.10%] | 76.4181 [+24.77%] |",
+    "| Hourly | GAT-LSTM-GRU-MoE | 10.1461 \u00b1 0.0246 [+6.77%] | 25.9448 \u00b1 0.0874 [+7.60%] | 56.3835 \u00b1 0.2460 [-1.96%] |",
+    "| Event | Historical Mean | 28.5411 [+67.82%] | 62.7596 [+62.52%] | 159.3293 [+65.03%] |",
+    "| Event | Persistence | 10.7550 [+14.61%] | 26.3043 [+10.58%] | 72.3998 [+23.05%] |",
+    "| Event | GAT-LSTM-GRU-MoE | 9.7256 \u00b1 0.0218 [+5.57%] | 25.2249 \u00b1 0.0343 [+6.75%] | 53.2975 \u00b1 0.4423 [-4.53%] |",
+    "| H1 | Historical Mean | 27.1942 [+54.73%] | 49.9384 [+32.79%] | 230.1459 [+61.98%] |",
+    "| H1 | Persistence | 34.0020 [+63.80%] | 72.3326 [+53.59%] | 259.8486 [+66.32%] |",
+    "| H1 | RSTGCN | 22.6535 \u00b1 0.2557 [+45.66%] | 44.7533 \u00b1 0.0384 [+25.00%] | 154.2933 \u00b1 7.1226 [+43.28%] |",
+    "| H2 | Historical Mean | 27.2003 [+24.24%] | 49.9528 [+12.09%] | 229.9387 [+34.60%] |",
+    "| H2 | Persistence | 34.4475 [+40.18%] | 72.3717 [+39.32%] | 263.2003 [+42.86%] |",
+    "| H2 | RSTGCN | 25.4434 \u00b1 0.1738 [+19.01%] | 48.6705 \u00b1 0.0366 [+9.77%] | 199.3142 \u00b1 1.2001 [+24.55%] |",
+    "| H3 | Historical Mean | 27.2112 [+10.63%] | 49.9812 [+4.39%] | 229.6161 [+18.13%] |",
+    "| H3 | Persistence | 34.8080 [+30.13%] | 72.9931 [+34.53%] | 276.1895 [+31.93%] |",
+    "| H3 | RSTGCN | 26.1147 \u00b1 0.2253 [+6.88%] | 49.2553 \u00b1 0.0087 [+2.98%] | 210.6002 \u00b1 4.6411 [+10.73%] |",
+    "",
+    "A0 reduced MAE and RMSE against the evaluated adaptations. The largest primary MAE reduction against a neural comparator was station H1. GAT achieved lower pooled MAPE in both train families. See [matched paired estimates](task15e_paired.csv).",
+    "",
+    "## Selected ablations",
+    "",
+    "Percent change is 100 \u00d7 (variant \u2212 A0) / A0. Negative favors the variant. The same eligible samples and three validation-selected seeds apply throughout.",
+    "",
+    "| Model | Hourly | Event | H1 | H2 | H3 | Composite | \u0394 % |",
+    "|---|---|---|---|---|---|---|---|",
+    "| A0 | 9.4587 \u00b1 0.5621 | 9.1835 \u00b1 0.5151 | 12.3103 \u00b1 0.7302 | 20.6069 \u00b1 0.7216 | 24.3192 \u00b1 0.3032 | 14.2000 \u00b1 0.5465 | +0.000 |",
+    "| A1 | 9.5985 \u00b1 0.0910 | 9.2129 \u00b1 0.1162 | 14.3105 \u00b1 0.1437 | 20.7054 \u00b1 0.1217 | 23.9553 \u00b1 0.2149 | 14.5314 \u00b1 0.0894 | +2.334 |",
+    "| A3 | 9.3468 \u00b1 0.5423 | 9.0803 \u00b1 0.4441 | 12.0496 \u00b1 0.7540 | 20.4239 \u00b1 0.7991 | 24.1034 \u00b1 0.5393 | 14.0363 \u00b1 0.5899 | -1.153 |",
+    "| A8 | 9.7204 \u00b1 0.5031 | 9.3969 \u00b1 0.5092 | 12.7315 \u00b1 1.1437 | 20.6703 \u00b1 1.4581 | 24.4869 \u00b1 1.3180 | 14.4275 \u00b1 0.8935 | +1.602 |",
+    "| A9 | 9.6868 \u00b1 0.7470 | 9.3562 \u00b1 0.6388 | 12.7598 \u00b1 0.7085 | 21.1188 \u00b1 0.5591 | 24.4718 \u00b1 0.0821 | 14.4858 \u00b1 0.5663 | +2.013 |",
+    "| A10 | 12.7400 \u00b1 2.4451 | 12.2050 \u00b1 1.7617 | 15.3003 \u00b1 0.9586 | 22.2765 \u00b1 1.3708 | 25.9305 \u00b1 1.7945 | 16.8208 \u00b1 0.5944 | +18.457 |",
+    "",
+    "A1 supports edge conditioning particularly at H1, with lower H3 error after removal. A3 improved composite MAE in all three matched seeds. Temporal gating superiority is unestablished. A8 supports bidirectional exchange on average. A9 supports consistency regularization across all seeds. A10 deteriorated substantially. Its selected epochs were 4, 2 and 3 in seed order, with only the first exposed to nonzero fixed-scale regularization. No test-driven substitution is warranted.",
+    "",
+    "## Sampling uncertainty",
+    "",
+    "These are 95% percentile intervals for paired train MAE differences in minutes from 2,000 shared run-cluster draws, averaging fitted seed metrics. The sign follows the named subtraction. Sample SD above instead measures variation across seeds. [A0 intervals](task15d_uncertainty.csv) \u00b7 [Ablation sensitivity](task15f_paired.csv).",
+    "",
+    "| Contrast | Family | Run clusters | Lower | Upper |",
+    "|---|---|---|---|---|",
+    "| GAT adaptation \u2212 A0 | hourly_joint | 7604 | +0.6140 | +0.7568 |",
+    "| GAT adaptation \u2212 A0 | event_driven | 7617 | +0.4846 | +0.6000 |",
+    "| A1 \u2212 A0 | event_driven | 7617 | +0.0030 | +0.0571 |",
+    "| A1 \u2212 A0 | hourly_joint | 7604 | +0.1076 | +0.1747 |",
+    "| A3 \u2212 A0 | event_driven | 7617 | -0.1158 | -0.0908 |",
+    "| A3 \u2212 A0 | hourly_joint | 7604 | -0.1268 | -0.0979 |",
+    "| A8 \u2212 A0 | event_driven | 7617 | +0.1915 | +0.2339 |",
+    "| A8 \u2212 A0 | hourly_joint | 7604 | +0.2390 | +0.2833 |",
+    "| A9 \u2212 A0 | event_driven | 7617 | +0.1557 | +0.1904 |",
+    "| A9 \u2212 A0 | hourly_joint | 7604 | +0.2059 | +0.2506 |",
+    "| A10 \u2212 A0 | event_driven | 7617 | +2.7901 | +3.2626 |",
+    "| A10 \u2212 A0 | hourly_joint | 7604 | +3.0200 | +3.5519 |",
+    "",
+    "## Computation",
+    "",
+    "A0 has 2,171,943 trainable parameters. The Quadro P5000 evaluation shared preparation across three resident states. These are per-seed timing summaries across 6,832 graphs per seed. End-to-end includes preparation, transfer, forward and output processing. Offline scoring is excluded.",
+    "",
+    "| Scope | Forward median ms | End-to-end median ms | P95 ms | Graphs/s |",
+    "|---|---|---|---|---|",
+    "| all | 110.3009 \u00b1 2.6798 | 258.7702 \u00b1 2.9989 | 284.6023 \u00b1 4.3761 | 3.7131 \u00b1 0.0421 |",
+    "| hourly_joint | 110.4763 \u00b1 2.8375 | 726.6802 \u00b1 2.5777 | 1303.7485 \u00b1 6.4473 | 1.1531 \u00b1 0.0115 |",
+    "| event_driven | 110.2978 \u00b1 2.6774 | 258.4971 \u00b1 2.9712 | 281.3969 \u00b1 4.1778 | 3.8558 \u00b1 0.0441 |",
+    "",
+    "Shared peak VRAM was 371.58 MiB allocated and 508.00 MiB reserved. The full pass took 3634.95 seconds. [Baseline resources](task15e_baseline_comparison.md) and [ablation resources](task15f_ablation.md) use different workloads and timing boundaries.",
+    "",
+    "## Limits on interpretation",
+    "",
+    "- This September 2024 retrospective RSTGCN benchmark covers 26 September 08:00 to 1 October 00:00 exclusive. Strictly verified historical as-of eligibility was zero. Reconstructed dates, candidate clocks, retrospective cohorts and incomplete linkage constrain interpretation.",
+    "- Reported departure labels duplicate eligible arrivals. Unified dwell fixes extra dwell at zero on this dataset. No independent physical departure or dwell accuracy is established.",
+    "- Both research baselines are documented adaptations. Author-equivalent implementation and direct comparisons with published scores were unavailable.",
+    "- Matched diagnostics localized stronger seed-2026 backward amplification around the second SHGT attention residual. Its origin and any causal connection with error remain unresolved.",
+    "- Run resampling conditions on the fitted states. Five daily and three 48-hour blocks support station sensitivity summaries only. Neither three seeds nor more resamples establish temporal independence or statistical significance.",
+    "- A1 and A8 group mechanisms. A10 jointly removes variance matching and uncertainty scaling from consistency. Two selected states precede its nonzero weight. All four prediction heads remain active.",
+    "- No live deployment accuracy, external generalization or novelty claim follows. Preserve A0. No application checkpoint or ensemble has been selected.",
+    "",
+    "[SHGT investigation](task15c_gradient_diagnostics.md) \u00b7 [Task 15D](task15d_evaluation.md) \u00b7 [Task 15E](task15e_baseline_comparison.md) \u00b7 [Task 15F](task15f_ablation.md). Stop for review before Module 3."
+  ]
+}

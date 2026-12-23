@@ -1,0 +1,12 @@
+path,action
+PROJECT_CONTEXT.md,append
+PROGRESS.md,append
+scripts/freeze15g.py,create
+configs/learning_layer_release.json,create
+reports/learning/task15g_interface.md,create
+reports/learning/task15g_final_scientific_report.md,create
+reports/learning/task15g_final_scientific_report.json,create
+reports/learning/task15g_tables.csv,create
+reports/learning/task15g_figures.md,create
+reports/learning/task15g_inventory.csv,create
+reports/learning/task15g_integrity.json,create

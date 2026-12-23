@@ -1,5 +1,5 @@
 # Implementation roadmap and gates
-Tasks 1–13 are accepted and complete. The user froze `dhstgn-data-rstgcn-v1` on 11 December 2026 and formally accepted the Task 7 design and Tasks 8–13 on 12 December 2026. Current development status is `PAUSED_AWAITING_DEPARTMENT_GPU`. [Release manifest](configs/data_layer_release.json) · [Task 7 acceptance record](PROGRESS.md#task-7-formal-acceptance--2026-12-12) · [Task 8 acceptance record](PROGRESS.md#task-8-formal-acceptance--2026-12-12) · [Task 9 acceptance record](PROGRESS.md#task-9-formal-acceptance--2026-12-12) · [Task 10 acceptance record](PROGRESS.md#task-10-formal-acceptance--2026-12-12) · [Task 11 acceptance record](PROGRESS.md#task-11-formal-acceptance--2026-12-12) · [Task 12 acceptance record](PROGRESS.md#task-12-formal-acceptance--2026-12-12) · [Task 13 acceptance record](PROGRESS.md#task-13-formal-acceptance-and-pre-gpu-development-freeze--2026-12-12)
+Tasks 1–15D are accepted and complete. [Frozen release](configs/data_layer_release.json) · [Task 14G handoff](reports/learning/task14g.md) · [Acceptance history](PROGRESS.md)
 
 ## A. Environment and read-only audit (complete)
 Verify interpreter and `python -m pip check`; inventory raw files and SHA-256 hashes (streamed), sizes and README. Inspect CSV headers and nested JSON schema with bounded memory; detect encoding, malformed records, nulls, duplicate candidates, date ranges, delay units/signs, identifiers, route ordering and topology endpoints. Distinguish train number from dated train run. Report actual counts and discrepancies from paper. Check whether scheduled/actual timestamps are explicit or reconstructible, including overnight/multi-day journeys; do not invent dates. Assess all four targets, station aggregation, topology joins and potential leakage. Output proposed `scripts/audit_dataset.py` and `reports/data_audit/` machine-readable summary plus human-readable findings; no raw edits. If full scans are expensive, disclose sampling vs full counts. Gate: evidence-based feasibility and user approval.
@@ -63,7 +63,7 @@ Task 13 was formally accepted on 12 December 2026. Data & Preparation is complet
 
 ## N. Task 14 resumption checkpoint
 
-The integrated training pipeline is pending Task 14. Development is paused under `PAUSED_AWAITING_DEPARTMENT_GPU`. The Task 13 Git checkpoint remains pending. Begin Task 14 only after departmental GPU access is available and the user provides separate authorization. The approved handoff follows this order.
+Completed and formally accepted through Task 14G on 14 December 2026. Department GPU migration and bounded pipeline verification are complete. The following sequence records the completed work.
 
 1. Inspect the departmental GPU environment.
 2. Verify CUDA and PyTorch/PyG compatibility.
@@ -76,9 +76,44 @@ The integrated training pipeline is pending Task 14. Development is paused under
 
 ## O. Task 15 and the Application Layer
 
+[Task 15A](reports/learning/task15a.md) was formally accepted after update 193 and full validation. Task 15B authorizes seed 42 only, from epoch 2 through patience eight or epoch 50 under the existing schedule. Task 15C was subsequently approved.
+
+[Task 15B](reports/learning/task15b.md) completed at step 5,404 with all 28 validations. Patience eight selected epoch 20, update 3,860. Task 15B is formally accepted. Task 15C authorizes fresh runs for seeds 123 then 2026 under the locked protocol. Preserve both seed-42 checkpoints. Stop before Task 15D.
+
 Task 15 will cover full model training, validation, testing, baseline comparisons and ablation experiments. The target is to complete training and scientific testing before Pongal 2027, subject to GPU availability and experimental feasibility. Application Layer development remains deferred until after Pongal. The approved architecture, four prediction heads, permanent unified dwell mechanism and Passenger and Admin deliverables continue to govern the roadmap.
 
 Department CUDA and FP64 performance, integrated training feasibility, history and supervision throughput, convergence, predictive accuracy, baseline parity, empirical uncertainty calibration and controlled regularization and architectural ablations remain open. Complete-cohort coverage declines across horizons. Realized future membership conditioning, repeated forecast dependence, independent dwell and departure provenance, strict historical forecast validity, absolute operational ETA and ETD verification and station-only weekly historical evidence remain unresolved or limited as documented. [Unresolved limitations](PROJECT_CONTEXT.md#unresolved-decisions)
 
 ## Reproducibility
 Keep raw immutable; use relative paths, configuration, seeds, environment/version manifests, dataset hashes and split manifests. Save experiment outputs separately. Record commands, actual test output and limitations in PROGRESS.md. Avoid committing raw datasets, virtual environments, secrets and large checkpoints; review .gitignore before any commit. Do not push without approval.
+
+## Task 15C completed on 15 December 2026
+
+Task 15B is formally accepted. [Task 15C](reports/learning/task15c.md) completed fresh seeds 123 and 2026 sequentially. Selected epochs were 26 of 34 and 14 of 22. The three-seed composite validation MAE averaged 13.937175 minutes with sample SD 0.559790. Preserve all six checkpoints. Review seed 2026 gradient magnitudes before authorizing Task 15D. Task 15C was accepted on 16 December 2026.
+
+## Formal Task 15B and 15C acceptance and gradient review, 16 December 2026
+
+The user accepted the three production runs. Selected epochs and composite validation MAE in minutes were 42 (20, 13.619717), 123 (26, 13.608276) and 2026 (14, 14.583531). Mean 13.937175, sample SD 0.559790. All reached patience eight. Totals were 84 epochs, 16,212 updates, 64,848 training and 276,696 validation graphs. The accepted implementation preserves 2,171,943 trainable parameters and four heads. No reported nonfinite failures. The prior suite passed 229 tests.
+
+The [read-only audit](reports/learning/task15c_gradient_stability_audit.md) reconciled the logs and verified the release and six checkpoints. Seed 2026 showed sustained norm growth from epoch 9. Cause unresolved. Hold Task 15D pending review. Disposable training-only diagnostics are proposed and require separate approval.
+
+## Accepted gradient audit and completed bounded diagnostics, 16 December 2026
+
+The user formally accepted the pre-Task 15D audit. Tasks 15B and 15C remain accepted. [Matched training diagnostics](reports/learning/task15c_gradient_diagnostics.md) used four disposable states and three training groups, with 48 graph forwards, 288 reverse traversals and no optimizer updates. All six production hashes and the frozen release matched before and after. The evidence localizes seed 2026 amplification to the spatial path, particularly the second SHGT attention residual. Its cause during training remains unresolved. Preserve all three selections. No corrective retraining is recommended. Task 15D remains on hold pending separate approval.
+
+## Task 15D held-out evaluation completed on 16 December 2026
+
+The user formally accepted the gradient audit and bounded matched diagnostics. The subsequent Task 15D authorization was limited to the three previously selected states. [Scientific report](reports/learning/task15d_evaluation.md) and [inventory](reports/learning/task15d_inventory.csv) are ready for review. Each seed processed 6,832 graphs. Held-out composite MAE in minutes was 13.856228 for seed 42, 13.913479 for 123 and 14.830200 for 2026. Mean 14.199969, sample SD 0.546546. Keep the SHGT amplification limitation. No causal attribution, independent departure validation, baseline comparison or live accuracy claim. The test outcomes are now observed. Preserve the locked selection and scoring decisions. Stop before subsequent work.
+
+## Task 15D acceptance and Task 15E authorization
+
+Task 15D was formally accepted on 16 December 2026. Preserve the locked test results. Task 15E authorizes only Historical Mean, Persistence and adapted RSTGCN and GAT-LSTM-GRU-MoE comparisons. Standalone LSTM, TCN, HGT and ablations remain deferred.
+
+Task 15E execution is complete and awaits scientific review. The [comparison report](reports/learning/task15e_baseline_comparison.md) documents six sequential fits and two deterministic baselines. DH-STGN had lower mean MAE and RMSE across matched strata. The adapted GAT mixture had lower positive-target MAPE in seven of eight train strata. Exact paper reproduction remains unverified. Task 15F requires separate authorization.
+
+Task 15E is now formally accepted. Task 15F authorizes A1, A3, A8, A9 and A10 only. Option A supersedes the deterministic A10 description. Task 7 A10 uses plain_mean, a fixed one-minute Huber scale without variance matching or uncertainty normalization. All four heads and probabilistic scoring remain active. Reuse locked Task 15D outputs for A0.
+
+
+## Task 15F completed for review on 23 December 2026
+
+All 15 runs completed. [Study report](reports/learning/task15f_ablation.md) records 367 epochs, 70,831 retained updates and 243 passing tests. A3 reduced composite MAE by 1.153% relative to A0. A10 selected two pre-penalty states. Preserve A0 and await scientific review. Task 15G remains on hold.

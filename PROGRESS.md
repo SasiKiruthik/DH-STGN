@@ -1,5 +1,5 @@
 # DH-STGN progress and handoff
-Last snapshot: 2026-12-11. Tasks 1–5 and the Data & Preparation Layer are complete. The user accepted and froze `dhstgn-data-rstgcn-v1`.
+16 December 2026. Tasks 1–15D are complete and formally accepted. The accepted release remains `dhstgn-data-rstgcn-v1`. Task 15D is formally accepted.
 
 ## Historical setup notes from the initial workspace screenshot
 - Research direction, primary dataset and latest architecture finalized at design level.
@@ -691,5 +691,351 @@ git rev-parse HEAD
 
 `git diff --check` passed. Git remains on `main`, aligned with the local `origin/main` reference at `1fa8e62e0836a64a3b63a432c15df4e1f86297fa`. The working tree retains four modified tracked files and twelve untracked files from Task 13, with an empty index.
 
+## 2026-12-14 · Pre-Task 14 department GPU validation · FAIL
+
+At 9f8ed39 the authorized diagnostic stopped at the mandatory frozen configuration check. Only PROGRESS.md changed for this task. No training, source changes, checkout repairs or frozen writes. Prior migration results remain user-reported. CUDA device discovery and CPU model construction succeeded. Python 3.12.10, torch 2.14.0+cu126, PyG 2.8.1, P5000 SM 6.1, driver 582.78, 13940 MiB free at inspection. Exactly 2171943 trainable parameters. No real GPU module, likelihood, gradient, parity, runtime or peak memory results.
+
+Reproduction commands from repository root (PowerShell)
+
+```powershell
+git status --short
+git rev-parse --short HEAD
+git config --get core.autocrlf
+git ls-files --eol configs
+git diff --ignore-cr-at-eol --stat
+git ls-files -s configs/feature* configs/source*
+Get-ChildItem configs/feature*,configs/source* | ForEach-Object {git hash-object --no-filters $_.FullName}
+nvidia-smi --query-gpu=name,driver_version,memory.free --format=csv
+.\.venv\Scripts\python.exe -B -c "from scripts.profile_multitask_objectives import *; import torch_geometric,sys; print(sys.version,torch.__version__,torch_geometric.__version__,torch.cuda.get_device_properties(0)); m=DHSTGN(FrozenContract.read(ROOT),yaml.safe_load(open('configs/model_design.yaml'))); print(sum(p.numel() for p in m.parameters() if p.requires_grad))"
+.\.venv\Scripts\python.exe -X utf8 -B -c "from scripts.validate_learning_environment import verify_frozen; print(verify_frozen())"
+.\.venv\Scripts\python.exe -B -c "import json,pathlib,hashlib; print(json.load(open('configs/data_layer_release.json'))['configuration_sha256']); print([(p.name,hashlib.sha256(p.read_bytes()).hexdigest(),hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()) for p in pathlib.Path('configs').glob('*') if p.is_file()])"
+```
+
+The three status entries matched their index blobs and frozen hashes. graph_construction.yaml and preprocessing.yaml had CRLF bytes with SHA-256 prefixes 58e24e46 and 8ff1e14d. In-memory LF conversion matched both full expected hashes (a8e7af52 and 0105055e prefixes). No substantive source diff detected. Full verification incomplete.
+
+Proposed pending approval — restore just those two configurations to the pinned LF bytes, rerun the complete verifier and resume diagnostics only after success. Task 14 remains unauthorized.
+
+## 2026-12-14 · Controlled LF recovery and pre-Task 14 CUDA · PASS
+
+Authorized restoration only of configs/graph_construction.yaml and configs/preprocessing.yaml. Both LF candidates and both restored files matched full pins. Complete verifier passed twice, 5 raw files and 35 physical/logical tables. No additional mismatch. Five identical index blobs refreshed, no staged changes. Prior PROGRESS.md entry preserved. Added scripts/pre14_cuda.py and reports/learning/pre14_cuda.md with local pre14_cuda.log. Pytest left .pytest-gpu-1797222636192/ untracked after the fresh-temp rerun. First run 197 passed and seven setup errors, rerun 204 passed in 18.94 s. pip check clean.
+
+All nine measured passes at 11580, 14821 and the mixed batch passed with 2171943 parameters and zero optimizer updates. Peak reserved 3376 MiB. History preparation dominated. [Detailed measurements](reports/learning/pre14_cuda.md). Proposed one graph and four accumulation steps initially. Await separate Task 14 approval.
+
+PowerShell commands for recovery and validation (historical record, the pytest base directory is single-use)
+
+```powershell
+.\.venv\Scripts\python.exe -B -c "from pathlib import Path
+from hashlib import sha256
+pins={'graph_construction.yaml':'a8e7af52ae75ab312400f9dd5601905891872ab7f96cbe1faf71648d5855df44','preprocessing.yaml':'0105055e4d40a85049462320c1554f7806aeb8d2c3d834138f316567af775bc1'}
+plan={Path('configs',n):Path('configs',n).read_bytes().replace(b'\r\n',b'\n') for n in pins}
+for p,b in plan.items():
+ print('before write',p,sha256(b).hexdigest()); assert sha256(b).hexdigest()==pins[p.name]
+for p,b in plan.items(): p.write_bytes(b)
+for p in plan:
+ h=sha256(p.read_bytes()).hexdigest(); print('after',p,h); assert h==pins[p.name]"
+git update-index --refresh
+.\.venv\Scripts\python.exe -X utf8 -B -c "from scripts.validate_learning_environment import verify_frozen; print(verify_frozen())"
+.\.venv\Scripts\python.exe -B -c "import json,pathlib,hashlib
+f=json.load(open('configs/data_layer_release.json'))
+def scan(x):
+ if isinstance(x,dict):
+  if 'path' in x and 'sha256' in x:
+   p=pathlib.Path(x['path'])
+   if p.suffix in ['.json','.md','.yaml','.txt'] and p.stat().st_size<50000000:
+    b=p.read_bytes(); h=lambda s:hashlib.sha256(s).hexdigest()
+    print(p,'OK' if h(b)==x['sha256'] else (x['sha256'],h(b),h(b.replace(b'\r\n',b'\n'))==x['sha256']))
+  for v in x.values(): scan(v)
+ elif isinstance(x,list):
+  for v in x: scan(v)
+scan(f)"
+.\.venv\Scripts\python.exe -X utf8 -B -m pytest -q
+.\.venv\Scripts\python.exe -X utf8 -B -m pytest -q --tb=short --basetemp=.pytest-gpu-1797222636192
+git update-index --really-refresh
+$paths = @('configs/feature_engineering.yaml','configs/feature_schema.json','configs/graph_construction.yaml','configs/preprocessing.yaml','configs/source_manifest.json'); foreach ($p in $paths) {if ((git hash-object --no-filters $p) -ne (git rev-parse ":$p")) {throw $p}}; git update-index -- $paths; git diff --cached --stat; git status --short
+.\.venv\Scripts\python.exe -X utf8 -B -u -m scripts.pre14_cuda
+.\.venv\Scripts\python.exe -X utf8 -B -u -m scripts.pre14_cuda | Tee-Object -FilePath reports/learning/pre14_cuda.log; exit $LASTEXITCODE
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -X utf8 -B -c "from scripts.validate_learning_environment import verify_frozen; print(verify_frozen())"
+git diff --ignore-cr-at-eol --stat
+git status --short
+```
+
+## 2026-12-14 · Task 14 integrated training and department pilot
+
+User accepted the preflight and authorized bounded Task 14 only. [Report and handoff](reports/learning/task14_training.md) · [Measurements](reports/learning/task14_measurements.json). Base 9f8ed39. The full release verifier passed before and after (5 raw, 35 physical and logical tables, all pins). Tests passed twice during development, finally 215 in 24.62 s with one TorchScript warning. No held-out evaluation, model changes, frozen writes, dependency changes or Git publication.
+
+New files in src/learning/training/ are inputs.py, engine.py and metrics.py. Added scripts/task14_benchmark.py, scripts/task14.py, tests/test_task14.py, reports/learning/task14_training.md and reports/learning/task14_measurements.json. Updated PROGRESS.md. Local outputs are reports/learning/task14_{bench,diag,pilot}.log and artifacts/checkpoints/task14/{interruption,subset,pilot}.pt. Existing pre14_cuda files, preflight progress and pytest temporary directory were retained.
+
+Bounded diagnostic completed ten fixed updates, one replay, two paired probes and a no-step accumulation check. Maximum gradient discrepancy 5.96e-8, resume difference 7.45e-9. Fixed loss 10.4422 to 10.3976. Separate seed-42 pilot ran four updates in 46.84 s and sampled 15 validation graphs, score 30.494 min. No production checkpoint selection. Proposed PASS for approval with batch one and four accumulation steps. Duration and generalization remain unverified. Await explicit authorization before full training or Task 15.
+
+PowerShell from repository root. Historical commands only. The two training commands run bounded diagnostics and overwrite same-named local diagnostic checkpoints. The evidence export creates a new file exclusively. The test command was run twice.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -c "from scripts.validate_learning_environment import verify_frozen; print(verify_frozen())"
+.\.venv\Scripts\python.exe -B -u -m scripts.task14_benchmark > reports/learning/task14_bench.log; exit $LASTEXITCODE
+.\.venv\Scripts\python.exe -B -u -m scripts.task14 diagnostic > reports/learning/task14_diag.log; exit $LASTEXITCODE
+.\.venv\Scripts\python.exe -B -u -m scripts.task14 pilot > reports/learning/task14_pilot.log; exit $LASTEXITCODE
+.\.venv\Scripts\python.exe -X utf8 -B -m pytest -q tests --tb=short -p no:cacheprovider --basetemp="$env:TEMP\dhstgn14-$([guid]::NewGuid())"
+.\.venv\Scripts\python.exe -X utf8 -B -c "from scripts.validate_learning_environment import verify_frozen; print(verify_frozen())"
+.\.venv\Scripts\python.exe -B -c "from pathlib import Path
+import json
+root=Path('reports/learning')
+def read(name):
+ b=(root/('task14_'+name+'.log')).read_bytes()
+ return [json.loads(line) for line in b.decode('utf16' if b.startswith(bytes([255,254])) else 'utf8').splitlines()]
+data={name:read(name) for name in ['bench','diag','pilot']}
+assert len(data['bench'])==72 and len(data['pilot'])==6
+with (root/'task14_measurements.json').open('x',encoding='utf8') as f: json.dump(data,f,indent=2,allow_nan=False)"
+```
+
+## 2026-12-14 · Task 14G GPU optimization and full validation
+
+Task 14A–F accepted for bounded validation. [Task 14G report, CLI and handoff](reports/learning/task14g.md) · [Measurements](reports/learning/task14g_measurements.json). Proposed PASS for Task 15 authorization review. Await approval. No production run or test evaluation. Base 9f8ed39. Frozen checks passed before and after, 5 raw and 35 physical/logical tables. 229 tests passed in 31.84 s, one existing TorchScript warning.
+
+Added src/learning/training/{store,staging,production,fast_validation}.py, scripts/{task14g,benchmark14g,check14g_heads,train_dhstgn}.py, tests/test_task14g.py, reports/learning/task14g.md and reports/learning/task14g_measurements.json. Updated src/learning/training/{inputs,engine}.py and PROGRESS.md. Retained previously uncommitted work. Local outputs reports/learning/task14g_{compare,validation,baseline,subset,optimized,cpu,heads}.log. Cache RAM only. No new production checkpoints.
+
+Complete validation of the existing pilot took 634.821 s for 3294 graphs, score 26.212387 min, independent aggregation matched. Three four-update throughput cases gave 0.360 original and 1.157 / 1.352 optimized graphs/s. Separate 24-update fixed subset loss 10.44416 to 10.24498. Recommend primed batch 1 and four accumulation steps initially. Projected 21.70 min combined epoch. Full production epoch, long recovery, calibration and scientific performance remain open.
+
+Reproduction commands from project root, historical diagnostic record. The measurement export is exclusive and requires a fresh destination on a rerun. No production command was launched.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -c "from scripts.validate_learning_environment import verify_frozen; print(verify_frozen())"
+.\.venv\Scripts\python.exe -X utf8 -B -u -m scripts.task14g compare > reports/learning/task14g_compare.log; if ($LASTEXITCODE) { throw "Diagnostic failed" }
+.\.venv\Scripts\python.exe -X utf8 -B -u -m scripts.task14g validation > reports/learning/task14g_validation.log; if ($LASTEXITCODE) { throw "Diagnostic failed" }
+.\.venv\Scripts\python.exe -X utf8 -B -u -m scripts.benchmark14g baseline > reports/learning/task14g_baseline.log; if ($LASTEXITCODE) { throw "Diagnostic failed" }
+.\.venv\Scripts\python.exe -X utf8 -B -u -m scripts.benchmark14g subset > reports/learning/task14g_subset.log; if ($LASTEXITCODE) { throw "Diagnostic failed" }
+.\.venv\Scripts\python.exe -X utf8 -B -u -m scripts.benchmark14g optimized > reports/learning/task14g_optimized.log; if ($LASTEXITCODE) { throw "Diagnostic failed" }
+.\.venv\Scripts\python.exe -X utf8 -B -u -m scripts.benchmark14g cpu > reports/learning/task14g_cpu.log; if ($LASTEXITCODE) { throw "Diagnostic failed" }
+.\.venv\Scripts\python.exe -X utf8 -B -m pytest -q tests --tb=short -p no:cacheprovider --basetemp="$env:TEMP\dhstgn14-$([guid]::NewGuid())"
+.\.venv\Scripts\python.exe -X utf8 -B -u -m scripts.check14g_heads > reports/learning/task14g_heads.log; if ($LASTEXITCODE) { throw "Diagnostic failed" }
+.\.venv\Scripts\python.exe -X utf8 -B -c "from scripts.validate_learning_environment import verify_frozen; print(verify_frozen())"
+.\.venv\Scripts\python.exe -B -m scripts.train_dhstgn --help
+.\.venv\Scripts\python.exe -B -c "from pathlib import Path
+import json,numpy as np
+def read(n):
+ b=Path('reports/learning/task14g_'+n+'.log').read_bytes()
+ return [json.loads(row) for row in b.decode('utf16' if b.startswith(bytes([255,254])) else 'utf8').splitlines()]
+d={k:read(k) for k in ('compare','validation','baseline','subset','optimized','cpu')}
+for name in ('Inputs','Store'):
+ for warm in (False,True):
+  rows=[x for x in d['cpu'] if x.get('source')==name and x['warm']==warm]
+  print(name,warm,np.percentile([x['ms'] for x in rows],[50,95]),[round(x['ms']) for x in rows])
+a=[x for name in ('baseline','optimized') for x in d[name] if 'loss' in x]
+for j in [0,4,8]:
+ rows=a[j:j+4]
+ assert [x['keys'] for x in rows]==[x['keys'] for x in a[:4]]
+ print([x['loss'] for x in rows],{k:np.percentile([x.get(k,0) for x in rows],[50,95]).round(1).tolist() for k in ['ms','graph','history','issue','labels','stage_ms']})
+print([round(x['loss'],5) for x in d['subset'] if 'loss' in x])
+for x in d['optimized']:
+ if 'gps' in x:
+  train=772/x['gps']; print(train/60,(train+634.821)/60,((train+634.821)*50+48.49)/3600)
+print([x['key'] for x in d['compare'] if 'key' in x])
+print([np.median(x['transfer_and_total_ms'],axis=0) for x in d['subset'] if 'pin' in x])
+with Path('reports/learning/task14g_measurements.json').open('x',encoding='utf8') as f:json.dump(d,f,indent=2,allow_nan=False)"
+```
+
+## 2026-12-14 · Tasks 1–14G accepted · Task 15A complete for review
+
+The user formally accepted Task 14G and authorized exactly one seed-42 production epoch. The accepted 229 tests and 3,294-graph preflight remain Task 14G results. [First production epoch report](reports/learning/task15a.md) · [Measurements and logs](reports/learning/task15a_measurements.json).
+
+Matched the accepted implementation fingerprint, all four heads and 2,171,943 parameters. Preflight and postflight verified all frozen pins, five raw hashes and 35 physical and logical tables. Exactly 772 training graphs, 193 updates and 3,294 validation graphs. Training 574.218 s, validation 643.029 s, epoch 1218.085 s. Composite 19.134342 min. Both validated files reloaded at step 193 with identical SHA-256 3b41eb8bf1140e0d301ae4702a53b0802efd0dcdc9865c4342f48167d65958ce. No extra step, held-out evaluation, baseline or ablation. Proposed continuation from latest.pt after approval, monitoring station H2 and H3. No subsequent run authorized.
+
+Updated PROJECT_CONTEXT.md, DEVELOPMENT_PLAN.md, PROGRESS.md and scripts/train_dhstgn.py. Added scripts/production_monitor.py, scripts/audit15a.py and reports/learning/task15a.md and task15a_measurements.json. Local artifacts/checkpoints/production/seed42 contains best.pt, latest.pt, progress.jsonl, checkpoints.jsonl and gpu.jsonl. Retained earlier local changes. The editor selection differed from the saved progress file. Updates preserved the on-disk history.
+
+Historical commands from F:\DH-STGN. The fresh-run command was issued once. The preflight expected an absent run directory. The export uses exclusive creation.
+
+```powershell
+git status --short
+git rev-parse HEAD
+nvidia-smi
+Get-FileHash scripts/train_dhstgn.py,configs/model_design.yaml,configs/training_initial.yaml
+.\.venv\Scripts\python.exe -X utf8 -B -c "import json,shutil,torch
+from scripts.validate_learning_environment import verify_frozen,memory_status
+from scripts.train_dhstgn import arguments
+from scripts.production_monitor import MonitoredProduction,resources
+from src.learning.training.store import Store
+from src.learning.training.inputs import ROOT,TRAIN,RELEASE,H,E
+from src.learning.training.engine import LIMIT,STEPS,rate
+from src.validation.release import sha
+r=verify_frozen();print(r); assert r['freeze_sha256']==RELEASE
+d=ROOT/'artifacts/checkpoints/production/seed42'
+assert not d.exists()
+s=Store(); t=MonitoredProduction(s,42,1,d)
+assert tuple(json.loads((ROOT/'reports/learning/task14g_measurements.json').read_text())['optimized'][0]['version'])==s.version
+print(t.signature,resources(),memory_status(),shutil.disk_usage(ROOT))
+assert memory_status()[1]>24*2**30 and resources()['free']>6*2**30 and shutil.disk_usage(ROOT).free>5*2**30
+assert LIMIT==9650 and STEPS==193 and rate(193)==.00015 and rate(386)==.0003
+assert all(p.dtype==torch.float32 for p in t.model.parameters())
+assert all(hasattr(t.model.heads,k) for k in ('arrival','departure','station','severe'))
+assert sum(p.numel() for p in t.model.parameters() if p.requires_grad)==2171943
+plan=t.schedule(); assert len(plan)==193 and all([f for _,f in row]==[H,E,H,E] for row in plan)
+print('threads',torch.get_num_threads(),TRAIN['resource'],TRAIN['optimizer'],TRAIN['schedule'])
+for f in ('scripts/train_dhstgn.py','scripts/production_monitor.py','configs/model_design.yaml','configs/training_initial.yaml','artifacts/checkpoints/task14/pilot.pt'):print(f,sha(ROOT/f))
+print(arguments('--run seed42 --seed 42 --epochs 1 --prime --batch-size 1 --checkpoint-every 10'.split()))"
+nvidia-smi --query-compute-apps=pid,process_name --format=csv
+$gpuIds=nvidia-smi --query-compute-apps=pid --format=csv,noheader; Get-Process -Id $gpuIds -ErrorAction SilentlyContinue | Select-Object -ExpandProperty ProcessName | Sort-Object -Unique
+Test-Path artifacts/checkpoints/production/seed42
+.\.venv\Scripts\python.exe -B -m scripts.train_dhstgn --run seed42 --seed 42 --epochs 1 --prime --batch-size 1 --checkpoint-every 10
+.\.venv\Scripts\python.exe -X utf8 -B -m scripts.audit15a
+.\.venv\Scripts\python.exe -X utf8 -B -c "from scripts.validate_learning_environment import verify_frozen; print(verify_frozen())"
+Get-FileHash artifacts/checkpoints/task14/pilot.pt,artifacts/checkpoints/production/seed42/*.pt | Format-List
+.\.venv\Scripts\python.exe -X utf8 -B -c "from scripts.audit15a import rows,ROOT,DIR,sha,main
+from contextlib import redirect_stdout
+import io,json
+out=io.StringIO()
+with redirect_stdout(out): main()
+data=json.loads(out.getvalue())
+data['records']={k:rows(k) for k in ['progress','gpu','checkpoints']}
+data['fingerprints']={str(p.relative_to(ROOT)):sha(p) for p in [*DIR.glob('*.jsonl'),ROOT/'scripts/train_dhstgn.py',ROOT/'scripts/production_monitor.py',ROOT/'scripts/audit15a.py']}
+with (ROOT/'reports/learning/task15a_measurements.json').open('x',encoding='utf8') as f: json.dump(data,f,indent=2,allow_nan=False)
+print(data['fingerprints'])"
+git diff --cached --stat
+```
+
+## Task 15A formal acceptance and Task 15B authorization · 14 December 2026
+
+The user accepted [Task 15A](reports/learning/task15a.md). Epoch one covered 772 graphs and 193 updates, with 3,294 validation graphs, score 19.134342172016193 minutes and duration 1,218.085 s. Checkpoint SHA-256 3b41eb8bf1140e0d301ae4702a53b0802efd0dcdc9865c4342f48167d65958ce verified and retained as epoch01.pt. Frozen verification passed. Resume budget is 49 remaining boundaries, up to 9,457 additional updates. No other seeds or test evaluation authorized.
+
+## Task 15B · Seed 42 complete for review · 14 December 2026
+
+[Report](reports/learning/task15b.md) · [Epoch CSV](reports/learning/task15b_epochs.csv) · [Curves](reports/learning/task15b_curves.svg) · [Audit](reports/learning/task15b_measurements.json)
+
+Seed 42 resumed from step 193. Patience eight stopped the process normally after epoch 28 at step 5,404. All 28 full validations passed. Selected epoch 20 at 13.619717025305498 minutes, terminal score 13.889210611625241. Total active epoch time 35,050.602 seconds. Best and latest checkpoints both passed read-only recovery. No nonfinite failure. Before and after frozen verification matched all 35 tables, 5 raw sources and supporting pins. No changes to training code, protocol, dependencies or release. No held-out evaluation or other experiments. No remaining execution blocker. Proposed Task 15C replication awaits authorization.
+
+Updated PROJECT_CONTEXT.md, DEVELOPMENT_PLAN.md and this log. Added scripts/audit15b.py, scripts/plot15b.py and the four linked reports. Under artifacts/checkpoints/production/seed42, saved epoch01.pt, rotated best.pt and latest.pt, and appended progress.jsonl, gpu.jsonl and checkpoints.jsonl. The Task 15A report and measurements preserve first-epoch evidence. Existing unrelated changes were retained.
+
+Historical commands in F:\DH-STGN. The 49-boundary command applied only at the epoch-one checkpoint. Audit and plot exports create new files exclusively.
+
+```powershell
+git status --short
+Get-Content scripts/train_dhstgn.py,src/learning/training/production.py
+Get-FileHash artifacts/checkpoints/production/seed42/latest.pt
+.\.venv\Scripts\python.exe -X utf8 -B -c "import json,torch,shutil
+from scripts.validate_learning_environment import verify_frozen,memory_status
+from scripts.train_dhstgn import arguments
+from src.learning.training.engine import STEPS,LIMIT,rate
+from src.learning.training.inputs import ROOT,TRAIN,RELEASE
+from src.learning.training.store import fingerprint
+from src.validation.release import sha
+r=verify_frozen(); print(r); assert r['freeze_sha256']==RELEASE
+d=ROOT/'artifacts/checkpoints/production/seed42'
+a=json.loads((ROOT/'reports/learning/task15a_measurements.json').read_text())
+for f in ('latest.pt','best.pt'):assert sha(d/f)=='3b41eb8bf1140e0d301ae4702a53b0802efd0dcdc9865c4342f48167d65958ce'
+s=torch.load(d/'latest.pt',map_location='cpu',weights_only=True)
+assert s['signature'][1]==42 and s['signature'][-2][0]==fingerprint() and s['signature'][3]==RELEASE
+assert s['step']==193 and s['validated']==1 and s['epoch']==2 and s['best']==19.134342172016193 and not s['stale']
+assert s['sampler']==(42,2,0,386) and s['scheduler']==(193,rate(193)) and s['optimizer']['state'] and len(s['rng'][3])==torch.cuda.device_count()==1
+for f,h in a['fingerprints'].items():assert sha(ROOT/f)==h,f
+args=arguments('--run seed42 --seed 42 --resume --epochs 49 --prime --batch-size 1 --checkpoint-every 10'.split())
+updates=args.epochs*STEPS-s['step']%STEPS
+assert updates==9457 and s['step']+updates==LIMIT==9650 and TRAIN['schedule']['early_stopping_patience_epochs']==8
+print(args,updates,s['signature'],s['scheduler'],s['sampler'],memory_status(),shutil.disk_usage(ROOT))"
+.\.venv\Scripts\python.exe -B -c "from pathlib import Path
+import hashlib
+d=Path('artifacts/checkpoints/production/seed42')
+b=(d/'latest.pt').read_bytes()
+assert hashlib.sha256(b).hexdigest()=='3b41eb8bf1140e0d301ae4702a53b0802efd0dcdc9865c4342f48167d65958ce'
+with (d/'epoch01.pt').open('xb') as f: f.write(b)
+assert (d/'epoch01.pt').read_bytes()==b"
+.\.venv\Scripts\python.exe -B -m scripts.train_dhstgn --run seed42 --seed 42 --resume --epochs 49 --prime --batch-size 1 --checkpoint-every 10
+.\.venv\Scripts\python.exe -X utf8 -B -m scripts.audit15b
+.\.venv\Scripts\python.exe -B -m scripts.plot15b
+.\.venv\Scripts\python.exe -X utf8 -B -c "from scripts.validate_learning_environment import verify_frozen; print(verify_frozen())"
+Get-FileHash artifacts/checkpoints/production/seed42/*.pt | Format-List
+git diff --cached --stat
+```
+
 ## Session log template
 Date / task / files changed / commands executed / observed output and tests / approved decisions / proposed decisions / blockers / next action.
+
+
+## Task 15B formal acceptance and Task 15C authorization
+
+The user accepted all 28 seed-42 epochs, 5,404 updates, 21,616 training and 92,232 validation graphs, epoch 20 selection, patience 8/8 and successful integrity and recovery checks. Preserve best.pt and latest.pt. Task 15C permits fresh seeds 123 and 2026 sequentially with the same protocol. No test evaluation.
+
+## Task 15C completed on 15 December 2026
+
+Task 15B is formally accepted. [Task 15C](reports/learning/task15c.md) completed fresh seeds 123 and 2026 sequentially. Selected epochs were 26 of 34 and 14 of 22. The three-seed composite validation MAE averaged 13.937175 minutes with sample SD 0.559790. Preserve all six checkpoints. Review seed 2026 gradient magnitudes before authorizing Task 15D. Task 15C was accepted on 16 December 2026.
+
+
+Added scripts/run15c.ps1, scripts/audit15c.py and scripts/report15c.py, updated the context and plan, and saved reports/learning/task15c* with individual metrics, curves and summary. The initial detached preflight stopped on a wrong log inventory reference before either run. Corrected it to the accepted Task 15B inventory and verified independently. Both detached launches used the same command below. The successful launcher used a fresh log directory. Do not repeat on this workspace.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m scripts.audit15c
+Start-Process -FilePath powershell.exe -WindowStyle Hidden -WorkingDirectory F:\DH-STGN -ArgumentList '-NoProfile -ExecutionPolicy Bypass -File F:\DH-STGN\scripts\run15c.ps1' -PassThru
+.\.venv\Scripts\python.exe -B -m scripts.report15c
+```
+
+All 229 tests passed with one warning. See the launcher for child commands and artifacts/results/task15c/production for output, errors and status. Each production directory contains progress, GPU and checkpoint JSONL records. Frozen and recovery checks passed. No held-out evaluation, other experiments, commit or push.
+
+## Formal Task 15B and 15C acceptance and gradient review, 16 December 2026
+
+The user accepted the three production runs. Selected epochs and composite validation MAE in minutes were 42 (20, 13.619717), 123 (26, 13.608276) and 2026 (14, 14.583531). Mean 13.937175, sample SD 0.559790. All reached patience eight. Totals were 84 epochs, 16,212 updates, 64,848 training and 276,696 validation graphs. The accepted implementation preserves 2,171,943 trainable parameters and four heads. No reported nonfinite failures. The prior suite passed 229 tests.
+
+The [read-only audit](reports/learning/task15c_gradient_stability_audit.md) reconciled the logs and verified the release and six checkpoints. Seed 2026 showed sustained norm growth from epoch 9. Cause unresolved. Hold Task 15D pending review. Disposable training-only diagnostics are proposed and require separate approval.
+
+Added scripts/gradient_audit15c.py and reports/learning/task15c_gradient_stability_audit.md and .json. Updated PROGRESS.md, PROJECT_CONTEXT.md and DEVELOPMENT_PLAN.md. Reproduce from the project root with `.\.venv\Scripts\python.exe -X utf8 -B -m scripts.gradient_audit15c`. The final run includes AdamW second-moment reconstruction. No model passes, updates, test evaluation or changes to production artifacts. No new regression run.
+
+## Accepted gradient audit and completed bounded diagnostics, 16 December 2026
+
+The user formally accepted the pre-Task 15D audit. Tasks 15B and 15C remain accepted. [Matched training diagnostics](reports/learning/task15c_gradient_diagnostics.md) used four disposable states and three training groups, with 48 graph forwards, 288 reverse traversals and no optimizer updates. All six production hashes and the frozen release matched before and after. The evidence localizes seed 2026 amplification to the spatial path, particularly the second SHGT attention residual. Its cause during training remains unresolved. Preserve all three selections. No corrective retraining is recommended. Task 15D remains on hold pending separate approval.
+
+The [selection plan](reports/learning/task15c_gradient_plan.md) preceded execution. Added the report, reports/learning/task15c_gradient_diagnostics.json and both scripts below. Updated PROGRESS.md, PROJECT_CONTEXT.md and DEVELOPMENT_PLAN.md. The ledger and group measurements are under artifacts/results/gradient15c. No production changes or validation/test supervision. The authorized budget is exhausted. Commands recorded for provenance only.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -u -B -m scripts.gradient_diagnostics15c
+.\.venv\Scripts\python.exe -X utf8 -B -m scripts.summarize_gradients15c
+```
+
+## Task 15D held-out evaluation completed on 16 December 2026
+
+The user formally accepted the gradient audit and bounded matched diagnostics. The subsequent Task 15D authorization was limited to the three previously selected states. [Scientific report](reports/learning/task15d_evaluation.md) and [inventory](reports/learning/task15d_inventory.csv) are ready for review. Each seed processed 6,832 graphs. Held-out composite MAE in minutes was 13.856228 for seed 42, 13.913479 for 123 and 14.830200 for 2026. Mean 14.199969, sample SD 0.546546. Keep the SHGT amplification limitation. No causal attribution, independent departure validation, baseline comparison or live accuracy claim. The test outcomes are now observed. Preserve the locked selection and scoring decisions. Stop before subsequent work.
+
+The two attached authorizations had identical content. Fixed probability threshold 0.50 before observing test outcomes. Five new synthetic tests and 229 existing tests passed. Bounded training checks at 11580 and 13301 and before/after release and checkpoint verification passed. The shared evaluation took 3,634.95 s. No numerical failures. The short temporal window limits uncertainty estimation. Updated this file, PROJECT_CONTEXT.md and DEVELOPMENT_PLAN.md. The report contains the complete commands and the inventory records all scripts, tests, reports and local artifacts under artifacts/results/task15d.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -u -B -m scripts.evaluate_dhstgn --split train
+.\.venv\Scripts\python.exe -X utf8 -B -m pytest -q tests --tb=short -p no:cacheprovider --basetemp="$env:TEMP\dhstgn15d-$([guid]::NewGuid())"
+.\.venv\Scripts\python.exe -X utf8 -u -B -m scripts.evaluate_dhstgn --split test
+.\.venv\Scripts\python.exe -X utf8 -u -B -m scripts.report15d --pilot
+.\.venv\Scripts\python.exe -X utf8 -u -B -m scripts.report15d
+.\.venv\Scripts\python.exe -X utf8 -B -m scripts.check15d
+.\.venv\Scripts\python.exe -X utf8 -B -m scripts.figures15d
+.\.venv\Scripts\python.exe -X utf8 -B -m scripts.handoff15d
+```
+
+## Task 15D acceptance and Task 15E authorization
+
+Task 15D was formally accepted on 16 December 2026. Preserve the locked test results. Task 15E authorizes only Historical Mean, Persistence and adapted RSTGCN and GAT-LSTM-GRU-MoE comparisons. Standalone LSTM, TCN, HGT and ablations remain deferred.
+
+Task 15E execution is complete and awaits scientific review. The [comparison report](reports/learning/task15e_baseline_comparison.md) documents six sequential fits and two deterministic baselines. DH-STGN had lower mean MAE and RMSE across matched strata. The adapted GAT mixture had lower positive-target MAPE in seven of eight train strata. Exact paper reproduction remains unverified. Task 15F requires separate authorization.
+
+Task 15E is now formally accepted. Task 15F authorizes A1, A3, A8, A9 and A10 only. Option A supersedes the deterministic A10 description. Task 7 A10 uses plain_mean, a fixed one-minute Huber scale without variance matching or uncertainty normalization. All four heads and probabilistic scoring remain active. Reuse locked Task 15D outputs for A0.
+
+The report includes the PowerShell commands for scripts/{baselines,train,statistical,compare,report}15e.py and the full suite including tests/test_baselines15e.py. Results include 238 passing tests, one TorchScript warning, 99 comparison rows, paired resampling, SVG/PNG and JSON under reports/learning/task15e_*. See artifacts/results/task15e for epoch histories, predictions and checkpoints. All 12 baseline states matched logs after JSON serialization, including update tuples. The frozen release, six original checkpoints and 473 locked entries passed verification. The first GAT pilot required smaller validation batches due to GPU reservation. The station filename correction affected offline reduction only. No DH-STGN rerun.
+
+## Task 15F in progress
+
+[Plan and commands](reports/learning/task15f_plan.md) cover scripts/ablate15f.py, evaluate15f.py, report15f.py, finish15f.ps1 and tests/test_ablate15f.py. Five switch tests passed. The pilot verified the release and production pins and produced finite losses and norms on 20 training graph passes. Sequential fits launched with the completion script waiting on trainer PID 21160. A1 seed 42 reached update 37 with the step 30 checkpoint logged. Review terminal states, matched scoring and final integrity before drawing conclusions. No Task 15G authorization.
+
+
+## Task 15F completed for review on 23 December 2026
+
+All 15 runs completed. [Study report](reports/learning/task15f_ablation.md) records 367 epochs, 70,831 retained updates and 243 passing tests. A3 reduced composite MAE by 1.153% relative to A0. A10 selected two pre-penalty states. Preserve A0 and await scientific review. Task 15G remains on hold.
+
+The RAM guard interrupted A8 seed 123. Repeating the fit command in the [execution plan](reports/learning/task15f_plan.md) restored verified step zero, replaying one update. All 30 ablation state hashes and locked integrity checks passed. Reports include JSON, metrics, training and paired CSVs and SVG/PNG. The final offline reconciliation used scripts/close15f.py.
+
+## Task 15G - Learning and Prediction Layer freeze, 23 December 2026
+
+Task 15F is formally accepted with its documented limitations. [Final scientific report](reports/learning/task15g_final_scientific_report.md) and [release manifest](configs/learning_layer_release.json) preserve A0, the four prediction heads and the three validation-selected production states. The composite MAE was 14.199969 minutes with sample SD 0.546546. A3 improved every seed's composite without establishing a gating advantage. No held-out model selection or application checkpoint selection occurred. [Release integrity](reports/learning/task15g_integrity.json) records verification. The release is frozen for scientific review. Module 3 remains on hold.
+
+The [interface notes](reports/learning/task15g_interface.md) document the legacy fingerprint boundary. Adding release metadata under configs changes the old all-files directory digest. Use the release verifier here and a separate original workspace for legacy replay.
+
+[File changes](reports/learning/task15g_inventory.csv) include the scientific report, structured tables, figures index, interface, verifier, manifest and integrity record. Reused Task 15F regression evidence. Only summary reductions, strict CPU state loading and release checks were required. No training, new evaluation or application work. Commands from the root follow.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m scripts.freeze15g build
+.\.venv\Scripts\python.exe -X utf8 -B -m scripts.freeze15g check
+```
+
+Build is a one-time operation. Use check for future verification. Await review and separate authorization.

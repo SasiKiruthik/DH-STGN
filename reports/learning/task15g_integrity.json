@@ -1,0 +1,143 @@
+{
+  "recommendation": "PASS for release review",
+  "manifest_sha256": "a92300429e38b0ee9f1ff2e3146a685978fa2ce461afa5d49da127774b92dead",
+  "manifest": "configs/learning_layer_release.json",
+  "pinned_files": 2884,
+  "evidence": {
+    "dataset": {
+      "release": "dhstgn-data-rstgcn-v1",
+      "status": "accepted_and_frozen",
+      "freeze_sha256": "309a5f6234712e2c3269847668cbd2e6398deba58dbed73f34d00df20d3d6f27",
+      "architecture_sha256": "3973b5f873d89ad248f21de4dd9abea0585598dcbad35b7d71c0211629cb5112",
+      "raw_files": 5,
+      "table_counts": {
+        "task2": 4,
+        "task3": 14,
+        "task4": 17
+      },
+      "validated_report_hashes": 5
+    },
+    "original_implementation_sha256": "b088769ec9f9143ce3b756d53b4343d69d4201b31f9d85b9d46cf56d051d9a65",
+    "trainable_parameters": 2171943,
+    "heads": [
+      "arrival",
+      "station",
+      "departure",
+      "severe"
+    ],
+    "production": [
+      {
+        "seed": 42,
+        "path": "artifacts/checkpoints/production/seed42/best.pt",
+        "sha256": "993bc25d8c2c28ca12fc21be9d55c4b08e630915956125e0c3fd009034273e70",
+        "epoch": 20,
+        "role": "validation-selected",
+        "best_validation_mae_min": 13.619717025305498
+      },
+      {
+        "seed": 42,
+        "path": "artifacts/checkpoints/production/seed42/latest.pt",
+        "sha256": "b5a5a4dee66694fe5b7156325002f4458d47da7b9229c23e57573c04cc5cf454",
+        "epoch": 28,
+        "role": "terminal",
+        "best_validation_mae_min": 13.619717025305498
+      },
+      {
+        "seed": 123,
+        "path": "artifacts/checkpoints/production/seed123/best.pt",
+        "sha256": "39148029a4859ffc05a4fbf1c6813c2b7510f34bcda98f34c78c22c18532529b",
+        "epoch": 26,
+        "role": "validation-selected",
+        "best_validation_mae_min": 13.608276287359104
+      },
+      {
+        "seed": 123,
+        "path": "artifacts/checkpoints/production/seed123/latest.pt",
+        "sha256": "c312a96cecfbbaf64db4da7334c37b460467a9469a85b24f45d47cd5b722ed21",
+        "epoch": 34,
+        "role": "terminal",
+        "best_validation_mae_min": 13.608276287359104
+      },
+      {
+        "seed": 2026,
+        "path": "artifacts/checkpoints/production/seed2026/best.pt",
+        "sha256": "813784f75c11dedd0525a0a3c30d7fdd8ce5835e180052d81901a97633c77673",
+        "epoch": 14,
+        "role": "validation-selected",
+        "best_validation_mae_min": 14.58353091322765
+      },
+      {
+        "seed": 2026,
+        "path": "artifacts/checkpoints/production/seed2026/latest.pt",
+        "sha256": "20f87b4798a7bd7605ac10ff453f005a4bdafd82a49ec49bb7ea35dc86bae383",
+        "epoch": 22,
+        "role": "terminal",
+        "best_validation_mae_min": 14.58353091322765
+      }
+    ],
+    "comparison_pins": {
+      "artifacts/results/task15e/RSTGCN/42/best.pt": "e6298c04e9d316510eb171aa84469e0d0bfdee6ba7edd3cf4e7675ffb8d73f9a",
+      "artifacts/results/task15e/RSTGCN/42/latest.pt": "abed792fd797a4f0a5cb175b92d8712b61635fbe51cb5f6551738a3cfdc5d204",
+      "artifacts/results/task15e/RSTGCN/123/best.pt": "f4eca7851809dc0de541c3db0a70d1125c26366d1e119f87909d8837d23c298a",
+      "artifacts/results/task15e/RSTGCN/123/latest.pt": "8b3967891542e87b42ca7a46dc80584069eca2e14aa5439119bc04eff88ffe6a",
+      "artifacts/results/task15e/RSTGCN/2026/best.pt": "9526fbffbea60f8e672d6c269a9eb8a5efc88daabf036dbd9b39ce28c06475fd",
+      "artifacts/results/task15e/RSTGCN/2026/latest.pt": "de1069cbd6e73b24ae7764e37f14918c48dc5982d628822bc80eec67390796cf",
+      "artifacts/results/task15e/GAT-LSTM-GRU-MoE/42/best.pt": "66153184a908bd1024d60daf3f8aaf82cc65a346d0129a0dcab8e91756fb57c9",
+      "artifacts/results/task15e/GAT-LSTM-GRU-MoE/42/latest.pt": "66153184a908bd1024d60daf3f8aaf82cc65a346d0129a0dcab8e91756fb57c9",
+      "artifacts/results/task15e/GAT-LSTM-GRU-MoE/123/best.pt": "c1fb63ba0df8476731f04fc931eca4e018d8b66078b381b7028b9967497bb5e6",
+      "artifacts/results/task15e/GAT-LSTM-GRU-MoE/123/latest.pt": "c1fb63ba0df8476731f04fc931eca4e018d8b66078b381b7028b9967497bb5e6",
+      "artifacts/results/task15e/GAT-LSTM-GRU-MoE/2026/best.pt": "56a76133c6e8716afaa08c12999df998194bc8e401757ebca5bc16ca3e32947c",
+      "artifacts/results/task15e/GAT-LSTM-GRU-MoE/2026/latest.pt": "56a76133c6e8716afaa08c12999df998194bc8e401757ebca5bc16ca3e32947c",
+      "artifacts/results/task15f/A1/42/best.pt": "08ce5060c1096b4f2bc40a2f8d66f2ab39c927e282e3c9c836182fd6a5931896",
+      "artifacts/results/task15f/A1/42/latest.pt": "98ff6f9c94b00b96e3edde63796424786a4b85e2d47054068db383febe67286a",
+      "artifacts/results/task15f/A1/123/best.pt": "b8f5f10c3cbcb39943dcc3e5f1732d3c32e4608fdccf23174171c2a0decd122e",
+      "artifacts/results/task15f/A1/123/latest.pt": "0557e3eb8d209b9b0df70ea6bfa660741fb36b5f1da47bcf3a18490c28efd8fd",
+      "artifacts/results/task15f/A1/2026/best.pt": "0b920f4aa2834983ed1b2ae4a919088b1ef521eed8aca15ad4b70a8ea804a172",
+      "artifacts/results/task15f/A1/2026/latest.pt": "d4789a3031dca4edc5c346d8c18a5b9c65dff97ac634da06fcacab36e4f34ffe",
+      "artifacts/results/task15f/A3/42/best.pt": "162ac1956f371e147cbe2bcef01cda8a1cade7334f22965dd93f7cdf03e82534",
+      "artifacts/results/task15f/A3/42/latest.pt": "cb3f38e4eb847642b2f51d830411c8b883dcf4747926a5f871a5e1c2b460f8ae",
+      "artifacts/results/task15f/A3/123/best.pt": "abb05f18b6f2a6a4f17d34aaca34a434a36ef49434196842e2316411cb950461",
+      "artifacts/results/task15f/A3/123/latest.pt": "06a2c326b508fe1dbddb276518e1cdf05a76bbd40bbe5d4038229c7a8e202637",
+      "artifacts/results/task15f/A3/2026/best.pt": "d7bc82c1e61ea7c94ef2bf755245abf9755ca39b076961a100be58c8c4ad4051",
+      "artifacts/results/task15f/A3/2026/latest.pt": "eab122e0757704fcd73902353e89e38a710e3b181b482e41afa1fd3d4b20690a",
+      "artifacts/results/task15f/A8/42/best.pt": "c3af590cb789318d0799023824611e6490b25745ec44d76a1847c673e3445cb0",
+      "artifacts/results/task15f/A8/42/latest.pt": "54adeaa2a2ab5f82bdf6a7dfc241acaa3cf2bd423e693c78e172dd3d8e560852",
+      "artifacts/results/task15f/A8/123/best.pt": "aeffa93fb39ad31098297fa1d46c2fa8db3fb6104503b106b3bc6ca0aec098ce",
+      "artifacts/results/task15f/A8/123/latest.pt": "3858bdc2eac2f0d36d0e861dcf70395a8bfe4520f216127845b280b202fb9e87",
+      "artifacts/results/task15f/A8/2026/best.pt": "52d3abbd6101fef82e6df2b89fbd69d328241425a2540c6f53203d24787c5cd6",
+      "artifacts/results/task15f/A8/2026/latest.pt": "50add6c094a56b30d2147c224a3a9d0ccae95d0da689861f58a5fd886406cf45",
+      "artifacts/results/task15f/A9/42/best.pt": "250bcd3c077b9eb20d02333988adf1342b3647b0a3761eb336151b20cd5002a5",
+      "artifacts/results/task15f/A9/42/latest.pt": "94ed6341cd78ab18df557bdb9a5502c55b9d7e5886bf4d53e54a6e26b9eee2c9",
+      "artifacts/results/task15f/A9/123/best.pt": "9ca5492c9d3db17878c7b7a426cc52cac79b9fa6886cea76faa7f9a71599916a",
+      "artifacts/results/task15f/A9/123/latest.pt": "c5e1ee1d802799dd034c08288f7d6ae84e00640b2d122b78f3a127636fa24e26",
+      "artifacts/results/task15f/A9/2026/best.pt": "a09044df95b3a6f4fd66ca91f8b633525edbd76518ff7eff87be2a66a9bd11ce",
+      "artifacts/results/task15f/A9/2026/latest.pt": "ecec1a37c728c410ba2d70f94bc6d538706a34ddcd873e688b3b022b4e1d2863",
+      "artifacts/results/task15f/A10/42/best.pt": "db9cb226d869adc22699ac17ddce05f7a430a2dad7282bb2823063de5cc94428",
+      "artifacts/results/task15f/A10/42/latest.pt": "ae49e3dce68804497c24f29297911e928d0bd6cd248a9310a00251cf4cac5c85",
+      "artifacts/results/task15f/A10/123/best.pt": "766f1e1991f1af843bc9f0dfb2130090922b8932f4991b6c685988885d962b12",
+      "artifacts/results/task15f/A10/123/latest.pt": "efe4b44c23c496c9432e7dc7770671eeaceec335b22c7abdcc3727ae8ece371e",
+      "artifacts/results/task15f/A10/2026/best.pt": "90ea89b61dc222cf9e03ca88d0cf5c76e48b6e4e008276cce11ae2da96775416",
+      "artifacts/results/task15f/A10/2026/latest.pt": "37aeac5d36d50b441024ac6c9159433e9cd37f00800627f1e3737df344a730dd"
+    },
+    "task15d_locked_entries": 473
+  },
+  "regression": "Reused Task 15F evidence of 243 passing tests. No suite rerun.",
+  "document_snapshot": {
+    "PROGRESS.md": "e587c523cd1f62ad47b21afa736c9ca2be1b9364cd9a78227cf6c55b92fb68a3",
+    "PROJECT_CONTEXT.md": "bf470987ad531cb235349f10bbdde9c18152db10600335ebaf6215c910330dcd"
+  },
+  "changes": [
+    "PROJECT_CONTEXT.md",
+    "PROGRESS.md",
+    "scripts/freeze15g.py",
+    "configs/learning_layer_release.json",
+    "reports/learning/task15g_interface.md",
+    "reports/learning/task15g_final_scientific_report.md",
+    "reports/learning/task15g_final_scientific_report.json",
+    "reports/learning/task15g_tables.csv",
+    "reports/learning/task15g_figures.md",
+    "reports/learning/task15g_inventory.csv",
+    "reports/learning/task15g_integrity.json"
+  ],
+  "command": "python -B -m scripts.freeze15g check"
+}
