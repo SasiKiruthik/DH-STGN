@@ -1,0 +1,675 @@
+============================================================
+                 DH-STGN PREDICTION SYSTEM                  
+============================================================
+Retrospective held-out test • September 2024 RSTGCN
+Unseen during training, already evaluated scientifically.
+Historical event availability and absolute clocks are unverified.
+Unified dwell adds zero extra dwell. Independent physical departure
+accuracy is unverified. ETA and ETD are candidate clocks only.
+These data do not establish live deployment accuracy.
+Verifying A0 and loading validation-selected checkpoint…
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · Quadro P5000 · 2,171,943 parameters
+Seed 123 · epoch 26 · validation MAE 13.608276 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 0
+Choose 1 through 8.
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · Quadro P5000 · 2,171,943 parameters
+Seed 123 · epoch 26 · validation MAE 13.608276 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 7
+
+Archived Task 15G · three-seed benchmark, separate from this sample
+Task                 MAE ± sample SD (min)   PI90 coverage    F1     PR-AUC
+Hourly               9.4587 ± 0.5621          94.51%      0.8341  0.9123
+Event                9.1835 ± 0.5151          94.41%      0.8323  0.9071
+Event next stop      7.0217 ± 0.5206          94.77%      
+Station H1          12.3103 ± 0.7302          93.78%      
+Station H2          20.6069 ± 0.7216          95.43%      
+Station H3          24.3192 ± 0.3032          95.56%      
+Composite MAE 14.199969 min
+MAE reduction vs adapted research baselines
+  GAT-LSTM-GRU-MoE   arrival/hourly_joint/visit     +6.77%
+  GAT-LSTM-GRU-MoE   arrival/event_driven/visit     +5.57%
+  RSTGCN             station/actual/H1              +45.66%
+  RSTGCN             station/actual/H2              +19.01%
+  RSTGCN             station/actual/H3              +6.88%
+Composite MAE change vs A0 (positive means worse)
+  A1   No edge conditioning             +2.33%
+  A3   Ordinary TCN                     -1.15%
+  A8   No hierarchical exchanges        +1.60%
+  A9   No consistency penalty           +2.01%
+  A10  Fixed-scale mean consistency     +18.46%
+A3 improved all three seeds. Gating superiority is unproven. A0 stays fixed.
+A10 selected two states before regularization began. Attribution is limited.
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · Quadro P5000 · 2,171,943 parameters
+Seed 123 · epoch 26 · validation MAE 13.608276 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 5
+Train number  [Enter browse, q back]: 01025
+Candidate journey / date
+    1  01025/2024-09-25
+    2  01025/2024-09-27
+    3  01025/2024-09-30
+Number 1–3  [q back]: 1
+Prediction family
+    1  hourly_joint
+    2  event_driven
+Number 1–2  [q back]: 1
+Cutoff and scheduled visits
+    1  2024-09-26 08:00  BINA → LAR → TKMG
+    2  2024-09-26 09:00  KHGP → MCSC → KURJ
+    3  2024-09-26 10:00  MCSC → KURJ → MBA
+    4  2024-09-26 11:00  KURJ → MBA → BNDA
+    5  2024-09-26 12:00  KURJ → MBA → BNDA
+    6  2024-09-26 13:00  MBA → BNDA → CKTD
+    7  2024-09-26 14:00  BNDA → CKTD → MKP
+    8  2024-09-26 15:00  CKTD → MKP → PRYJ
+    9  2024-09-26 16:00  CKTD → MKP → PRYJ
+   10  2024-09-26 17:00  PRYJ → GYN → BSBS
+Number 1–21  [n/p pages]  [q back]: 1
+
+hourly_joint  |  2024-09-26 08:00:00  |  cutoff 36480  |  test
+Train 01025   Journey 01025/2024-09-25
+Latest observed station RKMP   Reported delay 36 min
+Visit  Code    Schedule row   Scheduled arrival   Scheduled departure
+    1  BINA           16367   09-26 06:45:00      09-26 06:50:00
+    2  LAR            16368   09-26 07:55:00      09-26 08:00:00
+    3  TKMG           16369   09-26 08:40:00      09-26 08:42:00
+train_node nodes 1256 numerical tensor (1256, 96) present 1256
+station_node nodes 4735 numerical tensor (4735, 101) present 4735
+Directed edge instances 30354
+  connected_to                 18672   edge_attr (18672, 5)
+  latest_observed_at            1256   edge_attr (1256, 5)
+    Outgoing examples: RKMP
+  scheduled_to_visit            3468   edge_attr (3468, 12)
+    Outgoing examples: BINA, LAR, TKMG
+  observed_train                1256   edge_attr (1256, 5)
+  scheduled_train               3468   edge_attr (3468, 12)
+  potential_interaction         2234   edge_attr (2234, 12)
+    Outgoing examples: 12107/2024-09-25, 11058/2024-09-25
+recent offsets in minutes [-720, -660, -600, -540, -480, -420, -360, -300, -240, -180, -120, -60]
+  train_node (12, 1256, 96) present 9677 / 15072
+  station_node (12, 4735, 101) present 56820 / 56820
+daily offsets in minutes [-10080, -8640, -7200, -5760, -4320, -2880, -1440]
+  train_node (7, 1256, 96) present 175 / 8792
+  station_node (7, 4735, 101) present 33145 / 33145
+weekly offsets in minutes [-30240, -20160, -10080]
+  train_node (3, 1256, 96) present 0 / 3768
+  station_node (3, 4735, 101) present 14205 / 14205
+event offsets in minutes [-8, -7, -6, -5, -4, -3, -2, -1]
+  train_node (8, 1256, 96) present 10021 / 10048
+  station_node (8, 4735, 101) present 37880 / 37880
+Issued queries   Train 3468   Station 14205
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · Quadro P5000 · 2,171,943 parameters
+Seed 123 · epoch 26 · validation MAE 13.608276 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 1
+Train number  [Enter browse, q back]: bad
+Unknown or unavailable identifier. Preserve leading zeros.
+Train number  [Enter browse, q back]: 12301
+Candidate journey / date
+    1  12301/2024-09-25
+    2  12301/2024-09-26
+    3  12301/2024-09-27
+    4  12301/2024-09-28
+    5  12301/2024-09-30
+Number 1–5  [q back]: 2
+Prediction family
+    1  hourly_joint
+    2  event_driven
+Number 1–2  [q back]: 1
+Cutoff and scheduled visits
+    1  2024-09-26 17:00  ASN → DHN → PNME
+    2  2024-09-26 18:00  ASN → DHN → PNME
+    3  2024-09-26 19:00  DHN → PNME → GAYA
+    4  2024-09-26 20:00  PNME → GAYA → DDU
+    5  2024-09-26 21:00  GAYA → DDU → PRYJ
+    6  2024-09-26 22:00  GAYA → DDU → PRYJ
+    7  2024-09-26 23:00  DDU → PRYJ → CNB
+    8  2024-09-27 00:00  DDU → PRYJ → CNB
+    9  2024-09-27 01:00  PRYJ → CNB → NDLS
+   10  2024-09-27 02:00  PRYJ → CNB → NDLS
+Number 1–18  [n/p pages]  [q back]: 9
+
+hourly_joint  |  2024-09-27 01:00:00  |  cutoff 37500  |  test
+Train 12301   Journey 12301/2024-09-26
+Latest observed station DDU   Reported delay 2 min
+Visit  Code    Schedule row   Scheduled arrival   Scheduled departure
+    1  PRYJ           79169   09-27 02:43:00      09-27 02:45:00
+    2  CNB            79170   09-27 04:50:00      09-27 04:55:00
+    3  NDLS           79171   09-27 10:05:00      N/A
+Run fresh inference? [Y/N]: Y
+
+Scheduled visits · delay in minutes · central 90% interval
+Code   Visit   Scheduled arr.    Arr.    Dep.  Candidate ETA   Candidate ETD     PI90      Severe
+PRYJ      1  09-27 02:43:00    7.05    7.05  09-27 02:50:03  09-27 02:52:03  [0, 27]  0.25%
+CNB       2  09-27 04:50:00   10.14   10.14  09-27 05:00:08  09-27 05:05:08  [0, 43]  1.25%
+NDLS      3  09-27 10:05:00   11.38   11.38  09-27 10:16:23  N/A             [0, 59]  2.19%
+
+Severe = reported arrival delay ≥ 60 min. Direct score cutoff 0.5.
+Code   Visit     Direct    Distribution-derived   Direct class
+PRYJ      1     0.248%                0.660%   Below threshold
+CNB       2     1.246%                2.554%   Below threshold
+NDLS      3     2.186%                4.929%   Below threshold
+
+Measured ms (excludes prompts and outcome lookup)
+graph 123.2  history 2071.1  issuance 120.6  transfer 21.1  forward 1103.9  output 495.3  total 3935.1
+Reveal actual reported outcomes and validate predictions? [Y/N]: Y
+
+Scheduled visit · sample validation only, minutes · signed = predicted − reported
+Code    Step   Predicted   Reported    Signed   Absolute   In PI90   Reported severe
+PRYJ       1        7.05       9.00     -1.95       1.95   Yes       No
+CNB        2       10.14       9.00      1.14       1.14   Yes       No
+NDLS       3       11.38      11.00      0.38       0.38   Yes       No
+Valid 3/3   MAE 1.156   RMSE 1.323   PI90 coverage 100.0%
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · Quadro P5000 · 2,171,943 parameters
+Seed 123 · epoch 26 · validation MAE 13.608276 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 1
+Train number  [Enter browse, q back]: 12301
+Candidate journey / date
+    1  12301/2024-09-25
+    2  12301/2024-09-26
+    3  12301/2024-09-27
+    4  12301/2024-09-28
+    5  12301/2024-09-30
+Number 1–5  [q back]: 2
+Prediction family
+    1  hourly_joint
+    2  event_driven
+Number 1–2  [q back]: 2
+Cutoff and scheduled visits
+    1  2024-09-26 16:51  ASN → DHN → PNME
+    2  2024-09-26 18:58  DHN → PNME → GAYA
+    3  2024-09-26 19:56  PNME → GAYA → DDU
+    4  2024-09-26 20:50  GAYA → DDU → PRYJ
+    5  2024-09-26 22:37  DDU → PRYJ → CNB
+    6  2024-09-27 00:48  PRYJ → CNB → NDLS
+    7  2024-09-27 02:53  CNB → NDLS
+    8  2024-09-27 05:00  NDLS
+Number 1–8  [q back]: 6
+
+event_driven  |  2024-09-27 00:48:00  |  cutoff 37488  |  test
+Train 12301   Journey 12301/2024-09-26
+Latest observed station DDU   Reported delay 2 min
+Visit  Code    Schedule row   Scheduled arrival   Scheduled departure
+    1  PRYJ           79169   09-27 02:43:00      09-27 02:45:00
+    2  CNB            79170   09-27 04:50:00      09-27 04:55:00
+    3  NDLS           79171   09-27 10:05:00      N/A
+Run fresh inference? [Y/N]: Y
+
+Scheduled visits · delay in minutes · central 90% interval
+Code   Visit   Scheduled arr.    Arr.    Dep.  Candidate ETA   Candidate ETD     PI90      Severe
+PRYJ      1  09-27 02:43:00   11.10   11.10  09-27 02:54:06  09-27 02:56:06  [0, 36]  0.49%
+CNB       2  09-27 04:50:00   11.23   11.23  09-27 05:01:14  09-27 05:06:14  [0, 43]  1.42%
+NDLS      3  09-27 10:05:00   16.39   16.39  09-27 10:21:23  N/A             [0, 74]  5.26%
+
+Severe = reported arrival delay ≥ 60 min. Direct score cutoff 0.5.
+Code   Visit     Direct    Distribution-derived   Direct class
+PRYJ      1     0.487%                1.248%   Below threshold
+CNB       2     1.423%                2.512%   Below threshold
+NDLS      3     5.263%                6.841%   Below threshold
+
+Measured ms (excludes prompts and outcome lookup)
+graph 28.9  history 1057.8  issuance 18.4  transfer 17.6  forward 129.8  output 24.3  total 1276.8
+Reveal actual reported outcomes and validate predictions? [Y/N]: Y
+
+Scheduled visit · sample validation only, minutes · signed = predicted − reported
+Code    Step   Predicted   Reported    Signed   Absolute   In PI90   Reported severe
+PRYJ       1       11.10       9.00      2.10       2.10   Yes       No
+CNB        2       11.23       9.00      2.23       2.23   Yes       No
+NDLS       3       16.39      11.00      5.39       5.39   Yes       No
+Valid 3/3   MAE 3.239   RMSE 3.578   PI90 coverage 100.0%
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · Quadro P5000 · 2,171,943 parameters
+Seed 123 · epoch 26 · validation MAE 13.608276 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 2
+Station code  [Enter browse, q back]: INVALID
+Unknown or unavailable identifier. Preserve leading zeros.
+Station code  [Enter browse, q back]: CNB
+Hourly cutoff
+    1  2024-09-26 08:00  H1–H3
+    2  2024-09-26 09:00  H1–H3
+    3  2024-09-26 10:00  H1–H3
+    4  2024-09-26 11:00  H1–H3
+    5  2024-09-26 12:00  H1–H3
+    6  2024-09-26 13:00  H1–H3
+    7  2024-09-26 14:00  H1–H3
+    8  2024-09-26 15:00  H1–H3
+    9  2024-09-26 16:00  H1–H3
+   10  2024-09-26 17:00  H1–H3
+Number 1–112  [n/p pages]  [q back]: 18
+
+hourly_joint  |  2024-09-27 01:00:00  |  cutoff 37500  |  test
+Station CNB
+Run fresh inference? [Y/N]: Y
+
+Station-hour mean arrival delay (min) · hour horizons differ from visit steps
+Code   Horizon  Half-open interval                Mean    Central 90% interval
+CNB     H1    [09-27 01:00:00, 09-27 02:00:00)   66.39   [5.28, 207.70]
+CNB     H2    [09-27 02:00:00, 09-27 03:00:00)   69.92   [4.07, 231.66]
+CNB     H3    [09-27 03:00:00, 09-27 04:00:00)   72.65   [0.00, 265.66]
+
+Measured ms (excludes prompts and outcome lookup)
+graph 26.1  history 363.9  issuance 109.3  transfer 17.1  forward 123.8  output 8.5  total 648.7
+Reveal actual reported outcomes and validate predictions? [Y/N]: Y
+
+Station hour · sample validation only, minutes · signed = predicted − reported
+Code    Step   Predicted   Reported    Signed   Absolute   In PI90
+CNB        1       66.39      25.00     41.39      41.39   Yes       
+CNB        2       69.92      18.50     51.42      51.42   Yes       
+CNB        3       72.65      21.00     51.65      51.65   Yes       
+Valid 3/3   MAE 48.154   RMSE 48.391   PI90 coverage 100.0%
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · Quadro P5000 · 2,171,943 parameters
+Seed 123 · epoch 26 · validation MAE 13.608276 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 3
+Train number  [Enter browse, q back]: 12301
+Candidate journey / date
+    1  12301/2024-09-25
+    2  12301/2024-09-26
+    3  12301/2024-09-27
+    4  12301/2024-09-28
+    5  12301/2024-09-30
+Number 1–5  [q back]: 2
+Cutoff and scheduled visits
+    1  2024-09-26 17:00  ASN → DHN → PNME
+    2  2024-09-26 18:00  ASN → DHN → PNME
+    3  2024-09-26 19:00  DHN → PNME → GAYA
+    4  2024-09-26 20:00  PNME → GAYA → DDU
+    5  2024-09-26 21:00  GAYA → DDU → PRYJ
+    6  2024-09-26 22:00  GAYA → DDU → PRYJ
+    7  2024-09-26 23:00  DDU → PRYJ → CNB
+    8  2024-09-27 00:00  DDU → PRYJ → CNB
+    9  2024-09-27 01:00  PRYJ → CNB → NDLS
+   10  2024-09-27 02:00  PRYJ → CNB → NDLS
+Number 1–18  [n/p pages]  [q back]: 9
+
+hourly_joint  |  2024-09-27 01:00:00  |  cutoff 37500  |  test
+Train 12301   Journey 12301/2024-09-26
+Latest observed station DDU   Reported delay 2 min
+Visit  Code    Schedule row   Scheduled arrival   Scheduled departure
+    1  PRYJ           79169   09-27 02:43:00      09-27 02:45:00
+    2  CNB            79170   09-27 04:50:00      09-27 04:55:00
+    3  NDLS           79171   09-27 10:05:00      N/A
+Run fresh inference? [Y/N]: Y
+
+Scheduled visits · delay in minutes · central 90% interval
+Code   Visit   Scheduled arr.    Arr.    Dep.  Candidate ETA   Candidate ETD     PI90      Severe
+PRYJ      1  09-27 02:43:00    7.05    7.05  09-27 02:50:03  09-27 02:52:03  [0, 27]  0.25%
+CNB       2  09-27 04:50:00   10.14   10.14  09-27 05:00:08  09-27 05:05:08  [0, 43]  1.25%
+NDLS      3  09-27 10:05:00   11.38   11.38  09-27 10:16:23  N/A             [0, 59]  2.19%
+
+Severe = reported arrival delay ≥ 60 min. Direct score cutoff 0.5.
+Code   Visit     Direct    Distribution-derived   Direct class
+PRYJ      1     0.248%                0.660%   Below threshold
+CNB       2     1.246%                2.554%   Below threshold
+NDLS      3     2.186%                4.929%   Below threshold
+
+Station-hour mean arrival delay (min) · hour horizons differ from visit steps
+Code   Horizon  Half-open interval                Mean    Central 90% interval
+PRYJ    H1    [09-27 01:00:00, 09-27 02:00:00)   75.08   [2.93, 248.17]
+PRYJ    H2    [09-27 02:00:00, 09-27 03:00:00)   76.70   [0.00, 273.45]
+PRYJ    H3    [09-27 03:00:00, 09-27 04:00:00)   81.54   [0.00, 305.16]
+CNB     H1    [09-27 01:00:00, 09-27 02:00:00)   66.39   [5.28, 207.70]
+CNB     H2    [09-27 02:00:00, 09-27 03:00:00)   69.92   [4.07, 231.66]
+CNB     H3    [09-27 03:00:00, 09-27 04:00:00)   72.65   [0.00, 265.66]
+NDLS    H1    [09-27 01:00:00, 09-27 02:00:00)  121.97   [0.00, 484.74]
+NDLS    H2    [09-27 02:00:00, 09-27 03:00:00)   29.15   [0.00, 124.51]
+NDLS    H3    [09-27 03:00:00, 09-27 04:00:00)   37.78   [0.00, 152.92]
+
+Measured ms (excludes prompts and outcome lookup)
+graph 28.5  history 367.8  issuance 131.3  transfer 15.7  forward 114.5  output 24.5  total 682.3
+Reveal actual reported outcomes and validate predictions? [Y/N]: Y
+
+Scheduled visit · sample validation only, minutes · signed = predicted − reported
+Code    Step   Predicted   Reported    Signed   Absolute   In PI90   Reported severe
+PRYJ       1        7.05       9.00     -1.95       1.95   Yes       No
+CNB        2       10.14       9.00      1.14       1.14   Yes       No
+NDLS       3       11.38      11.00      0.38       0.38   Yes       No
+Valid 3/3   MAE 1.156   RMSE 1.323   PI90 coverage 100.0%
+
+Station hour · sample validation only, minutes · signed = predicted − reported
+Code    Step   Predicted   Reported    Signed   Absolute   In PI90
+PRYJ       1       75.08      60.00     15.08      15.08   Yes       
+PRYJ       2       76.70      71.33      5.37       5.37   Yes       
+PRYJ       3       81.54      27.40     54.14      54.14   Yes       
+CNB        1       66.39      25.00     41.39      41.39   Yes       
+CNB        2       69.92      18.50     51.42      51.42   Yes       
+CNB        3       72.65      21.00     51.65      51.65   Yes       
+NDLS       1      121.97     240.00   -118.03     118.03   Yes       
+NDLS       2       29.15        N/A   (unavailable or ineligible)
+NDLS       3       37.78        N/A   (unavailable or ineligible)
+Valid 7/9   MAE 48.153   RMSE 58.728   PI90 coverage 100.0%
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · Quadro P5000 · 2,171,943 parameters
+Seed 123 · epoch 26 · validation MAE 13.608276 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 4
+Train number  [Enter browse, q back]: 12301
+Candidate journey / date
+    1  12301/2024-09-25
+    2  12301/2024-09-26
+    3  12301/2024-09-27
+    4  12301/2024-09-28
+    5  12301/2024-09-30
+Number 1–5  [q back]: 2
+Prediction family
+    1  hourly_joint
+    2  event_driven
+Number 1–2  [q back]: 2
+Cutoff and scheduled visits
+    1  2024-09-26 16:51  ASN → DHN → PNME
+    2  2024-09-26 18:58  DHN → PNME → GAYA
+    3  2024-09-26 19:56  PNME → GAYA → DDU
+    4  2024-09-26 20:50  GAYA → DDU → PRYJ
+    5  2024-09-26 22:37  DDU → PRYJ → CNB
+    6  2024-09-27 00:48  PRYJ → CNB → NDLS
+    7  2024-09-27 02:53  CNB → NDLS
+    8  2024-09-27 05:00  NDLS
+Number 1–8  [q back]: 6
+
+event_driven  |  2024-09-27 00:48:00  |  cutoff 37488  |  test
+Train 12301   Journey 12301/2024-09-26
+Latest observed station DDU   Reported delay 2 min
+Visit  Code    Schedule row   Scheduled arrival   Scheduled departure
+    1  PRYJ           79169   09-27 02:43:00      09-27 02:45:00
+    2  CNB            79170   09-27 04:50:00      09-27 04:55:00
+    3  NDLS           79171   09-27 10:05:00      N/A
+Run fresh inference? [Y/N]: Y
+
+Scheduled visits · delay in minutes · central 90% interval
+Code   Visit   Scheduled arr.    Arr.    Dep.  Candidate ETA   Candidate ETD     PI90      Severe
+PRYJ      1  09-27 02:43:00   11.10   11.10  09-27 02:54:06  09-27 02:56:06  [0, 36]  0.49%
+CNB       2  09-27 04:50:00   11.23   11.23  09-27 05:01:14  09-27 05:06:14  [0, 43]  1.42%
+NDLS      3  09-27 10:05:00   16.39   16.39  09-27 10:21:23  N/A             [0, 74]  5.26%
+
+Severe = reported arrival delay ≥ 60 min. Direct score cutoff 0.5.
+Code   Visit     Direct    Distribution-derived   Direct class
+PRYJ      1     0.487%                1.248%   Below threshold
+CNB       2     1.423%                2.512%   Below threshold
+NDLS      3     5.263%                6.841%   Below threshold
+
+Measured ms (excludes prompts and outcome lookup)
+graph 27.9  history 367.0  issuance 26.0  transfer 16.5  forward 110.4  output 14.9  total 562.7
+Reveal actual reported outcomes and validate predictions? [Y/N]: Y
+
+Scheduled visit · sample validation only, minutes · signed = predicted − reported
+Code    Step   Predicted   Reported    Signed   Absolute   In PI90   Reported severe
+PRYJ       1       11.10       9.00      2.10       2.10   Yes       No
+CNB        2       11.23       9.00      2.23       2.23   Yes       No
+NDLS       3       16.39      11.00      5.39       5.39   Yes       No
+Valid 3/3   MAE 3.239   RMSE 3.578   PI90 coverage 100.0%
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · Quadro P5000 · 2,171,943 parameters
+Seed 123 · epoch 26 · validation MAE 13.608276 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 1
+Train number  [Enter browse, q back]: 01025
+Candidate journey / date
+    1  01025/2024-09-25
+    2  01025/2024-09-27
+    3  01025/2024-09-30
+Number 1–3  [q back]: 1
+Prediction family
+    1  hourly_joint
+    2  event_driven
+Number 1–2  [q back]: 1
+Cutoff and scheduled visits
+    1  2024-09-26 08:00  BINA → LAR → TKMG
+    2  2024-09-26 09:00  KHGP → MCSC → KURJ
+    3  2024-09-26 10:00  MCSC → KURJ → MBA
+    4  2024-09-26 11:00  KURJ → MBA → BNDA
+    5  2024-09-26 12:00  KURJ → MBA → BNDA
+    6  2024-09-26 13:00  MBA → BNDA → CKTD
+    7  2024-09-26 14:00  BNDA → CKTD → MKP
+    8  2024-09-26 15:00  CKTD → MKP → PRYJ
+    9  2024-09-26 16:00  CKTD → MKP → PRYJ
+   10  2024-09-26 17:00  PRYJ → GYN → BSBS
+Number 1–21  [n/p pages]  [q back]: 1
+
+hourly_joint  |  2024-09-26 08:00:00  |  cutoff 36480  |  test
+Train 01025   Journey 01025/2024-09-25
+Latest observed station RKMP   Reported delay 36 min
+Visit  Code    Schedule row   Scheduled arrival   Scheduled departure
+    1  BINA           16367   09-26 06:45:00      09-26 06:50:00
+    2  LAR            16368   09-26 07:55:00      09-26 08:00:00
+    3  TKMG           16369   09-26 08:40:00      09-26 08:42:00
+Run fresh inference? [Y/N]: Y
+
+Scheduled visits · delay in minutes · central 90% interval
+Code   Visit   Scheduled arr.    Arr.    Dep.  Candidate ETA   Candidate ETD     PI90      Severe
+BINA      1  09-26 06:45:00   87.64   87.64  09-26 08:12:39  09-26 08:17:39  [4, 300]  58.48%
+LAR       2  09-26 07:55:00  104.81  104.81  09-26 09:39:48  09-26 09:44:48  [10, 335]  60.09%
+TKMG      3  09-26 08:40:00  128.99  128.99  09-26 10:48:59  09-26 10:50:59  [11, 418]  65.20%
+
+Severe = reported arrival delay ≥ 60 min. Direct score cutoff 0.5.
+Code   Visit     Direct    Distribution-derived   Direct class
+BINA      1    58.481%               41.373%   Severe
+LAR       2    60.089%               51.771%   Severe
+TKMG      3    65.201%               58.712%   Severe
+
+Measured ms (excludes prompts and outcome lookup)
+graph 26.5  history 366.6  issuance 142.9  transfer 20.5  forward 110.3  output 15.5  total 682.3
+Reveal actual reported outcomes and validate predictions? [Y/N]: Y
+
+Scheduled visit · sample validation only, minutes · signed = predicted − reported
+Code    Step   Predicted   Reported    Signed   Absolute   In PI90   Reported severe
+BINA       1       87.64        N/A   (unavailable or ineligible)
+LAR        2      104.81        N/A   (unavailable or ineligible)
+TKMG       3      128.99        N/A   (unavailable or ineligible)
+Valid 0 · sample metrics N/A
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · Quadro P5000 · 2,171,943 parameters
+Seed 123 · epoch 26 · validation MAE 13.608276 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 6
+Validation-selected checkpoints
+    1  Seed 42 · epoch 20 · validation MAE 13.619717
+    2  Seed 123 · epoch 26 · validation MAE 13.608276
+    3  Seed 2026 · epoch 14 · validation MAE 14.583531
+Number 1–3  [q back]: 1
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · Quadro P5000 · 2,171,943 parameters
+Seed 42 · epoch 20 · validation MAE 13.619717 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 6
+Validation-selected checkpoints
+    1  Seed 42 · epoch 20 · validation MAE 13.619717
+    2  Seed 123 · epoch 26 · validation MAE 13.608276
+    3  Seed 2026 · epoch 14 · validation MAE 14.583531
+Number 1–3  [q back]: 3
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · Quadro P5000 · 2,171,943 parameters
+Seed 2026 · epoch 14 · validation MAE 14.583531 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 6
+Validation-selected checkpoints
+    1  Seed 42 · epoch 20 · validation MAE 13.619717
+    2  Seed 123 · epoch 26 · validation MAE 13.608276
+    3  Seed 2026 · epoch 14 · validation MAE 14.583531
+Number 1–3  [q back]: 2
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · Quadro P5000 · 2,171,943 parameters
+Seed 123 · epoch 26 · validation MAE 13.608276 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 2
+Station code  [Enter browse, q back]: CNB
+Hourly cutoff
+    1  2024-09-26 08:00  H1–H3
+    2  2024-09-26 09:00  H1–H3
+    3  2024-09-26 10:00  H1–H3
+    4  2024-09-26 11:00  H1–H3
+    5  2024-09-26 12:00  H1–H3
+    6  2024-09-26 13:00  H1–H3
+    7  2024-09-26 14:00  H1–H3
+    8  2024-09-26 15:00  H1–H3
+    9  2024-09-26 16:00  H1–H3
+   10  2024-09-26 17:00  H1–H3
+Number 1–112  [n/p pages]  [q back]: 18
+
+hourly_joint  |  2024-09-27 01:00:00  |  cutoff 37500  |  test
+Station CNB
+Run fresh inference? [Y/N]: Y
+
+Station-hour mean arrival delay (min) · hour horizons differ from visit steps
+Code   Horizon  Half-open interval                Mean    Central 90% interval
+CNB     H1    [09-27 01:00:00, 09-27 02:00:00)   66.39   [5.28, 207.70]
+CNB     H2    [09-27 02:00:00, 09-27 03:00:00)   69.92   [4.07, 231.66]
+CNB     H3    [09-27 03:00:00, 09-27 04:00:00)   72.65   [0.00, 265.66]
+
+Measured ms (excludes prompts and outcome lookup)
+graph 33.2  history 368.3  issuance 137.3  transfer 16.7  forward 111.8  output 8.5  total 675.7
+Reveal actual reported outcomes and validate predictions? [Y/N]: N
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · Quadro P5000 · 2,171,943 parameters
+Seed 123 · epoch 26 · validation MAE 13.608276 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 8

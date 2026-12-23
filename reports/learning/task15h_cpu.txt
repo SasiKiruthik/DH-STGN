@@ -1,0 +1,80 @@
+﻿============================================================
+                 DH-STGN PREDICTION SYSTEM                  
+============================================================
+Retrospective held-out test • September 2024 RSTGCN
+Unseen during training, already evaluated scientifically.
+Historical event availability and absolute clocks are unverified.
+Unified dwell adds zero extra dwell. Independent physical departure
+accuracy is unverified. ETA and ETD are candidate clocks only.
+These data do not establish live deployment accuracy.
+Verifying A0 and loading validation-selected checkpoint…
+
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · CPU · 2,171,943 parameters
+Seed 123 · epoch 26 · validation MAE 13.608276 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: Train number  [Enter browse, q back]: Candidate journey / date
+    1  12301/2024-09-25
+    2  12301/2024-09-26
+    3  12301/2024-09-27
+    4  12301/2024-09-28
+    5  12301/2024-09-30
+Number 1–5  [q back]: Prediction family
+    1  hourly_joint
+    2  event_driven
+Number 1–2  [q back]: Cutoff and scheduled visits
+    1  2024-09-26 16:51  ASN → DHN → PNME
+    2  2024-09-26 18:58  DHN → PNME → GAYA
+    3  2024-09-26 19:56  PNME → GAYA → DDU
+    4  2024-09-26 20:50  GAYA → DDU → PRYJ
+    5  2024-09-26 22:37  DDU → PRYJ → CNB
+    6  2024-09-27 00:48  PRYJ → CNB → NDLS
+    7  2024-09-27 02:53  CNB → NDLS
+    8  2024-09-27 05:00  NDLS
+Number 1–8  [q back]: 
+event_driven  |  2024-09-27 00:48:00  |  cutoff 37488  |  test
+Train 12301   Journey 12301/2024-09-26
+Latest observed station DDU   Reported delay 2 min
+Visit  Code    Schedule row   Scheduled arrival   Scheduled departure
+    1  PRYJ           79169   09-27 02:43:00      09-27 02:45:00
+    2  CNB            79170   09-27 04:50:00      09-27 04:55:00
+    3  NDLS           79171   09-27 10:05:00      N/A
+Run fresh inference? [Y/N]: 
+Scheduled visits · delay in minutes · central 90% interval
+Code   Visit   Scheduled arr.    Arr.    Dep.  Candidate ETA   Candidate ETD     PI90      Severe
+PRYJ      1  09-27 02:43:00   11.10   11.10  09-27 02:54:06  09-27 02:56:06  [0, 36]  0.49%
+CNB       2  09-27 04:50:00   11.23   11.23  09-27 05:01:14  09-27 05:06:14  [0, 43]  1.42%
+NDLS      3  09-27 10:05:00   16.39   16.39  09-27 10:21:23  N/A             [0, 74]  5.26%
+
+Severe = reported arrival delay ≥ 60 min. Direct score cutoff 0.5.
+Code   Visit     Direct    Distribution-derived   Direct class
+PRYJ      1     0.487%                1.248%   Below threshold
+CNB       2     1.423%                2.512%   Below threshold
+NDLS      3     5.263%                6.841%   Below threshold
+
+Measured ms (excludes prompts and outcome lookup)
+graph 356.9  history 2123.4  issuance 26.9  transfer 0.8  forward 789.6  output 19.8  total 3317.5
+Reveal actual reported outcomes and validate predictions? [Y/N]: 
+============================================================
+A0 · dhstgn-data-rstgcn-v1 · CPU · 2,171,943 parameters
+Seed 123 · epoch 26 · validation MAE 13.608276 min
+SHA-256 verified · strict load OK · retrospective test · q backs out
+
+1. Train-level delay prediction
+2. Station-level delay prediction
+3. Joint train and station prediction
+4. Severe-delay prediction
+5. Inspect graph and temporal input information
+6. Change model checkpoint
+7. View overall scientific performance
+8. Exit
+Enter your choice: 

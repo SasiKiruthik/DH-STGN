@@ -1,0 +1,251 @@
+[
+  {
+    "seed": 123,
+    "device": "cuda",
+    "fresh": true,
+    "family": "hourly_joint",
+    "minute": 37500,
+    "run": "12301/2024-09-26",
+    "times_s": {
+      "graph": 0.12316640000790358,
+      "history": 2.071068999823183,
+      "issuance": 0.12063390016555786,
+      "transfer": 0.021056900033727288,
+      "forward": 1.1038786999415606,
+      "output": 0.49527820013463497,
+      "total": 3.935083100106567
+    },
+    "peak_rss": 3445235712,
+    "cuda_allocated": 17226752,
+    "comparison": [
+      {
+        "kind": "train",
+        "issued": 3,
+        "metrics": {
+          "n": 3,
+          "mae": 1.156172307452578,
+          "rmse": 1.323343614092652,
+          "coverage": 1.0
+        },
+        "max_abs": {
+          "mean": 3.6329718682281964e-06,
+          "lower": 0,
+          "upper": 0,
+          "prob": 5.0977940063701155e-09,
+          "derived": 2.046798683319473e-08
+        }
+      }
+    ]
+  },
+  {
+    "seed": 123,
+    "device": "cuda",
+    "fresh": true,
+    "family": "event_driven",
+    "minute": 37488,
+    "run": "12301/2024-09-26",
+    "times_s": {
+      "graph": 0.028933099936693907,
+      "history": 1.057776200119406,
+      "issuance": 0.01843989989720285,
+      "transfer": 0.0176254000980407,
+      "forward": 0.12979119992814958,
+      "output": 0.02425570017658174,
+      "total": 1.2768215001560748
+    },
+    "peak_rss": 3695210496,
+    "cuda_allocated": 17226752,
+    "comparison": [
+      {
+        "kind": "train",
+        "issued": 3,
+        "metrics": {
+          "n": 3,
+          "mae": 3.2393550650417544,
+          "rmse": 3.5778253609024295,
+          "coverage": 1.0
+        },
+        "max_abs": {
+          "mean": 1.256066644472753e-06,
+          "lower": 0,
+          "upper": 0,
+          "prob": 2.3776315222212574e-08,
+          "derived": 8.670554513950934e-09
+        }
+      }
+    ]
+  },
+  {
+    "seed": 123,
+    "device": "cuda",
+    "fresh": true,
+    "family": "hourly_joint",
+    "minute": 37500,
+    "run": null,
+    "times_s": {
+      "graph": 0.026129100006073713,
+      "history": 0.3639227000530809,
+      "issuance": 0.10927759995684028,
+      "transfer": 0.017090599983930588,
+      "forward": 0.1237514999229461,
+      "output": 0.008509099949151278,
+      "total": 0.6486805998720229
+    },
+    "peak_rss": 3797352448,
+    "cuda_allocated": 17226752,
+    "comparison": [
+      {
+        "kind": "station",
+        "issued": 3,
+        "metrics": {
+          "n": 3,
+          "mae": 48.15363403396867,
+          "rmse": 48.390581145194275,
+          "coverage": 1.0
+        },
+        "max_abs": {
+          "mean": 3.33646001422494e-05,
+          "lower": 6.010118920762864e-06,
+          "upper": 0.00010155159216651555
+        }
+      }
+    ]
+  },
+  {
+    "seed": 123,
+    "device": "cuda",
+    "fresh": true,
+    "family": "hourly_joint",
+    "minute": 37500,
+    "run": "12301/2024-09-26",
+    "times_s": {
+      "graph": 0.02850589994341135,
+      "history": 0.3677790001966059,
+      "issuance": 0.13125109998509288,
+      "transfer": 0.015682300087064505,
+      "forward": 0.11450210004113615,
+      "output": 0.024545899825170636,
+      "total": 0.6822663000784814
+    },
+    "peak_rss": 4008845312,
+    "cuda_allocated": 17226752,
+    "comparison": [
+      {
+        "kind": "train",
+        "issued": 3,
+        "metrics": {
+          "n": 3,
+          "mae": 1.1561698163237404,
+          "rmse": 1.323342299586082,
+          "coverage": 1.0
+        },
+        "max_abs": {
+          "mean": 9.566996212129197e-06,
+          "lower": 0,
+          "upper": 0,
+          "prob": 5.8683035947942885e-09,
+          "derived": 5.0905813259172206e-08
+        }
+      },
+      {
+        "kind": "station",
+        "issued": 9,
+        "metrics": {
+          "n": 7,
+          "mae": 48.15318190085036,
+          "rmse": 58.7282411780176,
+          "coverage": 1.0
+        },
+        "max_abs": {
+          "mean": 6.098899145001724e-05,
+          "lower": 2.638512147434824e-06,
+          "upper": 0.0002388178994010559
+        }
+      }
+    ]
+  },
+  {
+    "seed": 123,
+    "device": "cuda",
+    "fresh": true,
+    "family": "event_driven",
+    "minute": 37488,
+    "run": "12301/2024-09-26",
+    "times_s": {
+      "graph": 0.027865600073710084,
+      "history": 0.366981599945575,
+      "issuance": 0.026003400096669793,
+      "transfer": 0.016508900094777346,
+      "forward": 0.11038729990832508,
+      "output": 0.014922000002115965,
+      "total": 0.5626688001211733
+    },
+    "peak_rss": 4120596480,
+    "cuda_allocated": 17226752,
+    "comparison": [
+      {
+        "kind": "train",
+        "issued": 3,
+        "metrics": {
+          "n": 3,
+          "mae": 3.2393566261685454,
+          "rmse": 3.5778265862364043,
+          "coverage": 1.0
+        },
+        "max_abs": {
+          "mean": 3.119025123510255e-06,
+          "lower": 0,
+          "upper": 0,
+          "prob": 2.3776315222212574e-08,
+          "derived": 1.8087878849229466e-08
+        }
+      }
+    ]
+  },
+  {
+    "seed": 123,
+    "device": "cuda",
+    "fresh": true,
+    "family": "hourly_joint",
+    "minute": 36480,
+    "run": "01025/2024-09-25",
+    "times_s": {
+      "graph": 0.0264742998406291,
+      "history": 0.3665695001836866,
+      "issuance": 0.14293749979697168,
+      "transfer": 0.020546599989756942,
+      "forward": 0.1102789998985827,
+      "output": 0.015486299991607666,
+      "total": 0.6822931997012347
+    },
+    "peak_rss": 4160339968,
+    "cuda_allocated": 17226752,
+    "comparison": [
+      {
+        "kind": "train",
+        "issued": 3,
+        "metrics": null,
+        "max_abs": {}
+      }
+    ]
+  },
+  {
+    "seed": 123,
+    "device": "cuda",
+    "fresh": true,
+    "family": "hourly_joint",
+    "minute": 37500,
+    "run": null,
+    "times_s": {
+      "graph": 0.03315499983727932,
+      "history": 0.3683427001815289,
+      "issuance": 0.137261199997738,
+      "transfer": 0.01668160012923181,
+      "forward": 0.1118246999103576,
+      "output": 0.008453400107100606,
+      "total": 0.6757186001632363
+    },
+    "peak_rss": 4160339968,
+    "cuda_allocated": 17226752
+  }
+]
